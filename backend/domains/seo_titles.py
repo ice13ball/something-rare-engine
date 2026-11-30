@@ -115,7 +115,7 @@ def concession_description(contractor: str, isa_id: str, resource: str,
                            area: Optional[float], basin: Optional[str],
                            vents: int, species: int) -> str:
     where = f" in the {basin}" if basin else ""
-    core = f"{contractor}: ISA exploration contract {isa_id} for {resource}{where}"
+    core = f"{contractor}: ISA exploration contract area {isa_id} for {resource}{where}"
     if area:
         core += f", {area:,.0f} km²"
     core += "."
@@ -129,8 +129,11 @@ def concession_description(contractor: str, isa_id: str, resource: str,
 
 
 def contractor_title(name: str, claim_count: int) -> str:
-    noun = "Contract" if claim_count == 1 else "Contracts"
-    core = f"{name} — {claim_count} ISA Exploration {noun}, Map"
+    # claim_count counts ROWS of mining_contracts, i.e. contract areas (blocks): NORI has
+    # one contract with areas A–D. The number of contracts is not stated: the id prefix
+    # is not a reliable contract key (Russia MNR has both RUSMNCRFC1X and RUSMNRCRFC1X).
+    noun = "Contract Area" if claim_count == 1 else "Contract Areas"
+    core = f"{name} — {claim_count} ISA {noun}, Map"
     if len(core) + len(TITLE_BRAND) <= TITLE_BUDGET:
         core += TITLE_BRAND
     return core
@@ -140,7 +143,7 @@ def contractor_description(name: str, claim_count: int, area: Optional[float],
                            resource_types: list[str], aliases: list[str]) -> str:
     plural = "s" if claim_count != 1 else ""
     resources = " and ".join(resource_types) if resource_types else "deep-sea minerals"
-    core = f"{name}: {claim_count} ISA exploration contract{plural} for {resources}"
+    core = f"{name}: {claim_count} ISA exploration contract area{plural} for {resources}"
     if area:
         core += f", {area:,.0f} km² in total"
     core += "."

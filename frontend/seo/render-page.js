@@ -791,7 +791,7 @@ function renderContractor(d) {
 
       <h2>Portfolio Overview</h2>
       <table style="margin-bottom:2rem">
-        <tr><td style="padding:4px 12px 4px 0;color:#888">Total Concessions</td><td>${d.claim_count}</td></tr>
+        <tr><td style="padding:4px 12px 4px 0;color:#888">ISA contract areas (blocks)</td><td>${d.claim_count}</td></tr>
         ${contractorNamesHtml(d)}
         <tr><td style="padding:4px 12px 4px 0;color:#888">Total Area</td><td>${d.total_area_km2 ? d.total_area_km2.toLocaleString() + ' km²' : '—'}</td></tr>
         <tr><td style="padding:4px 12px 4px 0;color:#888">Resource Types</td><td>${escapeHtml((d.resource_types || []).join(', ') || '—')}</td></tr>
@@ -808,7 +808,7 @@ function renderContractor(d) {
         <tr><td style="padding:4px 12px 4px 0;color:#888">Concessions overlapping a biodiversity hotspot</td><td>${d.high_risk_count}</td></tr>
       </table>
 
-      <h2>All Concessions (${d.claim_count})</h2>
+      <h2>All contract areas (${d.claim_count})</h2>
       <table style="width:100%;border-collapse:collapse;margin-bottom:2rem">
         <tr style="color:#888;font-size:0.85em">
           <th style="text-align:left;padding:4px 8px">ISA ID</th>
