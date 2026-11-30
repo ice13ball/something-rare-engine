@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { TERMS_OF_USE, ABOUT, TOOLS_URL, type LegalDoc } from "../content/legalContent";
 import { PRIVACY_BY_LANG, type PolicyLang } from "../content/privacyTranslations";
 import type { LegalTab } from "./LegalModal";
+import { EMODNET_ABOUT, EMODNET_USE_CASE_URL } from "../content/emodnetUseCase";
 
 function slugify(s: string): string {
   return s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -159,6 +160,15 @@ export function LegalPage() {
         </div>
         <h1 className="text-white text-sm font-semibold mb-6">{pageName}</h1>
         <DocRenderer doc={doc} updatedLabel={isPrivacy ? chrome.updated : CHROME.en.updated} links={isPrivacy} />
+        {legalTab === "about" && (
+          <p className="text-white/75 text-xs leading-relaxed mt-4">
+            {EMODNET_ABOUT[lang].before}
+            <a href={EMODNET_USE_CASE_URL} target="_blank" rel="noopener" className="text-[#22d3ee] hover:underline">
+              {EMODNET_ABOUT[lang].link}
+            </a>
+            {EMODNET_ABOUT[lang].after}
+          </p>
+        )}
       </div>
     </div>
     </>

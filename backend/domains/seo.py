@@ -92,6 +92,7 @@ from typing import Optional
 import db
 import ocean_basin
 from auth import get_api_key
+from domains import seo_titles
 from domains.land.common import TAILINGS_SERVED_WHERE
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response
@@ -245,6 +246,7 @@ class OncSeo(BaseModel):
     lat: float
     lon: float
     nearby_concessions: list[str]
+    sensors: list[str] = []
 
 
 class SitemapEntry(BaseModel):
@@ -345,17 +347,10 @@ async def seo_concession(isa_id: str):
     # biodiversity hotspot — but "High-Risk" is our word for it, and it went into
     # the <title> of an indexed page as though ISA had said it. The fact stays and
     # is stated plainly below; the verdict is gone.
-    title = f"{contractor} — ISA Mining Concession {isa_id} | Abyssal Claims"
-    description = (
-        f"{contractor} holds ISA concession {isa_id} for {resource} exploration"
-        f"{f', covering {area:,.0f} km²' if area else ''}. "
-        f"{row['vent_conflicts']} hydrothermal vents and "
-        f"{row['nearby_species']:,} biodiversity records "
-        f"documented within 50 km (OBIS). "
-        f"Monitored by {row['nearby_argo_floats']} Argo floats, "
-        f"{row['nearby_onc_stations']} ONC observatories, "
-        f"and {row['nearby_oceansites_moorings']} OceanSITES moorings."
-    )
+    basin = seo_titles.basin_of(row["centroid_lat"], row["centroid_lon"])
+    title = seo_titles.concession_title(contractor, isa_id, resource, basin)
+    description = seo_titles.concession_description(
+        contractor, isa_id, resource, area, basin, row["vent_conflicts"], row["nearby_species"])
 
     return ConcessionSeo(
         meta=SeoMeta(
@@ -818,7 +813,7 @@ async def seo_river(station_id: str):
 async def seo_onc(code: str):
     async with db.pool.acquire() as conn:
         row = await conn.fetchrow("""
-            SELECT location_code, name, depth_m, description, lat, lon
+            SELECT location_code, name, depth_m, description, lat, lon, latest_sensors
             FROM onc_locations WHERE location_code = $1
         """, code)
     if not row:
@@ -833,13 +828,11 @@ async def seo_onc(code: str):
         """, code)
 
     nearby_names = [r["contractor_name"] for r in nearby]
-    title = f"{row['name']} — ONC Seafloor Observatory | Abyssal Claims"
-    depth_str = f" at {row['depth_m']:.0f} m depth" if row["depth_m"] else ""
-    description = (
-        f"{row['name']} is an Ocean Networks Canada observatory node{depth_str}, "
-        f"providing real-time seismic, pressure, and chemistry data. "
-        + (f"Within 200 km of {len(nearby_names)} active mining concession(s)." if nearby_names else "No active mining concessions within 200 km.")
-    )
+    sensors = seo_titles.sensor_labels(row["latest_sensors"])
+    title = seo_titles.onc_title(row["name"], row["location_code"])
+    description = seo_titles.onc_description(
+        row["name"], row["location_code"], row["depth_m"],
+        seo_titles.basin_of(row["lat"], row["lon"]), sensors, len(nearby_names))
     return OncSeo(
         meta=SeoMeta(
             title=title,
@@ -862,6 +855,7 @@ async def seo_onc(code: str):
         lat=row["lat"],
         lon=row["lon"],
         nearby_concessions=nearby_names,
+        sensors=sensors,
     )
 
 
@@ -1521,17 +1515,17 @@ async def seo_contractor(slug: str):
     resource_str = " and ".join(resource_types) if resource_types else "deep-sea minerals"
     area_str = f"{total_area:,.0f} km²" if total_area else "unknown area"
 
-    title = f"{contractor_name} — ISA Deep-Sea Mining Profile | Abyssal Claims"
-    description = (
-        f"{contractor_name} holds {claim_count} ISA deep-sea mining concession{'s' if claim_count != 1 else ''} "
-        f"covering {area_str}, targeting {resource_str}. "
-        f"{species_count} deep-sea species and {vent_count} hydrothermal vents within concession areas."
-    )
+    parsed = seo_titles.parse_contractor_name(contractor_name)
+    title = seo_titles.contractor_title(contractor_name, claim_count)
+    description = seo_titles.contractor_description(
+        contractor_name, claim_count, total_area, resource_types, parsed["aliases"])
 
     import json as _json
     return Response(content=_json.dumps({
         "slug": slug,
         "contractor_name": contractor_name,
+        "aliases": parsed["aliases"],
+        "listed_country": parsed["country"],
         "claim_count": claim_count,
         "total_area_km2": total_area,
         "high_risk_count": high_risk,
@@ -1562,6 +1556,8 @@ async def seo_contractor(slug: str):
                 "@context": "https://schema.org",
                 "@type": "Organization",
                 "name": contractor_name,
+                # only strings parsed out of the name itself, and shown on the page
+                **({"alternateName": parsed["aliases"]} if parsed["aliases"] else {}),
                 "description": description,
                 "url": f"https://something-rare.com/contractor/{slug}",
                 "knowsAbout": resource_types,

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Based on Abyssal Claims — © 2026 Michal Mazurowski — https://something-rare.com
 
+import { emodnetAboutHtml } from './seo/emodnet-note.js';
 import express from 'express';
 import compression from 'compression';
 import expressStaticGzip from 'express-static-gzip';
@@ -1060,6 +1061,7 @@ app.get(['/privacy', '/terms', '/about', '/api-docs'], async (req, res, next) =>
          ocean chemistry, mine footprints, tailings, deforestation, fires, and more — onto a
          single interactive 3D globe. It surfaces data and links every layer back to its
          source; it does not advocate a policy position.</p>
+      ${emodnetAboutHtml()}
       <h2>Base map</h2>
       <p>The base map is our own, served from basemap.something-rare.com. Its sources, credits and
          licences are listed, per release, on <a href="/map-sources">Map sources &amp; licences</a>.</p>

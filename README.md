@@ -10,7 +10,7 @@ of mining. Its purpose is to let researchers and other stakeholders explore how 
 relate: a measurement beside the gridded field it informs, a concession beside the species
 recorded inside it, and the places where the ocean has hardly been observed at all.
 
-Live: **https://something-rare.com** · Source code (Zenodo, AGPL-3.0-or-later):
+Live: **[something-rare.com](https://something-rare.com/?utm_source=github&utm_medium=readme&utm_campaign=engine-repo)** · Source code (Zenodo, AGPL-3.0-or-later):
 **https://doi.org/10.5281/zenodo.22728476** · Methods & data documentation (Zenodo, CC-BY-4.0):
 **https://doi.org/10.5281/zenodo.19745884**
 

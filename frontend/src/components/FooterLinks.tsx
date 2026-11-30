@@ -131,6 +131,15 @@ export function FooterLinks({ onReopenConsent, onOpenFeedback }: { onReopenConse
         {tc("site.footer.source")}
       </a>
       <span className="text-white/60 text-xs" aria-hidden="true">·</span>
+      <a
+        href="https://emodnet.ec.europa.eu/en/use-case/abyssal-claims-open-map-placing-emodnet-data-beside-deep-sea-mining-claims"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-white/80 hover:text-white/90 text-xs transition-colors"
+      >
+        {tc("site.footer.emodnet")}
+      </a>
+      <span className="text-white/60 text-xs" aria-hidden="true">·</span>
       <Link to="/terms#source-code-licence" className="text-white/80 hover:text-white/90 text-xs transition-colors">
         AGPL-3.0
       </Link>

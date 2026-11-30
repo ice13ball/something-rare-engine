@@ -13,6 +13,7 @@ import { fetchUpstream, BackendUnavailable } from './upstream-fetch.js';
 import { shareLinkHref } from './share-link.js';
 import { CONSENT_BANNER_HTML } from './consent-banner.js';
 import { injectHiddenLayersMeta } from './hidden-layers.js';
+import { contractorLinkHtml, contractorNamesHtml, oncSensorsHtml } from './isa-links.js';
 
 // Fallback repointed 2026-08-24 — see the note in server.js. The old default
 // named a host that no longer exists.
@@ -193,6 +194,7 @@ function renderConcession(data) {
       <h2>Location</h2>
       <p>Centroid: ${d.centroid_lat?.toFixed(4)}°N, ${d.centroid_lon?.toFixed(4)}°E</p>
 
+      ${contractorLinkHtml(d.contractor_name)}
       <p><a href="https://something-rare.com/">View on interactive 3D map →</a></p>
       <p style="color:#666;font-size:0.8em">Data: International Seabed Authority, InterRidge v3.4, OBIS, Argo Programme</p>
     </main>
@@ -388,6 +390,7 @@ function renderOnc(data) {
       </table>
 
       ${d.description ? `<p>${escapeHtml(d.description)}</p>` : ''}
+      ${oncSensorsHtml(d.sensors)}
 
       ${d.nearby_concessions.length > 0 ? `
         <h2>Nearby Mining Concessions (within 200 km)</h2>
@@ -789,6 +792,7 @@ function renderContractor(d) {
       <h2>Portfolio Overview</h2>
       <table style="margin-bottom:2rem">
         <tr><td style="padding:4px 12px 4px 0;color:#888">Total Concessions</td><td>${d.claim_count}</td></tr>
+        ${contractorNamesHtml(d)}
         <tr><td style="padding:4px 12px 4px 0;color:#888">Total Area</td><td>${d.total_area_km2 ? d.total_area_km2.toLocaleString() + ' km²' : '—'}</td></tr>
         <tr><td style="padding:4px 12px 4px 0;color:#888">Resource Types</td><td>${escapeHtml((d.resource_types || []).join(', ') || '—')}</td></tr>
         <tr><td style="padding:4px 12px 4px 0;color:#888">Ocean Regions</td><td>${escapeHtml((d.regions || []).join(', ') || '—')}</td></tr>
