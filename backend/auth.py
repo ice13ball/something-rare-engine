@@ -13,7 +13,16 @@ from fastapi.security.api_key import APIKeyHeader
 
 from api_access.auth import resolve_and_check
 
-_header = APIKeyHeader(name="X-API-Key", auto_error=True)
+class LegacyAPIKeyHeader(APIKeyHeader):
+    """APIKeyHeader that keeps the pre-FastAPI-0.165 answer for a missing key:
+    403 "Not authenticated", no WWW-Authenticate (newer FastAPI answers 401 +
+    challenge, which would change the public response contract)."""
+
+    def make_not_authenticated_error(self) -> HTTPException:
+        return HTTPException(403, "Not authenticated")
+
+
+_header = LegacyAPIKeyHeader(name="X-API-Key", auto_error=True)
 
 
 async def get_api_key(request: Request, key: str = Security(_header)) -> str:

@@ -206,7 +206,7 @@ ALLOWED_ORIGINS = [
 ]
 
 API_KEY_NAME = "X-API-Key"
-api_key_header = APIKeyHeader(name=API_KEY_NAME, auto_error=True)
+api_key_header = auth.LegacyAPIKeyHeader(name=API_KEY_NAME, auto_error=True)
 
 async def get_api_key(request: Request, api_key: str = Security(api_key_header)):
     from api_access.auth import resolve_and_check
