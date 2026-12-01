@@ -324,7 +324,7 @@ export const ABOUT: LegalDoc = {
         {
           list: [
             "Species observations — 170,000+ deep-sea records from OBIS (depth ≥ 200 m), showing where biodiversity has been documented inside or near contract areas.",
-            "Argo floats — real-time ocean sensors recording temperature, salinity, oxygen, and pH; 30-day rolling window.",
+            "Argo floats — real-time ocean sensors recording temperature, salinity, oxygen, and pH; 90-day rolling window.",
             "Hydrothermal vents — 700+ active and inactive vent fields documented in the InterRidge database. Active vents host endemic chemosynthetic communities and are an active area of research in environmental baseline assessment.",
             "Seamounts — underwater mountains that often support distinctive benthic communities. Cobalt-rich ferromanganese crusts can occur on seamount flanks, making them relevant to both biodiversity research and mineral resource assessment.",
             "OceanSITES moorings and ONC observatories — long-term fixed monitoring stations.",

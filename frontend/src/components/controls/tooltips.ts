@@ -40,8 +40,8 @@ export const LAYER_TOOLTIPS_META = {
     pairsWith: ["hydrothermal-vents", "biodiversity-hotspots", "argo"],
   },
   "ocean-currents": {
-    source: "Copernicus Marine Service — GLOBAL_ANALYSISFORECAST_PHY_001_024 (cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m)",
-    sourceUrl: "https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_PHY_001_024/description",
+    source: "Generated using E.U. Copernicus Marine Service Information; GLOBAL_ANALYSISFORECAST_PHY_001_024 (cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m), doi:10.48670/moi-00016",
+    sourceUrl: "https://doi.org/10.48670/moi-00016",
     pairsWith: ["argo", "contracts", "hydrothermal-vents"],
   },
   "woa-climatology": {
@@ -147,8 +147,8 @@ export const LAYER_TOOLTIPS_META = {
     pairsWith: ["contracts", "biodiversity-hotspots", "chess"],
   },
   "argo": {
-    source: "Argo Programme (international) — accessed via Argovis (CU Boulder)",
-    sourceUrl: "https://argo.ucsd.edu/",
+    source: "Argo (2000). Argo float data and metadata from Global Data Assembly Centre (Argo GDAC). SEANOE, doi:10.17882/42182. These data were collected and made freely available by the International Argo Program and the national programs that contribute to it (https://argo.ucsd.edu, https://www.ocean-ops.org). The Argo Program is part of the Global Ocean Observing System. Access via Argovis (CU Boulder)",
+    sourceUrl: "https://doi.org/10.17882/42182",
     pairsWith: ["contracts", "biodiversity-hotspots", "oceansites"],
   },
   "biodiversity-hotspots": {

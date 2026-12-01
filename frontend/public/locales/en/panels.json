@@ -549,7 +549,7 @@
     "descriptions": {
       "contracts": "ISA-granted mining exploration contracts in international waters. 31 contracts covering >1.3M km² targeting polymetallic nodules, sulphides, and cobalt crusts.",
       "hydrothermal-vents": "Active and inactive deep-sea vents supporting unique chemosynthetic ecosystems. Many sit inside mining concession boundaries.",
-      "argo": "Autonomous ocean profiling floats measuring temperature, salinity, and oxygen. Use Plume Tracing to simulate sediment dispersal from mining operations.",
+      "argo": "Autonomous ocean profiling floats measuring temperature, salinity, and oxygen. Use Plume Tracing to back-trace the water 7 days at 1000 m from a float's profile and check whether the starting point lies inside an ISA contract area.",
       "biodiversity-hotspots": "OBIS species observation density at 1° grid resolution. Higher counts indicate better-surveyed and biologically richer areas.",
       "noise-risk": "Modelled underwater noise impact zones from mining activities. Shows potential disruption radius for marine fauna communication and navigation.",
       "seamounts": "30,000+ underwater mountains that act as biodiversity magnets and current deflectors. Critical habitats often targeted by cobalt crust miners.",
@@ -659,7 +659,7 @@
     "statusLabel": "Status"
   },
   "argo": {
-    "aboutBody": "Argo floats drift freely at depth and surface every ~10 days to transmit measurements via satellite. The trail shows up to 180 days of recorded positions. Each dot is one surfacing event. \"Track all drift plumes\" back-traces ocean currents from every recorded position to estimate where water masses originated 7 days before each measurement — useful for identifying potential mining sediment plume sources.",
+    "aboutBody": "Argo floats drift freely at depth and surface every ~10 days to transmit measurements via satellite. The trail shows up to 90 days of recorded positions. Each dot is one surfacing event. \"Track all drift plumes\" back-traces ocean currents from every recorded position to estimate where water masses originated 7 days before each measurement — useful for identifying potential mining sediment plume sources.",
     "aboutSectionTitle": "About this data",
     "dateLabel": "Date",
     "deepPressureLabel": "Deep pressure",

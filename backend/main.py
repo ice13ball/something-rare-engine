@@ -33,6 +33,7 @@ import sync_queue
 from response_cache import CACHE_TTL, store as _cache
 from auth import require_admin_token as _require_admin_token
 from services.plume_history import compute_pending_plume_paths as _compute_plume_paths
+from services.plume_source_contract import fetch_source_contract
 from fastapi import FastAPI, HTTPException, Security, Depends, Query, Request
 from routers.spatial_v2 import router as spatial_v2_router
 from routers.reports import router as reports_router
@@ -790,12 +791,8 @@ async def correlate_plume(
 
         # Resolve source contract if stored
         if stored["contractor_name"]:
-            async with _pool.acquire() as conn:
-                source_row = await conn.fetchrow(
-                    """SELECT isa_id, resource_type, ST_AsGeoJSON(geom)::text AS geom_json
-                       FROM mining_contracts WHERE contractor_name = $1 LIMIT 1""",
-                    stored["contractor_name"],
-                )
+            source_row = await fetch_source_contract(
+                _pool, stored["origin_lon"], stored["origin_lat"], stored["contractor_name"])
             if source_row:
                 features.append({
                     "type": "Feature",
@@ -1343,7 +1340,7 @@ _INVENTORY: list[tuple[str, str, str, str, str | None, str, str]] = [
     ("chess",          "ChEssBase chemosynthetic sites","ocean-bio", "chess_occurrences",      "chess",                 "ChEssBase via GBIF",                      "https://doi.org/10.15468/6v6ug8"),
     ("vents",          "Hydrothermal vents",            "ocean-bio", "hydrothermal_vents",     "hydrothermal_vents",    "InterRidge / PANGAEA",                    "https://doi.org/10.1594/PANGAEA.917894"),
     ("seamounts",      "Seamounts",                     "ocean-bio", "seamounts",              "seamounts",             "Yesson et al. 2020 / PANGAEA",            "https://doi.org/10.1594/PANGAEA.921688"),
-    ("argo",           "Argo profiling floats",         "ocean-bio", "argo_profiles",          "argo_profiles",         "Argo Programme via Argovis",              "https://argo.ucsd.edu/"),
+    ("argo",           "Argo profiles",        "ocean-bio", "argo_profiles",          "argo_profiles",         "Argo Programme via Argovis",              "https://argo.ucsd.edu/"),
     ("oceansites",     "OceanSITES moorings",           "ocean-bio", "oceansites_stations",    "oceansites",            "OceanSITES via OceanOPS",                 "https://www.ocean-ops.org/oceansites/"),
     ("onc-locations",  "ONC observatory locations",     "ocean-bio", "onc_locations",          "onc-sensors",           "Ocean Networks Canada",                   "https://www.oceannetworks.ca/"),
     ("onc-instruments","ONC instruments",               "ocean-bio", "onc_instruments",        "onc_instruments",       "Ocean Networks Canada",                   "https://www.oceannetworks.ca/"),

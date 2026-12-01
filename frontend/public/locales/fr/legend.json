@@ -60,8 +60,18 @@
     },
     "argoFloats": {
       "label": "Flotteurs Argo",
-      "source": "Programme Argo / ArgoVis API (argovis.colorado.edu)",
-      "updateFreq": "Synchronisé quotidiennement ; profils généralement transmis toutes les 10 jours par flotteur",
+      "source": "Argo (2000). Argo float data and metadata from Global Data Assembly Centre (Argo GDAC). SEANOE, doi:10.17882/42182 · These data were collected and made freely available by the International Argo Program and the national programs that contribute to it. (https://argo.ucsd.edu, https://www.ocean-ops.org). The Argo Program is part of the Global Ocean Observing System. · Access via ArgoVis API (argovis.colorado.edu)",
+      "dataSources": [
+        {
+          "name": "Argo GDAC — Argo (2000), SEANOE doi:10.17882/42182",
+          "url": "https://doi.org/10.17882/42182"
+        },
+        {
+          "name": "Acknowledging Argo — argo.ucsd.edu",
+          "url": "https://argo.ucsd.edu/data/acknowledging-argo/"
+        }
+      ],
+      "updateFreq": "Synchronisé toutes les 12 heures ; profils généralement transmis toutes les 10 jours par flotteur",
       "description": "Flotteurs océanographiques autonomes mesurant la température, la salinité et l'oxygène dissous de la surface à 2 000 m. Les flotteurs rouges ont au moins une lecture de capteur anormale — faible oxygène, faible pH, ou température/salinité hors de la plage normale du jeu de données. Utilisez l'onglet Filtres d'alarme pour afficher uniquement les flotteurs avec des types d'anomalies spécifiques.",
       "reading": "Colonne 3D cyan = flotteur Argo avec des lectures normales. Colonne rouge = flotteur avec au moins une alarme (faible oxygène, faible pH, ou anomalie de température/salinité). Anneau ambre autour d'un flotteur = pH supérieur à 8,6, physiquement impossible dans l'eau de mer et signalé comme une probable défaillance du capteur — sa fenêtre contextuelle affiche la valeur barrée avec une étiquette rouge « défaillance du capteur ». La hauteur de la colonne encode la profondeur de plongée maximale du flotteur — plus haute = profil plus profond. Trace vert citron = trajet normal du flotteur ; trace rouge = trajet du flotteur en alarme. Après le suivi des panaches, les points de trace deviennent cliquables — appuyez sur l'un d'eux pour voir la profondeur, la température et la salinité à cette position historique."
     },
@@ -104,7 +114,13 @@
     },
     "oceanCurrents": {
       "label": "Courants océaniques",
-      "source": "Copernicus Marine Service — GLOBAL_ANALYSISFORECAST_PHY_001_024 (cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m) · data.marine.copernicus.eu",
+      "source": "Generated using E.U. Copernicus Marine Service Information; Global analysis and forecast, product GLOBAL_ANALYSISFORECAST_PHY_001_024 (dataset cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m). https://doi.org/10.48670/moi-00016",
+      "dataSources": [
+        {
+          "name": "E.U. Copernicus Marine Service Information — GLOBAL_ANALYSISFORECAST_PHY_001_024, doi:10.48670/moi-00016",
+          "url": "https://doi.org/10.48670/moi-00016"
+        }
+      ],
       "updateFreq": "Généré quotidiennement depuis Copernicus Marine ; ~6 mois d'historique journalier conservés",
       "description": "Flux animé des courants océaniques issu de l'analyse/prévision physique mondiale de Copernicus Marine. Le sélecteur de profondeur bascule entre la surface et 1000 m — la couche à 1000 m est la masse d'eau qui transporte les panaches de sédiments de l'exploitation minière en eaux profondes. Un curseur de date avec lecture affiche le champ de courant quotidien pour n'importe quel jour des ~6 derniers mois.",
       "reading": "Les traînées de particules suivent la direction du courant ; des traînées plus claires/chaudes indiquent un flux plus rapide. Utilisez le sélecteur de profondeur pour comparer la dérive de surface à la couche plus profonde porteuse de panaches. Lorsque le mode mouvement réduit est activé, le champ s'affiche sous forme de flèches statiques.",
@@ -984,7 +1000,7 @@
     "argo_salinity": "salinité de surface à plus de 2 σ de la moyenne du jeu de données",
     "argo_logic": "Les alarmes multiples utilisent la logique OU — un flotteur est affiché s'il déclenche l'une des alarmes sélectionnées.",
     "driftTitle": "Traces de dérive et traçage des panaches",
-    "drift_trail": "Chaque flotteur Argo affiche une trace vert citron (ou rouge si une alarme de capteur est active) reliant jusqu'à 180 jours d'événements de surface. Les points marquent chaque position passée.",
+    "drift_trail": "Chaque flotteur Argo affiche une trace vert citron (ou rouge si une alarme de capteur est active) reliant jusqu'à 90 jours d'événements de surface. Les points marquent chaque position passée.",
     "drift_track": "Cliquez sur n'importe quel flotteur Argo et appuyez sur « Suivre tous les panaches de dérive » pour retracer les courants océaniques depuis chaque position enregistrée en utilisant les données Copernicus Marine (CMEMS) à 1 000 m de profondeur.",
     "drift_clickable": "Une fois les panaches suivis, les points de trace deviennent cliquables — appuyez sur un point pour voir la profondeur, la température, la salinité et l'oxygène mesurés à cette position historique.",
     "landTitle": "Couches terrestres",

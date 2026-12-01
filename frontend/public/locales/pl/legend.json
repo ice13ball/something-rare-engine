@@ -60,8 +60,18 @@
     },
     "argoFloats": {
       "label": "Boje Argo",
-      "source": "Program Argo / ArgoVis API (argovis.colorado.edu)",
-      "updateFreq": "Synchronizowane codziennie; profile zazwyczaj przesyłane co 10 dni przez boje",
+      "source": "Argo (2000). Argo float data and metadata from Global Data Assembly Centre (Argo GDAC). SEANOE, doi:10.17882/42182 · These data were collected and made freely available by the International Argo Program and the national programs that contribute to it. (https://argo.ucsd.edu, https://www.ocean-ops.org). The Argo Program is part of the Global Ocean Observing System. · Access via ArgoVis API (argovis.colorado.edu)",
+      "dataSources": [
+        {
+          "name": "Argo GDAC — Argo (2000), SEANOE doi:10.17882/42182",
+          "url": "https://doi.org/10.17882/42182"
+        },
+        {
+          "name": "Acknowledging Argo — argo.ucsd.edu",
+          "url": "https://argo.ucsd.edu/data/acknowledging-argo/"
+        }
+      ],
+      "updateFreq": "Synchronizowane co 12 godzin; profile zazwyczaj przesyłane co 10 dni przez boje",
       "description": "Autonomiczne boje oceanograficzne mierzące temperaturę, zasolenie i rozpuszczony tlen od powierzchni do 2 000 m. Czerwone boje mają co najmniej jeden anomalny odczyt czujnika — niski tlen, niskie pH lub temperatura/zasolenie poza normalnym zakresem zbioru danych. Użyj zakładki Filtry alarmów, aby wyświetlić tylko boje z określonym typem anomalii.",
       "reading": "Cyjanowa kolumna 3D = boja Argo z normalnymi odczytami. Czerwona kolumna = boja z co najmniej jednym alarmem. Bursztynowy pierścień wokół boi = pH powyżej 8,6, czyli wartość fizycznie niemożliwa w wodzie morskiej, oznaczona jako prawdopodobna usterka czujnika — w okienku wartość jest przekreślona i opatrzona czerwoną etykietą „usterka czujnika”. Wysokość kolumny koduje maksymalną głębokość zanurzenia boi. Limonkowa ślad = normalna trasa boi; czerwony ślad = trasa boi z alarmem. Po śledzeniu smug, punkty śladu stają się klikalne."
     },
@@ -104,7 +114,13 @@
     },
     "oceanCurrents": {
       "label": "Prądy oceaniczne",
-      "source": "Copernicus Marine Service — GLOBAL_ANALYSISFORECAST_PHY_001_024 (cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m) · data.marine.copernicus.eu",
+      "source": "Generated using E.U. Copernicus Marine Service Information; Global analysis and forecast, product GLOBAL_ANALYSISFORECAST_PHY_001_024 (dataset cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m). https://doi.org/10.48670/moi-00016",
+      "dataSources": [
+        {
+          "name": "E.U. Copernicus Marine Service Information — GLOBAL_ANALYSISFORECAST_PHY_001_024, doi:10.48670/moi-00016",
+          "url": "https://doi.org/10.48670/moi-00016"
+        }
+      ],
       "updateFreq": "Tworzone codziennie z Copernicus Marine; przechowywane ~6 miesięcy dobowej historii",
       "description": "Animowany przepływ prądów oceanicznych z globalnej analizy/prognozy fizycznej Copernicus Marine. Przełącznik głębokości zmienia widok między powierzchnią a 1000 m — warstwa 1000 m to masa wodna przenosząca pióropusze osadów z górnictwa głębinowego. Suwak daty z odtwarzaniem pokazuje dobowe pole prądów dla dowolnego dnia z ostatnich ~6 miesięcy.",
       "reading": "Smugi cząstek podążają za kierunkiem prądu; jaśniejsze/cieplejsze smugi oznaczają szybszy przepływ. Użyj przełącznika głębokości, aby porównać dryft powierzchniowy z głębszą warstwą przenoszącą pióropusze. Przy włączonym ograniczeniu ruchu pole jest renderowane jako statyczne strzałki.",
@@ -984,7 +1000,7 @@
     "argo_salinity": "zasolenie powierzchni więcej niż 2 σ od średniej zbioru danych",
     "argo_logic": "Wiele alarmów używa logiki LUB — boja jest pokazywana, jeśli wyzwala którykolwiek z wybranych alarmów.",
     "driftTitle": "Ślady dryfu i śledzenie smug",
-    "drift_trail": "Każda boja Argo pokazuje limonkowy ślad (lub czerwony, jeśli aktywny jest alarm czujnika) łączący do 180 dni zdarzeń wynurzania. Punkty zaznaczają każdą przeszłą pozycję.",
+    "drift_trail": "Każda boja Argo pokazuje limonkowy ślad (lub czerwony, jeśli aktywny jest alarm czujnika) łączący do 90 dni zdarzeń wynurzania. Punkty zaznaczają każdą przeszłą pozycję.",
     "drift_track": "Kliknij dowolną boję Argo i naciśnij „Śledź wszystkie smugi dryfu”, aby wstecznie śledzić prądy oceaniczne z każdej zarejestrowanej pozycji przy użyciu danych Copernicus Marine (CMEMS) na głębokości 1 000 m.",
     "drift_clickable": "Po śledzeniu smug, punkty śladu stają się klikalne — dotknij punktu, aby zobaczyć głębokość, temperaturę, zasolenie i tlen zmierzony w tej historycznej pozycji.",
     "landTitle": "Warstwy lądowe",
@@ -1068,7 +1084,7 @@
     "obis_obs_title": "OBIS Gatunki (głębinowe) — Data obserwacji",
     "obis_obs": "Data fizycznej obserwacji gatunku, z oryginalnego rekordu OBIS. To kiedy odbyła się ankieta — nie kiedy ją pobraliśmy. Historyczne rekordy (lata 1800–1990) odzwierciedlają obecność gatunku; brak niedawnych rekordów nie oznacza, że gatunek zniknął.",
     "argo_profile_title": "Boje Argo — Data profilu",
-    "argo_profile": "Data ostatniego przesłanego profilu oceanograficznego. Boje Argo wynurzają się co ~10 dni, aby przesyłać dane. Boja mogła znacznie dryfować od tej daty. Ślad pokazuje do 180 dni przeszłych pozycji.",
+    "argo_profile": "Data ostatniego przesłanego profilu oceanograficznego. Boje Argo wynurzają się co ~10 dni, aby przesyłać dane. Boja mogła znacznie dryfować od tej daty. Ślad pokazuje do 90 dni przeszłych pozycji.",
     "vents_title": "Kominy hydrotermalne",
     "vents": "Brak wyświetlanej daty — dane kominów pochodzą ze statycznego katalogu InterRidge 2020. Status (active, confirmed / active, inferred / inactive) jest zgodny z ostatnią ankietą zgłoszoną do InterRidge; niektóre kominy mogły nie być ponownie odwiedzone od dziesięcioleci.",
     "eez_title": "Granice EEZ",

@@ -60,8 +60,18 @@
     },
     "argoFloats": {
       "label": "Argo-Floats",
-      "source": "Argo-Programm / ArgoVis API (argovis.colorado.edu)",
-      "updateFreq": "Täglich synchronisiert; Profile typischerweise alle 10 Tage pro Float übertragen",
+      "source": "Argo (2000). Argo float data and metadata from Global Data Assembly Centre (Argo GDAC). SEANOE, doi:10.17882/42182 · These data were collected and made freely available by the International Argo Program and the national programs that contribute to it. (https://argo.ucsd.edu, https://www.ocean-ops.org). The Argo Program is part of the Global Ocean Observing System. · Access via ArgoVis API (argovis.colorado.edu)",
+      "dataSources": [
+        {
+          "name": "Argo GDAC — Argo (2000), SEANOE doi:10.17882/42182",
+          "url": "https://doi.org/10.17882/42182"
+        },
+        {
+          "name": "Acknowledging Argo — argo.ucsd.edu",
+          "url": "https://argo.ucsd.edu/data/acknowledging-argo/"
+        }
+      ],
+      "updateFreq": "Alle 12 Stunden synchronisiert; Profile typischerweise alle 10 Tage pro Float übertragen",
       "description": "Autonome ozeanografische Profilierungsbojen, die Temperatur, Salinität und gelösten Sauerstoff von der Oberfläche bis 2.000 m messen. Rote Floats haben mindestens eine anomale Sensormessung — niedriger Sauerstoff, niedriger pH oder Temperatur/Salinität außerhalb des normalen Bereichs des Datensatzes.",
       "reading": "Cyan 3D-Säule = Argo-Float mit normalen Messwerten. Rote Säule = Float mit mindestens einem Alarm. Bernsteinfarbener Ring um einen Float = pH über 8,6, im Meerwasser physikalisch unmöglich und als wahrscheinlicher Sensorfehler markiert — das Pop-up zeigt den Wert durchgestrichen mit einem roten „Sensorfehler“-Etikett. Säulenhöhe kodiert die maximale Tauchtiefe des Floats. Limettenfarbene Spur = normaler Floatpfad; rote Spur = alarmierter Floatpfad."
     },
@@ -104,7 +114,13 @@
     },
     "oceanCurrents": {
       "label": "Meeresströmungen",
-      "source": "Copernicus Marine Service — GLOBAL_ANALYSISFORECAST_PHY_001_024 (cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m) · data.marine.copernicus.eu",
+      "source": "Generated using E.U. Copernicus Marine Service Information; Global analysis and forecast, product GLOBAL_ANALYSISFORECAST_PHY_001_024 (dataset cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m). https://doi.org/10.48670/moi-00016",
+      "dataSources": [
+        {
+          "name": "E.U. Copernicus Marine Service Information — GLOBAL_ANALYSISFORECAST_PHY_001_024, doi:10.48670/moi-00016",
+          "url": "https://doi.org/10.48670/moi-00016"
+        }
+      ],
       "updateFreq": "Täglich aus Copernicus Marine erzeugt; ~6 Monate tägliche Historie aufbewahrt",
       "description": "Animierte Darstellung der Meeresströmungen aus der globalen physikalischen Analyse/Vorhersage von Copernicus Marine. Der Tiefenschalter wechselt zwischen Oberfläche und 1000 m — die 1000-m-Schicht ist die Wassermasse, die die Sedimentfahnen des Tiefseebergbaus transportiert. Ein Datumsschieberegler mit Wiedergabe zeigt das tägliche Strömungsfeld für jeden Tag der letzten ~6 Monate.",
       "reading": "Partikelspuren folgen der Strömungsrichtung; hellere/wärmere Spuren bedeuten schnellere Strömung. Mit dem Tiefenschalter lässt sich die Oberflächendrift mit der tieferen, fahnenführenden Schicht vergleichen. Bei aktiviertem reduziertem Bewegungsmodus wird das Feld als statische Pfeile dargestellt.",
@@ -984,7 +1000,7 @@
     "argo_salinity": "Oberflächensalinität mehr als 2 σ vom Datensatz-Mittelwert",
     "argo_logic": "Mehrere Alarme verwenden ODER-Logik — ein Float wird angezeigt, wenn er einen der ausgewählten Alarme auslöst.",
     "driftTitle": "Driftspur & Fahnenverfolg",
-    "drift_trail": "Jeder Argo-Float zeigt eine limonenfarbene Spur (oder rot, wenn ein Sensoralarm aktiv ist), die bis zu 180 Tage Auftauchereignisse verbindet. Punkte markieren jede vergangene Position.",
+    "drift_trail": "Jeder Argo-Float zeigt eine limonenfarbene Spur (oder rot, wenn ein Sensoralarm aktiv ist), die bis zu 90 Tage Auftauchereignisse verbindet. Punkte markieren jede vergangene Position.",
     "drift_track": "Klicken Sie auf einen Argo-Float und drücken Sie 'Alle Driftfahnen verfolgen', um Meeresströmungen von jeder aufgezeichneten Position zurückzuverfolgen, mithilfe von Copernicus Marine (CMEMS)-Daten bei 1.000 m Tiefe.",
     "drift_clickable": "Sobald Fahnen verfolgt werden, werden die Spurpunkte klickbar — tippen Sie auf einen Punkt, um Tiefe, Temperatur, Salinität und Sauerstoff an dieser historischen Position zu sehen.",
     "landTitle": "Land-Ebenen",

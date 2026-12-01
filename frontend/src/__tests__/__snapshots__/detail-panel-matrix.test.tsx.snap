@@ -2056,8 +2056,61 @@ exports[`DetailPanel dispatch matrix > renders argo-floats-3d without throwing a
           <p
             class="text-white/70 text-[14px] leading-relaxed "
           >
-            Argo floats drift freely at depth and surface every ~10 days to transmit measurements via satellite. The trail shows up to 180 days of recorded positions. Each dot is one surfacing event. "Track all drift plumes" back-traces ocean currents from every recorded position to estimate where water masses originated 7 days before each measurement — useful for identifying potential mining sediment plume sources.
+            Argo floats drift freely at depth and surface every ~10 days to transmit measurements via satellite. The trail shows up to 90 days of recorded positions. Each dot is one surfacing event. "Track all drift plumes" back-traces ocean currents from every recorded position to estimate where water masses originated 7 days before each measurement — useful for identifying potential mining sediment plume sources.
           </p>
+        </div>
+        <p
+          class="text-white/60 text-xs mt-2"
+        >
+          These data were collected and made freely available by the International Argo Program and the national programs that contribute to it. (https://argo.ucsd.edu, https://www.ocean-ops.org). The Argo Program is part of the Global Ocean Observing System. Argo (2000). Argo float data and metadata from Global Data Assembly Centre (Argo GDAC). SEANOE.
+        </p>
+        <div
+          class="flex flex-wrap gap-x-3 gap-y-1"
+        >
+          <a
+            class="inline-flex items-center gap-1 text-white/70 hover:text-white/90 text-xs transition-colors"
+            href="https://doi.org/10.17882/42182"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <svg
+              aria-hidden="true"
+              class="w-3 h-3 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            doi:10.17882/42182
+          </a>
+          <a
+            class="inline-flex items-center gap-1 text-white/70 hover:text-white/90 text-xs transition-colors"
+            href="https://argo.ucsd.edu/data/acknowledging-argo/"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <svg
+              aria-hidden="true"
+              class="w-3 h-3 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Acknowledging Argo
+          </a>
         </div>
         <p
           class="text-white/65 text-[14px] mt-2 uppercase tracking-wider"
@@ -16013,6 +16066,59 @@ exports[`DetailPanel dispatch matrix > renders plume-origin without throwing and
               1.23000°
             </span>
           </div>
+        </div>
+        <p
+          class="text-white/60 text-xs mt-2"
+        >
+          Generated using E.U. Copernicus Marine Service Information;
+        </p>
+        <div
+          class="flex flex-wrap gap-x-3 gap-y-1"
+        >
+          <a
+            class="inline-flex items-center gap-1 text-white/70 hover:text-white/90 text-xs transition-colors"
+            href="https://doi.org/10.48670/moi-00016"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <svg
+              aria-hidden="true"
+              class="w-3 h-3 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            doi:10.48670/moi-00016
+          </a>
+          <a
+            class="inline-flex items-center gap-1 text-white/70 hover:text-white/90 text-xs transition-colors"
+            href="https://doi.org/10.48670/moi-00021"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <svg
+              aria-hidden="true"
+              class="w-3 h-3 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            doi:10.48670/moi-00021
+          </a>
         </div>
         <p
           class="text-white/65 text-[14px] mt-2 uppercase tracking-wider"

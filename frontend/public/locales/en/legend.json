@@ -60,8 +60,18 @@
     },
     "argoFloats": {
       "label": "Argo Floats",
-      "source": "Argo Programme / ArgoVis API (argovis.colorado.edu)",
-      "updateFreq": "Synced daily; profiles typically transmitted every 10 days per float",
+      "source": "Argo (2000). Argo float data and metadata from Global Data Assembly Centre (Argo GDAC). SEANOE, doi:10.17882/42182 · These data were collected and made freely available by the International Argo Program and the national programs that contribute to it. (https://argo.ucsd.edu, https://www.ocean-ops.org). The Argo Program is part of the Global Ocean Observing System. · Access via ArgoVis API (argovis.colorado.edu)",
+      "dataSources": [
+        {
+          "name": "Argo GDAC — Argo (2000), SEANOE doi:10.17882/42182",
+          "url": "https://doi.org/10.17882/42182"
+        },
+        {
+          "name": "Acknowledging Argo — argo.ucsd.edu",
+          "url": "https://argo.ucsd.edu/data/acknowledging-argo/"
+        }
+      ],
+      "updateFreq": "Synced every 12 hours; profiles typically transmitted every 10 days per float",
       "description": "Autonomous ocean profiling floats measuring temperature, salinity, and dissolved oxygen from surface to 2,000 m. Red floats have at least one anomalous sensor reading — low oxygen, low pH, or temperature/salinity outside the dataset's normal range. Use the Alarm Filters tab to show only floats with specific anomaly types.",
       "reading": "Cyan 3D column = Argo float with normal readings. Red column = float with at least one alarm (low oxygen, low pH, or temp/salinity anomaly). Amber ring around a float = pH above 8.6, which is physically impossible in seawater and flagged as a likely sensor fault — its popup shows the value struck through with a red \"sensor fault\" tag. Column height encodes the float's maximum dive depth — taller = deeper profile. Lime-green trail = normal float path; red trail = alarmed float path. After tracking plumes, trail dots become clickable — tap one to see depth, temperature, and salinity at that historical position."
     },
@@ -104,7 +114,13 @@
     },
     "oceanCurrents": {
       "label": "Ocean Currents",
-      "source": "Copernicus Marine Service — GLOBAL_ANALYSISFORECAST_PHY_001_024 (cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m) · data.marine.copernicus.eu",
+      "source": "Generated using E.U. Copernicus Marine Service Information; Global analysis and forecast, product GLOBAL_ANALYSISFORECAST_PHY_001_024 (dataset cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m). https://doi.org/10.48670/moi-00016",
+      "dataSources": [
+        {
+          "name": "E.U. Copernicus Marine Service Information — GLOBAL_ANALYSISFORECAST_PHY_001_024, doi:10.48670/moi-00016",
+          "url": "https://doi.org/10.48670/moi-00016"
+        }
+      ],
       "updateFreq": "Baked daily from Copernicus Marine; ~6 months of daily history retained",
       "description": "Animated flow of ocean currents from the Copernicus Marine global physical analysis/forecast. Switch the depth selector between Surface and 1000 m — the 1000 m field is the water mass that carries deep-sea mining sediment plumes. A date slider with playback shows the daily current field for any day in the past ~6 months.",
       "reading": "Particle streaks follow current direction; brighter/warmer streaks mean faster flow. Use the depth toggle to compare surface drift against the deeper plume-bearing layer. With reduced motion enabled the field renders as static arrows.",
@@ -984,7 +1000,7 @@
     "argo_salinity": "surface salinity more than 2 σ from the dataset mean",
     "argo_logic": "Multiple alarms use OR logic — a float is shown if it triggers any of the selected alarms. The zoom (⊙) button in the sidebar only cycles through currently visible floats.",
     "driftTitle": "Drift Trails & Plume Tracing",
-    "drift_trail": "Each Argo float shows a lime-green trail (or red if any sensor alarm is active) connecting up to 180 days of surfacing events. Dots mark each past position.",
+    "drift_trail": "Each Argo float shows a lime-green trail (or red if any sensor alarm is active) connecting up to 90 days of surfacing events. Dots mark each past position.",
     "drift_track": "Click any Argo float and press \"Track all drift plumes\" to back-trace ocean currents from every recorded position using Copernicus Marine (CMEMS) data at 1,000 m depth. Magenta lines show where water masses originated 7 days before each measurement.",
     "drift_clickable": "Once plumes are tracked, the trail dots become clickable — tap a dot to see the depth, temperature, salinity, and oxygen measured at that historical position. This helps compare how ocean conditions changed along the float's drift path.",
     "landTitle": "Land Layers",
@@ -1068,7 +1084,7 @@
     "obis_obs_title": "OBIS Species (Deep) — Observation date",
     "obis_obs": "The date the species was physically observed, from the original OBIS record. This is when the survey happened — not when we fetched it. Historical records (1800s–1990s) reflect the same species being present; absence of recent records does not mean the species is gone.",
     "argo_profile_title": "Argo Floats — Profile date",
-    "argo_profile": "The date of the last transmitted oceanographic profile. Argo floats surface every ~10 days to transmit. The float may have drifted significantly since this date. The trail shows up to 180 days of past positions.",
+    "argo_profile": "The date of the last transmitted oceanographic profile. Argo floats surface every ~10 days to transmit. The float may have drifted significantly since this date. The trail shows up to 90 days of past positions.",
     "vents_title": "Hydrothermal Vents",
     "vents": "No date shown — vent data is from the static InterRidge 2020 catalogue. Status (active, confirmed / active, inferred / inactive) is as of the last survey reported to InterRidge; some vents may not have been revisited for decades.",
     "eez_title": "EEZ Boundaries",

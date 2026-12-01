@@ -718,18 +718,14 @@ COVERAGE: tuple[Coverage, ...] = (
                 "\u201cdeployments began in 2000\u201d \u2014 a deployment date, not the "
                 "window the floats measured. Queried directly, the feed returns "
                 "profiles from 1997-07-28 onward (pre-Argo PALACE-era floats "
-                "carried into the archive) and nothing earlier. \u26a0\ufe0f Our own copy "
-                "starts at 1999-01-01, the floor our backfill walks from, so the "
-                "1997\u20131998 profiles the source holds cannot be reached here. The "
-                "end is open \u2014 new profiles arrive daily. \u26d4 Our copy is also "
-                "INCOMPLETE in the middle: it holds 1999\u20132007 and the current "
-                "year, and nothing at all between 2008 and 2025. The historical "
-                "walk that fills it backwards is admin-triggered and has reached "
-                "August 2007; until it finishes, a filter on any year in that "
-                "gap returns nothing \u2014 which is absence on our side, not "
-                "absence at the source.",
+                "carried into the archive) and nothing earlier. Our copy "
+                "(`ARGO_BACKFILL_START` 1997-01-01) holds those profiles too: "
+                "checked read-only on 2026-11-30, argo_profiles has every year "
+                "from 1997 (231 profiles, from 1997-07-28) to 2026 (168,066 so "
+                "far), 3.33 million in total, newest 2026-11-30. The end is "
+                "open \u2014 new profiles arrive every 12 hours.",
         source_url="https://argovis-api.colorado.edu/argo",
-        verified_on="2026-09-15",
+        verified_on="2026-11-30",
     ),
     Coverage(
         layer_id="ocean-currents",

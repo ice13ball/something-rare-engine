@@ -10,7 +10,7 @@ import { sourceLinkFor } from "../../../utils/sourceUrl";
 
 import { API, T } from "../shared/tokens";
 import { fmtDate, latLonFromProps } from "../shared/format";
-import { Row, Section, PanelHeader, Subtitle, BodyText, WarningBanner, SourceAttribution, InfoHint } from "../shared/primitives";
+import { Row, Section, PanelHeader, Subtitle, BodyText, WarningBanner, SourceAttribution, ExternalLink, InfoHint } from "../shared/primitives";
 import { QcChip, SensorFaultChip, SeafloorDepthRow } from "../shared/chips";
 import { argoQcNote, WoaSections } from "./shared";
 
@@ -132,6 +132,15 @@ export function ArgoPanel({ properties }: { properties: Record<string, unknown> 
       <div className="mt-3 pt-2 border-t border-white/5">
         <p className={T.sectionH}>{t("argo.aboutSectionTitle")}</p>
         <BodyText>{t("argo.aboutBody")}</BodyText>
+      </div>
+      <p className="text-white/60 text-xs mt-2">
+        These data were collected and made freely available by the International Argo Program and the national programs that contribute to it.
+        (https://argo.ucsd.edu, https://www.ocean-ops.org). The Argo Program is part of the Global Ocean Observing System.
+        Argo (2000). Argo float data and metadata from Global Data Assembly Centre (Argo GDAC). SEANOE.
+      </p>
+      <div className="flex flex-wrap gap-x-3 gap-y-1">
+        <ExternalLink href="https://doi.org/10.17882/42182" label="doi:10.17882/42182" />
+        <ExternalLink href="https://argo.ucsd.edu/data/acknowledging-argo/" label="Acknowledging Argo" />
       </div>
       <SourceAttribution link={sourceLinkFor("argo-float", p)} />
     </>
