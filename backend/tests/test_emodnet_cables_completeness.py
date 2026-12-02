@@ -106,7 +106,7 @@ def test_the_threshold_tolerates_exactly_one_failed_layer():
     """The intent, stated as a number rather than as a comment."""
     required = max(1, len(mod.LAYERS) - 1)
     assert required == len(mod.LAYERS) - 1
-    assert required >= 10, (
+    assert required >= 8, (  # 9 layers since 2026-12-02 (Dutch layers withdrawn)
         f"with {len(mod.LAYERS)} layers the guard demands only {required} — "
         "more than one layer could fail and still replace the table")
 
@@ -266,13 +266,15 @@ async def test_the_fetch_path_actually_merges(monkeypatch):
     green with the call removed from `fetch_all_layers` — a helper nobody calls
     is a helper that fixes nothing. This drives the real generator.
     """
+    # Driven through pcablesnve since 2026-12-02: the Dutch layers this test
+    # used were withdrawn by Rijkswaterstaat and removed from LAYERS.
     async def _fake_fetch(_client, layer):
-        if layer != "rijkscables":
+        if layer != "pcablesnve":
             return []
         return [
-            _feat([[[0.0, 0.0], [1.0, 1.0]]], kabel_nr="KB0039", naam="A"),
-            _feat([[[1.0, 1.0], [2.0, 2.0]]], kabel_nr="KB0039", naam="A"),
-            _feat([[[5.0, 5.0], [6.0, 6.0]]], kabel_nr="KB0040", naam="B"),
+            _feat([[[0.0, 0.0], [1.0, 1.0]]], lokalid="KB0039", navn="A"),
+            _feat([[[1.0, 1.0], [2.0, 2.0]]], lokalid="KB0039", navn="A"),
+            _feat([[[5.0, 5.0], [6.0, 6.0]]], lokalid="KB0040", navn="B"),
         ]
 
     monkeypatch.setattr(mod, "_fetch_one_layer", _fake_fetch)
@@ -281,7 +283,7 @@ async def test_the_fetch_path_actually_merges(monkeypatch):
     async for layer, rows in mod.fetch_all_layers():
         out[layer] = rows
 
-    rows = out["rijkscables"]
+    rows = out["pcablesnve"]
     assert len(rows) == 2, (
         f"the fetch path yielded {len(rows)} rows for two cables published as "
         "three features — the duplicate is still reaching the INSERT, where "

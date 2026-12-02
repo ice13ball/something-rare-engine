@@ -864,8 +864,9 @@ _VECTORS: dict[str, VectorExport] = {
         fields=("id", "name", "status", "inst_year", "length_km", "location",
                 "operator", "cable_type", "voltage_kv", "source_layer", "source_id"),
         prov=Provenance(
-            source="EMODnet Human Activities (7 contributors: NVE, Rijkswaterstaat, BSH, "
-                   "SIG, UK NSTA, Spanish MITECO)",
+            source="EMODnet Human Activities (9 contributor layers: NVE, SHOM, BSH, SIG, "
+                   "UK, CICA, Malta; cables in Dutch waters withdrawn by "
+                   "Rijkswaterstaat for security reasons, 2026-11)",
             source_url="https://emodnet.ec.europa.eu/en/human-activities",
             license="CC BY 4.0",
             citation="EMODnet Human Activities, funded by the European Commission "

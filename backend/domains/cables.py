@@ -25,6 +25,7 @@ from auth import get_api_key
 from fastapi import APIRouter, Depends
 from fastapi.responses import Response
 from sync_log import log_sync as _log_sync
+from sync_log import log_sync_skipped as _log_sync_skipped
 
 log = logging.getLogger(__name__)
 router = APIRouter()
@@ -112,6 +113,13 @@ async def sync_submarine_cables(force: bool = False) -> int:
             "aborting TRUNCATE to preserve existing data; will retry on next sync",
             succeeded_layers, len(per_layer_counts), per_layer_counts,
         )
+        # Stamp the reason: a bare `return 0` left sync_log untouched, and the
+        # monitor saw only an ageing date for a month (2026-11-03 → 12-02).
+        failed = sorted(k for k, v in per_layer_counts.items() if not v)
+        await _log_sync_skipped(
+            "submarine_cables",
+            f"only {succeeded_layers}/{len(per_layer_counts)} EMODnet layers succeeded; "
+            f"failed: {', '.join(failed) or '?'}")
         return 0
 
     if not rows:

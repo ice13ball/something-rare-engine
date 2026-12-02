@@ -216,7 +216,7 @@ export const LAYER_TOOLTIPS_META = {
     pairsWith: ["hydrothermal-vents", "contracts", "seamounts"],
   },
   "submarine-cables": {
-    source: "EMODnet Human Activities (7 layers: NVE, BSH, Rijkswaterstaat, UK, SIG — EC DG MARE, CC BY 4.0) + NOAA Marine Cadastre + NZ LINZ + AU ACMA + ONC + OOI",
+    source: "EMODnet Human Activities (9 layers: NVE, SHOM, BSH, SIG, UK, CICA, Malta — EC DG MARE, CC BY 4.0; Dutch cables withdrawn by Rijkswaterstaat for security reasons, Nov 2026) + NOAA Marine Cadastre + NZ LINZ + AU ACMA + ONC + OOI",
     sourceUrl: "https://emodnet.ec.europa.eu/en/human-activities",
     pairsWith: ["contracts", "eez", "onc", "onc-instruments"],
   },

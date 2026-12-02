@@ -11,8 +11,6 @@ Layers:
   pcablesnve        Norway NVE power cables (918) — rich attribution
   bshcontiscables   Germany BSH telecom cables (28) — German Baltic coast
   pcablesbshcontis  Germany BSH power cables (89) — incl. "Baltic Cable"
-  rijkscables       Netherlands Rijkswaterstaat telecom (98)
-  pcablesrijks      Netherlands Rijkswaterstaat power (37) — incl. NORNED
   ukfibrecables     UK fibre optic (30) — North Sea oil platform cables
   sigcables         FR SIGCables telecom (60) — ⚠️ NOT Spain. This file called
                     it "Spain IGN" until 2026-09-15; the publisher's own title
@@ -31,6 +29,18 @@ Both reasons are true. They are overruled by the project rule that we fetch
 everything a provider publishes and choose afterwards what to show: at the
 source on 2026-09-15 the four hold 780 features against the 1,255 we had, and
 a layer nobody fetches cannot be chosen from later.
+
+⛔ Dutch cables are gone (2026-12-02). EMODnet removed `rijkscables` and
+`pcablesrijks` in its 2026-11-02 dataset revision: "this version now excludes
+submarine cables in Dutch waters, which have been removed from public
+dissemination by Rijkswaterstaat for security reasons related to the protection
+of critical infrastructure" (EMODnet metadata records
+39ebe289-410b-4a5d-88a4-51bfcde538de telecom and
+41b339f8-b29c-4550-b787-3d68f08fdbcc power, changed 2026-11-04). The
+Rijkswaterstaat service itself answers 401. Michal ruled on 2026-12-02 that we
+follow the owner: both layers and their mapper are removed, and the next sync
+replaced the table without the 130 Dutch rows. ⛔ Do not re-add them from a
+copy, a mirror or another aggregator.
 
 License: EMODnet — CC-BY 4.0. Endpoint: ows.emodnet-humanactivities.eu/wfs.
 """
@@ -60,10 +70,8 @@ LAYERS = [
     "pcablesnve",
     "shomcables",       # 603 — the biggest single layer, added 2026-09-15
     "pcablesshom",      # 142 — added 2026-09-15
-    "rijkscables",
     "pcablesbshcontis",
     "sigcables",
-    "pcablesrijks",
     "ukfibrecables",
     "cicacables",       # 29 — added 2026-09-15
     "bshcontiscables",
@@ -198,19 +206,6 @@ def _parse_iso_date(v) -> date | None:
         return None
 
 
-def _parse_dutch_date(v) -> date | None:
-    """Parse Dutch dd-mm-yyyy → date. Returns None on invalid."""
-    if v is None:
-        return None
-    s = str(v).strip()
-    if len(s) < 10 or s[2] != "-" or s[5] != "-":
-        return None
-    try:
-        return date(int(s[6:10]), int(s[3:5]), int(s[0:2]))
-    except (ValueError, TypeError):
-        return None
-
-
 def _merge_segments(rows: list[dict], layer: str) -> tuple[list[dict], int]:
     """Fold rows that share a `source_id` into one multi-line row.
 
@@ -323,31 +318,6 @@ def _map_bsh_pair(layer_name: str):
             "voltage_kv": None,
             "inst_year": None,
             "status": _coerce_str(p.get("status")),
-            "location": "Offshore",
-            "coordinates": coords,
-        }
-    return _map
-
-
-def _map_rijks_pair(layer_name: str):
-    """Factory for the 2 Rijkswaterstaat layers (telecom + power) — Dutch schema."""
-    def _map(feat: dict) -> dict | None:
-        p = feat.get("properties", {}) or {}
-        coords = _coords(feat)
-        if not coords:
-            return None
-        sid = _coerce_str(p.get("kabel_nr"))
-        if not sid:
-            return None
-        return {
-            "source_layer": layer_name,
-            "source_id": sid,
-            "name": _coerce_str(p.get("naam")),
-            "operator": _coerce_str(p.get("eigenaar")),
-            "cable_type": _coerce_str(p.get("kabelsoort")),
-            "voltage_kv": None,
-            "inst_year": _date_year(_parse_dutch_date(p.get("aanleg_dd"))),
-            "status": _coerce_str(p.get("rpl_status")) or _coerce_str(p.get("status")),
             "location": "Offshore",
             "coordinates": coords,
         }
@@ -519,8 +489,6 @@ LAYER_MAPPERS: dict[str, Callable[[dict], dict | None]] = {
     "pcablesnve":        _map_pcablesnve,
     "bshcontiscables":   _map_bsh_pair("bshcontiscables"),
     "pcablesbshcontis":  _map_bsh_pair("pcablesbshcontis"),
-    "rijkscables":       _map_rijks_pair("rijkscables"),
-    "pcablesrijks":      _map_rijks_pair("pcablesrijks"),
     "ukfibrecables":     _map_ukfibrecables,
     "sigcables":         _map_sigcables,
     "shomcables":        _map_shom_pair("shomcables", "Telecommunication"),
