@@ -8,7 +8,7 @@ ocean observing platforms. The OceanSITES network ID is 1000175.
 
 Endpoint (no auth required):
   https://www.ocean-ops.org/api/data/oceanjson/platforms
-  ?pageSize=100000&fields=ref,name,deplLat,deplLon,wigosId,status,age,model,deplDate
+  ?pageSize=1000&page=N (paged since 2026-11)&fields=ref,name,deplLat,deplLon,wigosId,status,age,model,deplDate
   &filters={"networks":"1000175"}
 
 2026-09-08 widening: standing rule is "an ingest stores everything the source
@@ -69,9 +69,17 @@ import httpx
 
 log = logging.getLogger(__name__)
 
+# ⛔ OceanOPS pages this endpoint: since about 2026-11-10 it returns at most
+# 1,000 records per request whatever pageSize asks for, with `total` (5,813 on
+# 2026-12-02) beside `data`. The old single request at pageSize=100000 got the
+# first 1,000 deployment rows, which collapse to 93 stations; the 20 % shrink
+# guard in sensors.sync_oceansites then refused every sync. Pages start at 1
+# (page=0 returns an empty list).
+_PAGE_SIZE = 1000
+_MAX_PAGES = 100
 _OCEANOPS_URL = (
     "https://www.ocean-ops.org/api/data/oceanjson/platforms"
-    "?pageSize=100000"
+    f"?pageSize={_PAGE_SIZE}"
     "&fields=ref,name,deplLat,deplLon,wigosId,status,age,model,deplDate"
     ",country,sensors,deplShip"
     "&filters=%7B%22networks%22%3A%221000175%22%7D"
@@ -136,6 +144,30 @@ def _parse_deploy_date(record: dict) -> str | None:
     return date_part
 
 
+async def _fetch_all_pages() -> list[dict]:
+    """Every platform record, page by page. Raises if the walk is incomplete:
+    a partial list must never reach the sync, whose guard would only catch a
+    shrink larger than 20 %."""
+    records: list[dict] = []
+    total = None
+    async with httpx.AsyncClient(timeout=30) as client:
+        for page in range(1, _MAX_PAGES + 1):
+            resp = await client.get(f"{_OCEANOPS_URL}&page={page}")
+            resp.raise_for_status()
+            payload = resp.json()
+            batch = payload.get("data") or []
+            if total is None and isinstance(payload.get("total"), int):
+                total = payload["total"]
+            records.extend(batch)
+            if len(batch) < _PAGE_SIZE or (total is not None and len(records) >= total):
+                break
+        else:
+            raise RuntimeError(f"OceanOPS: more than {_MAX_PAGES} pages, walk stopped")
+    if total is not None and len(records) != total:
+        raise RuntimeError(f"OceanOPS: walked {len(records)} records, source reports total={total}")
+    return records
+
+
 async def fetch_oceansites_stations() -> list[dict]:
     """Fetch ALL OceanSITES mooring station metadata from OceanOPS,
     regardless of status.
@@ -155,12 +187,7 @@ async def fetch_oceansites_stations() -> list[dict]:
     via the module-level `last_sentinel_count` for callers that only unpack
     the list (kept simple: see `sensors.sync_oceansites` for how it is read).
     """
-    async with httpx.AsyncClient(timeout=30) as client:
-        resp = await client.get(_OCEANOPS_URL)
-        resp.raise_for_status()
-        payload = resp.json()
-
-    records = payload.get("data") or []
+    records = await _fetch_all_pages()
     best: dict[str, dict] = {}  # base_ref -> record with highest deployment number
     deployments: list[dict] = []
     sentinel_count = 0
