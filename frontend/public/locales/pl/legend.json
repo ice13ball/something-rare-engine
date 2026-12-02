@@ -928,6 +928,13 @@
           "url": "https://www.ncei.noaa.gov/products/world-ocean-database"
         }
       ]
+    },
+    "offshorePipelines": {
+      "label": "Rurociągi morskie",
+      "source": "NSTA (Wielka Brytania, tylko użytek niekomercyjny) · Sodir (Norwegia, NLOD) · BOEM/BSEE (USA, domena publiczna) · EMODnet Human Activities (reszta Europy, CC BY 4.0)",
+      "updateFreq": "Sprawdzane co tydzień; NSTA zmienia się około dwa razy w roku, BOEM co miesiąc",
+      "description": "Morskie rurociągi ropy, gazu i CO2 z czterech oficjalnych rejestrów: NSTA dla Wielkiej Brytanii, Sodir dla Norwegii, BOEM/BSEE dla USA i EMODnet dla reszty Europy. Rysujemy wszystkie rurociągi poza zapisanymi jako usunięte; rurociągi wycofane z eksploatacji i nieczynne są przyciemnione. Kafelki kończą się na poziomie powiększenia 12, dalej obraz jest tylko powiększany. Warstwa jest dostępna wyłącznie na mapie: nie ma pobierania ani API, ponieważ rurociągi to infrastruktura krytyczna. Brakuje rurociągów w wodach holenderskich: w listopadzie 2026 r. Rijkswaterstaat wycofał je z publicznego udostępniania ze względów bezpieczeństwa, a EMODnet już ich nie publikuje. Dane NSTA wolno wykorzystywać wyłącznie niekomercyjnie.",
+      "reading": "Kliknij linię, by zobaczyć nazwę, status dokładnie w brzmieniu źródła, operatora, średnicę, długość, rok i źródło. Przyciemniona linia to rurociąg wycofany z eksploatacji lub nieczynny, niekoniecznie usunięty z dna."
     }
   },
   "header": {
@@ -1181,7 +1188,10 @@
     "fresh_nutrients_model": "Aktualizowane przez producenta co miesiąc; platforma sprawdza codziennie i przechowuje 12 miesięcy",
     "fresh_ocean_colour": "Aktualizowane przez producenta co miesiąc; platforma sprawdza codziennie i przechowuje 12 miesięcy",
     "fresh_plankton": "Comiesięczny pełny import z OBIS (data ostatniego importu)",
-    "fresh_imos_zooplankton": "statyczna migawka eksportu AODN z 15 listopada 2026 (próby 2002–2026); nie jest aktualizowana automatycznie"
+    "fresh_imos_zooplankton": "statyczna migawka eksportu AODN z 15 listopada 2026 (próby 2002–2026); nie jest aktualizowana automatycznie",
+    "pipelines_title": "Rurociągi morskie — brak daty",
+    "pipelines": "Każdy rurociąg ma status zapisany przez źródło, a nie datę pomiaru. Cztery rejestry sprawdzamy co tydzień; NSTA publikuje około dwa razy w roku, a BOEM co miesiąc, więc zmiana może pojawić się u nas dopiero po takim czasie.",
+    "fresh_pipelines": "Sprawdzane co tydzień; NSTA około dwa razy w roku, BOEM co miesiąc"
   },
   "verify": {
     "primaryTitle": "Źródła pierwotne",
@@ -1320,7 +1330,9 @@
     "socatPoints_title": "Pomiary SOCAT v2026",
     "socatPoints": "Źródło: SOCAT v2026, NOAA NCEI, akcesja 0315110, doi:10.25921/8dba-fr90, CC BY 4.0; cytuj także Bakker i in. 2016, doi:10.5194/essd-8-383-2016. Obserwację sprawdzisz po EXPOCODE rejsu podanym w jej panelu: rejs jest wymieniony, wraz z kierownikami naukowymi (PI), flagą QC i DOI danych, w tabeli zbiorów SOCAT v2026 (akcesja NCEI 0315110, https://www.ncei.noaa.gov/data/oceans/ncei/ocads/metadata/0315110.html), a jego wiersze są w pliku syntezy pod tym samym EXPOCODE – tam odczytasz datę, pozycję i fCO₂rec. Sąsiadujące pole powierzchniowego CO₂ to średnia dekadowa komórek 1°, więc pojedyncza obserwacja może się od niego różnić. Kody algorytmów (1–14) opisuje dokumentacja SOCAT (socat.info). Flaga QC według NCEI 0315110: A i B – dokładność lepsza niż 2 µatm, C i D – dokładność lepsza niż 5 µatm.",
     "wodCasts_title": "Pomiary WOD23",
-    "wodCasts": "Źródło: World Ocean Database 2023, NOAA NCEI, doi:10.25923/z885-h264, publiczne użycie bez ograniczeń. Stację można zweryfikować przez link do akcesji NCEI w panelu, który otwiera rekord archiwalny rejsu lub pławy, z której pochodzą dane, oraz przez link do pliku źródłowego."
+    "wodCasts": "Źródło: World Ocean Database 2023, NOAA NCEI, doi:10.25923/z885-h264, publiczne użycie bez ograniczeń. Stację można zweryfikować przez link do akcesji NCEI w panelu, który otwiera rekord archiwalny rejsu lub pławy, z której pochodzą dane, oraz przez link do pliku źródłowego.",
+    "pipelines_title": "Rurociągi morskie",
+    "pipelines": "Porównaj linię z jej własnym rejestrem: NSTA Open Data (nstauthority.co.uk), Sodir Factpages (factpages.sodir.no), BOEM Data Center (data.boem.gov) i EMODnet Human Activities (emodnet.ec.europa.eu/en/human-activities). Panel po kliknięciu zawiera link do źródła. Status pokazujemy dosłownie, tak jak zapisał go rejestr."
   },
   "footer": "ISA · OBIS · ChEssBase · Argo · InterRidge · MarineRegions · UNESCO · OceanOPS · ONC · IIASA · BirdLife · UNEP-WCMC · NASA FIRMS · OpenAQ · Global Dam Watch · JRC",
   "dataReference": {

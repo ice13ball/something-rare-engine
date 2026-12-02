@@ -296,6 +296,16 @@
  },
  {
   "method": "GET",
+  "template": "/v1/map/offshore-pipelines/by-point",
+  "regex": "^/v1/map/offshore-pipelines/by-point$"
+ },
+ {
+  "method": "GET",
+  "template": "/v1/map/offshore-pipelines/raster/{z}/{x}/{y}.png",
+  "regex": "^/v1/map/offshore-pipelines/raster/\\d+/\\d+/\\d+\\.png$"
+ },
+ {
+  "method": "GET",
   "template": "/v1/map/argo",
   "regex": "^/v1/map/argo$"
  },

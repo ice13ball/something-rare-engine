@@ -928,6 +928,13 @@
           "url": "https://www.ncei.noaa.gov/products/world-ocean-database"
         }
       ]
+    },
+    "offshorePipelines": {
+      "label": "Pipelines offshore",
+      "source": "NSTA (Royaume-Uni, usage non commercial uniquement) · Sodir (Norvège, NLOD) · BOEM/BSEE (États-Unis, domaine public) · EMODnet Human Activities (reste de l'Europe, CC BY 4.0)",
+      "updateFreq": "Vérifié chaque semaine ; la NSTA change environ deux fois par an, le BOEM chaque mois",
+      "description": "Pipelines offshore de pétrole, de gaz et de CO2 issus de quatre registres officiels : la NSTA pour le Royaume-Uni, Sodir pour la Norvège, BOEM/BSEE pour les États-Unis et EMODnet pour le reste de l'Europe. Tous les pipelines sont tracés, sauf ceux enregistrés comme retirés ; les conduites abandonnées et hors service sont atténuées. Les tuiles s'arrêtent au niveau de zoom 12, au-delà l'image est simplement agrandie. Cette couche n'existe que sur la carte : il n'y a ni téléchargement ni API, car les pipelines sont des infrastructures critiques. Les pipelines des eaux néerlandaises sont absents : en novembre 2026, Rijkswaterstaat les a retirés de la diffusion publique pour des raisons de sécurité, et EMODnet ne les publie plus. Les données de la NSTA ne peuvent servir qu'à un usage non commercial.",
+      "reading": "Cliquez sur une ligne pour voir son nom, son statut tel que la source le formule, l'exploitant, le diamètre, la longueur, l'année et la source. Une ligne atténuée est abandonnée ou hors service, pas forcément retirée du fond marin."
     }
   },
   "header": {
@@ -1181,7 +1188,10 @@
     "fresh_nutrients_model": "Mis à jour chaque mois par le producteur ; la plateforme vérifie chaque jour et conserve 12 mois",
     "fresh_ocean_colour": "Mis à jour chaque mois par le producteur ; cette plateforme vérifie chaque jour et conserve 12 mois",
     "fresh_plankton": "Réimportation complète mensuelle depuis OBIS (date de la dernière importation)",
-    "fresh_imos_zooplankton": "instantané statique de l’export AODN du 15 novembre 2026 (échantillons 2002–2026) ; pas de mise à jour automatique"
+    "fresh_imos_zooplankton": "instantané statique de l’export AODN du 15 novembre 2026 (échantillons 2002–2026) ; pas de mise à jour automatique",
+    "pipelines_title": "Pipelines offshore — Aucune date affichée",
+    "pipelines": "Chaque pipeline porte le statut enregistré par la source, et non une date de relevé. Nous vérifions les quatre registres chaque semaine ; la NSTA publie environ deux fois par an et le BOEM chaque mois, un changement peut donc mettre ce temps à apparaître.",
+    "fresh_pipelines": "Vérifié chaque semaine ; NSTA environ deux fois par an, BOEM chaque mois"
   },
   "verify": {
     "primaryTitle": "Sources primaires",
@@ -1320,7 +1330,9 @@
     "socatPoints_title": "Mesures SOCAT v2026",
     "socatPoints": "Source : SOCAT v2026, NOAA NCEI accession 0315110, doi:10.25921/8dba-fr90, CC BY 4.0 ; citer aussi Bakker et al. 2016, doi:10.5194/essd-8-383-2016. Pour recouper une observation, partir de l'EXPOCODE de la campagne indiqué dans son panneau : la campagne figure, avec ses responsables scientifiques (PI), son indicateur QC et son DOI de données, dans la table des jeux de données SOCAT v2026 (accession NCEI 0315110, https://www.ncei.noaa.gov/data/oceans/ncei/ocads/metadata/0315110.html), et ses lignes se trouvent dans le fichier de synthèse sous le même EXPOCODE ; on y relit la date, la position et la fCO₂rec. Le champ de CO₂ océanique de surface voisin est une moyenne décennale de cellules de 1° : une observation isolée peut donc en différer. Les codes d'algorithme (1–14) sont expliqués dans la documentation SOCAT (socat.info). Indicateur QC selon NCEI 0315110 : A et B meilleurs que 2 µatm, C et D meilleurs que 5 µatm.",
     "wodCasts_title": "Mesures WOD23",
-    "wodCasts": "Source : World Ocean Database 2023, NOAA NCEI, doi:10.25923/z885-h264, usage public sans restriction. Une station se recoupe grâce au lien d’accession NCEI du panneau, qui ouvre la notice d’archive de la campagne ou du flotteur dont viennent les données, et grâce au lien vers le fichier source."
+    "wodCasts": "Source : World Ocean Database 2023, NOAA NCEI, doi:10.25923/z885-h264, usage public sans restriction. Une station se recoupe grâce au lien d’accession NCEI du panneau, qui ouvre la notice d’archive de la campagne ou du flotteur dont viennent les données, et grâce au lien vers le fichier source.",
+    "pipelines_title": "Pipelines offshore",
+    "pipelines": "Comparez une ligne avec son propre registre : NSTA Open Data (nstauthority.co.uk), Sodir Factpages (factpages.sodir.no), BOEM Data Center (data.boem.gov) et EMODnet Human Activities (emodnet.ec.europa.eu/en/human-activities). Le panneau de clic renvoie vers la source. Le statut est affiché tel que le registre le formule."
   },
   "footer": "ISA · OBIS · ChEssBase · Argo · InterRidge · MarineRegions · UNESCO · OceanOPS · ONC · IIASA · BirdLife · UNEP-WCMC · NASA FIRMS · OpenAQ · Global Dam Watch · JRC",
   "dataReference": {

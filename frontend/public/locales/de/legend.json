@@ -928,6 +928,13 @@
           "url": "https://www.ncei.noaa.gov/products/world-ocean-database"
         }
       ]
+    },
+    "offshorePipelines": {
+      "label": "Offshore-Pipelines",
+      "source": "NSTA (Vereinigtes Königreich, nur nichtkommerzielle Nutzung) · Sodir (Norwegen, NLOD) · BOEM/BSEE (USA, gemeinfrei) · EMODnet Human Activities (übriges Europa, CC BY 4.0)",
+      "updateFreq": "Wöchentlich geprüft; NSTA ändert sich etwa zweimal im Jahr, BOEM monatlich",
+      "description": "Offshore-Pipelines für Öl, Gas und CO2 aus vier amtlichen Registern: NSTA für das Vereinigte Königreich, Sodir für Norwegen, BOEM/BSEE für die USA und EMODnet für das übrige Europa. Gezeichnet wird jede Pipeline außer den als entfernt geführten; stillgelegte und außer Betrieb genommene Leitungen sind abgedunkelt. Die Kacheln enden bei Zoomstufe 12, darüber wird das Bild nur vergrößert. Die Ebene gibt es nur auf der Karte: Es gibt weder einen Download noch eine API, weil Pipelines kritische Infrastruktur sind. Pipelines in niederländischen Gewässern fehlen: Rijkswaterstaat hat sie im November 2026 aus Sicherheitsgründen aus der öffentlichen Weitergabe genommen, und EMODnet veröffentlicht sie nicht mehr. NSTA-Daten dürfen nur nichtkommerziell genutzt werden.",
+      "reading": "Klicken Sie auf eine Linie, um Name, Status im Wortlaut der Quelle, Betreiber, Durchmesser, Länge, Jahr und Quelle zu sehen. Eine abgedunkelte Linie ist stillgelegt oder außer Betrieb, nicht zwingend vom Meeresboden entfernt."
     }
   },
   "header": {
@@ -1181,7 +1188,10 @@
     "fresh_nutrients_model": "Vom Produzenten monatlich aktualisiert; die Plattform prüft täglich und hält 12 Monate vor",
     "fresh_ocean_colour": "Vom Produzenten monatlich aktualisiert; diese Plattform prüft täglich und behält 12 Monate",
     "fresh_plankton": "Monatlicher vollständiger Neuimport aus OBIS (Datum des letzten Imports)",
-    "fresh_imos_zooplankton": "statischer Stand des AODN-Exports vom 15. November 2026 (Proben 2002–2026); keine automatische Aktualisierung"
+    "fresh_imos_zooplankton": "statischer Stand des AODN-Exports vom 15. November 2026 (Proben 2002–2026); keine automatische Aktualisierung",
+    "pipelines_title": "Offshore-Pipelines — Kein Datum angezeigt",
+    "pipelines": "Jede Pipeline trägt den Status, den die Quelle erfasst hat, kein Erhebungsdatum. Wir prüfen die vier Register wöchentlich; die NSTA veröffentlicht etwa zweimal im Jahr und BOEM monatlich, eine Änderung kann also so lange auf sich warten lassen.",
+    "fresh_pipelines": "Wöchentlich geprüft; NSTA etwa zweimal im Jahr, BOEM monatlich"
   },
   "verify": {
     "primaryTitle": "Primärquellen",
@@ -1320,7 +1330,9 @@
     "socatPoints_title": "SOCAT-v2026-Messungen",
     "socatPoints": "Quelle: SOCAT v2026, NOAA NCEI Accession 0315110, doi:10.25921/8dba-fr90, CC BY 4.0; zusätzlich zitieren: Bakker et al. 2016, doi:10.5194/essd-8-383-2016. Eine Beobachtung lässt sich über den EXPOCODE der Expedition aus ihrem Bedienfeld gegenprüfen: Die Expedition steht mit ihren Hauptverantwortlichen (PI), dem QC-Flag und dem Daten-DOI in der SOCAT-v2026-Datensatztabelle (NCEI-Accession 0315110, https://www.ncei.noaa.gov/data/oceans/ncei/ocads/metadata/0315110.html), ihre Zeilen stehen in der Synthesedatei unter demselben EXPOCODE; dort lassen sich Datum, Position und fCO₂rec nachlesen. Das Feld Oberflächen-CO₂ daneben ist ein Jahrzehnt-Mittel von 1°-Zellen, eine einzelne Beobachtung weicht daher erwartungsgemäß davon ab. Die Algorithmuscodes (1–14) sind in der SOCAT-Dokumentation erklärt (socat.info). QC-Flag laut NCEI 0315110: A und B besser als 2 µatm, C und D besser als 5 µatm.",
     "wodCasts_title": "WOD23-Messungen",
-    "wodCasts": "Quelle: World Ocean Database 2023, NOAA NCEI, doi:10.25923/z885-h264, öffentliche Nutzung ohne Einschränkung. Eine Station lässt sich über den NCEI-Accession-Link im Bedienfeld gegenprüfen, der den Archiveintrag der Fahrt oder des Floats öffnet, aus dem die Daten stammen, sowie über den Link zur Quelldatei."
+    "wodCasts": "Quelle: World Ocean Database 2023, NOAA NCEI, doi:10.25923/z885-h264, öffentliche Nutzung ohne Einschränkung. Eine Station lässt sich über den NCEI-Accession-Link im Bedienfeld gegenprüfen, der den Archiveintrag der Fahrt oder des Floats öffnet, aus dem die Daten stammen, sowie über den Link zur Quelldatei.",
+    "pipelines_title": "Offshore-Pipelines",
+    "pipelines": "Vergleichen Sie eine Linie mit ihrem eigenen Register: NSTA Open Data (nstauthority.co.uk), Sodir Factpages (factpages.sodir.no), BOEM Data Center (data.boem.gov) und EMODnet Human Activities (emodnet.ec.europa.eu/en/human-activities). Das Klickfenster verlinkt die Quelle. Der Status wird im Wortlaut des Registers angezeigt."
   },
   "footer": "ISA · OBIS · ChEssBase · Argo · InterRidge · MarineRegions · UNESCO · OceanOPS · ONC · IIASA · BirdLife · UNEP-WCMC · NASA FIRMS · OpenAQ · Global Dam Watch · JRC",
   "dataReference": {

@@ -57,6 +57,7 @@ LAYER_DEFAULTS_PY = [
     {"id": "chess",                  "order_idx": 1700, "default_on": True,  "modes": ["ocean","continue"]},
     {"id": "deepdata-stations",      "order_idx": 1750, "default_on": False, "modes": ["ocean","continue"]},
     {"id": "submarine-cables",       "order_idx": 1800, "default_on": False, "modes": ["ocean","continue"]},
+    {"id": "offshore-pipelines",     "order_idx": 1810, "default_on": False, "modes": ["ocean","continue"]},
     {"id": "onc-instruments",        "order_idx": 1900, "default_on": True,  "modes": ["ocean","continue"]},
     {"id": "ports",                  "order_idx": 2000, "default_on": False, "modes": ["ocean","continue"]},
     {"id": "ocean-currents",         "order_idx": 2050, "default_on": False, "modes": ["ocean","continue"]},

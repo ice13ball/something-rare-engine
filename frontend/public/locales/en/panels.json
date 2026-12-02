@@ -401,6 +401,9 @@
     },
     "imosZooplankton": {
       "toggle": "Zooplankton (IMOS)"
+    },
+    "offshorePipelines": {
+      "toggle": "Offshore Pipelines"
     }
   },
   "filters": {
@@ -617,7 +620,8 @@
       "ocean-colour-satellite": "Satellite observations: chlorophyll-a and primary production (a water-column integral) from Copernicus-GlobColour ocean colour, monthly means averaged to 0.25°. Cloud, sea ice and polar night leave gaps. Click the map for the exact value of the nearest cell.",
       "plankton-occurrences": "Where plankton has been observed (OBIS): copepods, krill, diatoms, coccolithophores and dinoflagellates. Colour = dominant group, size = number of observations, outline only = DNA found (eDNA). Filter by group, decade, depth and eDNA; click a place for species, years, depths, licences and datasets.",
       "imos-zooplankton": "Zooplankton abundance per m³ at Australian Continuous Plankton Recorder and National Reference Station samples, 2002–2026 (IMOS, CC BY 4.0). Colour = total copepods per m³ (log scale), hollow marker = counted and none found, faint grey = not counted. Measured data, not a model; click a sample for its taxa.",
-      "wod-casts": "Individual World Ocean Database 2023 casts (OSD, CTD, profiling floats) — the real measurements behind the Ocean Climatology field. Each dot is the mean of the casts in one small cell, coloured in the field's scale for the selected variable at the selected depth; grey where no good value lies within that depth's window. Casts as measured: the field is an objectively analysed annual mean, a different product."
+      "wod-casts": "Individual World Ocean Database 2023 casts (OSD, CTD, profiling floats) — the real measurements behind the Ocean Climatology field. Each dot is the mean of the casts in one small cell, coloured in the field's scale for the selected variable at the selected depth; grey where no good value lies within that depth's window. Casts as measured: the field is an objectively analysed annual mean, a different product.",
+      "offshore-pipelines": "Offshore oil, gas and CO2 pipelines from four official registries (UK NSTA, Norway Sodir, US BOEM/BSEE, EMODnet for the rest of Europe). Map only: drawn as tiles, with no download and no API. Click a line for its attributes."
     },
     "densityScaleLabel": "Records per cell",
     "argoReadingHeading": "How to read the readings",
@@ -1964,5 +1968,29 @@
       "meanNote": "The dot is their mean. Choose a cast to see its profile.",
       "truncated": "Showing the newest {{shown}} of {{k}} casts (totals are exact)."
     }
+  },
+  "pipeline": {
+    "panelBadge": "Pipeline",
+    "unnamed": "Unnamed pipeline",
+    "detailsSectionTitle": "Details",
+    "featureTypeLabel": "Type",
+    "mediumLabel": "Medium",
+    "statusLabel": "Status",
+    "operatorLabel": "Operator",
+    "diameterLabel": "Diameter",
+    "lengthLabel": "Length",
+    "yearLabel": "Year",
+    "routeLabel": "Route",
+    "countryLabel": "Country",
+    "sourceLabel": "Source",
+    "statusClass": {
+      "active": "active",
+      "planned": "planned",
+      "inactive": "out of service",
+      "abandoned": "abandoned",
+      "unknown": "unknown"
+    },
+    "nstaNote": "NSTA data: non-commercial use only.",
+    "mapOnlyNote": "Map only, with no download or API: pipelines are critical infrastructure. Dutch pipelines are absent because Rijkswaterstaat withdrew them in November 2026 for security reasons."
   }
 }

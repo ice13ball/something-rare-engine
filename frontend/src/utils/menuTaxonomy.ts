@@ -44,7 +44,7 @@ export const LAYER_TO_SUBGROUP: Record<string, string> = {
   "permafrost-thaw": "sea_woa", "sios-svalbard": "sea_woa",
   "seabed-substrate": "sea_woa", "coastdom": "sea_woa", "greenland-primary-production": "sea_woa",
   // sea_infra
-  "submarine-cables": "sea_infra", "ports": "sea_infra",
+  "submarine-cables": "sea_infra", "offshore-pipelines": "sea_infra", "ports": "sea_infra",
   // sea_vessels
   "noise-risk": "sea_vessels", "ais-live": "sea_vessels", "vessel-events": "sea_vessels",
   // land

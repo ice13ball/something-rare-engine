@@ -533,6 +533,7 @@ def test_coral_acid_exposure_geom_kind_polygon():
 # an accidental re-add is exactly the kind of change that looks harmless in a
 # diff. The reason travels with the id so the next person deciding has it.
 NOT_EXPORTABLE = {
+    "offshore-pipelines": "map-only by design (security, owner 2026-12-02)",
     "wdpa":  "UNEP-WCMC forbids redistribution through an interactive web map "
              "granting download access, without prior written permission",
     "kbas":  "BirdLife's KBA terms carry the same clause, plus no-commercial-use",

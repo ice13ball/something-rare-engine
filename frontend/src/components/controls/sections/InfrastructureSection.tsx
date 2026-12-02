@@ -78,6 +78,14 @@ export function InfrastructureSection({
         }
       />
       <LayerRow
+        id="offshore-pipelines"
+        label={t("layers.offshorePipelines.toggle")}
+        color="#a3e635"
+        active={activeLayers.has("offshore-pipelines")}
+        onToggle={() => toggle("offshore-pipelines")}
+        onLocate={() => flyToLayer?.("offshore-pipelines")}
+      />
+      <LayerRow
         id="ports"
         label={t("layers.ports.toggle")}
         color="#60a5fa"

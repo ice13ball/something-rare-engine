@@ -401,6 +401,9 @@
     },
     "imosZooplankton": {
       "toggle": "Zooplankton (IMOS)"
+    },
+    "offshorePipelines": {
+      "toggle": "Rurociągi morskie"
     }
   },
   "filters": {
@@ -617,7 +620,8 @@
       "ocean-colour-satellite": "Obserwacje satelitarne: chlorofil-a i produkcja pierwotna (całka po słupie wody) z barwy oceanu Copernicus-GlobColour, średnie miesięczne uśrednione do 0,25°. Chmury, lód morski i noc polarna zostawiają luki. Kliknij mapę, by poznać dokładną wartość najbliższej komórki.",
       "plankton-occurrences": "Miejsca, w których obserwowano plankton (OBIS): widłonogi, kryl, okrzemki, kokolitofory i bruzdnice. Kolor = dominująca grupa, wielkość = liczba obserwacji, sam obrys = wykryte DNA (eDNA). Filtry: grupa, dekada, głębokość i eDNA; kliknij miejsce, aby zobaczyć gatunki, lata, głębokości, licencje i zbiory danych.",
       "imos-zooplankton": "Liczebność zooplanktonu na m³ w próbach AusCPR i stacji referencyjnych Australii, 2002–2026 (IMOS, CC BY 4.0). Kolor = suma widłonogów na m³ (skala logarytmiczna), pusty znacznik = liczono i nie znaleziono, blady szary = nie liczono. Dane pomiarowe, nie model; kliknij próbę, by zobaczyć taksony.",
-      "wod-casts": "Pojedyncze stacje World Ocean Database 2023 (OSD, CTD, pławy profilujące) — rzeczywiste pomiary stojące za polem Klimatologia oceanu. Każda kropka to średnia stacji w jednej małej komórce, pokolorowana w skali pola dla wybranej zmiennej na wybranej głębokości; szara tam, gdzie w oknie tej głębokości nie ma dobrej wartości. Pomiary tak, jak zapisano: pole jest obiektywnie analizowaną średnią roczną, czyli innym produktem."
+      "wod-casts": "Pojedyncze stacje World Ocean Database 2023 (OSD, CTD, pławy profilujące) — rzeczywiste pomiary stojące za polem Klimatologia oceanu. Każda kropka to średnia stacji w jednej małej komórce, pokolorowana w skali pola dla wybranej zmiennej na wybranej głębokości; szara tam, gdzie w oknie tej głębokości nie ma dobrej wartości. Pomiary tak, jak zapisano: pole jest obiektywnie analizowaną średnią roczną, czyli innym produktem.",
+      "offshore-pipelines": "Morskie rurociągi ropy, gazu i CO2 z czterech oficjalnych rejestrów (brytyjski NSTA, norweski Sodir, amerykański BOEM/BSEE oraz EMODnet dla reszty Europy). Tylko na mapie: kafelki, bez pobierania i bez API. Kliknij linię, by zobaczyć jej atrybuty."
     },
     "densityScaleLabel": "Rekordy na komórkę",
     "argoReadingHeading": "Jak odczytywać pomiary",
@@ -1974,5 +1978,29 @@
       "observationsTruncated": "Pokazano pierwsze {{shown}} z {{k}} obserwacji (sumy są dokładne).",
       "meanNoteDensity": "Średnia z {{k}} obserwacji w tej komórce w roku {{year}}. W widoku gęstości wszystkie kropki mają ten sam kolor; poniższa lista pokazuje pojedyncze obserwacje."
     }
+  },
+  "pipeline": {
+    "panelBadge": "Rurociąg",
+    "unnamed": "Rurociąg bez nazwy",
+    "detailsSectionTitle": "Szczegóły",
+    "featureTypeLabel": "Typ",
+    "mediumLabel": "Medium",
+    "statusLabel": "Status",
+    "operatorLabel": "Operator",
+    "diameterLabel": "Średnica",
+    "lengthLabel": "Długość",
+    "yearLabel": "Rok",
+    "routeLabel": "Trasa",
+    "countryLabel": "Kraj",
+    "sourceLabel": "Źródło",
+    "statusClass": {
+      "active": "czynny",
+      "planned": "planowany",
+      "inactive": "nieczynny",
+      "abandoned": "porzucony",
+      "unknown": "nieznany"
+    },
+    "nstaNote": "Dane NSTA: wyłącznie użytek niekomercyjny.",
+    "mapOnlyNote": "Tylko na mapie, bez pobierania i API: rurociągi to infrastruktura krytyczna. Rurociągów holenderskich brakuje, bo Rijkswaterstaat wycofał je w listopadzie 2026 r. ze względów bezpieczeństwa."
   }
 }

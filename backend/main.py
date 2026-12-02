@@ -47,6 +47,7 @@ from routers import admin_profiles_api
 import domains
 from domains import acoustic
 from domains import arctic
+from domains import pipelines_serving
 from domains import biodiversity
 from domains import blog
 from domains import cables
@@ -406,6 +407,7 @@ app.include_router(geo_context.router)
 app.include_router(blog.router)
 app.include_router(acoustic.router)
 app.include_router(arctic.router)
+app.include_router(pipelines_serving.router)
 app.include_router(biodiversity.router)
 app.include_router(geochem.router)
 app.include_router(glodap_points.router)
@@ -960,6 +962,10 @@ _SOURCE_TO_ACTION: dict[str, str] = {
     "chess":                  "chess",
     "seamounts":              "seamounts",
     "submarine_cables":       "cables",
+    "pipelines-nsta":         "offshore-pipelines",
+    "pipelines-sodir":        "offshore-pipelines",
+    "pipelines-boem":         "offshore-pipelines",
+    "pipelines-emodnet":      "offshore-pipelines",
     "onc_cables":             "onc-cables",
     "ooi_cables":             "ooi-cables",
     "noaa_cables":            "noaa-cables",

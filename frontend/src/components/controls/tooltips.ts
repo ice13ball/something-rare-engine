@@ -220,6 +220,11 @@ export const LAYER_TOOLTIPS_META = {
     sourceUrl: "https://emodnet.ec.europa.eu/en/human-activities",
     pairsWith: ["contracts", "eez", "onc", "onc-instruments"],
   },
+  "offshore-pipelines": {
+    source: "NSTA (UK, non-commercial use only) + Sodir (Norway, NLOD) + BOEM/BSEE (US Gulf of America) + EMODnet Human Activities (rest of Europe, CC BY 4.0); Dutch pipelines withdrawn by Rijkswaterstaat for security reasons, Nov 2026",
+    sourceUrl: "https://emodnet.ec.europa.eu/en/human-activities",
+    pairsWith: ["submarine-cables", "offshore-activities", "eez"],
+  },
   "onc-instruments": {
     source: "Ocean Networks Canada — Oceans 3.0 instrument registry",
     sourceUrl: "https://data.oceannetworks.ca/DeviceListing",

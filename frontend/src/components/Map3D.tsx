@@ -107,6 +107,7 @@ import {
   loadDepthCacheFromLS, scheduleDepthCacheFlush, depthFailedUntil,
   markDepthLookupFailed, depthLineFromCache,
 } from "./map3d/depthCache";
+import { fetchPipelineAtPoint } from "./map3d/pipelineLookup";
 import { BASEMAP, MAP_VIEW, USE_ABYSSAL_BASEMAP, abyssalBasemapStyle, tooltipStyle } from "./map3d/viewState";
 import { FieldBitmapLayer } from "./map3d/fieldBitmapLayer";
 import { useLayerFetcher } from "./map3d/useLayerFetcher";
@@ -2690,6 +2691,7 @@ export function Map3D() {
         : undefined,
     },
     "submarine-cables":  { deckLayerId: "submarine-cables" },
+    "offshore-pipelines": { deckLayerId: "offshore-pipelines-raster" },   // raster only: fly-to = preset view (rasterViews)
     "onc": {
       deckLayerId: "onc",
       filter: _oncEovAllowed
@@ -3020,6 +3022,7 @@ export function Map3D() {
         "coral-acid-exposure": { longitude: -20, latitude: 30, zoom: 2 },
         // No client copy of the tiles: land on the North Atlantic, the densest survey area (CPR).
         "plankton-occurrences": { longitude: -25, latitude: 52, zoom: 3 },
+        "offshore-pipelines": { longitude: 2, latitude: 57, zoom: 4.5 },   // North Sea: densest network
       };
       const rv = rasterViews[id];
       if (!rv) return;
@@ -5202,6 +5205,23 @@ export function Map3D() {
       },
     }),
 
+    // Offshore Pipelines — map-only raster (512 px PNG, z 0-12; deck over-zooms past 12).
+    // pickable:false (whole-quad-pick gotcha); clicks go through the empty-click branch → /by-point.
+    activeLayers.has("offshore-pipelines") && new TileLayer({
+      id: "offshore-pipelines-raster",
+      data: `${API}/api/v1/map/offshore-pipelines/raster/{z}/{x}/{y}.png?v=${tileCacheVersion}`,
+      minZoom: 0, maxZoom: 12, tileSize: 512, refinementStrategy: "no-overlap",
+      pickable: false,
+      updateTriggers: { data: [tileCacheVersion] },
+      onTileError: () => onTileLayerError("Offshore Pipelines"),
+      onTileLoad: () => onTileLayerLoad("Offshore Pipelines"),
+      renderSubLayers: (props: any) => new BitmapLayer(props, {
+        data: undefined, image: props.data,
+        bounds: [props.tile.boundingBox[0][0], props.tile.boundingBox[0][1],
+                 props.tile.boundingBox[1][0], props.tile.boundingBox[1][1]],
+      }),
+    }),
+
     // Seabed Substrate — server-rendered raster PNG tiles (TileLayer+BitmapLayer).
     // pickable:false — same BitmapLayer whole-quad-pick gotcha as arctic-catchments.
     // Clicks resolved via the DeckGL empty-click branch + /v1/seabed/point.
@@ -6096,6 +6116,12 @@ export function Map3D() {
               fetch(`${API}/api/v1/map/arctic-catchments/by-point?lat=${lat}&lon=${lng}`)
                 .then(r => r.ok ? r.json() : null)
                 .then(row => { if (row) setSelectedFeature({ id: String(row.gid ?? `${lat},${lng}`), layer: "arctic-catchments", properties: row }); })
+                .catch(() => {});
+            }
+            if (activeLayers.has("offshore-pipelines") && info.coordinate) {
+              const [lng, lat] = info.coordinate;
+              fetchPipelineAtPoint(API, lat, lng, viewStateRef.current.zoom as number)
+                .then(hit => { if (hit) setSelectedFeature({ id: hit.id, layer: "offshore-pipelines", properties: hit.properties }); })
                 .catch(() => {});
             }
             if (activeLayers.has("seabed-substrate") && seabedDisplayMode === "field" && info.coordinate) {

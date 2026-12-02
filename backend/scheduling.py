@@ -77,6 +77,7 @@ from sync_log import is_sync_paused, log_sync as _log_sync
 
 from domains import acoustic, arctic, biodiversity, cables, fields
 from domains import aoc2025_poc
+from domains import pipelines
 from domains import svalbard_fjords_pp
 from domains import geo_context, geochem, isa, offshore, onc, pangaea_water, seafloor, sensors
 from domains import oceansites_history
@@ -1245,6 +1246,21 @@ async def _offshore_activities_sync_task():
         await asyncio.sleep(OFFSHORE_ACTIVITIES_INTERVAL)
 
 
+PIPELINES_INTERVAL = 7 * 24 * 3600
+
+
+async def _pipelines_sync_task():
+    """Offshore pipelines (NSTA, Sodir, BOEM, EMODnet), weekly. Each source keeps
+    its own 7-day guard; 10-min startup delay lets the pool and schema settle."""
+    await asyncio.sleep(10 * 60)
+    while True:
+        try:
+            await _run_unless_paused("offshore-pipelines", pipelines.sync_pipelines, "pipelines")
+        except Exception:
+            log.exception("pipelines failed")
+        await asyncio.sleep(PIPELINES_INTERVAL)
+
+
 # ── Request-log pipeline (web-only: drains the per-process _log_pipe) ────────
 
 async def _usage_rollup_task():
@@ -1670,6 +1686,12 @@ TASK_REGISTRY: list[TaskSpec] = [
         "Not doubled by this registry (one worker), but flagged: don't scale "
         "the worker unit to >1 replica without checking these first.",
         _f(_offshore_activities_sync_task),
+    ),
+    TaskSpec(
+        "offshore-pipelines-sync", ROLE_WORKER,
+        "Weekly sync of four pipeline sources into one table; serialized by "
+        "_sync_lock inside the worker, each source guarded by sync_log in Postgres.",
+        _f(_pipelines_sync_task),
     ),
     TaskSpec(
         "noise-risk-count-startup-log", ROLE_WORKER,

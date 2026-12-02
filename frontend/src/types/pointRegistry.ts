@@ -124,6 +124,8 @@ export const NOT_POINT = [
   // Carrying only a coordinate would render those two rows as 0 and say
   // nothing about it.
   "monitoring-density",
+  // Map-only by design (critical infrastructure): no share link to a pipeline, by coordinate or by id.
+  "offshore-pipelines",
 ] as const;
 
 /**

@@ -97,6 +97,7 @@ const LAYER_STRUCT = [
   { id: "chemosynthenticSites",layerId: "chess",                color: "#00c896", symbol: "dot",     syncKey: "chess" },
   { id: "contractorStations",  layerId: "deepdata-stations",    color: "#f472b6", symbol: "dot",     syncKey: "deepdata-stations" },
   { id: "submarineCables",     layerId: "submarine-cables",     color: "#fbbf24", symbol: "line",    syncKey: "submarine_cables" },
+  { id: "offshorePipelines",    layerId: "offshore-pipelines",   color: "#a3e635", symbol: "line",    syncKey: "pipelines-nsta" },
   { id: "oncInstruments",      layerId: "onc-instruments",      color: "#a78bfa", symbol: "dot",     syncKey: "onc_instruments" },
   { id: "portLocations",       layerId: "ports",                color: "#60a5fa", symbol: "anchor",  syncKey: "port_locations" },
   { id: "tectonicPlates",      layerId: "tectonic-plates",      color: "#c9956e", symbol: "polygon" },
@@ -791,6 +792,10 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                     <p>{t("dates.cables")}</p>
                   </li>
                   <li>
+                    <span className="text-white/90 font-medium">{t("dates.pipelines_title")}</span>
+                    <p>{t("dates.pipelines")}</p>
+                  </li>
+                  <li>
                     <span className="text-white/90 font-medium">{t("dates.oncInstruments_title")}</span>
                     <p>{t("dates.oncInstruments")}</p>
                   </li>
@@ -897,6 +902,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                   )}
                   <li><span className="text-white/90">ONC Observatories</span> — {t("dates.fresh_onc")}{syncDates["onc-sensors"] && <span className="text-white/75 font-mono ml-1">({syncDates["onc-sensors"]})</span>}</li>
                   <li><span className="text-white/90">ONC Instruments</span> — {t("dates.fresh_oncInstruments")}{syncDates["onc_instruments"] && <span className="text-white/75 font-mono ml-1">({syncDates["onc_instruments"]})</span>}</li>
+                  <li><span className="text-white/90">{t("layers.offshorePipelines.label")}</span> — {t("dates.fresh_pipelines")}{syncDates["pipelines-nsta"] && <span className="text-white/75 font-mono ml-1">({syncDates["pipelines-nsta"]})</span>}</li>
                   <li><span className="text-white/90">Submarine Cables</span> — {t("dates.fresh_cables")}{syncDates["submarine_cables"] && <span className="text-white/75 font-mono ml-1">({syncDates["submarine_cables"]})</span>}</li>
                   <li><span className="text-white/90">Port Locations</span> — {t("dates.fresh_ports")}{syncDates["port_locations"] && <span className="text-white/75 font-mono ml-1">({syncDates["port_locations"]})</span>}</li>
                   <li>
@@ -1216,6 +1222,10 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                   <li>
                     <span className="text-white/90 font-medium">{t("verify.cables_title")}</span>
                     <p className="mt-0.5">{t("verify.cables")}</p>
+                  </li>
+                  <li>
+                    <span className="text-white/90 font-medium">{t("verify.pipelines_title")}</span>
+                    <p className="mt-0.5">{t("verify.pipelines")}</p>
                   </li>
                   <li>
                     <span className="text-white/90 font-medium">{t("verify.ports_title")}</span>

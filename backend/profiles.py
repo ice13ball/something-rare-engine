@@ -53,7 +53,7 @@ KNOWN_LAYER_IDS: frozenset[str] = frozenset({
     "arctic-rivers", "arctic-catchments", "arctic-sediment-carbon",
     "permafrost-thaw", "sios-svalbard", "seabed-substrate", "coastdom", "greenland-primary-production",
     # sea_infra
-    "submarine-cables", "ports",
+    "submarine-cables", "offshore-pipelines", "ports",
     # sea_vessels
     "noise-risk", "ais-live", "vessel-events",
     # land

@@ -36,6 +36,7 @@ from domains import wod_casts
 from domains import svalbard_fjords_pp
 from domains import geo_context, geochem, isa, offshore, onc, pangaea_water, seafloor, sensors
 from domains import oceansites_history
+from domains import pipelines
 from land_layers import (
     sync_all_land_sources,
     _sync_air_quality_readings, _sync_mining_footprints, _sync_kbas, _sync_wdpa,
@@ -83,6 +84,7 @@ SYNC_SOURCES: dict[str, Callable[[], Awaitable[Any]]] = {
     "chess":            lambda: biodiversity.sync_chess(),
     "seamounts":        lambda: seafloor.sync_seamounts(),
     "cables":           lambda: cables.sync_submarine_cables(force=True),
+    "offshore-pipelines": lambda: pipelines.sync_pipelines(force=True),
     "onc-cables":       lambda: cables.sync_onc_cables(),
     "ooi-cables":       lambda: cables.sync_ooi_cables(),
     "noaa-cables":      lambda: cables.sync_noaa_cables(force=True),

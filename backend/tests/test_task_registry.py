@@ -79,7 +79,7 @@ _EXPECTED_ALL_TASK_NAMES = {
     "air-quality-readings-drip", "acoustic-stations-weekly-sync",
     "acoustic-soundscape-weekly-sync", "offshore-activities-weekly-sync",
     "noise-risk-count-startup-log", "query-watchdog", "offshore-tile-prebake",
-    "memory-peak-sampler", "running-syncs-reaper",
+    "memory-peak-sampler", "running-syncs-reaper", "offshore-pipelines-sync",
 }
 
 _EXPECTED_WEB_ONLY = {"request-log-batch-writer"}

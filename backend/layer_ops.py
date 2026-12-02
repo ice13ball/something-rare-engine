@@ -143,6 +143,11 @@ LAYER_OPS: dict[str, LayerOps] = {
                                         "au_cables", "onc_cables", "ooi_cables"),
                              "count_sql": "SELECT count(*) FROM submarine_cables"},
 
+    # --- offshore pipelines: 4 sources (nsta, sodir, boem, emodnet) in one table ---
+    "offshore-pipelines":  {"sync_source": "offshore-pipelines", "log_source": "pipelines-nsta",
+                             "tables": ("offshore_pipelines",),
+                             "count_sql": "SELECT count(*) FROM offshore_pipelines"},
+
     # --- baked field / raster layers (NO table -> not purgeable) ---
     "marine-carbon":       {"sync_source": "glodap-carbon", "log_source": "glodap-carbon",
                              "tables": None, "count_sql": None},

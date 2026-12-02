@@ -280,6 +280,16 @@ export const LAYER_FIXTURES: LayerFixture[] = [
     },
   },
   {
+    layer: "offshore-pipelines",
+    id: "TEST",
+    properties: {
+      source: "emodnet", source_id: "TEST", feature_type: "PIPELINE", name: "TEST Pipeline",
+      operator: "TEST Operator", medium: "Gas", country: "Finland", from_loc: "TEST A", to_loc: "TEST B",
+      status_raw: "Active", status_class: "active", diameter_raw: "12", diameter_unit: "inch",
+      length_m: 123400, year_raw: "2000", licence: "CC BY 4.0", source_url: "https://example.org",
+    },
+  },
+  {
     layer: "onc-cables",
     id: "TEST",
     properties: { comments: "TEST comment", ext_id: "TEST-EXT", length_m: 123400, status: "active" },
@@ -655,4 +665,4 @@ export const LAYER_FIXTURES: LayerFixture[] = [
 // 82 -> 83: `socat-points` observation panel added.
 // 83 -> 84: `wod-casts` cast panel added.
 // 84 -> 85: `imos-zooplankton` sample panel added.
-export const EXPECTED_LAYER_COUNT = 85;
+export const EXPECTED_LAYER_COUNT = 86;

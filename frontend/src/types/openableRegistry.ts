@@ -519,6 +519,8 @@ export const NOT_OPENABLE = [
   // (Checked against production 2026-09-11, recorded in SearchBar's NO_SEARCH.)
   "mining-footprints",
   "apeis",
+  // Map-only by design: no per-feature id a link could carry (the click is a point lookup on raster tiles).
+  "offshore-pipelines",
 ] as const;
 
 // ⛔ No `& LayerId` intersection. That form makes a key which is NOT a real

@@ -401,6 +401,9 @@
     },
     "imosZooplankton": {
       "toggle": "Zooplankton (IMOS)"
+    },
+    "offshorePipelines": {
+      "toggle": "Offshore-Pipelines"
     }
   },
   "filters": {
@@ -617,7 +620,8 @@
       "ocean-colour-satellite": "Satellitenbeobachtungen: Chlorophyll-a und Primärproduktion (Integral über die Wassersäule) aus der Ozeanfarbe von Copernicus-GlobColour, Monatsmittel auf 0,25° gemittelt. Wolken, Meereis und Polarnacht hinterlassen Lücken. Klicken Sie auf die Karte für den genauen Wert der nächsten Zelle.",
       "plankton-occurrences": "Wo Plankton beobachtet wurde (OBIS): Ruderfußkrebse, Krill, Kieselalgen, Coccolithophoriden und Dinoflagellaten. Farbe = vorherrschende Gruppe, Größe = Zahl der Beobachtungen, nur Umriss = DNA nachgewiesen (eDNA). Filter nach Gruppe, Jahrzehnt, Tiefe und eDNA; ein Klick auf einen Ort zeigt Arten, Jahre, Tiefen, Lizenzen und Datensätze.",
       "imos-zooplankton": "Zooplankton-Abundanz pro m³ in Proben des Australian Continuous Plankton Recorder und der National Reference Stations, 2002–2026 (IMOS, CC BY 4.0). Farbe = Summe der Ruderfußkrebse pro m³ (logarithmisch), hohler Marker = gezählt, keiner gefunden, blassgrau = nicht gezählt. Messdaten, kein Modell; Probe anklicken für ihre Taxa.",
-      "wod-casts": "Einzelne Stationen der World Ocean Database 2023 (OSD, CTD, Profiling-Floats) — die realen Messungen hinter dem Feld Ozeanklimatologie. Jeder Punkt ist der Mittelwert der Stationen in einer kleinen Zelle, in der Skala des Feldes für die gewählte Variable in der gewählten Tiefe eingefärbt; grau, wo kein guter Wert im Fenster dieser Tiefe liegt. Gemessene Werte wie aufgezeichnet: Das Feld ist ein objektiv analysiertes Jahresmittel, ein anderes Produkt."
+      "wod-casts": "Einzelne Stationen der World Ocean Database 2023 (OSD, CTD, Profiling-Floats) — die realen Messungen hinter dem Feld Ozeanklimatologie. Jeder Punkt ist der Mittelwert der Stationen in einer kleinen Zelle, in der Skala des Feldes für die gewählte Variable in der gewählten Tiefe eingefärbt; grau, wo kein guter Wert im Fenster dieser Tiefe liegt. Gemessene Werte wie aufgezeichnet: Das Feld ist ein objektiv analysiertes Jahresmittel, ein anderes Produkt.",
+      "offshore-pipelines": "Offshore-Pipelines für Öl, Gas und CO2 aus vier amtlichen Registern (britische NSTA, norwegische Sodir, US-amerikanische BOEM/BSEE und EMODnet für das übrige Europa). Nur auf der Karte: Kacheln, kein Download und keine API. Klicken Sie auf eine Linie, um ihre Attribute zu sehen."
     },
     "densityScaleLabel": "Datensätze pro Zelle",
     "argoReadingHeading": "So liest man die Messwerte",
@@ -1964,5 +1968,29 @@
       "observationsTruncated": "Angezeigt: die ersten {{shown}} von {{k}} Beobachtungen (die Summen sind exakt).",
       "meanNoteDensity": "Mittel aus {{k}} Beobachtungen in dieser Zelle im Jahr {{year}}. In der Dichteansicht haben alle Punkte dieselbe Farbe; die Liste unten zeigt die einzelnen Beobachtungen."
     }
+  },
+  "pipeline": {
+    "panelBadge": "Pipeline",
+    "unnamed": "Unbenannte Pipeline",
+    "detailsSectionTitle": "Details",
+    "featureTypeLabel": "Typ",
+    "mediumLabel": "Medium",
+    "statusLabel": "Status",
+    "operatorLabel": "Betreiber",
+    "diameterLabel": "Durchmesser",
+    "lengthLabel": "Länge",
+    "yearLabel": "Jahr",
+    "routeLabel": "Verlauf",
+    "countryLabel": "Land",
+    "sourceLabel": "Quelle",
+    "statusClass": {
+      "active": "in Betrieb",
+      "planned": "geplant",
+      "inactive": "außer Betrieb",
+      "abandoned": "stillgelegt",
+      "unknown": "unbekannt"
+    },
+    "nstaNote": "NSTA-Daten: nur nichtkommerzielle Nutzung.",
+    "mapOnlyNote": "Nur auf der Karte, ohne Download oder API: Pipelines sind kritische Infrastruktur. Niederländische Pipelines fehlen, weil Rijkswaterstaat sie im November 2026 aus Sicherheitsgründen zurückgezogen hat."
   }
 }

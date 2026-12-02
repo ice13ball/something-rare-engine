@@ -26,6 +26,7 @@ EXCLUDED_PREFIXES: tuple[str, ...] = (
     "/admin",
     "/org-admin",
     "/v1/feedback",
+    "/v1/map/offshore-pipelines",  # map-only by design (security, owner 2026-12-02)
     "/v1/blog",
     "/v1/seo",
     "/v1/reports/refresh",  # cache-rebuild maintenance endpoint, not public read data

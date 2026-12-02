@@ -43,6 +43,7 @@ const SEARCH_EXEMPT = new Map([
   ["soil-carbon", "raster coverage — no per-feature names"],
   ["water-risk", "sub-basin risk polygons — no searchable names"],
   ["plankton-occurrences", "MVT tile layer (grid cells and places) — no per-feature names, held only per viewport"],
+  ["offshore-pipelines", "map-only by design — raster tiles, no client copy of the data"],
   ["kbas", "polygon coverage layer — not indexed for name search"],
 ]);
 

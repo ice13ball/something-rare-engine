@@ -13801,6 +13801,215 @@ exports[`DetailPanel dispatch matrix > renders offshore-activities-mvt without t
 </div>
 `;
 
+exports[`DetailPanel dispatch matrix > renders offshore-pipelines without throwing and matches its snapshot 1`] = `
+<div>
+  <div
+    aria-label="Feature details"
+    aria-live="polite"
+  >
+    <div
+      class="fixed z-overlay max-h-[80vh] overflow-y-auto custom-scrollbar rounded-xl border border-white/10 bg-surface-primary shadow-2xl"
+      style="left: 688px; top: 60px; width: 320px;"
+    >
+      <div
+        class="flex items-center justify-between px-4 py-3 border-b border-white/5 cursor-grab active:cursor-grabbing select-none"
+      >
+        <span
+          class="text-white/65 text-[13px] uppercase tracking-widest mb-1.5 font-sans truncate pr-2 mb-0"
+        >
+          Offshore Pipeline
+        </span>
+        <button
+          aria-label="Close"
+          class="text-white/60 hover:text-white text-lg leading-none transition-colors shrink-0"
+        >
+          ×
+        </button>
+      </div>
+      <div
+        class="px-4 py-4"
+      >
+        <span
+          class="inline-block text-[14px] font-mono border rounded px-1.5 py-0.5 mb-2 text-lime-300 border-lime-500/40"
+        >
+          Pipeline
+        </span>
+        <h2
+          class="text-white text-sm font-semibold font-sans leading-tight mb-1"
+        >
+          TEST Pipeline
+        </h2>
+        <div
+          class="mb-4"
+        >
+          <p
+            class="text-white/65 text-[13px] uppercase tracking-widest mb-1.5 font-sans"
+          >
+            Details
+          </p>
+          <div
+            class="flex justify-between gap-4 py-1.5 border-b border-white/5 last:border-0"
+          >
+            <span
+              class="text-white/70 text-[14px] shrink-0"
+            >
+              Type
+            </span>
+            <span
+              class="text-white/90 text-[14px] text-right font-mono"
+            >
+              PIPELINE
+            </span>
+          </div>
+          <div
+            class="flex justify-between gap-4 py-1.5 border-b border-white/5 last:border-0"
+          >
+            <span
+              class="text-white/70 text-[14px] shrink-0"
+            >
+              Medium
+            </span>
+            <span
+              class="text-white/90 text-[14px] text-right font-mono"
+            >
+              Gas
+            </span>
+          </div>
+          <div
+            class="flex justify-between gap-4 py-1.5 border-b border-white/5 last:border-0"
+          >
+            <span
+              class="text-white/70 text-[14px] shrink-0"
+            >
+              Status
+            </span>
+            <span
+              class="text-white/90 text-[14px] text-right font-mono"
+            >
+              <span
+                class="inline-flex items-center gap-1.5"
+              >
+                Active
+                <span
+                  class="inline-block text-[14px] font-mono border rounded px-1.5 py-0.5 mb-2 text-lime-300 border-lime-500/40"
+                >
+                  active
+                </span>
+              </span>
+            </span>
+          </div>
+          <div
+            class="flex justify-between gap-4 py-1.5 border-b border-white/5 last:border-0"
+          >
+            <span
+              class="text-white/70 text-[14px] shrink-0"
+            >
+              Operator
+            </span>
+            <span
+              class="text-white/90 text-[14px] text-right font-mono"
+            >
+              TEST Operator
+            </span>
+          </div>
+          <div
+            class="flex justify-between gap-4 py-1.5 border-b border-white/5 last:border-0"
+          >
+            <span
+              class="text-white/70 text-[14px] shrink-0"
+            >
+              Diameter
+            </span>
+            <span
+              class="text-white/90 text-[14px] text-right font-mono"
+            >
+              12 inch
+            </span>
+          </div>
+          <div
+            class="flex justify-between gap-4 py-1.5 border-b border-white/5 last:border-0"
+          >
+            <span
+              class="text-white/70 text-[14px] shrink-0"
+            >
+              Length
+            </span>
+            <span
+              class="text-white/90 text-[14px] text-right font-mono"
+            >
+              123.4 km
+            </span>
+          </div>
+          <div
+            class="flex justify-between gap-4 py-1.5 border-b border-white/5 last:border-0"
+          >
+            <span
+              class="text-white/70 text-[14px] shrink-0"
+            >
+              Year
+            </span>
+            <span
+              class="text-white/90 text-[14px] text-right font-mono"
+            >
+              2000
+            </span>
+          </div>
+          <div
+            class="flex justify-between gap-4 py-1.5 border-b border-white/5 last:border-0"
+          >
+            <span
+              class="text-white/70 text-[14px] shrink-0"
+            >
+              Route
+            </span>
+            <span
+              class="text-white/90 text-[14px] text-right font-mono"
+            >
+              TEST A → TEST B
+            </span>
+          </div>
+          <div
+            class="flex justify-between gap-4 py-1.5 border-b border-white/5 last:border-0"
+          >
+            <span
+              class="text-white/70 text-[14px] shrink-0"
+            >
+              Country
+            </span>
+            <span
+              class="text-white/90 text-[14px] text-right font-mono"
+            >
+              Finland
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-[12px] text-white/50 mt-2"
+        >
+          Source
+          :
+           
+          <a
+            class="underline hover:text-white/80"
+            href="https://example.org"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            EMODNET
+          </a>
+           · CC BY 4.0
+        </p>
+        <p
+          class="text-[12px] text-white/40 mt-2"
+        >
+          Map only, with no download or API: pipelines are critical infrastructure. Dutch pipelines are absent because Rijkswaterstaat withdrew them in November 2026 for security reasons.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
 exports[`DetailPanel dispatch matrix > renders offshore-zones-mvt without throwing and matches its snapshot 1`] = `
 <div>
   <div

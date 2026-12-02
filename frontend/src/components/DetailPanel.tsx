@@ -75,6 +75,7 @@ import { NzCablePanel } from "./panels/ocean/NzCablePanel";
 import { AuCablePanel } from "./panels/ocean/AuCablePanel";
 import { OncInstrumentPanel } from "./panels/ocean/OncInstrumentPanel";
 import { PortPanel } from "./panels/ocean/PortPanel";
+import { PipelinePanel } from "./panels/ocean/PipelinePanel";
 import { TectonicPanel } from "./panels/ocean/TectonicPanel";
 import { ArcticRiverPanel } from "./panels/arctic/ArcticRiverPanel";
 import { SiosPanel } from "./panels/arctic/SiosPanel";
@@ -150,6 +151,7 @@ function PanelContent({ feature }: { feature: SelectedFeature }) {
   if (layer === "au-cables")                  return <AuCablePanel properties={properties} />;
   if (layer === "onc-instruments")            return <OncInstrumentPanel properties={properties} />;
   if (layer === "ports")                      return <PortPanel properties={properties} />;
+  if (layer === "offshore-pipelines")         return <PipelinePanel properties={properties} />;
   if (layer === "tectonic-plates-fill" ||
       layer === "tectonic-plates-boundaries") return <TectonicPanel properties={properties} />;
   // Land layers
@@ -264,6 +266,7 @@ const LAYER_TITLE: Record<string, string> = {
   "mosaic-sediment":    "MOSAIC Sediment Core",
   "mosaic-hexes":       "MOSAIC Density",
   "arctic-catchments":  "Arctic Catchment",
+  "offshore-pipelines": "Offshore Pipeline",
   "ocean-carbon":      "Ocean Carbon (GLODAP)",
   "ocean-carbon-hexes": "Ocean Carbon Density",
   "glodap-points":     "GLODAPv3 bottle cast",

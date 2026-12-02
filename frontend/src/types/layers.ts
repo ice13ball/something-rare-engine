@@ -17,7 +17,7 @@ import type { AssertComplete, AssertDisjoint } from "./layerRegistry";
 export const SEA_LAYER_IDS = [
   "contracts", "reserved-areas", "apeis", "biodiversity-hotspots", "seamounts",
   "relinquished-areas", "argo", "hydrothermal-vents", "eez", "protected-marine-sites",
-  "noise-risk", "oceansites", "onc", "onc-instruments", "chess", "submarine-cables", "ports",
+  "noise-risk", "oceansites", "onc", "onc-instruments", "chess", "submarine-cables", "offshore-pipelines", "ports",
   "tectonic-plates", "vessel-events", "ais-live", "monitoring-density", "offshore-activities",
   "deepdata-stations", "hydrophone-stations", "bathymetry", "ocean-currents",
   "woa-climatology", "ocean-nutrients-model", "ocean-colour-satellite", "oxygen-deox", "wod-oxygen", "memento", "geotraces", "methane-seeps",
@@ -211,6 +211,14 @@ export const LAYER_CONFIGS = [
     fillRgba: [251, 191, 36, 120],
     lineRgba: [251, 191, 36, 220],
     description: "Submarine cable routes from EMODnet (global telecom) and ONC (NE Pacific fibre-optic observatory network) — toggle each source independently",
+  },
+  {
+    id: "offshore-pipelines",
+    label: "Offshore Pipelines",
+    color: "#a3e635",
+    fillRgba: [163, 230, 53, 120],
+    lineRgba: [163, 230, 53, 235],
+    description: "Offshore oil, gas and other pipelines from NSTA (UK), Sodir (Norway), BOEM/BSEE (US Gulf of America) and EMODnet (rest of Europe) — shown on the map only, no download or API",
   },
   {
     id: "onc-instruments",

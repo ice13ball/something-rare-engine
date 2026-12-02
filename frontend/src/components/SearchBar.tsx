@@ -76,6 +76,8 @@ const NO_SEARCH = [
   "water-risk",
   "wod-oxygen",
   "plankton-occurrences",
+  // Map-only by design (critical infrastructure): raster tiles, no client copy, no name list to search.
+  "offshore-pipelines",
   // The client holds the whole sample set, but a sample is identified by a code (cpr:<Sample_ID> / nrs:<TripCode>)
   // and the minimal samples document carries no station or region name for a query to match.
   "imos-zooplankton",

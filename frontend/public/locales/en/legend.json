@@ -928,6 +928,13 @@
           "url": "https://www.ncei.noaa.gov/products/world-ocean-database"
         }
       ]
+    },
+    "offshorePipelines": {
+      "label": "Offshore Pipelines",
+      "source": "NSTA (UK, non-commercial use only) · Sodir (Norway, NLOD) · BOEM/BSEE (US, public domain) · EMODnet Human Activities (rest of Europe, CC BY 4.0)",
+      "updateFreq": "Checked weekly; NSTA changes about twice a year, BOEM monthly",
+      "description": "Offshore oil, gas and CO2 pipelines from four official registries: NSTA for the UK, Sodir for Norway, BOEM/BSEE for the US and EMODnet for the rest of Europe. Every pipeline is drawn except those recorded as removed; abandoned and out-of-service lines are dimmed. Tiles stop at zoom 12, beyond which the picture is simply enlarged. This layer is map-only: there is no download and no API, because pipelines are critical infrastructure. Pipelines in Dutch waters are absent: in November 2026 Rijkswaterstaat withdrew them from public dissemination for security reasons, and EMODnet no longer publishes them. NSTA data may be used for non-commercial purposes only.",
+      "reading": "Click a line to see its name, status exactly as the source words it, operator, diameter, length, year and source. A dimmed line is abandoned or out of service, not necessarily gone from the seabed."
     }
   },
   "header": {
@@ -1181,7 +1188,10 @@
     "fresh_nutrients_model": "Updated by the producer monthly; this platform checks daily and keeps 12 months",
     "fresh_ocean_colour": "Updated by the producer monthly; this platform checks daily and keeps 12 months",
     "fresh_plankton": "Monthly full re-import from OBIS (date of the last import)",
-    "fresh_imos_zooplankton": "static snapshot of the AODN export of 15 November 2026 (samples 2002–2026); not updated automatically"
+    "fresh_imos_zooplankton": "static snapshot of the AODN export of 15 November 2026 (samples 2002–2026); not updated automatically",
+    "pipelines_title": "Offshore Pipelines — No date shown",
+    "pipelines": "Each pipeline carries the status the source recorded, not a survey date. We check the four registries weekly; NSTA publishes about twice a year and BOEM monthly, so a change can take that long to appear.",
+    "fresh_pipelines": "Checked weekly; NSTA about twice a year, BOEM monthly"
   },
   "verify": {
     "primaryTitle": "Primary sources",
@@ -1320,7 +1330,9 @@
     "socatPoints_title": "SOCAT v2026 measurements",
     "socatPoints": "Source: SOCAT v2026, NOAA NCEI accession 0315110, doi:10.25921/8dba-fr90, CC BY 4.0; cite also Bakker et al. 2016, doi:10.5194/essd-8-383-2016. Cross-check an observation by the cruise EXPOCODE shown in its panel: the cruise is listed, with its principal investigators, QC flag and data DOI, in the SOCAT v2026 dataset table (NCEI accession 0315110, https://www.ncei.noaa.gov/data/oceans/ncei/ocads/metadata/0315110.html), and its rows are in the synthesis file under the same EXPOCODE; find the date, position and fCO₂rec there. The Surface Ocean CO₂ field beside it is a decadal mean of 1° cells, so a single observation is expected to differ from it. The algorithm codes (1–14) are explained in the SOCAT documentation (socat.info). QC flag, per NCEI 0315110: A and B better than 2 µatm, C and D better than 5 µatm.",
     "wodCasts_title": "WOD23 measurements",
-    "wodCasts": "Source: World Ocean Database 2023, NOAA NCEI, doi:10.25923/z885-h264, public use without restriction. Cross-check a cast by its NCEI accession link in the panel, which opens the archive record of the cruise or float data it came from, and by the source file link."
+    "wodCasts": "Source: World Ocean Database 2023, NOAA NCEI, doi:10.25923/z885-h264, public use without restriction. Cross-check a cast by its NCEI accession link in the panel, which opens the archive record of the cruise or float data it came from, and by the source file link.",
+    "pipelines_title": "Offshore Pipelines",
+    "pipelines": "Compare a line with its own registry: NSTA Open Data (nstauthority.co.uk), Sodir Factpages (factpages.sodir.no), BOEM Data Center (data.boem.gov) and EMODnet Human Activities (emodnet.ec.europa.eu/en/human-activities). The click panel links to the source. Status is shown verbatim as the registry words it."
   },
   "footer": "ISA · OBIS · ChEssBase · Argo · InterRidge · MarineRegions · UNESCO · OceanOPS · ONC · IIASA · BirdLife · UNEP-WCMC · NASA FIRMS · OpenAQ · Global Dam Watch · JRC",
   "dataReference": {
