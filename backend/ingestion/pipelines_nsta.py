@@ -22,7 +22,10 @@ def row(f: dict) -> dict | None:
     if geom is None or not clean(a.get("FEATURE_ID")):
         return None
     start = ms_to_date(a.get("START_DATE"))
-    d = a.get("DIAMETERMM")
+    # NSTA writes 0 where a value was never recorded (2026-12-02: 2,988 diameters and 1,515
+    # lengths are 0, e.g. "Madoes 129mm production umbilical" is 0 mm / 0 m but ~19.9 km long).
+    # No pipeline is 0 mm wide or 0 m long, so 0 is a fill value: store it as missing.
+    d = _missing_if_zero(a.get("DIAMETERMM"))
     return {
         "source": SOURCE, "source_id": str(a["FEATURE_ID"]),
         "source_ref": clean(a.get("NSTAPIPNO")),
@@ -33,10 +36,14 @@ def row(f: dict) -> dict | None:
         "status_class": status_class(SOURCE, a.get("STATUS")),
         "diameter_raw": None if d is None else str(d),
         "diameter_unit": None if d is None else "mm",
-        "length_m": a.get("LENGTH_M"),
+        "length_m": _missing_if_zero(a.get("LENGTH_M")),
         "year_raw": str(start.year) if start else None,
         "source_updated": ms_to_date(a.get("UPD_DATE")), "geom": geom,
     }
+
+
+def _missing_if_zero(v):
+    return None if v is None or v == 0 else v
 
 
 async def fetch() -> list[dict]:
