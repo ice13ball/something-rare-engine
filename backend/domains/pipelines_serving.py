@@ -41,10 +41,11 @@ SELECT id, source, source_id, source_ref, feature_type, name, operator, medium, 
        from_loc, to_loc, status_raw, status_class, diameter_raw, diameter_unit, length_m,
        year_raw, source_updated
   FROM offshore_pipelines
- WHERE geom && ST_MakeEnvelope($1 - $4, $2 - $5, $1 + $4, $2 + $5, 4326)
+ WHERE geom && ST_MakeEnvelope($1::float8 - $4::float8, $2::float8 - $5::float8,
+                       $1::float8 + $4::float8, $2::float8 + $5::float8, 4326)
    AND status_class <> 'removed' AND feature_type = 'PIPELINE'
-   AND ST_DWithin(geom::geography, ST_SetSRID(ST_MakePoint($1, $2), 4326)::geography, $3)
- ORDER BY ST_Distance(geom::geography, ST_SetSRID(ST_MakePoint($1, $2), 4326)::geography)
+   AND ST_DWithin(geom::geography, ST_SetSRID(ST_MakePoint($1::float8, $2::float8), 4326)::geography, $3::float8)
+ ORDER BY ST_Distance(geom::geography, ST_SetSRID(ST_MakePoint($1::float8, $2::float8), 4326)::geography)
  LIMIT 1
 """
 
