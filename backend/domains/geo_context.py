@@ -48,6 +48,7 @@ carried over unchanged.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import time
@@ -98,6 +99,34 @@ def clear_caches() -> None:
     _ports_cache = None
 
 
+def _prepare_eez_rows(content: bytes) -> list[tuple]:
+    """Parse the WFS GeoJSON and simplify each EEZ (~5 km tolerance is fine for
+    jurisdiction checks). CPU-bound: called through asyncio.to_thread()."""
+    from shapely.geometry import shape, mapping, MultiPolygon  # noqa: PLC0415
+
+    data = json.loads(content)
+    rows: list[tuple] = []
+    for f in data.get("features") or []:
+        props = f.get("properties") or {}
+        geom = f.get("geometry")
+        mrgid = props.get("mrgid")
+        geoname = props.get("geoname") or props.get("GEONAME")
+        if not geom or not mrgid or not geoname:
+            continue
+        try:
+            simplified = shape(geom).simplify(0.05, preserve_topology=True)
+            if simplified.geom_type == "Polygon":
+                simplified = MultiPolygon([simplified])
+            elif simplified.geom_type not in ("MultiPolygon", "Polygon"):
+                continue
+            geom_json = json.dumps(mapping(simplified))
+        except Exception as e:
+            log.warning("eez: simplify failed for mrgid=%s: %s", mrgid, e)
+            geom_json = json.dumps(geom)
+        rows.append((mrgid, geoname, props, geom_json))
+    return rows
+
+
 async def sync_eez() -> int:
     """Fetch World EEZ v12 from MarineRegions WFS and store simplified polygons.
     Uses a 30-day sync guard — EEZ boundaries change rarely.
@@ -117,46 +146,27 @@ async def sync_eez() -> int:
         async with httpx.AsyncClient(timeout=120) as client:
             r = await client.get(EEZ_WFS_URL)
             r.raise_for_status()
-            data = r.json()
+            content = r.content
     except Exception as e:
         log.error("eez: WFS fetch failed: %s", e)
         return 0
 
-    features = data.get("features") or []
-    if not features:
+    # ⛔ Parse and simplify OFF the event loop. Inline r.json() + the shapely loop froze the
+    # whole API on 2026-12-08 (09:38–09:49 UTC: zero requests served, ~160 × 503 on the
+    # site). Measured on the VPS 2026-12-10: 272 MB of GeoJSON, json.loads 4 s (it holds
+    # the GIL, so one ~4 s pause remains), simplify ~11 min with loop gaps under 1 s.
+    rows = await asyncio.to_thread(_prepare_eez_rows, content)
+    del content
+    if not rows:
         log.error("eez: no features returned — check WFS endpoint")
         return 0
-
-    # Import shapely once outside the loop — re-importing per iteration is slow and non-idiomatic
-    from shapely.geometry import shape, mapping, MultiPolygon  # noqa: PLC0415
 
     inserted = 0
     # Second connection opened after the HTTP call completes — this is intentional:
     # we release the DB connection during the (potentially slow) HTTP fetch, then
     # re-acquire for the bulk insert. Consistent with _sync_hydrothermal_vents().
     async with db.pool.acquire() as conn:
-        for f in features:
-            props = f.get("properties") or {}
-            geom = f.get("geometry")
-            mrgid = props.get("mrgid")
-            geoname = props.get("geoname") or props.get("GEONAME")
-            if not geom or not mrgid or not geoname:
-                continue
-
-            # Simplify geometry to reduce storage (~5 km tolerance is fine for jurisdiction checks)
-            try:
-                shp = shape(geom)
-                simplified = shp.simplify(0.05, preserve_topology=True)
-                # Ensure it's a MultiPolygon
-                if simplified.geom_type == "Polygon":
-                    simplified = MultiPolygon([simplified])
-                elif simplified.geom_type not in ("MultiPolygon", "Polygon"):
-                    continue
-                geom_json = json.dumps(mapping(simplified))
-            except Exception as e:
-                log.warning("eez: simplify failed for mrgid=%s: %s", mrgid, e)
-                geom_json = json.dumps(geom)
-
+        for mrgid, geoname, props, geom_json in rows:
             try:
                 await conn.execute(
                     """INSERT INTO maritime_boundaries
