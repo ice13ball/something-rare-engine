@@ -708,6 +708,7 @@
       "levelsNote": "Nur zwei Ebenen dieses Profils: nahe der Oberfläche (flachste Messung bei höchstens 50 dbar) und die tiefste Messung. Kein vollständiges Profil.",
       "surfaceHeader": "Oberfläche",
       "deepHeader": "Tiefste",
+      "qc0Title": "QC 0: Das Datenzentrum hat die Qualität dieses Werts noch nicht geprüft",
       "param": {
         "chla": "Chlorophyll a",
         "nitrate": "Nitrat",

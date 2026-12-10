@@ -708,6 +708,7 @@
       "levelsNote": "Tylko dwa poziomy tego profilu: przy powierzchni (najpłytszy odczyt do 50 dbar) i najgłębszy pomiar. To nie jest pełny profil.",
       "surfaceHeader": "Powierzchnia",
       "deepHeader": "Najgłębiej",
+      "qc0Title": "QC 0: centrum danych nie sprawdziło jeszcze jakości tej wartości",
       "param": {
         "chla": "Chlorofil a",
         "nitrate": "Azotany",

@@ -34,9 +34,19 @@ function fmt(v: number | null | undefined): string {
   return String(Number(v.toPrecision(3)));
 }
 
-function Cell({ v }: { v?: BgcValue }) {
+// QC 0 = "no QC performed". The shared QcChip shows only 3/4 (the oxygen/pH rule), but some BGC
+// parameters carry nothing else (turbidity, upwelling radiance on 2026-12-10), so an unchecked
+// value must say so instead of reading as a good one.
+function Cell({ v, qc0Title }: { v?: BgcValue; qc0Title: string }) {
   if (!v) return <span className="text-white/40">—</span>;
-  return <span>{fmt(v.value)}<QcChip qc={v.qc} /></span>;
+  return (
+    <span className="whitespace-nowrap">
+      {fmt(v.value)}
+      {v.qc === 0
+        ? <span title={qc0Title} className="ml-1 px-1 py-0.5 text-[10px] rounded bg-white/10 text-white/60 font-mono">QC 0</span>
+        : <QcChip qc={v.qc} />}
+    </span>
+  );
 }
 
 export function ArgoBgcSection({ profileId }: { profileId: unknown }) {
@@ -88,8 +98,8 @@ export function ArgoBgcSection({ profileId }: { profileId: unknown }) {
             <span className="py-1 border-b border-white/5 text-white/70">
               {label(r.param)} <span className="text-white/40 text-[11px]">{r.unit}</span>
             </span>
-            <span className="py-1 border-b border-white/5 text-right font-mono text-white/90"><Cell v={r.surface} /></span>
-            <span className="py-1 border-b border-white/5 text-right font-mono text-white/90"><Cell v={r.deep} /></span>
+            <span className="py-1 border-b border-white/5 text-right font-mono text-white/90"><Cell v={r.surface} qc0Title={t("argo.bgc.qc0Title")} /></span>
+            <span className="py-1 border-b border-white/5 text-right font-mono text-white/90"><Cell v={r.deep} qc0Title={t("argo.bgc.qc0Title")} /></span>
           </div>
         ))}
       </div>

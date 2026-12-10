@@ -708,6 +708,7 @@
       "levelsNote": "Deux niveaux de ce profil seulement : près de la surface (mesure la moins profonde à 50 dbar ou moins) et la mesure la plus profonde. Ce n'est pas un profil complet.",
       "surfaceHeader": "Surface",
       "deepHeader": "Le plus profond",
+      "qc0Title": "QC 0 : le centre de données n'a pas encore contrôlé la qualité de cette valeur",
       "param": {
         "chla": "Chlorophylle a",
         "nitrate": "Nitrate",
