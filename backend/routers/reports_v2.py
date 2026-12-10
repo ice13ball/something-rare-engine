@@ -670,7 +670,7 @@ async def concession_cached(isa_id: str):
 # each traceable to a measurement or a concession boundary.
 
 
-def _seo_meta(title: str, description: str, url: str, name: str, published: str) -> dict:
+def _seo_meta(title: str, description: str, url: str, name: str, published: str, license: str | None = None) -> dict:
     return {
         "title": title,
         # 160 is Google's practical truncation point; cutting here rather than
@@ -683,7 +683,7 @@ def _seo_meta(title: str, description: str, url: str, name: str, published: str)
             "name": name,
             "description": description,
             "url": url,
-            "datePublished": published,
+            "datePublished": published, **({"license": license} if license else {}),  # Google: URL or CreativeWork
             "publisher": {
                 "@type": "Organization",
                 "name": "Abyssal Claims",
@@ -733,8 +733,8 @@ async def seo_platform_report(platform_id: str):
         "meta": _seo_meta(
             f"Argo Float {platform_id} — Measurement Report | Abyssal Claims",
             description, url,
-            f"Measurements attributed to Argo float {platform_id}",
-            str(row["generated_at"].date()),
+            f"Measurements attributed to Argo float {platform_id}",  # Argo data: CC BY 4.0 (DATA-LICENCES.md, SEANOE 10.17882/42182)
+            str(row["generated_at"].date()), license="https://creativecommons.org/licenses/by/4.0/",
         ),
         "platform_id": platform_id,
         "headline": row["headline"],
@@ -781,8 +781,8 @@ async def seo_concession_report(isa_id: str):
         "meta": _seo_meta(
             f"ISA Concession {isa_id} — Environmental Context | Abyssal Claims",
             description, url,
-            f"Environmental context for ISA concession {isa_id}",
-            str(row["generated_at"].date()),
+            f"Environmental context for ISA concession {isa_id}",  # licence: our compiled page, CC BY 4.0 (Michal 2026-12-10)
+            str(row["generated_at"].date()), license="https://creativecommons.org/licenses/by/4.0/",
         ),
         "isa_id": isa_id,
         "headline": row["headline"],

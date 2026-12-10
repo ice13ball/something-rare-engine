@@ -2,6 +2,7 @@
 // Based on Abyssal Claims — © 2026 Michal Mazurowski — https://something-rare.com
 
 import { emodnetAboutHtml } from './seo/emodnet-note.js';
+import { layerDatasetJsonLd } from './seo/layer-dataset.js';
 import express from 'express';
 import compression from 'compression';
 import expressStaticGzip from 'express-static-gzip';
@@ -955,16 +956,7 @@ app.get('/layer/:layerId', async (req, res, next) => {
     <meta name="twitter:image" content="https://something-rare.com/og.jpg" />
     <meta name="twitter:image:alt" content="Abyssal Claims Atlas, an ocean and land environmental map: a glowing seafloor chart of the Atlantic with licence areas, sensors and a ship track" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script type="application/ld+json">${JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Dataset",
-      name: meta.label,
-      description: description,
-      url: canonical,
-      creator: { "@type": "Organization", name: meta.source },
-      keywords: `${meta.label}, ${meta.category === 'ocean' ? 'ocean' : 'land'} environmental data, environmental monitoring, ${meta.source}`,
-      isPartOf: { "@type": "WebApplication", name: "Abyssal Claims", url: "https://something-rare.com" },
-    }).replace(/<\//g, '<\\/')}</script>`;
+    <script type="application/ld+json">${JSON.stringify(layerDatasetJsonLd(req.params.layerId, meta, description, canonical)).replace(/<\//g, '<\\/')}</script>`;
 
   const body = `
     <main style="max-width:800px;margin:0 auto;padding:2rem;color:#ccc;font-family:system-ui,sans-serif">
