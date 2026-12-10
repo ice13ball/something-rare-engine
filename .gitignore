@@ -188,8 +188,9 @@ frontend/.env.local
 backend/.env
 .claude/
 
-# Local AI assistant config — kept locally only. CLAUDE.md itself IS tracked
-# (private repo only); scripts/export-public.sh withholds it from the mirror.
+# Local AI assistant config — kept locally only. CLAUDE.md is NOT pushed to GitHub
+# (Michal, 2026-12-10, reversing 2026-09-30); it stays in history up to 3338ed8.
+CLAUDE.md
 docs/superpowers/
 
 # AI agent / IDE tool directories (local only)
