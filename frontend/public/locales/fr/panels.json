@@ -702,7 +702,25 @@
     "woaSeasonalMonthLabel": "Mois",
     "woaSeasonalNote": "Moyenne mensuelle pour la température, la salinité et l'oxygène au-dessus de ~1500 m ; les nutriments et les niveaux plus profonds sont des moyennes annuelles.",
     "woaSeasonalLoading": "Chargement…",
-    "woaSeasonalNoData": "Aucune climatologie mensuelle à cet endroit/cette profondeur."
+    "woaSeasonalNoData": "Aucune climatologie mensuelle à cet endroit/cette profondeur.",
+    "bgc": {
+      "sectionTitle": "Capteurs BGC",
+      "levelsNote": "Deux niveaux de ce profil seulement : près de la surface (mesure la moins profonde à 50 dbar ou moins) et la mesure la plus profonde. Ce n'est pas un profil complet.",
+      "surfaceHeader": "Surface",
+      "deepHeader": "Le plus profond",
+      "param": {
+        "chla": "Chlorophylle a",
+        "nitrate": "Nitrate",
+        "bbp": "Rétrodiffusion particulaire {{nm}} nm",
+        "cdom": "CDOM (matière organique dissoute colorée)",
+        "downwelling_par": "PAR descendant",
+        "downIrradiance": "Éclairement descendant {{nm}} nm",
+        "upRadiance": "Luminance montante {{nm}} nm",
+        "turbidity": "Turbidité",
+        "cp660": "Atténuation du faisceau 660 nm",
+        "bisulfide": "Bisulfure"
+      }
+    }
   },
   "plumes": {
     "activeDriftHeading": "Panaches de dérive actifs",

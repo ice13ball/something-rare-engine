@@ -702,7 +702,25 @@
     "woaSeasonalMonthLabel": "Monat",
     "woaSeasonalNote": "Monatsmittel für Temperatur, Salzgehalt und Sauerstoff oberhalb ~1500 m; Nährstoffe und tiefere Niveaus sind Jahresmittel.",
     "woaSeasonalLoading": "Wird geladen…",
-    "woaSeasonalNoData": "Keine monatliche Klimatologie an diesem Ort / in dieser Tiefe."
+    "woaSeasonalNoData": "Keine monatliche Klimatologie an diesem Ort / in dieser Tiefe.",
+    "bgc": {
+      "sectionTitle": "BGC-Sensoren",
+      "levelsNote": "Nur zwei Ebenen dieses Profils: nahe der Oberfläche (flachste Messung bei höchstens 50 dbar) und die tiefste Messung. Kein vollständiges Profil.",
+      "surfaceHeader": "Oberfläche",
+      "deepHeader": "Tiefste",
+      "param": {
+        "chla": "Chlorophyll a",
+        "nitrate": "Nitrat",
+        "bbp": "Partikelrückstreuung {{nm}} nm",
+        "cdom": "CDOM (farbige gelöste organische Substanz)",
+        "downwelling_par": "Abwärts gerichtete PAR",
+        "downIrradiance": "Abwärts gerichtete Bestrahlungsstärke {{nm}} nm",
+        "upRadiance": "Aufwärts gerichtete Strahldichte {{nm}} nm",
+        "turbidity": "Trübung",
+        "cp660": "Strahlabschwächung 660 nm",
+        "bisulfide": "Hydrogensulfid"
+      }
+    }
   },
   "plumes": {
     "activeDriftHeading": "Aktive Driftfahnen",

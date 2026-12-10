@@ -13,6 +13,7 @@ import { fmtDate, latLonFromProps } from "../shared/format";
 import { Row, Section, PanelHeader, Subtitle, BodyText, WarningBanner, SourceAttribution, ExternalLink, InfoHint } from "../shared/primitives";
 import { QcChip, SensorFaultChip, SeafloorDepthRow } from "../shared/chips";
 import { argoQcNote, WoaSections } from "./shared";
+import { ArgoBgcSection } from "./ArgoBgcSection";
 
 export function ArgoPanel({ properties }: { properties: Record<string, unknown> }) {
   const { t } = useTranslation("panels");
@@ -79,6 +80,8 @@ export function ArgoPanel({ properties }: { properties: Record<string, unknown> 
               ? <SensorFaultChip label={t("argo.sensorFaultChip")} />
               : <QcChip qc={p.ph_qc} />}</span>} />}
       </Section>
+
+      <ArgoBgcSection profileId={p.profile_id} />
 
       <WoaSections p={p} t={t} />
 

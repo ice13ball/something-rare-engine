@@ -56,6 +56,11 @@
  },
  {
   "method": "GET",
+  "template": "/v1/argo/profile/{profile_id}/bgc",
+  "regex": "^/v1/argo/profile/[^/]+/bgc$"
+ },
+ {
+  "method": "GET",
   "template": "/v1/bathymetry/confidence/{feature_type}/{feature_id}",
   "regex": "^/v1/bathymetry/confidence/[^/]+/[^/]+$"
  },

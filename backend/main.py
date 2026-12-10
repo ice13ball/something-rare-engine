@@ -55,7 +55,7 @@ from domains import fields
 from domains import plankton
 from domains import geo_context
 from domains import geochem
-from domains import argo_oxygen_points
+from domains import argo_oxygen_points, argo_bgc_values
 from domains import glodap_points
 from domains import imos_zooplankton
 from domains import socat_points
@@ -415,6 +415,7 @@ app.include_router(imos_zooplankton.router)
 app.include_router(socat_points.router)
 app.include_router(wod_casts.router)
 app.include_router(argo_oxygen_points.router)
+app.include_router(argo_bgc_values.router)
 app.include_router(pangaea_water.router)
 app.include_router(aoc2025_poc.router)
 app.include_router(svalbard_fjords_pp.router)

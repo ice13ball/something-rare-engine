@@ -702,7 +702,25 @@
     "woaSeasonalMonthLabel": "Miesiąc",
     "woaSeasonalNote": "Średnia miesięczna dla temperatury, zasolenia i tlenu powyżej ~1500 m; składniki odżywcze i głębsze poziomy to średnie roczne.",
     "woaSeasonalLoading": "Ładowanie…",
-    "woaSeasonalNoData": "Brak klimatologii miesięcznej dla tej lokalizacji/głębokości."
+    "woaSeasonalNoData": "Brak klimatologii miesięcznej dla tej lokalizacji/głębokości.",
+    "bgc": {
+      "sectionTitle": "Czujniki BGC",
+      "levelsNote": "Tylko dwa poziomy tego profilu: przy powierzchni (najpłytszy odczyt do 50 dbar) i najgłębszy pomiar. To nie jest pełny profil.",
+      "surfaceHeader": "Powierzchnia",
+      "deepHeader": "Najgłębiej",
+      "param": {
+        "chla": "Chlorofil a",
+        "nitrate": "Azotany",
+        "bbp": "Rozpraszanie wsteczne na cząstkach {{nm}} nm",
+        "cdom": "CDOM (barwna rozpuszczona materia organiczna)",
+        "downwelling_par": "PAR w dół",
+        "downIrradiance": "Natężenie promieniowania w dół {{nm}} nm",
+        "upRadiance": "Radiancja w górę {{nm}} nm",
+        "turbidity": "Mętność",
+        "cp660": "Osłabienie wiązki 660 nm",
+        "bisulfide": "Wodorosiarczki"
+      }
+    }
   },
   "plumes": {
     "activeDriftHeading": "Aktywne smugi dryfu",

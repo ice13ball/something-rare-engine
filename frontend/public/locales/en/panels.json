@@ -702,7 +702,25 @@
     "o2satLabel": "O₂ saturation",
     "phosphateLabel": "Phosphate",
     "silicateLabel": "Silicate",
-    "nitrateLabel": "Nitrate"
+    "nitrateLabel": "Nitrate",
+    "bgc": {
+      "sectionTitle": "BGC sensors",
+      "levelsNote": "Two levels of this profile only: near the surface (shallowest reading at or above 50 dbar) and the deepest measurement. Not a full profile.",
+      "surfaceHeader": "Surface",
+      "deepHeader": "Deepest",
+      "param": {
+        "chla": "Chlorophyll a",
+        "nitrate": "Nitrate",
+        "bbp": "Particle backscatter {{nm}} nm",
+        "cdom": "CDOM (coloured dissolved organic matter)",
+        "downwelling_par": "Downwelling PAR",
+        "downIrradiance": "Downwelling irradiance {{nm}} nm",
+        "upRadiance": "Upwelling radiance {{nm}} nm",
+        "turbidity": "Turbidity",
+        "cp660": "Beam attenuation 660 nm",
+        "bisulfide": "Bisulfide"
+      }
+    }
   },
   "plumes": {
     "activeDriftHeading": "Active drift plumes",
