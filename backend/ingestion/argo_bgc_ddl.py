@@ -10,7 +10,7 @@ Two tables, created by the BGC pass itself (CREATE IF NOT EXISTS, owner abyssal_
 - argo_bgc_floats: the resume cursor, one row per float read (rules version + the Sprof stamp it was read at).
 ⛔ No foreign key to argo_doxy_profiles and no write to any argo_doxy_* table: the oxygen rows, their
 RULES_VERSION and their behaviour are independent of this family.
-Deliberately NOT in schema/ensure_schema (its DDL order is snapshot-tested); wiring it there is a stage-2b decision."""
+Wired into schema/ensure_schema (appended last, snapshot-tested) since stage 2a; the tile tables are in argo_bgc_tile_ddl."""
 from __future__ import annotations
 
 from ingestion.argo_bgc_rules import PROFILE_COLUMNS

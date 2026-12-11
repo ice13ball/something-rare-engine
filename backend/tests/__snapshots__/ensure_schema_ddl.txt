@@ -593,3 +593,11 @@ CREATE INDEX IF NOT EXISTS argo_bgc_profiles_drawn_idx ON argo_bgc_profiles (var
 ALTER TABLE argo_bgc_profiles OWNER TO abyssal_user
 CREATE TABLE IF NOT EXISTS argo_bgc_floats ( dac text NOT NULL, wmo text NOT NULL, rules_version smallint NOT NULL, sprof_date_update timestamptz NOT NULL, n_rows integer NOT NULL, n_deleted_held integer NOT NULL DEFAULT 0, read_at timestamptz NOT NULL DEFAULT now(), CONSTRAINT argo_bgc_floats_pkey PRIMARY KEY (dac, wmo) )
 ALTER TABLE argo_bgc_floats OWNER TO abyssal_user
+CREATE TABLE IF NOT EXISTS argo_bgc_tile_source ( id smallint PRIMARY KEY CHECK (id = 1), tile_version text, tile_built_at timestamptz, n_points integer, stats jsonb )
+INSERT INTO argo_bgc_tile_source (id) VALUES (1) ON CONFLICT (id) DO NOTHING
+ALTER TABLE argo_bgc_tile_source OWNER TO abyssal_user
+CREATE TABLE IF NOT EXISTS argo_bgc_tile_points ( profile_key text NOT NULL, variable text NOT NULL, year smallint NOT NULL, key bigint NOT NULL, x real NOT NULL, y real NOT NULL, d real[] NOT NULL CHECK (cardinality(d) = 8) )
+ALTER TABLE argo_bgc_tile_points OWNER TO abyssal_user
+CREATE INDEX IF NOT EXISTS argo_bgc_tile_points_key_idx ON argo_bgc_tile_points (variable, key)
+CREATE TABLE IF NOT EXISTS argo_bgc_cells ( variable text NOT NULL, level smallint NOT NULL, cell integer NOT NULL, year smallint NOT NULL, n integer NOT NULL, rep text NOT NULL, sx double precision NOT NULL, sy double precision NOT NULL, s double precision[] NOT NULL, c integer[] NOT NULL, CONSTRAINT argo_bgc_cells_pkey PRIMARY KEY (variable, level, cell, year) )
+ALTER TABLE argo_bgc_cells OWNER TO abyssal_user

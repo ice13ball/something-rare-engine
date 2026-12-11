@@ -56,6 +56,21 @@
  },
  {
   "method": "GET",
+  "template": "/v1/argo-bgc/meta",
+  "regex": "^/v1/argo-bgc/meta$"
+ },
+ {
+  "method": "GET",
+  "template": "/v1/argo-bgc/profile/{profile_key}",
+  "regex": "^/v1/argo-bgc/profile/[^/]+$"
+ },
+ {
+  "method": "GET",
+  "template": "/v1/argo-bgc/tiles/{variable}/{z}/{x}/{y}.pbf",
+  "regex": "^/v1/argo-bgc/tiles/[^/]+/\\d+/\\d+/\\d+\\.pbf$"
+ },
+ {
+  "method": "GET",
   "template": "/v1/argo/profile/{profile_id}/bgc",
   "regex": "^/v1/argo/profile/[^/]+/bgc$"
  },

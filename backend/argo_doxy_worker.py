@@ -38,7 +38,7 @@ from dotenv import load_dotenv
 import db
 import log_redaction
 from api_access.notify import notify_telegram
-from ingestion import argo_doxy_tiles
+from ingestion import argo_bgc_tiles_run, argo_doxy_tiles
 from ingestion.argo_bgc_run import sync_with_bgc
 from ingestion.argo_doxy import SCRATCH_DIR
 from ingestion.argo_doxy_rules import (DISK_PREFIX, FAILED_OUTCOMES, LOW_MEMORY_PREFIX, SOURCE,  # noqa: F401
@@ -266,6 +266,11 @@ async def _tiles_if_due(conn) -> None:
             await build_tiles(conn)
     except Exception:
         log.exception("argo-tiles: tile check failed (the import outcome stands)")
+    # BGC tiles (stage 2b): own source, own try; a failure here changes neither the outcome nor the oxygen tiles.
+    try:
+        await argo_bgc_tiles_run.build_if_due(conn)
+    except Exception:
+        log.exception("argo-bgc-tiles: tile check failed (the import outcome stands)")
 
 
 async def _tiles_on_fresh_tick(conn, lock_wait_s: float, lock_poll_s: float) -> None:
