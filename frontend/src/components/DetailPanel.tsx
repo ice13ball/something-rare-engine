@@ -19,7 +19,8 @@ import { PlanktonPanel } from "./panels/ocean/PlanktonPanel";
 import { ImosZooplanktonPanel } from "./panels/ocean/ImosZooplanktonPanel";
 import { WoaPointPanel } from "./panels/fields/WoaPointPanel";
 import { GlodapCastPanel } from "./panels/fields/GlodapCastPanel";
-import { ArgoOxygenProfilePanel } from "./panels/fields/ArgoOxygenProfilePanel";
+import { isArgoBgcVariable } from "../utils/argoBgc";
+import { ArgoProfileRouter } from "./panels/fields/ArgoProfileRouter";
 import { SocatObsPanel, type SocatMean } from "./panels/fields/SocatObsPanel";
 import { WodCastPanel } from "./panels/fields/WodCastPanel";
 import { NutrientsModelPanel } from "./panels/fields/NutrientsModelPanel";
@@ -175,7 +176,7 @@ function PanelContent({ feature }: { feature: SelectedFeature }) {
   if (layer === "plankton-occurrences")       return <PlanktonPanel siteKey={String(properties.site_key ?? id)} />;
   if (layer === "imos-zooplankton")           return <ImosZooplanktonPanel sampleKey={String(properties.sample_key ?? id)} />;
   if (layer === "glodap-points")              return <GlodapCastPanel id={String(properties.cast_key ?? id)} />;
-  if (layer === "argo-oxygen-points")         return <ArgoOxygenProfilePanel id={String(properties.profile_key ?? id)} />;
+  if (layer === "argo-oxygen-points")         return <ArgoProfileRouter id={String(properties.profile_key ?? id)} />;
   if (layer === "socat-points")               return <SocatObsPanel obsKey={String(properties.obs_key ?? id)} cell={properties.cell as string | undefined}
     year={properties.year as number | undefined} k={properties.k as number | undefined} lod={properties.lod === true} lodMean={properties.lodMean as SocatMean | undefined} version={properties.v as string | undefined} />;
   if (layer === "wod-casts")                  return <WodCastPanel castId={String(properties.cast_id ?? id)} cell={properties.cell as string | undefined}
@@ -381,7 +382,7 @@ function DraggablePanel({
         onTouchStart={onTouchStart}
       >
         <span className={`${T.sectionH} truncate pr-2 mb-0`}>
-          {prettyLayerLabel(feature.layer)}
+          {feature.layer === "argo-oxygen-points" && isArgoBgcVariable(useMapStore.getState().argoBgcVariable) ? "BGC-Argo profile" : prettyLayerLabel(feature.layer)}
         </span>
         <button
           onClick={onClose}

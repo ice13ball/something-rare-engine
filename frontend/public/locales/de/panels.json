@@ -219,7 +219,23 @@
         "loading": "Messungen werden geladen…",
         "empty": "Keine Profile in diesem Jahresbereich.",
         "yearFrom": "Von",
-        "yearTo": "Bis"
+        "yearTo": "Bis",
+        "bgc": {
+          "variable": "Variable",
+          "variables": {
+            "oxygen": "Sauerstoff",
+            "CHLA": "Chlorophyll-a",
+            "BBP700": "Partikel-Rückstreuung (700 nm)",
+            "NITRATE": "Nitrat",
+            "PH_IN_SITU_TOTAL": "pH (Gesamtskala)",
+            "DOWNWELLING_PAR": "Abwärts gerichtete PAR",
+            "DOWN_IRRADIANCE490": "Abwärts gerichtete Bestrahlungsstärke (490 nm)"
+          },
+          "scaleLog": "Logarithmische Skala, p1 bis p99 in dieser Tiefe",
+          "scaleLinear": "Lineare Skala, p1 bis p99 in dieser Tiefe",
+          "noScale": "Keine Farbskala für diese Variable in dieser Tiefe.",
+          "greyNote": "Grau: kein guter, angepasster Wert dieser Variable in dieser Tiefe."
+        }
       }
     },
     "methaneSeeps": {
@@ -2011,5 +2027,20 @@
     },
     "nstaNote": "NSTA-Daten: nur nichtkommerzielle Nutzung.",
     "mapOnlyNote": "Nur auf der Karte, ohne Download oder API: Pipelines sind kritische Infrastruktur. Niederländische Pipelines fehlen, weil Rijkswaterstaat sie im November 2026 aus Sicherheitsgründen zurückgezogen hat."
+  },
+  "argoBgcProfile": {
+    "variables": "Variablen in diesem Profil",
+    "noVariables": "Dieses Profil enthält keine BGC-Variablen.",
+    "chartAria": "Profil des angepassten Werts über der Tiefe",
+    "chartCaption": "Angepasste Werte, Tiefe nimmt nach unten zu. Rote Ringe: QC 3 oder 4 (schlecht oder wahrscheinlich schlecht), nicht mit der Linie verbunden.",
+    "noChart": "Kein angepasster Wert mit gutem QC-Flag für diese Variable.",
+    "showRaw": "Rohwerte ohne Anpassung anzeigen ({{count}} Stufen, orange gestrichelt)",
+    "adjustedValue": "Angepasster Wert",
+    "atActualDepth": "gemessen in {{depth}} m",
+    "noValueAtDepth": "kein guter Wert in dieser Tiefe",
+    "sectionVariable": "Variable",
+    "units": "Einheiten",
+    "flaggedCount": "{{count}} angepasste Stufe(n) mit QC 3 oder 4, angezeigt, aber nicht auf der Karte verwendet.",
+    "licence": "Lizenz: {{licence}}"
   }
 }

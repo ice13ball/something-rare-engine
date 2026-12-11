@@ -13,6 +13,7 @@ import { initialEnabledIds } from "../utils/layerConfig";
 import { PLANKTON_DEPTH_BANDS, PLANKTON_GROUPS } from "../utils/plankton";
 import type { YearRange, YearBounds } from "../utils/coastdomYearFilter";
 import type { OxygenDisplayMode } from "../utils/argoOxygenPoints";
+import type { ArgoVariableSel } from "../utils/argoBgc";
 
 // Arctic Catchments — variable selector type (display state, not a filter)
 export type ArcticCatchmentVariable = "ocs_mean" | "oc_tot" | "runoff_mean" | "pf_frac" | "t_2m_mean";
@@ -388,6 +389,9 @@ export interface MapStore {
   // the points always use the Recent O₂ ramp and the user's Recent/Δ choice comes back with the field.
   oxygenDisplayMode: OxygenDisplayMode;
   setOxygenDisplayMode: (m: OxygenDisplayMode) => void;
+  /** Display state of the Measurements points ("oxygen" = the oxygen tiles); NOT a filter, not in resetAllFilters. */
+  argoBgcVariable: ArgoVariableSel;
+  setArgoBgcVariable: (v: ArgoVariableSel) => void;
   // Argo O₂ Measurements (points) — year window; null = every year. A real filter: reset by
   // resetAllFilters and carried in a share link (filterRegistry.ts).
   argoOxygenYearRange: YearRange | null;
@@ -821,6 +825,8 @@ export const useMapStore = create<MapStore>((set) => ({
       if (m === "points") next.add(ARGO_OXYGEN_POINTS_ID); else next.delete(ARGO_OXYGEN_POINTS_ID);
       return { oxygenDisplayMode: m, activeLayers: next };
     }),
+  argoBgcVariable: "oxygen",
+  setArgoBgcVariable: (v) => set({ argoBgcVariable: v }),
   argoOxygenYearRange: null,
   setArgoOxygenYearRange: (r) => set({ argoOxygenYearRange: r }),
 

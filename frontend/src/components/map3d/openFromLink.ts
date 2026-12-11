@@ -22,6 +22,8 @@
 import type { Feature, FeatureCollection } from "geojson";
 
 import { OPENABLE, OPENABLE_LOOKUP } from "../../types/openableRegistry";
+import { argoProfilePath } from "../../utils/argoBgc";
+import { useMapStore } from "../../store/mapStore";
 
 /** What the caller needs to fly to a feature and open its panel. */
 export interface OpenTarget {
@@ -169,7 +171,7 @@ export async function fetchOpenTarget(
   // A hand-edited link must not reach the network: the endpoint's own pattern (backend SITE_KEY_RE), checked first.
   if (layerId === "plankton-occurrences" && !PLANKTON_SITE_KEY_RE.test(featureId)) return null;
   try {
-    const r = await fetch(`${api}${cfg.byIdPath}${encodeURIComponent(featureId)}`, { signal });
+    const r = await fetch(`${api}${layerId === "argo-oxygen-points" ? argoProfilePath(useMapStore.getState().argoBgcVariable) : cfg.byIdPath}${encodeURIComponent(featureId)}`, { signal });
     if (!r.ok) return null;
     const body = await r.json();
     // The endpoints answer either a bare object or a GeoJSON Feature.

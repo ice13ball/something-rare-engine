@@ -68,6 +68,10 @@ export const DISPLAY_FIELDS = {
   oxygenView: { layer: "oxygen-deox", default: "change", values: ["recent", "change"] },
   oxygenDepth: { layer: "oxygen-deox", default: 500, check: "depth" },
   oxygenDisplayMode: { layer: "oxygen-deox", default: "field", values: ["field", "hexes", "points"] },
+  argoBgcVariable: {
+    layer: "oxygen-deox", default: "oxygen",
+    values: ["oxygen", "CHLA", "BBP700", "NITRATE", "PH_IN_SITU_TOTAL", "DOWNWELLING_PAR", "DOWN_IRRADIANCE490"],
+  },
   carbonVariable: { layer: "ocean-carbon", default: "dic", check: "slug" },
   carbonDepth: { layer: "ocean-carbon", default: 0, check: "depth" },
   carbonDisplayMode: { layer: "ocean-carbon", default: "field", values: ["field", "hexes", "points"] },

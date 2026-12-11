@@ -115,6 +115,8 @@ import { glodapPoints, glodapColor, carbonDrawing, glodapYearBounds, type Glodap
 import {
   argoOxygenColor, oxygenDrawing, oxygenNeedsFieldTiles, ARGO_FAILED_NAME,
 } from "../utils/argoOxygenPoints";
+import { argoBgcColor, argoBgcScale, argoBgcTileUrl, argoBgcVarMeta, isArgoBgcVariable } from "../utils/argoBgc";
+import { useArgoBgcMeta } from "../utils/useArgoBgcMeta";
 import {
   ARGO_DEPTHS, ARGO_TILE_MAX_ZOOM, argoMetaYearBounds, argoRangeEmpty, argoTileUrl, argoTileValue, isArgoCell,
   type ArgoTileMeta, type ArgoTileProps,
@@ -468,6 +470,7 @@ export function Map3D() {
   const carbonDisplayMode  = useMapStore((s) => s.carbonDisplayMode);
   const glodapYearRange    = useMapStore((s) => s.glodapYearRange);
   const argoOxygenYearRange = useMapStore((s) => s.argoOxygenYearRange);
+  const argoBgcVariable = useMapStore((s) => s.argoBgcVariable);
   const socatYearRange     = useMapStore((s) => s.socatYearRange);
   const wodYearRange       = useMapStore((s) => s.wodYearRange);
   const acidificationVariable     = useMapStore((s) => s.acidificationVariable);
@@ -1723,6 +1726,11 @@ export function Map3D() {
     if (oxygenDraw.points && argoMeta && !argoTileVersion)
       setFailedLayers((prev) => (prev.includes(ARGO_FAILED_NAME) ? prev : [...prev, ARGO_FAILED_NAME]));
   }, [oxygenDraw.points, argoMeta, argoTileVersion, setFailedLayers]);
+  // A BGC variable draws /api/v1/argo-bgc tiles (own meta, tile version, p1/p99 ramp) in this same layer.
+  const argoBgcSel = oxygenDraw.points && isArgoBgcVariable(argoBgcVariable);
+  const argoBgcMeta = useArgoBgcMeta(argoBgcSel);
+  const argoBgcVersion = typeof argoBgcMeta?.tile_version === "string" && argoBgcMeta.tile_version ? argoBgcMeta.tile_version : null;
+  const argoBgcVarMetaSel = argoBgcSel ? argoBgcVarMeta(argoBgcMeta, argoBgcVariable) : null;
   const argoTileBounds = useMemo(() => argoMetaYearBounds(argoMeta), [argoMeta]);
   // "No profiles in this year range" comes from /meta's per-year counts: no extra request.
   const argoEmpty = useMemo(() => argoRangeEmpty(argoMeta, argoOxygenYearRange), [argoMeta, argoOxygenYearRange]);
@@ -4465,14 +4473,17 @@ export function Map3D() {
     // BGC-Argo O₂ Measurements: vector tiles. Below zoom 5 a dot is the mean of the profiles in its grid cell (click zooms
     // in two levels, no panel); from zoom 5 one dot per profile (click opens its panel). Keyed on the tile version; the
     // year range is part of the URL; the depth only recolours (every feature carries d0..d7).
-    oxygenDraw.points && argoTileVersion && (() => {
+    oxygenDraw.points && (argoBgcSel ? argoBgcVersion : argoTileVersion) && (() => {
       const depthIndex = ARGO_DEPTHS.indexOf(oxygenDepth);
+      const bgcScale = argoBgcSel ? argoBgcScale(argoBgcVarMetaSel, oxygenDepth) : null;
       return new MVTLayer({
         id: "argo-oxygen-points",
         // binary off: in binary mode an ABSENT numeric property (a depth with no good value) reads as 0 and would draw
         // as anoxic water; as plain objects it is undefined, so argoTileValue's `== null` keeps it grey.
         binary: false,
-        data: `${argoTileUrl(argoTileVersion, argoOxygenYearRange)}&r=${tileCacheVersion}`,
+        data: `${argoBgcSel && argoBgcVersion
+          ? argoBgcTileUrl(argoBgcVariable, argoBgcVersion, argoOxygenYearRange)
+          : argoTileUrl(argoTileVersion ?? "", argoOxygenYearRange)}&r=${tileCacheVersion}`,
         minZoom: 0, maxZoom: ARGO_TILE_MAX_ZOOM,
         pointType: "circle",
         pickable: true,
@@ -4480,8 +4491,10 @@ export function Map3D() {
         pointRadiusUnits: "pixels",
         stroked: true, getLineColor: [15, 23, 42, 160], lineWidthUnits: "pixels", getLineWidth: 0.5,
         // ⛔ Recent ramp only (argoOxygenColor ignores oxygenView by design): no update trigger on oxygenView.
-        getFillColor: (f: any) => argoOxygenColor(argoTileValue(f.properties, depthIndex), oxygenMeta),
-        updateTriggers: { getFillColor: [depthIndex, oxygenMeta], getPointRadius: [depthIndex] },
+        getFillColor: (f: any) => argoBgcSel
+          ? argoBgcColor(argoTileValue(f.properties, depthIndex), bgcScale)
+          : argoOxygenColor(argoTileValue(f.properties, depthIndex), oxygenMeta),
+        updateTriggers: { getFillColor: [depthIndex, oxygenMeta, argoBgcSel, argoBgcVariable, bgcScale?.lo, bgcScale?.hi], getPointRadius: [depthIndex] },
         onClick: (info: PickingInfo, event: any) => {
           // Drawing mode: do not swallow the click -- returning false lets it reach the <DeckGL onClick>, which adds the
           // polygon vertex (every other point layer does the same through handleClick's early return).

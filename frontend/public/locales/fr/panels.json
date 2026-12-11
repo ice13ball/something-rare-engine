@@ -219,7 +219,23 @@
         "loading": "Chargement des mesures…",
         "empty": "Aucun profil dans cette plage d'années.",
         "yearFrom": "De",
-        "yearTo": "À"
+        "yearTo": "À",
+        "bgc": {
+          "variable": "Variable",
+          "variables": {
+            "oxygen": "Oxygène",
+            "CHLA": "Chlorophylle-a",
+            "BBP700": "Rétrodiffusion des particules (700 nm)",
+            "NITRATE": "Nitrate",
+            "PH_IN_SITU_TOTAL": "pH (échelle totale)",
+            "DOWNWELLING_PAR": "PAR descendant",
+            "DOWN_IRRADIANCE490": "Éclairement descendant (490 nm)"
+          },
+          "scaleLog": "Échelle logarithmique, p1 à p99 à cette profondeur",
+          "scaleLinear": "Échelle linéaire, p1 à p99 à cette profondeur",
+          "noScale": "Pas d'échelle de couleurs pour cette variable à cette profondeur.",
+          "greyNote": "Gris : aucune bonne valeur ajustée de cette variable à cette profondeur."
+        }
       }
     },
     "methaneSeeps": {
@@ -2011,5 +2027,20 @@
     },
     "nstaNote": "Données NSTA : usage non commercial uniquement.",
     "mapOnlyNote": "Carte uniquement, sans téléchargement ni API : les pipelines sont des infrastructures critiques. Les pipelines néerlandais sont absents car Rijkswaterstaat les a retirés en novembre 2026 pour des raisons de sécurité."
+  },
+  "argoBgcProfile": {
+    "variables": "Variables de ce profil",
+    "noVariables": "Ce profil n'a aucune variable BGC.",
+    "chartAria": "Profil de la valeur ajustée en fonction de la profondeur",
+    "chartCaption": "Valeurs ajustées, profondeur croissante vers le bas. Cercles rouges vides : QC 3 ou 4 (mauvais ou probablement mauvais), non reliés à la ligne.",
+    "noChart": "Aucune valeur ajustée avec un bon indicateur QC pour cette variable.",
+    "showRaw": "Afficher les valeurs brutes, non ajustées ({{count}} niveaux, tirets orange)",
+    "adjustedValue": "Valeur ajustée",
+    "atActualDepth": "mesurée à {{depth}} m",
+    "noValueAtDepth": "aucune bonne valeur à cette profondeur",
+    "sectionVariable": "Variable",
+    "units": "Unités",
+    "flaggedCount": "{{count}} niveau(x) ajusté(s) avec QC 3 ou 4, affiché(s) mais non utilisé(s) sur la carte.",
+    "licence": "Licence : {{licence}}"
   }
 }

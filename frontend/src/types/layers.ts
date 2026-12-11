@@ -406,7 +406,7 @@ export const LAYER_CONFIGS = [
   },
   {
     id: "argo-oxygen-points",
-    label: "BGC-Argo oxygen measurements",
+    label: "BGC-Argo profiles",
     color: "#e0f2fe",
     fillRgba: [224, 242, 254, 200],
     lineRgba: [15, 23, 42, 200],

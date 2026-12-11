@@ -281,7 +281,23 @@
         "loading": "Loading measurements…",
         "empty": "No profiles in this year range.",
         "yearFrom": "From",
-        "yearTo": "To"
+        "yearTo": "To",
+        "bgc": {
+          "variable": "Variable",
+          "variables": {
+            "oxygen": "Oxygen",
+            "CHLA": "Chlorophyll-a",
+            "BBP700": "Particle backscatter (700 nm)",
+            "NITRATE": "Nitrate",
+            "PH_IN_SITU_TOTAL": "pH (total scale)",
+            "DOWNWELLING_PAR": "Downwelling PAR",
+            "DOWN_IRRADIANCE490": "Downwelling irradiance (490 nm)"
+          },
+          "scaleLog": "Logarithmic scale, p1 to p99 at this depth",
+          "scaleLinear": "Linear scale, p1 to p99 at this depth",
+          "noScale": "No colour scale for this variable at this depth.",
+          "greyNote": "Grey: no good adjusted value of this variable at this depth."
+        }
       }
     },
     "methaneSeeps": {
@@ -2011,5 +2027,20 @@
     },
     "nstaNote": "NSTA data: non-commercial use only.",
     "mapOnlyNote": "Map only, with no download or API: pipelines are critical infrastructure. Dutch pipelines are absent because Rijkswaterstaat withdrew them in November 2026 for security reasons."
+  },
+  "argoBgcProfile": {
+    "variables": "Variables in this profile",
+    "noVariables": "This profile has no BGC variables.",
+    "chartAria": "Profile of the adjusted value against depth",
+    "chartCaption": "Adjusted values, depth increasing downwards. Red hollow circles: QC 3 or 4 (bad or probably bad), not joined to the line.",
+    "noChart": "No adjusted value with a good QC flag in this variable.",
+    "showRaw": "Show raw, unadjusted values ({{count}} levels, orange dashed)",
+    "adjustedValue": "Adjusted value",
+    "atActualDepth": "measured at {{depth}} m",
+    "noValueAtDepth": "no good value at this depth",
+    "sectionVariable": "Variable",
+    "units": "Units",
+    "flaggedCount": "{{count}} adjusted level(s) flagged QC 3 or 4, shown but not used on the map.",
+    "licence": "Licence: {{licence}}"
   }
 }

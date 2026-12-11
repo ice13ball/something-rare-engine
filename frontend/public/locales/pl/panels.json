@@ -219,7 +219,23 @@
         "loading": "Wczytywanie pomiarów…",
         "empty": "Brak profili w tym zakresie lat.",
         "yearFrom": "Od",
-        "yearTo": "Do"
+        "yearTo": "Do",
+        "bgc": {
+          "variable": "Zmienna",
+          "variables": {
+            "oxygen": "Tlen",
+            "CHLA": "Chlorofil-a",
+            "BBP700": "Rozpraszanie wsteczne cząstek (700 nm)",
+            "NITRATE": "Azotany",
+            "PH_IN_SITU_TOTAL": "pH (skala całkowita)",
+            "DOWNWELLING_PAR": "PAR skierowane w dół",
+            "DOWN_IRRADIANCE490": "Natężenie napromienienia w dół (490 nm)"
+          },
+          "scaleLog": "Skala logarytmiczna, p1 do p99 na tej głębokości",
+          "scaleLinear": "Skala liniowa, p1 do p99 na tej głębokości",
+          "noScale": "Brak skali kolorów dla tej zmiennej na tej głębokości.",
+          "greyNote": "Szary: brak dobrej, skorygowanej wartości tej zmiennej na tej głębokości."
+        }
       }
     },
     "methaneSeeps": {
@@ -2021,5 +2037,20 @@
     },
     "nstaNote": "Dane NSTA: wyłącznie użytek niekomercyjny.",
     "mapOnlyNote": "Tylko na mapie, bez pobierania i API: rurociągi to infrastruktura krytyczna. Rurociągów holenderskich brakuje, bo Rijkswaterstaat wycofał je w listopadzie 2026 r. ze względów bezpieczeństwa."
+  },
+  "argoBgcProfile": {
+    "variables": "Zmienne w tym profilu",
+    "noVariables": "Ten profil nie ma zmiennych BGC.",
+    "chartAria": "Profil wartości skorygowanej względem głębokości",
+    "chartCaption": "Wartości skorygowane, głębokość rośnie w dół. Czerwone puste kółka: QC 3 lub 4 (złe lub prawdopodobnie złe), nie łączone linią.",
+    "noChart": "Brak wartości skorygowanej z dobrą flagą QC dla tej zmiennej.",
+    "showRaw": "Pokaż surowe, nieskorygowane wartości ({{count}} poziomów, pomarańczowa linia przerywana)",
+    "adjustedValue": "Wartość skorygowana",
+    "atActualDepth": "zmierzona na {{depth}} m",
+    "noValueAtDepth": "brak dobrej wartości na tej głębokości",
+    "sectionVariable": "Zmienna",
+    "units": "Jednostki",
+    "flaggedCount": "{{count}} poziom(ów) skorygowanych z flagą QC 3 lub 4, pokazane, ale niewykorzystane na mapie.",
+    "licence": "Licencja: {{licence}}"
   }
 }

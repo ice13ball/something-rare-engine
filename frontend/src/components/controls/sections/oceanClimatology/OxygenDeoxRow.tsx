@@ -6,6 +6,9 @@ import { useMapStore } from "../../../../store/mapStore";
 import type { LayerId } from "../../../../types/layers";
 import { ARGO_POINTS_VIEW, argoWindowLabel } from "../../../../utils/argoOxygenPoints";
 import { ARGO_POINT_MIN_ZOOM } from "../../../../utils/argoOxygenTiles";
+import { argoBgcVarMeta, isArgoBgcVariable } from "../../../../utils/argoBgc";
+import { useArgoBgcMeta } from "../../../../utils/useArgoBgcMeta";
+import { ArgoBgcScaleBlock, ArgoBgcVariableSwitch } from "./ArgoBgcControls";
 import { LayerRow, FilterResetLink } from "../../rows";
 import { useFieldLayerToggle } from "./useFieldLayerToggle";
 
@@ -31,6 +34,7 @@ export function OxygenDeoxRow({ expandedFilter, setExpandedFilter, toggleExpand,
     oxygenDepth, setOxygenDepth,
     oxygenDisplayMode, setOxygenDisplayMode,
     argoOxygenYearRange, setArgoOxygenYearRange,
+    argoBgcVariable,
     enabledLayerIds,
   } = useMapStore();
 
@@ -40,7 +44,13 @@ export function OxygenDeoxRow({ expandedFilter, setExpandedFilter, toggleExpand,
   // Offer the option only while the layer can be turned on: `enabledLayerIds` already folds in a layer disabled or
   // retired in layer_config AND one hidden per environment via HIDDEN_LAYERS (null = config not loaded: allow all).
   const pointsAvailable = !enabledLayerIds || enabledLayerIds.has("argo-oxygen-points");
-  const bounds = argoYearBounds ?? null;
+  // A BGC variable replaces the oxygen tiles of the points; the oxygen View / depth / scale then give way to its own.
+  const bgcOn = pointsOn && pointsAvailable && isArgoBgcVariable(argoBgcVariable);
+  const bgcMeta = useArgoBgcMeta(bgcOn);
+  const bgcVm = bgcOn ? argoBgcVarMeta(bgcMeta, argoBgcVariable) : null;
+  const bounds = bgcOn
+    ? (bgcVm && bgcVm.year_min != null && bgcVm.year_max != null ? { min: bgcVm.year_min, max: bgcVm.year_max } : null)
+    : (argoYearBounds ?? null);
   // A stored range can outlive the data it was set on (a share link, a refreshed load); clamp for display only.
   const from = bounds ? Math.max(bounds.min, Math.min(argoOxygenYearRange?.[0] ?? bounds.min, bounds.max)) : 0;
   const to = bounds ? Math.min(bounds.max, Math.max(argoOxygenYearRange?.[1] ?? bounds.max, bounds.min)) : 0;
@@ -90,6 +100,7 @@ export function OxygenDeoxRow({ expandedFilter, setExpandedFilter, toggleExpand,
                         </div>
                         <span className="text-[10px] text-white/55 leading-snug">{t("controls.hexValueHint")}</span>
                       </div>
+                      {!bgcOn && (
                       <div className="flex flex-col gap-1">
                         <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.view")}</span>
                         <select
@@ -110,7 +121,10 @@ export function OxygenDeoxRow({ expandedFilter, setExpandedFilter, toggleExpand,
                           <p id="argo-recent-note" className="text-[10px] text-white/55 leading-snug">{t("layers.oxygenDeox.points.recentScaleNote")}</p>
                         )}
                       </div>
-                      {(() => {
+                      )}
+                      {pointsOn && pointsAvailable && <ArgoBgcVariableSwitch />}
+                      {bgcOn && <ArgoBgcScaleBlock meta={bgcMeta} />}
+                      {!bgcOn && (() => {
                         const activeView = scaleView;
                         if (!activeView) return null;
                         return (
@@ -155,10 +169,12 @@ export function OxygenDeoxRow({ expandedFilter, setExpandedFilter, toggleExpand,
                           <p id="argo-version-note" className="text-[11px] text-white/60 leading-snug">{t("layers.oxygenDeox.points.versionNote")}</p>
                           {pointsOn && (
                             <>
-                              <p className="text-[11px] text-white/60">{t("layers.oxygenDeox.points.greyNote", { window: argoWindowLabel(oxygenDepth) })}</p>
+                              {bgcOn
+                                ? <p className="text-[11px] text-white/60 leading-snug">{t("layers.oxygenDeox.points.bgc.greyNote")}</p>
+                                : <p className="text-[11px] text-white/60">{t("layers.oxygenDeox.points.greyNote", { window: argoWindowLabel(oxygenDepth) })}</p>}
                               <p className="text-[11px] text-white/60 leading-snug">{t("layers.oxygenDeox.points.cellNote", { zoom: ARGO_POINT_MIN_ZOOM })}</p>
-                              {argoLoading && <p className="text-[11px] text-white/50">{t("layers.oxygenDeox.points.loading")}</p>}
-                              {argoEmpty && <p className="text-[11px] text-white/60">{t("layers.oxygenDeox.points.empty")}</p>}
+                              {!bgcOn && argoLoading && <p className="text-[11px] text-white/50">{t("layers.oxygenDeox.points.loading")}</p>}
+                              {!bgcOn && argoEmpty && <p className="text-[11px] text-white/60">{t("layers.oxygenDeox.points.empty")}</p>}
                               {bounds && (
                                 <div className="flex items-center gap-2">
                                   <select
