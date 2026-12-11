@@ -285,8 +285,10 @@ def profile_stamp(row: IndexRow, sprof_update: datetime | None) -> datetime:
     return sprof_update or ARGO_EPOCH
 
 
-def build_profile(raw: dict, row: IndexRow, sprof_update: datetime | None) -> dict | None:
-    """One stored row (keys = PROFILE_COLUMNS) from one Sprof profile, or None when it carries no DOXY value."""
+def build_profile(raw: dict, row: IndexRow, sprof_update: datetime | None,
+                  good_qc: frozenset = GOOD_ADJ_QC) -> dict | None:
+    """One stored row (keys = PROFILE_COLUMNS) from one Sprof profile, or None when it carries no DOXY value.
+    good_qc: adjusted QC flags that count as good (oxygen: GOOD_ADJ_QC; the BGC pass passes its own)."""
     mode = raw["doxy_mode"]
     lat, lon = clean(raw["lat"]), lon180(raw["lon"])
     if lat is None or lon is None or not -90.0 <= lat <= 90.0:
@@ -317,7 +319,7 @@ def build_profile(raw: dict, row: IndexRow, sprof_update: datetime | None) -> di
     adj = [x[5] for x in lv]
     rawv = [x[3] for x in lv]
     adjusted = mode in ADJUSTED_MODES
-    good = [adjusted and a is not None and q in GOOD_ADJ_QC for a, q in zip(adj, (x[6] for x in lv))]
+    good = [adjusted and a is not None and q in good_qc for a, q in zip(adj, (x[6] for x in lv))]
     picks = {std: pick_index(depths, adj, good, std) for std in DISPLAY_DEPTHS}
     keep = thin_levels(depths, adj, good, rawv, [i for i in picks.values() if i is not None])
     n_good = sum(good)

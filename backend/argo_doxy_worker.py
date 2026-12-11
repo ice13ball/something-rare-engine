@@ -39,7 +39,8 @@ import db
 import log_redaction
 from api_access.notify import notify_telegram
 from ingestion import argo_doxy_tiles
-from ingestion.argo_doxy import SCRATCH_DIR, sync_argo_doxy
+from ingestion.argo_bgc_run import sync_with_bgc
+from ingestion.argo_doxy import SCRATCH_DIR
 from ingestion.argo_doxy_rules import (DISK_PREFIX, FAILED_OUTCOMES, LOW_MEMORY_PREFIX, SOURCE,  # noqa: F401
                                        STARTED_PREFIX, STARTED_STALE, TILES_SOURCE, TRANSIENT_PREFIXES)
 from sync_log import log_sync, log_sync_skipped
@@ -163,7 +164,7 @@ async def run_once(pool, *, sync=None, lock_wait_s: float | None = None, lock_po
     db.pool = pool
     result = "error"
     try:
-        result = await _run(pool, sync or sync_argo_doxy, LOCK_WAIT_S if lock_wait_s is None else lock_wait_s,
+        result = await _run(pool, sync or sync_with_bgc, LOCK_WAIT_S if lock_wait_s is None else lock_wait_s,
                             LOCK_POLL_S if lock_poll_s is None else lock_poll_s)
         return result
     finally:

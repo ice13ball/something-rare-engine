@@ -26,6 +26,7 @@ from schema.acoustic import ensure_acoustic_stations
 from schema.aoc2025_poc import ensure_aoc2025_poc
 from schema.svalbard_fjords_pp import ensure_svalbard_fjords_pp
 from schema.argo_doxy import ensure_argo_doxy
+from schema.argo_bgc import ensure_argo_bgc
 from schema.arctic import ensure_mosaic, ensure_cascade, ensure_sios, ensure_arctic_catchments
 from schema.biodiversity import ensure_biodiversity_enrichment, ensure_hotspot_grid, ensure_noise_cetacean_grids, ensure_vents_and_chess, ensure_sio_bic, ensure_deepdata, ensure_mbari, ensure_noaa_corals, ensure_worms
 from schema.blog import ensure_blog
@@ -110,5 +111,6 @@ async def ensure_schema() -> None:
         await ensure_wod_casts(conn)  # wod_casts, wod_cast_points, wod_cells, wod_files, wod_casts_source (filled by the WOD casts loader)
         await ensure_imos_zooplankton(conn)  # imos_zoop_samples, imos_zoop_abundance (filled by the one-shot ingestion.imos_zooplankton)
         await ensure_offshore_pipelines(conn)  # offshore_pipelines (filled by domains.pipelines)
+        await ensure_argo_bgc(conn)  # argo_bgc_profiles, argo_bgc_floats (filled by the argo_doxy_worker BGC pass)
 
     log.info("Schema ready")

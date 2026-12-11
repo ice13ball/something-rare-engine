@@ -51,7 +51,7 @@ from datetime import datetime
 import asyncpg
 
 import db
-from ingestion import USER_AGENT
+from ingestion import USER_AGENT, argo_bgc
 from ingestion.argo_doxy_ddl import STAMP_PROFILES_SQL, UPSERT_EMPTY_SQL, UPSERT_SQL
 from ingestion.argo_doxy_rules import (FLOAT_FAILURE_STREAK, INDEX_URL, PROFILE_COLUMNS, RULES_VERSION, SHRINK_LIMIT,
                                        SOURCE, UNREACHABLE_OUTCOME, UNREACHABLE_PREFIX,
@@ -282,6 +282,8 @@ async def _process_float(conn, fl, rows, fetch, rejects, live_keys=frozenset()):
         except _CONNECTION_ERRORS as e:
             raise ConnectionLost(f"{type(e).__name__}: {e}") from e
         rejects.update(local)                             # counted only for a float that committed
+        if rows:                                          # same file, no second download; never raises
+            await argo_bgc.on_sprof(conn, path, dac, wmo)
         return len(upserts), emptied
     finally:
         path.unlink(missing_ok=True)
