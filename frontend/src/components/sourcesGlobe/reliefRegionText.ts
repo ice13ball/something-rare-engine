@@ -1,0 +1,81 @@
+/** Names and descriptions of the sea-floor relief regions on the /map-sources globe. Region id = source id. */
+import type { RegionText } from "./sourcesGlobeText";
+
+export const RELIEF_REGION_TEXT: Record<string, RegionText> = {
+  "ausbathytopo-250m-2026": {
+    name: { en: "Australia, AusBathyTopo", pl: "Australia, AusBathyTopo", de: "Australien, AusBathyTopo", fr: "Australie, AusBathyTopo" },
+    desc: { en: "Sea-floor relief around Australia, 92–172°E, 8–60°S.", pl: "Rzeźba dna wokół Australii, 92–172°E, 8–60°S.", de: "Meeresbodenrelief rund um Australien, 92–172°E, 8–60°S.", fr: "Relief du fond marin autour de l'Australie, 92–172°E, 8–60°S." },
+  },
+  "ga-kerguelen-plateau-100m": {
+    name: { en: "Kerguelen Plateau", pl: "Płaskowyż Kergueleński", de: "Kerguelen-Plateau", fr: "Plateau de Kerguelen" },
+    desc: { en: "Sea-floor relief on the Kerguelen Plateau, 68–80°E, 48–56°S.", pl: "Rzeźba dna na Płaskowyżu Kergueleńskim, 68–80°E, 48–56°S.", de: "Meeresbodenrelief auf dem Kerguelen-Plateau, 68–80°E, 48–56°S.", fr: "Relief du fond marin sur le plateau de Kerguelen, 68–80°E, 48–56°S." },
+  },
+  "ga-williams-ridge-100m": {
+    name: { en: "Williams Ridge", pl: "Williams Ridge", de: "Williams Ridge", fr: "Williams Ridge" },
+    desc: { en: "Sea-floor relief on Williams Ridge, east of the Kerguelen Plateau, 76–86°E, 51–59°S.", pl: "Rzeźba dna na grzbiecie Williams Ridge na wschód od Płaskowyżu Kergueleńskiego, 76–86°E, 51–59°S.", de: "Meeresbodenrelief auf dem Williams Ridge östlich des Kerguelen-Plateaus, 76–86°E, 51–59°S.", fr: "Relief du fond marin sur la ride Williams Ridge, à l’est du plateau de Kerguelen, 76–86°E, 51–59°S." },
+  },
+  "ga-mh370-phase1-150m": {
+    name: { en: "MH370 search area", pl: "Rejon poszukiwań MH370", de: "MH370-Suchgebiet", fr: "Zone de recherche du MH370" },
+    desc: { en: "Sea-floor relief in the MH370 search area of the south-east Indian Ocean.", pl: "Rzeźba dna w rejonie poszukiwań MH370 w południowo-wschodniej części Oceanu Indyjskiego.", de: "Meeresbodenrelief im MH370-Suchgebiet im südöstlichen Indischen Ozean.", fr: "Relief du fond marin dans la zone de recherche du MH370, au sud-est de l'océan Indien." },
+  },
+  "swiobc-2017": {
+    name: { en: "South-west Indian Ocean, swIOBC", pl: "Południowo-zachodni Ocean Indyjski, swIOBC", de: "Südwestlicher Indischer Ozean, swIOBC", fr: "Sud-ouest de l’océan Indien, swIOBC" },
+    desc: { en: "Sea-floor relief in the south-west Indian Ocean, 20–45°E, 4–40°S.", pl: "Rzeźba dna w południowo-zachodniej części Oceanu Indyjskiego, 20–45°E, 4–40°S.", de: "Meeresbodenrelief im südwestlichen Indischen Ozean, 20–45°E, 4–40°S.", fr: "Relief du fond marin au sud-ouest de l'océan Indien, 20–45°E, 4–40°S." },
+  },
+  "noaa-crm-2023": {
+    name: { en: "US coasts, NOAA relief models", pl: "Wybrzeża USA, modele NOAA", de: "US-Küsten, NOAA-Reliefmodelle", fr: "Côtes américaines, modèles NOAA" },
+    desc: { en: "Sea-floor relief off the US Atlantic, Gulf and north-west Pacific coasts, Puerto Rico and Hawaii.", pl: "Rzeźba dna u wybrzeży USA: Atlantyk, Zatoka Meksykańska i północno-zachodni Pacyfik, oraz wokół Portoryko i Hawajów.", de: "Meeresbodenrelief vor den US-Küsten am Atlantik, am Golf und am nordwestlichen Pazifik sowie um Puerto Rico und Hawaii.", fr: "Relief du fond marin au large des côtes américaines (Atlantique, golfe du Mexique, nord-ouest du Pacifique), de Porto Rico et d’Hawaï." },
+  },
+  "noaa-crm-socal-v2": {
+    name: { en: "Southern California", pl: "Południowa Kalifornia", de: "Südkalifornien", fr: "Sud de la Californie" },
+    desc: { en: "Sea-floor relief off southern California, 31–37°N.", pl: "Rzeźba dna u wybrzeży południowej Kalifornii, 31–37°N.", de: "Meeresbodenrelief vor Südkalifornien, 31–37°N.", fr: "Relief du fond marin au large du sud de la Californie, 31–37°N." },
+  },
+  "usgs-atlantic-margin-2016": {
+    name: { en: "US Atlantic margin, USGS", pl: "Atlantycki skłon USA, USGS", de: "US-Atlantikrand, USGS", fr: "Marge atlantique des États-Unis, USGS" },
+    desc: { en: "Sea-floor relief on the US Atlantic margin, from Florida to Georges Bank.", pl: "Rzeźba dna na atlantyckim skłonie USA, od Florydy po Georges Bank.", de: "Meeresbodenrelief am US-Atlantikrand, von Florida bis zur Georges Bank.", fr: "Relief du fond marin sur la marge atlantique des États-Unis, de la Floride au banc de Georges." },
+  },
+  "boem-gom-deepwater": {
+    name: { en: "Northern Gulf of Mexico, BOEM", pl: "Północna Zatoka Meksykańska, BOEM", de: "Nördlicher Golf von Mexiko, BOEM", fr: "Nord du golfe du Mexique, BOEM" },
+    desc: { en: "Sea-floor relief in the deep northern Gulf of Mexico.", pl: "Rzeźba dna w głębokiej, północnej części Zatoki Meksykańskiej.", de: "Meeresbodenrelief im tiefen nördlichen Golf von Mexiko.", fr: "Relief du fond marin dans la partie nord profonde du golfe du Mexique." },
+  },
+  "shom-antilles-sud-100m": {
+    name: { en: "Guadeloupe and Martinique", pl: "Gwadelupa i Martynika", de: "Guadeloupe und Martinique", fr: "Guadeloupe et Martinique" },
+    desc: { en: "Sea-floor relief around Guadeloupe and Martinique.", pl: "Rzeźba dna wokół Gwadelupy i Martyniki.", de: "Meeresbodenrelief um Guadeloupe und Martinique.", fr: "Relief du fond marin autour de la Guadeloupe et de la Martinique." },
+  },
+  "shom-antilles-nord-100m": {
+    name: { en: "Saint Martin and Saint Barthélemy", pl: "Saint-Martin i Saint-Barthélemy", de: "Saint-Martin und Saint-Barthélemy", fr: "Saint-Martin et Saint-Barthélemy" },
+    desc: { en: "Sea-floor relief around Saint Martin and Saint Barthélemy.", pl: "Rzeźba dna wokół Saint-Martin i Saint-Barthélemy.", de: "Meeresbodenrelief um Saint-Martin und Saint-Barthélemy.", fr: "Relief du fond marin autour de Saint-Martin et Saint-Barthélemy." },
+  },
+  "shom-guyane-100m": {
+    name: { en: "French Guiana", pl: "Gujana Francuska", de: "Französisch-Guayana", fr: "Guyane" },
+    desc: { en: "Sea-floor relief off French Guiana.", pl: "Rzeźba dna u wybrzeży Gujany Francuskiej.", de: "Meeresbodenrelief vor Französisch-Guayana.", fr: "Relief du fond marin au large de la Guyane." },
+  },
+  "shom-reunion-100m": {
+    name: { en: "Réunion", pl: "Reunion", de: "Réunion", fr: "La Réunion" },
+    desc: { en: "Sea-floor relief around Réunion.", pl: "Rzeźba dna wokół Reunionu.", de: "Meeresbodenrelief um Réunion.", fr: "Relief du fond marin autour de La Réunion." },
+  },
+  "shom-mayotte-100m": {
+    name: { en: "Mayotte", pl: "Majotta", de: "Mayotte", fr: "Mayotte" },
+    desc: { en: "Sea-floor relief around Mayotte.", pl: "Rzeźba dna wokół Majotty.", de: "Meeresbodenrelief um Mayotte.", fr: "Relief du fond marin autour de Mayotte." },
+  },
+  "shom-tahiti-moorea-100m": {
+    name: { en: "Tahiti and Moorea", pl: "Tahiti i Moorea", de: "Tahiti und Moorea", fr: "Tahiti et Moorea" },
+    desc: { en: "Sea-floor relief around Tahiti and Moorea.", pl: "Rzeźba dna wokół Tahiti i Moorei.", de: "Meeresbodenrelief um Tahiti und Moorea.", fr: "Relief du fond marin autour de Tahiti et Moorea." },
+  },
+  "shom-clipperton-100m": {
+    name: { en: "Clipperton Island", pl: "Wyspa Clipperton", de: "Clipperton-Insel", fr: "Île de Clipperton" },
+    desc: { en: "Sea-floor relief around Clipperton Island.", pl: "Rzeźba dna wokół wyspy Clipperton.", de: "Meeresbodenrelief um die Clipperton-Insel.", fr: "Relief du fond marin autour de l'île de Clipperton." },
+  },
+  "shom-nouvelle-caledonie-100m": {
+    name: { en: "New Caledonia", pl: "Nowa Kaledonia", de: "Neukaledonien", fr: "Nouvelle-Calédonie" },
+    desc: { en: "Sea-floor relief around New Caledonia.", pl: "Rzeźba dna wokół Nowej Kaledonii.", de: "Meeresbodenrelief um Neukaledonien.", fr: "Relief du fond marin autour de la Nouvelle-Calédonie." },
+  },
+  "redsea-rift-2016": {
+    name: { en: "Red Sea Rift", pl: "Ryft Morza Czerwonego", de: "Rift des Roten Meeres", fr: "Rift de la mer Rouge" },
+    desc: { en: "Sea-floor relief in the Red Sea Rift.", pl: "Rzeźba dna w ryfcie Morza Czerwonego.", de: "Meeresbodenrelief im Rift des Roten Meeres.", fr: "Relief du fond marin dans le rift de la mer Rouge." },
+  },
+  "redsea-saudi-margin-2026": {
+    name: { en: "Saudi margin of the Red Sea", pl: "Saudyjski skłon Morza Czerwonego", de: "Saudi-arabischer Rand des Roten Meeres", fr: "Marge saoudienne de la mer Rouge" },
+    desc: { en: "Sea-floor relief on the Saudi Arabian margin of the Red Sea.", pl: "Rzeźba dna na saudyjskim skłonie Morza Czerwonego.", de: "Meeresbodenrelief am saudi-arabischen Rand des Roten Meeres.", fr: "Relief du fond marin sur la marge saoudienne de la mer Rouge." },
+  },
+};

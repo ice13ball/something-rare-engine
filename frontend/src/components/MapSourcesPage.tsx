@@ -4,13 +4,15 @@
  * src/content/basemapSources.json. Credit sentences, licence and source names
  * are English and verbatim; only descriptive text is translated.
  */
-import { Fragment } from "react";
+import { Fragment, useCallback, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import data from "../content/basemapSources.json";
 import { pickLang } from "./LegalPage";
 import { LandMaskSection } from "./MapSourcesLandMask";
+import { GlobeSection } from "./sourcesGlobe/GlobeSection";
+import { GLOBE_UI } from "./sourcesGlobe/sourcesGlobeText";
 
 type L = "en" | "pl" | "de" | "fr";
 type Tr = Record<L, string>;
@@ -24,6 +26,7 @@ interface Source {
   role: Tr;
   modified: { how: Tr } | null;
   warning?: Tr;
+  notice?: string;
   note?: Tr;
 }
 interface Release {
@@ -68,7 +71,9 @@ function Credit({ s }: { s: Source }) {
   );
 }
 
-function SourceCard({ s, lang, methods }: { s: Source; lang: L; methods?: { id: string; url: string }[] }) {
+interface GlobeLink { onGlobe: Set<string>; show: (id: string) => void }
+
+function SourceCard({ s, lang, methods, id, globe }: { s: Source; lang: L; methods?: { id: string; url: string }[]; id?: string; globe?: GlobeLink }) {
   const u = D.ui[lang];
   const Row = ({ k, children }: { k: string; children: React.ReactNode }) => (
     <>
@@ -77,8 +82,14 @@ function SourceCard({ s, lang, methods }: { s: Source; lang: L; methods?: { id: 
     </>
   );
   return (
-    <section className="my-4 rounded-lg border border-white/10 p-4">
+    <section id={id ? `src-${id}` : undefined} className="my-4 rounded-lg border border-white/10 p-4 scroll-mt-6">
       <h3 className="text-white text-sm font-semibold mb-2">{s.name}</h3>
+      {id && globe?.onGlobe.has(id) && (
+        <button type="button" onClick={() => globe.show(id)}
+          className="mb-2 rounded-md border border-white/20 px-2.5 py-1 text-[#22d3ee] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#22d3ee]">
+          {GLOBE_UI.showOnGlobe[lang]}
+        </button>
+      )}
       {s.warning && (
         <p className="rounded-md border border-amber-500 px-3 py-2 text-amber-400 font-semibold">{s.warning[lang]}</p>
       )}
@@ -91,12 +102,13 @@ function SourceCard({ s, lang, methods }: { s: Source; lang: L; methods?: { id: 
         {methods && <Row k="Land/sea mask">{methods.map((m, i) => <div key={m.id}>{i > 0 ? null : null}<A href={m.url}>{u.landMaskMethod}{methods.length > 1 ? ` — ${m.id}` : ""}</A></div>)}</Row>}
         {s.modified && <Row k={u.modified}>{u.yes} — {s.modified.how[lang]}</Row>}
       </dl>
+      {s.notice && <p className="mt-2 text-white/70"><span className="text-white/50">{u.notice}: </span><q style={{ quotes: "none" }}>{s.notice}</q></p>}
       {s.note && <p className="mt-2 text-white/70">{s.note[lang]}</p>}
     </section>
   );
 }
 
-function ReleaseBlock({ rel, lang }: { rel: Release; lang: L }) {
+function ReleaseBlock({ rel, lang, globe }: { rel: Release; lang: L; globe?: GlobeLink }) {
   const u = D.ui[lang];
   const [first, ...rest] = rel.ids;
   const label = rel.ids.join(" / ") + (rel.includesNextRerender ? ` ${u.also}` : "");
@@ -108,7 +120,7 @@ function ReleaseBlock({ rel, lang }: { rel: Release; lang: L }) {
         {rel.current && <small className="ml-2 text-[#22d3ee]">({u.current})</small>}
       </h2>
       {rel.notes && <p className="text-white/70">{rel.notes[lang]}</p>}
-      {rel.sources.map((id) => <SourceCard key={id} s={D.sources[id]} lang={lang} methods={id.startsWith("osm-") ? rel.landMaskMethodUrls : undefined} />)}
+      {rel.sources.map((id) => <SourceCard key={id} s={D.sources[id]} lang={lang} id={rel.current ? id : undefined} globe={rel.current ? globe : undefined} methods={id.startsWith("osm-") ? rel.landMaskMethodUrls : undefined} />)}
     </section>
   );
 }
@@ -121,6 +133,18 @@ export function MapSourcesPage() {
   const c = D.creator;
   const canonical = "https://something-rare.com/map-sources";
   const [cur, ...older] = D.releases;
+  const [onGlobe, setOnGlobe] = useState<Set<string>>(new Set());
+  const [focus, setFocus] = useState<{ id: string; n: number } | null>(null);
+  const globe = useMemo<GlobeLink>(() => ({ onGlobe, show: (id) => setFocus((f) => ({ id, n: (f?.n ?? 0) + 1 })) }), [onGlobe]);
+  const sourceNames = useMemo(() => Object.fromEntries(Object.entries(D.sources).map(([k, v]) => [k, v.name])), []);
+  const onReady = useCallback((ids: string[]) => setOnGlobe(new Set(ids)), []);
+  const showCard = useCallback((id: string) => {
+    const el = document.getElementById(`src-${id}`);
+    if (!el) return;
+    el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+  }, []);
 
   return (
     <>
@@ -159,7 +183,8 @@ export function MapSourcesPage() {
           <p className="mt-6">{u.intro}</p>
           <p className="mt-2">{u.fullList} <A href={D.attributionUrl}>{D.attributionUrl}</A></p>
           <p className="mt-2 text-white/50">{u.creditNote}</p>
-          <ReleaseBlock rel={cur} lang={lang} />
+          <GlobeSection lang={lang} sourceNames={sourceNames} focus={focus} onReady={onReady} onShowCard={showCard} />
+          <ReleaseBlock rel={cur} lang={lang} globe={globe} />
           <h2 className="text-white text-base font-semibold mt-10 mb-2">{u.earlier}</h2>
           <p className="text-white/50">{u.archiveNote}</p>
           {older.map((r) => <ReleaseBlock key={r.ids[0]} rel={r} lang={lang} />)}

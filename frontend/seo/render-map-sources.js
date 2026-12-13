@@ -40,7 +40,7 @@ function creditHtml(src) {
   return esc(src.credit.slice(0, i)) + a(link.url, link.text) + esc(src.credit.slice(i + link.text.length));
 }
 
-function sourceHtml(src, lang, u, methods) {
+function sourceHtml(src, lang, u, methods, anchorId) {
   const rows = [];
   const row = (k, v) => rows.push(`<dt style="color:#8b98a8">${esc(k)}</dt><dd style="margin:0 0 .5rem">${v}</dd>`);
   row(u.provider, a(src.providerUrl, src.providerUrl));
@@ -53,10 +53,11 @@ function sourceHtml(src, lang, u, methods) {
   const warn = src.warning
     ? `<p style="border:1px solid #f59e0b;color:#fbbf24;padding:.5rem .75rem;border-radius:6px"><strong>${esc(src.warning[lang])}</strong></p>`
     : '';
+  const notice = src.notice ? `<p><span style="color:#8b98a8">${esc(u.notice)}: </span><q style="quotes:none">${esc(src.notice)}</q></p>` : '';
   const note = src.note ? `<p>${esc(src.note[lang])}</p>` : '';
-  return `<section style="margin:1rem 0;padding:1rem;border:1px solid #1f2a37;border-radius:8px">
+  return `<section${anchorId ? ` id="src-${esc(anchorId)}"` : ''} style="margin:1rem 0;padding:1rem;border:1px solid #1f2a37;border-radius:8px">
         <h3 style="margin:0 0 .5rem">${esc(src.name)}</h3>
-        ${warn}<dl style="margin:0">${rows.join('')}</dl>${note}
+        ${warn}<dl style="margin:0">${rows.join('')}</dl>${notice}${note}
       </section>`;
 }
 
@@ -66,7 +67,7 @@ function releaseHtml(rel, lang, u) {
   const cur = rel.current ? ` <small style="color:#22d3ee">(${esc(u.current)})</small>` : '';
   const anchors = rest.map((id) => `<a id="release-${esc(id)}"></a>`).join('');
   const notes = rel.notes ? `<p>${esc(rel.notes[lang])}</p>` : '';
-  const srcs = rel.sources.map((id) => sourceHtml(BASEMAP_SOURCES.sources[id], lang, u, id.startsWith('osm-') ? rel.landMaskMethodUrls : undefined)).join('\n      ');
+  const srcs = rel.sources.map((id) => sourceHtml(BASEMAP_SOURCES.sources[id], lang, u, id.startsWith('osm-') ? rel.landMaskMethodUrls : undefined, rel.current ? id : undefined)).join('\n      ');
   return `<section>
       <h2 id="release-${esc(first)}">${anchors}${esc(u.release)} ${esc(label)}${cur}</h2>
       ${notes}
@@ -120,6 +121,7 @@ export function mapSourcesBody(lang) {
     <p>${esc(u.intro)}</p>
     <p>${esc(u.fullList)} ${a(BASEMAP_SOURCES.attributionUrl, BASEMAP_SOURCES.attributionUrl)}</p>
     <p style="color:#8b98a8">${esc(u.creditNote)}</p>
+    <section><h2>${esc(u.globeHeading)}</h2><p>${esc(u.globeIntro)}</p><p style="color:#8b98a8">${esc(u.globeNoWebgl)}</p></section>
     ${releaseHtml(cur, lang, u)}
     <h2>${esc(u.earlier)}</h2>
     <p style="color:#8b98a8">${esc(u.archiveNote)}</p>

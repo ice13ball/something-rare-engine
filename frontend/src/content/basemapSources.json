@@ -8,10 +8,10 @@
       ],
       "current": true,
       "notes": {
-        "en": "Released 2026-11-27. The layers land and coast (Arctic) were rebuilt with the 2026-11-27 land mask: dark sea read as land is cleared, and thin OSM land beside it is kept. coast14 is still that of release 2026-11-22. Place names and the Arctic and Norway depth layers are those of release 2026-11-25. Baltic depth layer (53–66°N, 9–30.5°E, EMODnet DTM 2024) added on 2026-12-09. Arctic relief shading (land north of about 82.6°N, ArcticDEM v4.1) added on 2026-12-10.",
-        "pl": "Wydanie z 2026-11-27. Warstwy land i coast (Arktyka) przebudowano z maską lądu z 2026-11-27: ciemne morze odczytane jako ląd jest usuwane, a cienki ląd z OSM obok niego zostaje. coast14 pozostaje z wydania 2026-11-22. Nazwy miejsc oraz warstwy głębokości Arktyki i Norwegii są takie jak w wydaniu 2026-11-25. Warstwa głębokości Bałtyku (53–66°N, 9–30,5°E, EMODnet DTM 2024) dodana 2026-12-09. Cieniowanie rzeźby Arktyki (ląd na północ od ok. 82,6°N, ArcticDEM v4.1) dodane 2026-12-10.",
-        "de": "Veröffentlicht am 2026-11-27. Die Ebenen land und coast (Arktis) wurden mit der Landmaske vom 2026-11-27 neu erstellt: als Land gelesenes dunkles Meer wird entfernt, schmales OSM-Land daneben bleibt erhalten. coast14 entspricht weiterhin der Version 2026-11-22. Ortsnamen sowie die arktische und die norwegische Tiefenebene entsprechen der Version 2026-11-25. Ostsee-Tiefenebene (53–66°N, 9–30,5°E, EMODnet DTM 2024) am 2026-12-09 hinzugefügt. Reliefschummerung der Arktis (Land nördlich von etwa 82,6°N, ArcticDEM v4.1) am 2026-12-10 hinzugefügt.",
-        "fr": "Publiée le 2026-11-27. Les couches land et coast (Arctique) ont été reconstruites avec le masque terrestre du 2026-11-27 : la mer sombre lue comme de la terre est supprimée et la terre OSM étroite qui la borde est conservée. coast14 reste celle de la version 2026-11-22. Les noms de lieux et les couches de profondeur arctique et norvégienne sont ceux de la version 2026-11-25. Couche de profondeur de la Baltique (53–66°N, 9–30,5°E, EMODnet DTM 2024) ajoutée le 2026-12-09. Ombrage du relief arctique (terres au nord d'environ 82,6°N, ArcticDEM v4.1) ajouté le 2026-12-10."
+        "en": "Released 2026-11-27. The layers land and coast (Arctic) were rebuilt with the 2026-11-27 land mask: dark sea read as land is cleared, and thin OSM land beside it is kept. coast14 is still that of release 2026-11-22. Place names and the Arctic and Norway depth layers are those of release 2026-11-25. Baltic depth layer (53–66°N, 9–30.5°E, EMODnet DTM 2024) added on 2026-12-09. Arctic relief shading (land north of about 82.6°N, ArcticDEM v4.1) added on 2026-12-10. Canadian depth layer (CHS NONNA-100, 40–85°N) added on 2026-12-11. On 2026-12-13 two sea-floor relief layers replaced the separate Arctic, Norway, Baltic and Canadian depth layers: one for all seas (zoom levels 3–8) and one where finer survey grids exist (zoom levels 9–11).",
+        "pl": "Wydanie z 2026-11-27. Warstwy land i coast (Arktyka) przebudowano z maską lądu z 2026-11-27: ciemne morze odczytane jako ląd jest usuwane, a cienki ląd z OSM obok niego zostaje. coast14 pozostaje z wydania 2026-11-22. Nazwy miejsc oraz warstwy głębokości Arktyki i Norwegii są takie jak w wydaniu 2026-11-25. Warstwa głębokości Bałtyku (53–66°N, 9–30,5°E, EMODnet DTM 2024) dodana 2026-12-09. Cieniowanie rzeźby Arktyki (ląd na północ od ok. 82,6°N, ArcticDEM v4.1) dodane 2026-12-10. Kanadyjska warstwa głębokości (CHS NONNA-100, 40–85°N) dodana 2026-12-11. 2026-12-13 dwie warstwy rzeźby dna zastąpiły osobne warstwy głębokości Arktyki, Norwegii, Bałtyku i Kanady: jedna obejmuje wszystkie morza (poziomy powiększenia 3–8), druga miejsca z dokładniejszymi siatkami pomiarowymi (poziomy 9–11).",
+        "de": "Veröffentlicht am 2026-11-27. Die Ebenen land und coast (Arktis) wurden mit der Landmaske vom 2026-11-27 neu erstellt: als Land gelesenes dunkles Meer wird entfernt, schmales OSM-Land daneben bleibt erhalten. coast14 entspricht weiterhin der Version 2026-11-22. Ortsnamen sowie die arktische und die norwegische Tiefenebene entsprechen der Version 2026-11-25. Ostsee-Tiefenebene (53–66°N, 9–30,5°E, EMODnet DTM 2024) am 2026-12-09 hinzugefügt. Reliefschummerung der Arktis (Land nördlich von etwa 82,6°N, ArcticDEM v4.1) am 2026-12-10 hinzugefügt. Kanadische Tiefenebene (CHS NONNA-100, 40–85°N) am 2026-12-11 hinzugefügt. Am 2026-12-13 ersetzten zwei Meeresbodenrelief-Ebenen die getrennten Tiefenebenen für Arktis, Norwegen, Ostsee und Kanada: eine für alle Meere (Zoomstufen 3–8) und eine dort, wo feinere Vermessungsgitter vorliegen (Zoomstufen 9–11).",
+        "fr": "Publiée le 2026-11-27. Les couches land et coast (Arctique) ont été reconstruites avec le masque terrestre du 2026-11-27 : la mer sombre lue comme de la terre est supprimée et la terre OSM étroite qui la borde est conservée. coast14 reste celle de la version 2026-11-22. Les noms de lieux et les couches de profondeur arctique et norvégienne sont ceux de la version 2026-11-25. Couche de profondeur de la Baltique (53–66°N, 9–30,5°E, EMODnet DTM 2024) ajoutée le 2026-12-09. Ombrage du relief arctique (terres au nord d'environ 82,6°N, ArcticDEM v4.1) ajouté le 2026-12-10. Couche de profondeur canadienne (CHS NONNA-100, 40–85°N) ajoutée le 2026-12-11. Le 2026-12-13, deux couches de relief du fond marin ont remplacé les couches de profondeur séparées de l'Arctique, de la Norvège, de la Baltique et du Canada : l'une pour toutes les mers (niveaux de zoom 3–8), l'autre là où existent des grilles de levé plus fines (niveaux 9–11)."
       },
       "sources": [
         "copernicus-sentinel-2-2021-2026",
@@ -24,6 +24,26 @@
         "kartverket-depth",
         "ibcao-5-2",
         "emodnet-dtm-2024",
+        "nonna-100",
+        "ausbathytopo-250m-2026",
+        "ga-kerguelen-plateau-100m",
+        "ga-williams-ridge-100m",
+        "ga-mh370-phase1-150m",
+        "swiobc-2017",
+        "noaa-crm-2023",
+        "noaa-crm-socal-v2",
+        "usgs-atlantic-margin-2016",
+        "boem-gom-deepwater",
+        "shom-antilles-sud-100m",
+        "shom-antilles-nord-100m",
+        "shom-guyane-100m",
+        "shom-reunion-100m",
+        "shom-mayotte-100m",
+        "shom-tahiti-moorea-100m",
+        "shom-clipperton-100m",
+        "shom-nouvelle-caledonie-100m",
+        "redsea-rift-2016",
+        "redsea-saudi-margin-2026",
         "arcticdem-v4-1"
       ],
       "landMaskMethodUrls": [
@@ -225,10 +245,10 @@
         "url": "https://doi.org/10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa"
       },
       "role": {
-        "en": "Sea-floor depth shading (bathymetry).",
-        "pl": "Cieniowanie głębokości dna morskiego (batymetria).",
-        "de": "Schummerung der Meerestiefe (Bathymetrie).",
-        "fr": "Estompage de la profondeur des fonds marins (bathymétrie)."
+        "en": "Sea-floor depth shading of all seas (bathymetry).",
+        "pl": "Cieniowanie głębokości dna wszystkich mórz (batymetria).",
+        "de": "Schummerung der Meerestiefe aller Meere (Bathymetrie).",
+        "fr": "Estompage de la profondeur des fonds de toutes les mers (bathymétrie)."
       },
       "modified": {
         "value": true,
@@ -441,18 +461,18 @@
         "url": "https://www.kartverket.no/"
       },
       "role": {
-        "en": "Sea-floor depth shading north of 64°N (Arctic depth layer) and off southern Norway (57.3–64.5°N, Norway depth layer).",
-        "pl": "Cieniowanie głębokości dna na północ od 64°N (warstwa głębokości Arktyki) i u wybrzeży południowej Norwegii (57,3–64,5°N, warstwa głębokości Norwegii).",
-        "de": "Schummerung der Meerestiefe nördlich von 64°N (arktische Tiefenebene) und vor Südnorwegen (57,3–64,5°N, norwegische Tiefenebene).",
-        "fr": "Estompage de la profondeur des fonds au nord de 64°N (couche arctique) et au large du sud de la Norvège (57,3–64,5°N, couche norvégienne)."
+        "en": "Sea-floor depth shading of Norwegian waters, including Svalbard.",
+        "pl": "Cieniowanie głębokości dna wód norweskich, w tym wokół Svalbardu.",
+        "de": "Schummerung der Meerestiefe in norwegischen Gewässern, einschließlich Spitzbergen.",
+        "fr": "Estompage de la profondeur des fonds des eaux norvégiennes, Svalbard compris."
       },
       "modified": {
         "value": true,
         "how": {
-          "en": "Merged with IBCAO 5.2; coastal depths shifted from chart datum (LAT) to mean sea level; rendered as shaded relief.",
-          "pl": "Połączone z IBCAO 5.2; głębokości przybrzeżne przeliczone z zera mapy (LAT) na średni poziom morza; przedstawione jako cieniowana rzeźba.",
-          "de": "Mit IBCAO 5.2 zusammengeführt; Küstentiefen vom Seekartennull (LAT) auf mittleren Meeresspiegel umgerechnet; als Reliefschummerung dargestellt.",
-          "fr": "Fusionnées avec IBCAO 5.2 ; profondeurs côtières converties du zéro hydrographique (LAT) au niveau moyen de la mer ; rendues en relief ombré."
+          "en": "Merged with the neighbouring grids and rendered as shaded relief. In the Arctic and Norway depth layers used until 2026-12-13, coastal depths were also shifted from chart datum (LAT) to mean sea level.",
+          "pl": "Połączone z sąsiednimi siatkami i przedstawione jako cieniowana rzeźba. W warstwach głębokości Arktyki i Norwegii używanych do 2026-12-13 głębokości przybrzeżne przeliczono też z zera mapy (LAT) na średni poziom morza.",
+          "de": "Mit den Nachbargittern zusammengeführt und als Reliefschummerung dargestellt. In den bis 2026-12-13 verwendeten Tiefenebenen der Arktis und Norwegens wurden Küstentiefen zudem vom Seekartennull (LAT) auf mittleren Meeresspiegel umgerechnet.",
+          "fr": "Fusionnées avec les grilles voisines et rendues en relief ombré. Dans les couches de profondeur arctique et norvégienne utilisées jusqu'au 2026-12-13, les profondeurs côtières étaient aussi converties du zéro hydrographique (LAT) au niveau moyen de la mer."
         }
       },
       "warning": {
@@ -477,18 +497,18 @@
         "url": "https://doi.org/10.17043/ibcao-5.2"
       },
       "role": {
-        "en": "Sea-floor depth shading north of 64°N (Arctic depth layer).",
-        "pl": "Cieniowanie głębokości dna na północ od 64°N (warstwa głębokości Arktyki).",
-        "de": "Schummerung der Meerestiefe nördlich von 64°N (arktische Tiefenebene).",
-        "fr": "Estompage de la profondeur des fonds au nord de 64°N (couche de profondeur arctique)."
+        "en": "Sea-floor depth shading north of 64°N.",
+        "pl": "Cieniowanie głębokości dna na północ od 64°N.",
+        "de": "Schummerung der Meerestiefe nördlich von 64°N.",
+        "fr": "Estompage de la profondeur des fonds au nord de 64°N."
       },
       "modified": {
         "value": true,
         "how": {
-          "en": "Merged with Kartverket grids; rendered as shaded relief.",
-          "pl": "Połączone z siatkami Kartverket; przedstawione jako cieniowana rzeźba.",
-          "de": "Mit Kartverket-Gittern zusammengeführt; als Reliefschummerung dargestellt.",
-          "fr": "Fusionnée avec les grilles Kartverket ; rendue en relief ombré."
+          "en": "Merged with the neighbouring grids; rendered as shaded relief.",
+          "pl": "Połączone z sąsiednimi siatkami; przedstawione jako cieniowana rzeźba.",
+          "de": "Mit den Nachbargittern zusammengeführt; als Reliefschummerung dargestellt.",
+          "fr": "Fusionnée avec les grilles voisines ; rendue en relief ombré."
         }
       },
       "warning": {
@@ -513,18 +533,18 @@
         "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
       },
       "role": {
-        "en": "Sea-floor depth shading off southern Norway (57.3–64.5°N, Norway depth layer) and in the Baltic Sea (53–66°N, 9–30.5°E, Baltic depth layer).",
-        "pl": "Cieniowanie głębokości dna u wybrzeży południowej Norwegii (57,3–64,5°N, warstwa głębokości Norwegii) oraz na Morzu Bałtyckim (53–66°N, 9–30,5°E, warstwa głębokości Bałtyku).",
-        "de": "Schummerung der Meerestiefe vor Südnorwegen (57,3–64,5°N, norwegische Tiefenebene) und in der Ostsee (53–66°N, 9–30,5°E, Ostsee-Tiefenebene).",
-        "fr": "Estompage de la profondeur des fonds au large du sud de la Norvège (57,3–64,5°N, couche de profondeur norvégienne) et en mer Baltique (53–66°N, 9–30,5°E, couche de profondeur de la Baltique)."
+        "en": "Sea-floor depth shading of the European seas and the Caribbean.",
+        "pl": "Cieniowanie głębokości dna mórz europejskich i Karaibów.",
+        "de": "Schummerung der Meerestiefe in den europäischen Meeren und der Karibik.",
+        "fr": "Estompage de la profondeur des fonds des mers européennes et des Caraïbes."
       },
       "modified": {
         "value": true,
         "how": {
-          "en": "Merged with Kartverket grids off Norway; rendered as shaded relief (Baltic Sea: EMODnet only).",
-          "pl": "U wybrzeży Norwegii połączone z siatkami Kartverket; przedstawione jako cieniowana rzeźba (Morze Bałtyckie: wyłącznie EMODnet).",
-          "de": "Vor Norwegen mit Kartverket-Gittern zusammengeführt; als Reliefschummerung dargestellt (Ostsee: nur EMODnet).",
-          "fr": "Fusionnée avec les grilles Kartverket au large de la Norvège ; rendue en relief ombré (mer Baltique : EMODnet uniquement)."
+          "en": "Merged with the neighbouring grids; rendered as shaded relief.",
+          "pl": "Połączone z sąsiednimi siatkami; przedstawione jako cieniowana rzeźba.",
+          "de": "Mit den Nachbargittern zusammengeführt; als Reliefschummerung dargestellt.",
+          "fr": "Fusionnée avec les grilles voisines ; rendue en relief ombré."
         }
       },
       "warning": {
@@ -563,6 +583,718 @@
           "fr": "Ombrage calculé à partir de la mosaïque de 32 m et affiché comme une surcouche transparente découpée selon les polygones de terre ; nous montrons uniquement l'ombrage, pas le modèle d'élévation."
         }
       }
+    },
+    "nonna-100": {
+      "name": "CHS NONNA-100 bathymetry (Canadian Hydrographic Service)",
+      "providerUrl": "https://open.canada.ca/data/en/dataset/d3881c4c-650d-4070-bf9b-1e00aabf0a1d",
+      "version": "NONNA-100",
+      "year": "2026",
+      "licence": {
+        "name": "CHS NONNA Licence",
+        "url": "https://open.canada.ca/data/en/dataset/d3881c4c-650d-4070-bf9b-1e00aabf0a1d"
+      },
+      "credit": "Canadian Hydrographic Service (NONNA-100)",
+      "creditLink": null,
+      "role": {
+        "en": "Sea-floor depth shading of Canadian waters, 40–85°N.",
+        "pl": "Cieniowanie głębokości dna wód kanadyjskich, 40–85°N.",
+        "de": "Schummerung der Meerestiefe in kanadischen Gewässern, 40–85°N.",
+        "fr": "Estompage de la profondeur des fonds des eaux canadiennes, 40–85°N."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Datum shifted from Chart Datum to the GEBCO level, per 1° cell; survey stripes are kept, with a soft fade at their edges.",
+          "pl": "Poziom odniesienia przesunięty z Chart Datum do poziomu GEBCO, osobno dla każdej komórki 1°; pasy pomiarowe zostają, z miękkim zanikaniem na krawędziach.",
+          "de": "Bezugsfläche von Chart Datum auf das GEBCO-Niveau verschoben, je 1°-Zelle; die Vermessungsstreifen bleiben erhalten, mit weichem Auslaufen an den Rändern.",
+          "fr": "Niveau de référence décalé du zéro des cartes (Chart Datum) vers le niveau GEBCO, par cellule de 1° ; les bandes de levé sont conservées, avec un fondu doux sur leurs bords."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      },
+      "notice": "This product was made by Michal Mazurowski (something-rare.com) and contains intellectual property of the Canadian Hydrographic Service (CHS) of the Department of Fisheries and Oceans. This product does not meet the requirements of the Navigation Safety Regulations, 2020 under the Canada Shipping Act, 2001. Charts and publications issued by or on the authority of CHS must be used to meet the requirements of those regulations. The copyright in the data are and remain the property of His Majesty the King in Right of Canada and shall not be sold, licensed, leased, assigned or given to a third party. The incorporation of CHS data in this product does not constitute an endorsement or an approval of this product by the Canadian Hydrographic Service, the Department of Fisheries and Oceans or His Majesty the King in Right of Canada."
+    },
+    "ausbathytopo-250m-2026": {
+      "name": "AusBathyTopo 250m (Australia) 2026 Grid (Geoscience Australia)",
+      "providerUrl": "https://doi.org/10.26186/151280",
+      "version": "2026 Grid, 250 m",
+      "year": "2026",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Based on AusBathyTopo 250m (Australia) 2026 Grid (https://doi.org/10.26186/151280), Kerguelen Plateau 100 m Bathymetry grid compilation (https://doi.org/10.26186/147703), Williams Ridge 100 m Bathymetry grid compilation (https://doi.org/10.26186/147484) and MH370 Phase 1 150m Bathymetry datasets (https://pid.geoscience.gov.au/dataset/ga/100315) by Geoscience Australia which is © Commonwealth of Australia and is provided under a Creative Commons Attribution 4.0 International Licence and is subject to the disclaimer of warranties in section 5 of that licence. https://creativecommons.org/licenses/by/4.0/ AusBathyTopo includes data reproduced under licence by permission of the Australian Hydrographic Office.",
+      "creditLink": {
+        "text": "https://doi.org/10.26186/151280",
+        "url": "https://doi.org/10.26186/151280"
+      },
+      "role": {
+        "en": "Sea-floor relief around Australia, 92–172°E, 8–60°S.",
+        "pl": "Rzeźba dna wokół Australii, 92–172°E, 8–60°S.",
+        "de": "Meeresbodenrelief rund um Australien, 92–172°E, 8–60°S.",
+        "fr": "Relief du fond marin autour de l'Australie, 92–172°E, 8–60°S."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration. Only measured cells are used; the gaps are filled from GEBCO_2026.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem. Użyto tylko komórek z pomiarem; luki wypełnia GEBCO_2026.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert. Nur gemessene Zellen werden verwendet; die Lücken füllt GEBCO_2026.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale. Seules les cellules mesurées sont utilisées ; les lacunes sont comblées par GEBCO_2026."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "ga-kerguelen-plateau-100m": {
+      "name": "Kerguelen Plateau 100 m Bathymetry grid compilation (Geoscience Australia)",
+      "providerUrl": "https://doi.org/10.26186/147703",
+      "version": "100 m grid",
+      "year": "2023",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Based on AusBathyTopo 250m (Australia) 2026 Grid (https://doi.org/10.26186/151280), Kerguelen Plateau 100 m Bathymetry grid compilation (https://doi.org/10.26186/147703), Williams Ridge 100 m Bathymetry grid compilation (https://doi.org/10.26186/147484) and MH370 Phase 1 150m Bathymetry datasets (https://pid.geoscience.gov.au/dataset/ga/100315) by Geoscience Australia which is © Commonwealth of Australia and is provided under a Creative Commons Attribution 4.0 International Licence and is subject to the disclaimer of warranties in section 5 of that licence.",
+      "creditLink": {
+        "text": "https://doi.org/10.26186/147703",
+        "url": "https://doi.org/10.26186/147703"
+      },
+      "role": {
+        "en": "Sea-floor relief on the Kerguelen Plateau, 68–80°E, 48–56°S.",
+        "pl": "Rzeźba dna na Płaskowyżu Kergueleńskim, 68–80°E, 48–56°S.",
+        "de": "Meeresbodenrelief auf dem Kerguelen-Plateau, 68–80°E, 48–56°S.",
+        "fr": "Relief du fond marin sur le plateau de Kerguelen, 68–80°E, 48–56°S."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration. Only measured cells are used; the gaps are filled from GEBCO_2026.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem. Użyto tylko komórek z pomiarem; luki wypełnia GEBCO_2026.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert. Nur gemessene Zellen werden verwendet; die Lücken füllt GEBCO_2026.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale. Seules les cellules mesurées sont utilisées ; les lacunes sont comblées par GEBCO_2026."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "ga-williams-ridge-100m": {
+      "name": "Williams Ridge 100 m Bathymetry grid compilation (Geoscience Australia)",
+      "providerUrl": "https://doi.org/10.26186/147484",
+      "version": "100 m grid",
+      "year": "2023",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Based on AusBathyTopo 250m (Australia) 2026 Grid (https://doi.org/10.26186/151280), Kerguelen Plateau 100 m Bathymetry grid compilation (https://doi.org/10.26186/147703), Williams Ridge 100 m Bathymetry grid compilation (https://doi.org/10.26186/147484) and MH370 Phase 1 150m Bathymetry datasets (https://pid.geoscience.gov.au/dataset/ga/100315) by Geoscience Australia which is © Commonwealth of Australia and is provided under a Creative Commons Attribution 4.0 International Licence and is subject to the disclaimer of warranties in section 5 of that licence.",
+      "creditLink": {
+        "text": "https://doi.org/10.26186/147484",
+        "url": "https://doi.org/10.26186/147484"
+      },
+      "role": {
+        "en": "Sea-floor relief on Williams Ridge, east of the Kerguelen Plateau, 76–86°E, 51–59°S.",
+        "pl": "Rzeźba dna na grzbiecie Williams Ridge na wschód od Płaskowyżu Kergueleńskiego, 76–86°E, 51–59°S.",
+        "de": "Meeresbodenrelief auf dem Williams Ridge östlich des Kerguelen-Plateaus, 76–86°E, 51–59°S.",
+        "fr": "Relief du fond marin sur la ride Williams Ridge, à l’est du plateau de Kerguelen, 76–86°E, 51–59°S."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration. Only measured cells are used; the gaps are filled from GEBCO_2026.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem. Użyto tylko komórek z pomiarem; luki wypełnia GEBCO_2026.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert. Nur gemessene Zellen werden verwendet; die Lücken füllt GEBCO_2026.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale. Seules les cellules mesurées sont utilisées ; les lacunes sont comblées par GEBCO_2026."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "ga-mh370-phase1-150m": {
+      "name": "MH370 Phase 1 150m Bathymetry (Geoscience Australia)",
+      "providerUrl": "https://pid.geoscience.gov.au/dataset/ga/100315",
+      "version": "Phase 1, 150 m",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Based on AusBathyTopo 250m (Australia) 2026 Grid (https://doi.org/10.26186/151280), Kerguelen Plateau 100 m Bathymetry grid compilation (https://doi.org/10.26186/147703), Williams Ridge 100 m Bathymetry grid compilation (https://doi.org/10.26186/147484) and MH370 Phase 1 150m Bathymetry datasets (https://pid.geoscience.gov.au/dataset/ga/100315) by Geoscience Australia which is © Commonwealth of Australia and is provided under a Creative Commons Attribution 4.0 International Licence and is subject to the disclaimer of warranties in section 5 of that licence.",
+      "creditLink": {
+        "text": "https://pid.geoscience.gov.au/dataset/ga/100315",
+        "url": "https://pid.geoscience.gov.au/dataset/ga/100315"
+      },
+      "role": {
+        "en": "Sea-floor relief in the MH370 search area of the south-east Indian Ocean.",
+        "pl": "Rzeźba dna w rejonie poszukiwań MH370 w południowo-wschodniej części Oceanu Indyjskiego.",
+        "de": "Meeresbodenrelief im MH370-Suchgebiet im südöstlichen Indischen Ozean.",
+        "fr": "Relief du fond marin dans la zone de recherche du MH370, au sud-est de l'océan Indien."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "swiobc-2017": {
+      "name": "The southwest Indian Ocean Bathymetric Compilation (swIOBC)",
+      "providerUrl": "https://doi.org/10.1594/PANGAEA.880618",
+      "version": "2017",
+      "year": "2017",
+      "licence": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "credit": "Dorschel, B., et al. (2017). The southwest Indian Ocean Bathymetric Compilation (swIOBC). PANGAEA. https://doi.org/10.1594/PANGAEA.880618",
+      "creditLink": {
+        "text": "https://doi.org/10.1594/PANGAEA.880618",
+        "url": "https://doi.org/10.1594/PANGAEA.880618"
+      },
+      "role": {
+        "en": "Sea-floor relief in the south-west Indian Ocean, 20–45°E, 4–40°S.",
+        "pl": "Rzeźba dna w południowo-zachodniej części Oceanu Indyjskiego, 20–45°E, 4–40°S.",
+        "de": "Meeresbodenrelief im südwestlichen Indischen Ozean, 20–45°E, 4–40°S.",
+        "fr": "Relief du fond marin au sud-ouest de l'océan Indien, 20–45°E, 4–40°S."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration. Only measured cells are used; the gaps are filled from GEBCO_2026.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem. Użyto tylko komórek z pomiarem; luki wypełnia GEBCO_2026.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert. Nur gemessene Zellen werden verwendet; die Lücken füllt GEBCO_2026.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale. Seules les cellules mesurées sont utilisées ; les lacunes sont comblées par GEBCO_2026."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "noaa-crm-2023": {
+      "name": "Coastal Relief Models (NOAA NCEI)",
+      "providerUrl": "https://doi.org/10.25921/5ZN5-KN44",
+      "version": "Volumes 1–5 and 7–10",
+      "year": "2023",
+      "licence": {
+        "name": "Public domain (U.S. Government work)",
+        "url": "https://www.copyright.gov/title17/92chap1.html#105"
+      },
+      "credit": "NOAA National Centers for Environmental Information (2023). Coastal Relief Models (CRMs). https://doi.org/10.25921/5ZN5-KN44",
+      "creditLink": {
+        "text": "https://doi.org/10.25921/5ZN5-KN44",
+        "url": "https://doi.org/10.25921/5ZN5-KN44"
+      },
+      "role": {
+        "en": "Sea-floor relief off the US Atlantic, Gulf and north-west Pacific coasts, Puerto Rico and Hawaii.",
+        "pl": "Rzeźba dna u wybrzeży USA: Atlantyk, Zatoka Meksykańska i północno-zachodni Pacyfik, oraz wokół Portoryko i Hawajów.",
+        "de": "Meeresbodenrelief vor den US-Küsten am Atlantik, am Golf und am nordwestlichen Pazifik sowie um Puerto Rico und Hawaii.",
+        "fr": "Relief du fond marin au large des côtes américaines (Atlantique, golfe du Mexique, nord-ouest du Pacifique), de Porto Rico et d’Hawaï."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "noaa-crm-socal-v2": {
+      "name": "U.S. Coastal Relief Model - Southern California Version 2 (NOAA NCEI)",
+      "providerUrl": "https://doi.org/10.7289/V5V985ZM",
+      "version": "Version 2",
+      "licence": {
+        "name": "Public domain (U.S. Government work)",
+        "url": "https://www.copyright.gov/title17/92chap1.html#105"
+      },
+      "credit": "NOAA National Centers for Environmental Information. U.S. Coastal Relief Model - Southern California Version 2. https://doi.org/10.7289/V5V985ZM",
+      "creditLink": {
+        "text": "https://doi.org/10.7289/V5V985ZM",
+        "url": "https://doi.org/10.7289/V5V985ZM"
+      },
+      "role": {
+        "en": "Sea-floor relief off southern California, 31–37°N.",
+        "pl": "Rzeźba dna u wybrzeży południowej Kalifornii, 31–37°N.",
+        "de": "Meeresbodenrelief vor Südkalifornien, 31–37°N.",
+        "fr": "Relief du fond marin au large du sud de la Californie, 31–37°N."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "usgs-atlantic-margin-2016": {
+      "name": "Bathymetric terrain model of the Atlantic margin (USGS Open-File Report 2012-1266)",
+      "providerUrl": "https://doi.org/10.3133/ofr20121266",
+      "version": "Open-File Report 2012-1266",
+      "year": "2016",
+      "licence": {
+        "name": "Public domain (U.S. Government work)",
+        "url": "https://www.copyright.gov/title17/92chap1.html#105"
+      },
+      "credit": "Andrews, B.D., et al. (2016). Bathymetric terrain model of the Atlantic margin for marine geological investigations. U.S. Geological Survey Open-File Report 2012-1266. https://doi.org/10.3133/ofr20121266",
+      "creditLink": {
+        "text": "https://doi.org/10.3133/ofr20121266",
+        "url": "https://doi.org/10.3133/ofr20121266"
+      },
+      "role": {
+        "en": "Sea-floor relief on the US Atlantic margin, from Florida to Georges Bank.",
+        "pl": "Rzeźba dna na atlantyckim skłonie USA, od Florydy po Georges Bank.",
+        "de": "Meeresbodenrelief am US-Atlantikrand, von Florida bis zur Georges Bank.",
+        "fr": "Relief du fond marin sur la marge atlantique des États-Unis, de la Floride au banc de Georges."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "boem-gom-deepwater": {
+      "name": "Northern Gulf of Mexico Deepwater Bathymetry Grid from 3D Seismic (BOEM)",
+      "providerUrl": "https://www.boem.gov/oil-gas-energy/mapping-and-data/map-gallery/northern-goa-deepwater-bathymetry-grid-3d-seismic",
+      "version": "Grid from 3D seismic",
+      "licence": {
+        "name": "Public domain (U.S. Government work)",
+        "url": "https://www.copyright.gov/title17/92chap1.html#105"
+      },
+      "credit": "Bureau of Ocean Energy Management, Northern Gulf of Mexico Deepwater Bathymetry Grid from 3D Seismic.",
+      "creditLink": null,
+      "role": {
+        "en": "Sea-floor relief in the deep northern Gulf of Mexico.",
+        "pl": "Rzeźba dna w głębokiej, północnej części Zatoki Meksykańskiej.",
+        "de": "Meeresbodenrelief im tiefen nördlichen Golf von Mexiko.",
+        "fr": "Relief du fond marin dans la partie nord profonde du golfe du Mexique."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "shom-antilles-sud-100m": {
+      "name": "MNT bathymétrique de façade, Guadeloupe et Martinique (Shom)",
+      "providerUrl": "https://doi.org/10.17183/MNT_ANTS100m_HOMONIM_WGS84",
+      "version": "100 m grid",
+      "year": "2018",
+      "licence": {
+        "name": "Licence Ouverte 2.0 (Etalab)",
+        "url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md"
+      },
+      "credit": "Shom, 2018. MNT bathymétrique de façade de la Guadeloupe et de la Martinique (Projet Homonim). https://doi.org/10.17183/MNT_ANTS100m_HOMONIM_WGS84",
+      "creditLink": {
+        "text": "https://doi.org/10.17183/MNT_ANTS100m_HOMONIM_WGS84",
+        "url": "https://doi.org/10.17183/MNT_ANTS100m_HOMONIM_WGS84"
+      },
+      "role": {
+        "en": "Sea-floor relief around Guadeloupe and Martinique.",
+        "pl": "Rzeźba dna wokół Gwadelupy i Martyniki.",
+        "de": "Meeresbodenrelief um Guadeloupe und Martinique.",
+        "fr": "Relief du fond marin autour de la Guadeloupe et de la Martinique."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "shom-antilles-nord-100m": {
+      "name": "MNT bathymétrique de façade, Saint-Martin et Saint-Barthélemy (Shom)",
+      "providerUrl": "https://doi.org/10.17183/MNT_ANTN100m_HOMONIM_WGS84",
+      "version": "100 m grid",
+      "year": "2018",
+      "licence": {
+        "name": "Licence Ouverte 2.0 (Etalab)",
+        "url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md"
+      },
+      "credit": "Shom, 2018. MNT bathymétrique de façade de Saint-Martin et Saint-Barthélemy (Projet Homonim). https://doi.org/10.17183/MNT_ANTN100m_HOMONIM_WGS84",
+      "creditLink": {
+        "text": "https://doi.org/10.17183/MNT_ANTN100m_HOMONIM_WGS84",
+        "url": "https://doi.org/10.17183/MNT_ANTN100m_HOMONIM_WGS84"
+      },
+      "role": {
+        "en": "Sea-floor relief around Saint Martin and Saint Barthélemy.",
+        "pl": "Rzeźba dna wokół Saint-Martin i Saint-Barthélemy.",
+        "de": "Meeresbodenrelief um Saint-Martin und Saint-Barthélemy.",
+        "fr": "Relief du fond marin autour de Saint-Martin et Saint-Barthélemy."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "shom-guyane-100m": {
+      "name": "MNT bathymétrique de façade, Guyane (Shom)",
+      "providerUrl": "https://doi.org/10.17183/MNT_GUY100m_HOMONIM_WGS84",
+      "version": "100 m grid",
+      "year": "2016",
+      "licence": {
+        "name": "Licence Ouverte 2.0 (Etalab)",
+        "url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md"
+      },
+      "credit": "Shom, 2016. MNT bathymétrique de façade de la Guyane (Projet Homonim). https://doi.org/10.17183/MNT_GUY100m_HOMONIM_WGS84",
+      "creditLink": {
+        "text": "https://doi.org/10.17183/MNT_GUY100m_HOMONIM_WGS84",
+        "url": "https://doi.org/10.17183/MNT_GUY100m_HOMONIM_WGS84"
+      },
+      "role": {
+        "en": "Sea-floor relief off French Guiana.",
+        "pl": "Rzeźba dna u wybrzeży Gujany Francuskiej.",
+        "de": "Meeresbodenrelief vor Französisch-Guayana.",
+        "fr": "Relief du fond marin au large de la Guyane."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "shom-reunion-100m": {
+      "name": "MNT bathymétrique de façade, La Réunion (Shom)",
+      "providerUrl": "https://doi.org/10.17183/MNT_REU100m_HOMONIM_WGS84",
+      "version": "100 m grid",
+      "year": "2016",
+      "licence": {
+        "name": "Licence Ouverte 2.0 (Etalab)",
+        "url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md"
+      },
+      "credit": "Shom, 2016. MNT bathymétrique de façade de La Réunion (Projet Homonim). https://doi.org/10.17183/MNT_REU100m_HOMONIM_WGS84",
+      "creditLink": {
+        "text": "https://doi.org/10.17183/MNT_REU100m_HOMONIM_WGS84",
+        "url": "https://doi.org/10.17183/MNT_REU100m_HOMONIM_WGS84"
+      },
+      "role": {
+        "en": "Sea-floor relief around Réunion.",
+        "pl": "Rzeźba dna wokół Reunionu.",
+        "de": "Meeresbodenrelief um Réunion.",
+        "fr": "Relief du fond marin autour de La Réunion."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "shom-mayotte-100m": {
+      "name": "MNT bathymétrique de façade, Mayotte (Shom)",
+      "providerUrl": "https://doi.org/10.17183/MNT_MAY100m_HOMONIM_WGS84",
+      "version": "100 m grid",
+      "year": "2016",
+      "licence": {
+        "name": "Licence Ouverte 2.0 (Etalab)",
+        "url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md"
+      },
+      "credit": "Shom, 2016. MNT bathymétrique de façade de Mayotte (Projet Homonim). https://doi.org/10.17183/MNT_MAY100m_HOMONIM_WGS84",
+      "creditLink": {
+        "text": "https://doi.org/10.17183/MNT_MAY100m_HOMONIM_WGS84",
+        "url": "https://doi.org/10.17183/MNT_MAY100m_HOMONIM_WGS84"
+      },
+      "role": {
+        "en": "Sea-floor relief around Mayotte.",
+        "pl": "Rzeźba dna wokół Majotty.",
+        "de": "Meeresbodenrelief um Mayotte.",
+        "fr": "Relief du fond marin autour de Mayotte."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "shom-tahiti-moorea-100m": {
+      "name": "MNT bathymétrique de façade, Tahiti et Moorea (Shom)",
+      "providerUrl": "https://doi.org/10.17183/MNT_FACADE_TAHITI_MOOREA_METEO-FRANCE_100m_WGS84",
+      "version": "100 m grid",
+      "year": "2023",
+      "licence": {
+        "name": "Licence Ouverte 2.0 (Etalab)",
+        "url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md"
+      },
+      "credit": "Shom, 2023. MNT bathymétrique de façade de Tahiti et Moorea (projet Météo-France). https://doi.org/10.17183/MNT_FACADE_TAHITI_MOOREA_METEO-FRANCE_100m_WGS84",
+      "creditLink": {
+        "text": "https://doi.org/10.17183/MNT_FACADE_TAHITI_MOOREA_METEO-FRANCE_100m_WGS84",
+        "url": "https://doi.org/10.17183/MNT_FACADE_TAHITI_MOOREA_METEO-FRANCE_100m_WGS84"
+      },
+      "role": {
+        "en": "Sea-floor relief around Tahiti and Moorea.",
+        "pl": "Rzeźba dna wokół Tahiti i Moorei.",
+        "de": "Meeresbodenrelief um Tahiti und Moorea.",
+        "fr": "Relief du fond marin autour de Tahiti et Moorea."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "shom-clipperton-100m": {
+      "name": "MNT bathymétrique de façade, Île de La Passion - Clipperton (Shom)",
+      "providerUrl": "https://doi.org/10.17183/MNT_FACADE_PASSION_CLIPPERTON_100m_WGS84",
+      "version": "100 m grid",
+      "year": "2017",
+      "licence": {
+        "name": "Licence Ouverte 2.0 (Etalab)",
+        "url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md"
+      },
+      "credit": "Shom, 2017. MNT bathymétrique de façade de l'Île de La Passion - Clipperton à 100m. https://doi.org/10.17183/MNT_FACADE_PASSION_CLIPPERTON_100m_WGS84",
+      "creditLink": {
+        "text": "https://doi.org/10.17183/MNT_FACADE_PASSION_CLIPPERTON_100m_WGS84",
+        "url": "https://doi.org/10.17183/MNT_FACADE_PASSION_CLIPPERTON_100m_WGS84"
+      },
+      "role": {
+        "en": "Sea-floor relief around Clipperton Island.",
+        "pl": "Rzeźba dna wokół wyspy Clipperton.",
+        "de": "Meeresbodenrelief um die Clipperton-Insel.",
+        "fr": "Relief du fond marin autour de l'île de Clipperton."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "shom-nouvelle-caledonie-100m": {
+      "name": "MNT bathymétrique de façade, Nouvelle-Calédonie (Shom-IRD)",
+      "providerUrl": "https://doi.org/10.17183/MNT_NC100m_TSUCAL_WGS84",
+      "version": "100 m grid",
+      "year": "2021",
+      "licence": {
+        "name": "Licence Ouverte 2.0 (Etalab)",
+        "url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md"
+      },
+      "credit": "Shom-IRD, 2021. MNT bathymétrique de façade de la Nouvelle-Calédonie (projet TSUCAL). https://doi.org/10.17183/MNT_NC100m_TSUCAL_WGS84",
+      "creditLink": {
+        "text": "https://doi.org/10.17183/MNT_NC100m_TSUCAL_WGS84",
+        "url": "https://doi.org/10.17183/MNT_NC100m_TSUCAL_WGS84"
+      },
+      "role": {
+        "en": "Sea-floor relief around New Caledonia.",
+        "pl": "Rzeźba dna wokół Nowej Kaledonii.",
+        "de": "Meeresbodenrelief um Neukaledonien.",
+        "fr": "Relief du fond marin autour de la Nouvelle-Calédonie."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration. Only measured cells are used; the gaps are filled from GEBCO_2026.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem. Użyto tylko komórek z pomiarem; luki wypełnia GEBCO_2026.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert. Nur gemessene Zellen werden verwendet; die Lücken füllt GEBCO_2026.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale. Seules les cellules mesurées sont utilisées ; les lacunes sont comblées par GEBCO_2026."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "redsea-rift-2016": {
+      "name": "High resolution bathymetry of the Red Sea Rift (POS408, 64PE350, 64PE351)",
+      "providerUrl": "https://doi.org/10.1594/PANGAEA.860374",
+      "version": "1 arc-second",
+      "year": "2016",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Augustin, N., et al. (2016). High resolution bathymetry of the Red Sea Rift (1 arc-second) from POSEIDON cruise POS408 and PELAGIA cruises 64PE350 and 64PE351. PANGAEA. https://doi.org/10.1594/PANGAEA.860374",
+      "creditLink": {
+        "text": "https://doi.org/10.1594/PANGAEA.860374",
+        "url": "https://doi.org/10.1594/PANGAEA.860374"
+      },
+      "role": {
+        "en": "Sea-floor relief in the Red Sea Rift.",
+        "pl": "Rzeźba dna w ryfcie Morza Czerwonego.",
+        "de": "Meeresbodenrelief im Rift des Roten Meeres.",
+        "fr": "Relief du fond marin dans le rift de la mer Rouge."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "redsea-saudi-margin-2026": {
+      "name": "Bathymetric dataset of the Saudi Arabian Red Sea margin (Red Sea Decade Expedition 2022)",
+      "providerUrl": "https://doi.org/10.5281/zenodo.19065211",
+      "version": "Red Sea Decade Expedition 2022",
+      "year": "2026",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Marchese, F., et al. (2026). The high-resolution bathymetric dataset of the Saudi Arabian Red Sea margin from the 2022 Red Sea Decade Expedition. Zenodo. https://doi.org/10.5281/zenodo.19065211",
+      "creditLink": {
+        "text": "https://doi.org/10.5281/zenodo.19065211",
+        "url": "https://doi.org/10.5281/zenodo.19065211"
+      },
+      "role": {
+        "en": "Sea-floor relief on the Saudi Arabian margin of the Red Sea.",
+        "pl": "Rzeźba dna na saudyjskim skłonie Morza Czerwonego.",
+        "de": "Meeresbodenrelief am saudi-arabischen Rand des Roten Meeres.",
+        "fr": "Relief du fond marin sur la marge saoudienne de la mer Rouge."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
     }
   },
   "ui": {
@@ -590,7 +1322,11 @@
       "also": "and the next re-render",
       "archiveNote": "Archives published before the late-November 2026 re-render have no version field; they are identified by their description and attribution (WorldCover or Copernicus Data Space Ecosystem).",
       "releases": "Releases",
-      "landMaskMethod": "Land/sea mask method (ODbL 1.0)"
+      "landMaskMethod": "Land/sea mask method (ODbL 1.0)",
+      "notice": "Required notice (CHS NONNA Licence, section 7)",
+      "globeHeading": "Where the data comes from",
+      "globeIntro": "Footprints of the basemap data layers on a globe. Click a region to see what it provides; the sources below link to it.",
+      "globeNoWebgl": "The interactive globe needs WebGL, which is not available here. The list of sources below has the same information."
     },
     "pl": {
       "title": "Źródła mapy i licencje — Abyssal Claims",
@@ -616,7 +1352,11 @@
       "also": "oraz następny re-render",
       "archiveNote": "Archiwa opublikowane przed re-renderem z końca listopada 2026 nie mają pola version; rozpoznaje się je po opisie i informacji o autorstwie (WorldCover lub Copernicus Data Space Ecosystem).",
       "releases": "Wydania",
-      "landMaskMethod": "Land/sea mask method (ODbL 1.0)"
+      "landMaskMethod": "Land/sea mask method (ODbL 1.0)",
+      "notice": "Wymagane zastrzeżenie (licencja CHS NONNA, sekcja 7)",
+      "globeHeading": "Skąd pochodzą dane",
+      "globeIntro": "Zasięgi warstw danych mapy podkładowej na globusie. Kliknij region, aby zobaczyć, co dostarcza; poniższe źródła są z nim powiązane.",
+      "globeNoWebgl": "Interaktywny glob wymaga WebGL, który nie jest tu dostępny. Lista źródeł poniżej zawiera te same informacje."
     },
     "de": {
       "title": "Kartenquellen und Lizenzen — Abyssal Claims",
@@ -642,7 +1382,11 @@
       "also": "und das nächste Re-Render",
       "archiveNote": "Archive vor dem Re-Render Ende November 2026 haben kein Feld version; sie werden an Beschreibung und Quellenangabe erkannt (WorldCover oder Copernicus Data Space Ecosystem).",
       "releases": "Versionen",
-      "landMaskMethod": "Land/sea mask method (ODbL 1.0)"
+      "landMaskMethod": "Land/sea mask method (ODbL 1.0)",
+      "notice": "Erforderlicher Hinweis (CHS-NONNA-Lizenz, Abschnitt 7)",
+      "globeHeading": "Woher die Daten stammen",
+      "globeIntro": "Abdeckung der Datenebenen der Basiskarte auf einem Globus. Klicke auf eine Region, um zu sehen, was sie liefert; die Quellen unten sind verlinkt.",
+      "globeNoWebgl": "Der interaktive Globus benötigt WebGL, das hier nicht verfügbar ist. Die Quellenliste unten enthält dieselben Informationen."
     },
     "fr": {
       "title": "Sources de la carte et licences — Abyssal Claims",
@@ -668,7 +1412,11 @@
       "also": "et le prochain nouveau rendu",
       "archiveNote": "Les archives publiées avant le nouveau rendu de fin novembre 2026 n'ont pas de champ version ; elles se reconnaissent à leur description et à leur attribution (WorldCover ou Copernicus Data Space Ecosystem).",
       "releases": "Versions",
-      "landMaskMethod": "Land/sea mask method (ODbL 1.0)"
+      "landMaskMethod": "Land/sea mask method (ODbL 1.0)",
+      "notice": "Mention obligatoire (licence CHS NONNA, section 7)",
+      "globeHeading": "D'où viennent les données",
+      "globeIntro": "Emprises des couches de données du fond de carte sur un globe. Cliquez sur une région pour voir ce qu'elle fournit ; les sources ci-dessous y sont liées.",
+      "globeNoWebgl": "Le globe interactif nécessite WebGL, qui n'est pas disponible ici. La liste des sources ci-dessous contient les mêmes informations."
     }
   },
   "creator": {

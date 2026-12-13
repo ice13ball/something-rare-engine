@@ -1,0 +1,11 @@
+/* Dark, collapsed-by-default attribution of the /map-sources globe (the "i" opens it). */
+/* maplibre-gl.css sets a white background on .maplibregl-ctrl-attrib.maplibregl-compact and loads later */
+.srcglobe .maplibregl-ctrl-attrib,
+.srcglobe .maplibregl-ctrl-attrib.maplibregl-compact {
+  background: rgba(10, 14, 20, 0.85);
+  color: #cbd5e1;
+  border-radius: 6px;
+}
+.srcglobe .maplibregl-ctrl-attrib a { color: #22d3ee; }
+.srcglobe .maplibregl-ctrl-attrib-button { background-color: transparent; filter: invert(1); }
+.srcglobe .maplibregl-ctrl-attrib.maplibregl-compact { max-width: calc(100% - 20px); }
