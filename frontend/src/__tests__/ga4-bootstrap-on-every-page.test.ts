@@ -68,6 +68,7 @@ beforeAll(async () => {
   fs.copyFileSync(path.join(FRONTEND, 'server.js'), path.join(tmp, 'server.js'));
   fs.copyFileSync(path.join(FRONTEND, 'package.json'), path.join(tmp, 'package.json'));
   fs.cpSync(path.join(FRONTEND, 'seo'), path.join(tmp, 'seo'), { recursive: true });
+  fs.cpSync(path.join(FRONTEND, 'src', 'content', 'basemapSources.json'), path.join(tmp, 'src', 'content', 'basemapSources.json'));
   fs.symlinkSync(path.join(FRONTEND, 'node_modules'), path.join(tmp, 'node_modules'));
   fs.mkdirSync(path.join(tmp, 'dist', 'assets'), { recursive: true });
   const source = fs.readFileSync(path.join(FRONTEND, 'index.html'), 'utf8');

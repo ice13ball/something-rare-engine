@@ -478,6 +478,11 @@ export const GA4_BOOTSTRAP = (() => {
   return block;
 })();
 
+// The app's stylesheet gives #root the height of one screen, which the map needs. On a page longer than
+// that, the licence footer below #root was drawn over the text one screen down (found 14.12.2026).
+// `body>#root` outranks that rule whatever the stylesheet order.
+const ROOT_FLOW_STYLE = '<style>body>#root{height:auto;min-height:100%}</style>';
+
 /**
  * @param {string} headContent
  * @param {string} bodyContent
@@ -545,6 +550,7 @@ function wrapHtml(headContent, bodyContent, opts) {
   <script type="application/ld+json">${SITE_GRAPH_JSON}</script>
 </head>
 <body style="background:#0a0e14;margin:0">
+  ${ROOT_FLOW_STYLE}
   <div id="root">${bodyContent}</div>
 ${licenceNotice}
 ${CONSENT_BANNER_HTML}
