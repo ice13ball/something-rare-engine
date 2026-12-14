@@ -16,8 +16,8 @@
 // loads gtag.js after 'granted'). This script re-types neither the cookie nor
 // the loader, so there is no second copy to drift. The text is the contract
 // wording of ekosystem-wspolne-ustalenia §3, copied verbatim; there is no i18n
-// runtime here, so the 4 languages are embedded and picked by localStorage
-// `abyssal_lang`, then navigator.language, else en.
+// runtime here, so the 4 languages are embedded and picked by ?lang=, then
+// localStorage `abyssal_lang`, then navigator.language, else en.
 //
 // CONSENT_STORAGE_KEY is the LEGACY localStorage key, migrated away by the
 // bootstrap; it is exported only for the tests that still import it.
@@ -42,7 +42,11 @@ const BANNER_TEXT = {
   },
 };
 
-export const CONSENT_BANNER_HTML = `  <div id="consent-banner" hidden role="dialog" aria-label="Cookie consent" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;padding:12px;display:flex;justify-content:center;pointer-events:none">
+// ⛔ The <style> line is what makes `hidden` work: the banner's inline display:flex
+// otherwise beats the browser's own [hidden] rule, so the banner stayed on screen after a
+// choice and came back on every page although the decision was stored (found 14.12.2026).
+export const CONSENT_BANNER_HTML = `  <style>#consent-banner[hidden]{display:none!important}</style>
+  <div id="consent-banner" hidden role="dialog" aria-label="Cookie consent" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;padding:12px;display:flex;justify-content:center;pointer-events:none">
     <div style="pointer-events:auto;background:#111827;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;max-width:42rem;width:100%;box-shadow:0 25px 50px -12px rgba(0,0,0,.5);display:flex;flex-wrap:wrap;align-items:center;gap:12px;font:12px/1.6 system-ui,sans-serif">
       <p style="margin:0;flex:1;min-width:14rem;color:rgba(255,255,255,.8)"><span data-ct>${BANNER_TEXT.en.text}</span> <a data-cp href="/privacy" style="color:rgba(255,255,255,.85)">${BANNER_TEXT.en.privacy}</a></p>
       <div style="display:flex;gap:8px">
@@ -61,7 +65,7 @@ export const CONSENT_BANNER_HTML = `  <div id="consent-banner" hidden role="dial
       var T = ${JSON.stringify(BANNER_TEXT)};
       var lang = 'en';
       try {
-        var cand = [localStorage.getItem('abyssal_lang'), navigator.language];
+        var cand = [new URLSearchParams(location.search).get('lang'), localStorage.getItem('abyssal_lang'), navigator.language];
         for (var i = 0; i < cand.length; i++) {
           var l = String(cand[i] || '').slice(0, 2).toLowerCase();
           if (T[l]) { lang = l; break; }
