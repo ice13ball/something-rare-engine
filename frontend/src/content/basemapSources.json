@@ -1498,6 +1498,12 @@
       "pl": "Ten podkład mapy został zbudowany przez {org}, {name}, z następujących źródeł.",
       "de": "Diese Basiskarte wurde von {org}, {name}, aus den folgenden Quellen erstellt.",
       "fr": "Ce fond de carte a été réalisé par {org}, {name}, à partir des sources suivantes."
+    },
+    "short": {
+      "en": "Basemap built by {org}, {name}, from these sources:",
+      "pl": "Podkład mapy zbudowany przez {org}, {name}, z danych z tych źródeł:",
+      "de": "Basiskarte erstellt von {org}, {name}, aus diesen Quellen:",
+      "fr": "Fond de carte réalisé par {org}, {name}, à partir de ces sources :"
     }
   },
   "landMask": {

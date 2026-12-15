@@ -38,6 +38,24 @@ function toNodes(html: string, key: string): ReactNode[] {
   return out;
 }
 
+type Lang = "en" | "pl" | "de" | "fr";
+
+/** "Basemap built by AI-Wall, Michal Mazurowski, from these sources:" with the same links as on /map-sources
+ * (Michał 15.12: the map itself must say who built it). The `creator` block of basemapSources.json, injected at
+ * build time (vite.config.ts), so the two never drift; it lives in this code, not in the tile server's style,
+ * because the style also reaches MOCA. */
+function creatorLine(lang: Lang): ReactNode[] {
+  const creator = __BASEMAP_CREATOR__;
+  const link = (href: string, text: string) => (
+    <a key={href} href={href} target="_blank" rel="noopener noreferrer">{text}</a>
+  );
+  return creator.short[lang].split(/(\{org\}|\{name\})/).map((part) =>
+    part === "{org}" ? link(creator.orgUrl[lang], creator.org)
+      : part === "{name}" ? link(creator.nameUrl, creator.name[lang])
+        : part,
+  );
+}
+
 /** The styles' own "Map sources & licences" link, with the separator before it. */
 const STYLE_SOURCES_LINK = /\s*(?:·\s*)?<a [^>]*\/map-sources[^>]*>.*?<\/a>/g;
 
@@ -87,6 +105,7 @@ export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | nul
   // ~80 px as it wraps on narrow screens (measured 640–1920 px); below 640 px there is no footer bar
   // and "Discover" moves to the top, so it opens left of the zoom buttons, beside the "i".
   const sourcesLabel = t("site.footer.mapSources");
+  const lang = (["pl", "de", "fr"].find(l => i18n.resolvedLanguage?.startsWith(l)) ?? "en") as Lang;
   return (
     <>
       {open && (
@@ -103,6 +122,7 @@ export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | nul
             {sourcesLabel}
             <span aria-hidden="true">→</span>
           </a>
+          <p className="mb-1 text-[11px] text-white/90">{creatorLine(lang)}</p>
           {credits.map((c, i) => (
             <span key={i}>{i > 0 && " · "}{toNodes(c, String(i))}</span>
           ))}

@@ -116,7 +116,7 @@ export function mapSourcesBody(lang) {
   const u = BASEMAP_SOURCES.ui[lang];
   const [cur, ...older] = BASEMAP_SOURCES.releases;
   return `<h1>${esc(u.h1)}</h1>
-    <p>${creatorHtml(lang)}</p>
+    <p style="border-left:2px solid #22d3ee;background:rgba(255,255,255,.05);padding:8px 12px;border-radius:4px;color:#fff;font-size:1.1em">${creatorHtml(lang)}</p>
     ${landMaskHtml(lang)}
     <p>${esc(u.intro)}</p>
     <p>${esc(u.fullList)} ${a(BASEMAP_SOURCES.attributionUrl, BASEMAP_SOURCES.attributionUrl)}</p>

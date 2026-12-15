@@ -1,8 +1,18 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import viteCompression from "vite-plugin-compression";
+import { readFileSync } from "node:fs";
+
+// The map's "(i)" credit box shows who built the basemap (MapAttribution.tsx) and needs only the `creator`
+// block of basemapSources.json. Importing the JSON there would put all ~107 kB into the map bundle: Vite
+// stringifies JSON over 10 kB, so a named import is not tree-shaken. The block is injected at build time instead,
+// so /map-sources (SSR and React page) and the map still read one file.
+const BASEMAP_CREATOR = JSON.parse(
+  readFileSync(new URL("./src/content/basemapSources.json", import.meta.url), "utf8"),
+).creator;
 
 export default defineConfig({
+  define: { __BASEMAP_CREATOR__: JSON.stringify(BASEMAP_CREATOR) },
   plugins: [
     react(),
     // Pre-compress all text assets at build time — server serves .gz directly

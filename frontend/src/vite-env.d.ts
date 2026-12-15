@@ -1,5 +1,8 @@
 /// <reference types="vite/client" />
 
+/** `creator` of src/content/basemapSources.json, injected by vite.config.ts (`define`). */
+declare const __BASEMAP_CREATOR__: typeof import("./content/basemapSources.json")["creator"];
+
 declare module "*.md?raw" {
   const content: string;
   export default content;
