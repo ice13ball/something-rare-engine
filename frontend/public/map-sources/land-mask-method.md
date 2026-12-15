@@ -1,7 +1,8 @@
 # Method of the land mask, current basemap release (ODbL 4.6)
 
 Releases: `2026-12-14` (layer coast, z12–13, only map tiles in the Arctic coastal belt north of about 60° N) and its `land` update of 2026-12-15
-(layer land, z0–11, the same belt); everything else is unchanged and follows the method of [2026-12-01](https://something-rare.com/map-sources/land-mask-method-2026-12-01.md). Licence of this method description: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+(layer land, z0–11, the same belt); the coastal belt release of 2026-12-15 (layers `coast`, z12–13, and `coast14`, z14, between about 60° N and
+60° S, see the last section); everything else is unchanged and follows the method of [2026-12-01](https://something-rare.com/map-sources/land-mask-method-2026-12-01.md). Licence of this method description: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
 The satellite imagery of the basemap (layers `land`, `coast`, `coast14`) is cut to land with a land/water mask.
 The mask is derived from OpenStreetMap data and is therefore a Derivative Database under the
@@ -64,3 +65,23 @@ at least one pixel of its mask by more than 0.15; all other tiles keep their byt
 
 The mask is not a product of its own and is not published as a file; this description is the offer under
 ODbL 4.6. Questions: through the contact on [something-rare.com](https://something-rare.com/).
+
+## Coastal belt release 2026-12-15 (layers coast v9, z12–13, and coast14 v6, z14)
+
+On 2026-12-15 (14:15 CET for `coast`, `coast14` after it) the coastal belt tiles of about 31,000 z11 units between about
+60° N and 60° S were replaced. Until then these units still showed tiles made by an earlier render; they are now made
+by **the same method as the release of [2026-12-01](https://something-rare.com/map-sources/land-mask-method-2026-12-01.md)**
+(steps 1–7 there, unchanged, with the same inputs: OSM land polygons from Overture `2026-10-21.0` and Copernicus
+Sentinel-2 Level 3 quarterly mosaics 2025, bands B03 and B08). In practice this brings to those units:
+- the 1 km image zone measured to OSM land in neighbouring tiles too (step 3), which removes straight cuts at tile and
+  unit borders;
+- the dark-sea rule of step 7, which removes dark patches read as land on the sea and on lakes, and false islets.
+
+Not changed by this release, so their earlier tiles and method stay:
+- the coastal belt south of about 60° S (Antarctica);
+- 120 units where the new render showed new white patches over land (more than 1% of the land pixels) or a defect seen
+  on review (clouds over land, a cut sand spit, a lost beach);
+- the Arctic belt north of about 60° N (see the releases of 2026-12-14 and 2026-12-15 above);
+- the layer `land` (z0–11).
+
+The archives `coast` and `coast14` carry `version` 2026-12-15 and a `land_mask_method` link to this page.
