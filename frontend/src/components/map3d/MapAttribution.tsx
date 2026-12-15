@@ -59,6 +59,13 @@ function creatorLine(lang: Lang): ReactNode[] {
 /** The styles' own "Map sources & licences" link, with the separator before it. */
 const STYLE_SOURCES_LINK = /\s*(?:·\s*)?<a [^>]*\/map-sources[^>]*>.*?<\/a>/g;
 
+/** The styles' own short author credit ("Basemap built by Michal Mazurowski (AI-Wall)" in en/pl/de/fr, map 6661960),
+ * dropped because creatorLine already says it above the credits (AI-Wall 15.12: not twice). Only that one
+ * " · "-separated part goes: in the style it shares one attribution string with the GEBCO credit. */
+function withoutStyleCreator(html: string): string {
+  return html.split(/\s+·\s+/).filter(part => !/Mazurowski/.test(part.replace(/<[^>]*>/g, ""))).join(" · ");
+}
+
 const FOLD_AFTER_MS = 8000;
 
 export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | null | undefined; folded: boolean }) {
@@ -81,7 +88,7 @@ export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | nul
     const read = () => {
       let sources: Record<string, { attribution?: string }> = {};
       try { sources = map?.getStyle?.()?.sources ?? {}; } catch { return; }  // style not parsed yet
-      const seen = [...new Set(Object.values(sources).map(s => s.attribution?.replace(STYLE_SOURCES_LINK, "").trim()).filter(Boolean) as string[])];
+      const seen = [...new Set(Object.values(sources).map(s => s.attribution && withoutStyleCreator(s.attribution.replace(STYLE_SOURCES_LINK, "")).trim()).filter(Boolean) as string[])];
       setCredits(prev => (prev.join("\n") === seen.join("\n") ? prev : seen));
     };
     // The map instance appears after ReactMap mounts; poll briefly for it, then follow style changes
