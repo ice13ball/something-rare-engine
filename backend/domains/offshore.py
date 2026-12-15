@@ -44,6 +44,7 @@ import db
 import httpx
 from parse_util import arcgis_features, coerce_date as _coerce_date
 from sync_log import log_sync as _log_sync, log_sync_skipped as _log_sync_skipped
+from domains.offshore_portal_urls import neats_link
 
 log = logging.getLogger(__name__)
 
@@ -462,15 +463,14 @@ async def sync_crown_estate_wind() -> int:
 async def sync_nopta_petroleum() -> int:
     """Fetch Australian offshore petroleum titles from NOPTA ArcGIS server.
 
-    Source: arcgis.nopta.gov.au TitlesCompany_NOPTA MapServer layer 0.
-    Fields: Title (permit number), TitleType, Status, TitleOprat (operator),
-            TitleHold (titleholder), GrantDate/ExpiryDate (Unix ms epoch).
-    All 248 features are offshore by definition (NOPTA is the National Offshore
-    Petroleum Titles Administrator).
-    """
+    Source: gis.spatial.nopta.gov.au Public/Titles_and_Permits layer 0 (old host
+    arcgis.nopta.gov.au: 502 since 2026-11-24). Fields: Title, TitleType, Status,
+    TitleHold (no operator field: operator = holder), GrantDate/ExpiryDate (epoch ms),
+    NEATS_Links. All 244 features (2026-12-15) are offshore: NOPTA = National Offshore
+    Petroleum Titles Administrator."""
     NOPTA_URL = (
-        "https://arcgis.nopta.gov.au/arcgis/rest/services/Public/"
-        "TitlesCompany_NOPTA/MapServer/0/query"
+        "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/"
+        "Titles_and_Permits/MapServer/0/query"
     )
     rows: list[dict] = []
     try:
@@ -504,7 +504,7 @@ async def sync_nopta_petroleum() -> int:
             "status": (props.get("Status") or "active").lower(),
             "awarded_date": _ms_to_date(props.get("GrantDate")),
             "expires_date": _ms_to_date(props.get("ExpiryDate")),
-            "portal_url": "https://www.nopta.gov.au/titles-register.html",
+            "portal_url": neats_link(props.get("NEATS_Links")),
             "attributes": {k: v for k, v in props.items()},
             "geom": geom,
         })
