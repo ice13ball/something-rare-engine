@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import data from "../content/basemapSources.json";
 import { pickLang } from "./LegalPage";
+import { LicenceSection } from "./MapSourcesLicence";
 import { LandMaskSection } from "./MapSourcesLandMask";
 import { GlobeSection } from "./sourcesGlobe/GlobeSection";
 import { GLOBE_UI } from "./sourcesGlobe/sourcesGlobeText";
@@ -179,6 +180,7 @@ export function MapSourcesPage() {
               name: <A href={c.nameUrl}>{c.name[lang]}</A>,
             })}
           </p>
+          <LicenceSection lang={lang} />
           <LandMaskSection lang={lang} />
           <p className="mt-6">{u.intro}</p>
           <p className="mt-2">{u.fullList} <A href={D.attributionUrl}>{D.attributionUrl}</A></p>

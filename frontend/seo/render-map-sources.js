@@ -111,12 +111,24 @@ function landMaskHtml(lang) {
     </section>`;
 }
 
+/** Licence of the basemap (Michał 15.12; EN binding), right under the creator sentence. React twin: MapSourcesLicence.tsx. */
+function licenceHtml(lang) {
+  const l = BASEMAP_SOURCES.licence;
+  const binding = l.binding[lang] ? `<p style="color:#8b98a8">${esc(l.binding[lang])}</p>` : '';
+  return `<section id="licence" style="margin:1.5rem 0;padding:.75rem 1rem;border:1px solid #2b3644;border-radius:6px">
+      <h2>${esc(l.h[lang])}</h2>
+      ${binding}
+      ${l.paras[lang].map((t) => `<p>${inlineHtml(t)}</p>`).join('\n      ')}
+    </section>`;
+}
+
 /** Inner HTML of <main> for the given language (no wrapper). */
 export function mapSourcesBody(lang) {
   const u = BASEMAP_SOURCES.ui[lang];
   const [cur, ...older] = BASEMAP_SOURCES.releases;
   return `<h1>${esc(u.h1)}</h1>
     <p style="border-left:2px solid #22d3ee;background:rgba(255,255,255,.05);padding:8px 12px;border-radius:4px;color:#fff;font-size:1.1em">${creatorHtml(lang)}</p>
+    ${licenceHtml(lang)}
     ${landMaskHtml(lang)}
     <p>${esc(u.intro)}</p>
     <p>${esc(u.fullList)} ${a(BASEMAP_SOURCES.attributionUrl, BASEMAP_SOURCES.attributionUrl)}</p>

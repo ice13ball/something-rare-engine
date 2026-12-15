@@ -11,7 +11,7 @@ type Tr = Record<L, string>;
 type Block = { type: "p"; text: string } | { type: "ul" | "ol"; items: string[] };
 const M = (data as unknown as { landMask: { h: Tr; intro: Tr; note: Tr; method: Block[] } }).landMask;
 
-function Inline({ text }: { text: string }) {
+export function Inline({ text }: { text: string }) {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\)|`[^`]+`|\*\*[^*]+\*\*)/);
   return (
     <>
