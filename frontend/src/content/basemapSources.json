@@ -1487,28 +1487,21 @@
       "fr": "Michal Mazurowski"
     },
     "nameUrl": "https://orcid.org/0009-0007-3786-0310",
-    "org": "AI-Wall",
-    "orgUrl": {
-      "en": "https://ai-wall.com/en",
-      "pl": "https://ai-wall.com",
-      "de": "https://ai-wall.com/en",
-      "fr": "https://ai-wall.com/en"
-    },
     "line": {
-      "en": "This basemap was built by {org}, {name}, from the following sources.",
-      "pl": "Ten podkład mapy został zbudowany przez {org}, {name}, z następujących źródeł.",
-      "de": "Diese Basiskarte wurde von {org}, {name}, aus den folgenden Quellen erstellt.",
-      "fr": "Ce fond de carte a été réalisé par {org}, {name}, à partir des sources suivantes."
+      "en": "This basemap was built by {name} from the following sources.",
+      "pl": "Ten podkład mapy zbudował {name} z następujących źródeł.",
+      "de": "Diese Basiskarte wurde von {name} aus den folgenden Quellen erstellt.",
+      "fr": "Ce fond de carte a été réalisé par {name} à partir des sources suivantes."
     },
     "short": {
-      "en": "Basemap built by {org}, {name}, from these sources:",
-      "pl": "Podkład mapy zbudowany przez {org}, {name}, z danych z tych źródeł:",
-      "de": "Basiskarte erstellt von {org}, {name}, aus diesen Quellen:",
-      "fr": "Fond de carte réalisé par {org}, {name}, à partir de ces sources :"
+      "en": "Basemap built by {name} from these sources:",
+      "pl": "Podkład mapy zbudował {name} z danych z tych źródeł:",
+      "de": "Basiskarte erstellt von {name} aus diesen Quellen:",
+      "fr": "Fond de carte réalisé par {name} à partir de ces sources :"
     }
   },
   "licence": {
-    "_comment": "Licence of the basemap, approved by Michał 2026-12-15 (AI-Wall wiki projekty/abyssal-basemap-udostepnianie.md, 'Tekst po poprawkach map'). EN is the binding text; pl/de/fr are translations and say so. Do not change the meaning, above all the exclusion of CHS property and OSM data.",
+    "_comment": "Licence of the basemap, approved by Michał 2026-12-15 (AI-Wall wiki projekty/abyssal-basemap-udostepnianie.md, 'Tekst po poprawkach map'). EN is the binding text; pl/de/fr are translations and say so. Do not change the meaning, above all the exclusion of CHS property and OSM data. Credit without the company name since Michał 16.12 (same wiki file, 'Decyzja Michała 16.12.2026').",
     "h": {
       "en": "Licence of this basemap",
       "pl": "Licencja tego podkładu mapy",
@@ -1523,32 +1516,32 @@
     },
     "paras": {
       "en": [
-        "The basemap was built by Michal Mazurowski (AI-Wall). My own contribution to it (the selection, processing, colouring and relief shading) is licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, [https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/)).",
-        "You may use, share and adapt it for non-commercial purposes if you give this credit, together with the credits of the sources: “Basemap: Michal Mazurowski (AI-Wall), something-rare.com/map-sources, CC BY-NC 4.0 ([https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/))”.",
+        "The basemap was built by Michal Mazurowski. My own contribution to it (the selection, processing, colouring and relief shading) is licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, [https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/)).",
+        "You may use, share and adapt it for non-commercial purposes if you give this credit, together with the credits of the sources: “Basemap: Michal Mazurowski, something-rare.com/map-sources, CC BY-NC 4.0 ([https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/))”.",
         "The licence covers only my own contribution. It does not license any third-party material contained in the tiles, including the intellectual property of the Canadian Hydrographic Service ([see its notice on this page](#src-nonna-100)) and NASA imagery. The source data keep their own licences, listed below, and nothing here limits your rights to them.",
         "The land/water mask is derived from OpenStreetMap data (© OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)). The method to rebuild it is published on this page under ODbL 1.0, and this licence places no restriction on OpenStreetMap data. Map fonts are under the [SIL Open Font License 1.1](https://openfontlicense.org/) and are not covered.",
         "For commercial use, please contact me first: [m.mazurowski@ai-wall.com](mailto:m.mazurowski@ai-wall.com).",
         "The licence does not include access to the tile server: basemap.something-rare.com serves this site and partner sites only. The map is not for navigation."
       ],
       "pl": [
-        "Podkład mapy zbudował Michał Mazurowski (AI-Wall). Mój własny wkład w niego (dobór, przetworzenie, kolorystyka i cieniowanie rzeźby) jest udostępniony na licencji Creative Commons Uznanie autorstwa – Użycie niekomercyjne 4.0 Międzynarodowe (CC BY-NC 4.0, [https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/)).",
-        "Możesz go używać, udostępniać i przerabiać do celów niekomercyjnych, jeśli podasz ten podpis razem z podpisami źródeł: “Basemap: Michal Mazurowski (AI-Wall), something-rare.com/map-sources, CC BY-NC 4.0 ([https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/))”.",
+        "Podkład mapy zbudował Michał Mazurowski. Mój własny wkład w niego (dobór, przetworzenie, kolorystyka i cieniowanie rzeźby) jest udostępniony na licencji Creative Commons Uznanie autorstwa – Użycie niekomercyjne 4.0 Międzynarodowe (CC BY-NC 4.0, [https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/)).",
+        "Możesz go używać, udostępniać i przerabiać do celów niekomercyjnych, jeśli podasz ten podpis razem z podpisami źródeł: “Basemap: Michal Mazurowski, something-rare.com/map-sources, CC BY-NC 4.0 ([https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/))”.",
         "Licencja obejmuje wyłącznie mój własny wkład. Nie udziela licencji na żadne materiały osób trzecich zawarte w kaflach, w tym na własność intelektualną Kanadyjskiej Służby Hydrograficznej (CHS, [zob. jej notę na tej stronie](#src-nonna-100)) i zdjęcia NASA. Dane źródłowe zachowują własne licencje, wymienione niżej, i nic tutaj nie ogranicza Twoich praw do nich.",
         "Maska ląd/woda jest wyprowadzona z danych OpenStreetMap (© współtwórcy OpenStreetMap, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)). Metoda jej odtworzenia jest opublikowana na tej stronie na licencji ODbL 1.0, a ta licencja nie nakłada żadnych ograniczeń na dane OpenStreetMap. Czcionki mapy są na licencji [SIL Open Font License 1.1](https://openfontlicense.org/) i nie są objęte licencją podkładu.",
         "W sprawie użycia komercyjnego najpierw napisz do mnie: [m.mazurowski@ai-wall.com](mailto:m.mazurowski@ai-wall.com).",
         "Licencja nie obejmuje dostępu do serwera kafli: basemap.something-rare.com obsługuje tylko tę stronę i strony partnerów. Mapa nie służy do nawigacji."
       ],
       "de": [
-        "Die Basiskarte wurde von Michal Mazurowski (AI-Wall) erstellt. Mein eigener Beitrag dazu (Auswahl, Verarbeitung, Farbgebung und Reliefschummerung) steht unter der Lizenz Creative Commons Namensnennung – Nicht kommerziell 4.0 International (CC BY-NC 4.0, [https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/)).",
-        "Sie dürfen sie für nicht kommerzielle Zwecke nutzen, weitergeben und bearbeiten, wenn Sie diese Namensnennung zusammen mit den Quellenangaben angeben: “Basemap: Michal Mazurowski (AI-Wall), something-rare.com/map-sources, CC BY-NC 4.0 ([https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/))”.",
+        "Die Basiskarte wurde von Michal Mazurowski erstellt. Mein eigener Beitrag dazu (Auswahl, Verarbeitung, Farbgebung und Reliefschummerung) steht unter der Lizenz Creative Commons Namensnennung – Nicht kommerziell 4.0 International (CC BY-NC 4.0, [https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/)).",
+        "Sie dürfen sie für nicht kommerzielle Zwecke nutzen, weitergeben und bearbeiten, wenn Sie diese Namensnennung zusammen mit den Quellenangaben angeben: “Basemap: Michal Mazurowski, something-rare.com/map-sources, CC BY-NC 4.0 ([https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/))”.",
         "Die Lizenz umfasst nur meinen eigenen Beitrag. Sie lizenziert kein in den Kacheln enthaltenes Material Dritter, einschließlich des geistigen Eigentums des Canadian Hydrographic Service (CHS, [siehe dessen Hinweis auf dieser Seite](#src-nonna-100)) und der NASA-Bilder. Die Quelldaten behalten ihre eigenen, unten aufgeführten Lizenzen, und nichts hier schränkt Ihre Rechte daran ein.",
         "Die Land-/Wasser-Maske ist aus OpenStreetMap-Daten abgeleitet (© OpenStreetMap-Mitwirkende, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)). Die Methode zu ihrer Rekonstruktion ist auf dieser Seite unter ODbL 1.0 veröffentlicht, und diese Lizenz schränkt OpenStreetMap-Daten in keiner Weise ein. Die Kartenschriften stehen unter der [SIL Open Font License 1.1](https://openfontlicense.org/) und sind von der Lizenz der Basiskarte nicht erfasst.",
         "Für eine kommerzielle Nutzung wenden Sie sich bitte zuerst an mich: [m.mazurowski@ai-wall.com](mailto:m.mazurowski@ai-wall.com).",
         "Die Lizenz umfasst keinen Zugang zum Kachelserver: basemap.something-rare.com bedient nur diese Website und Partnerseiten. Die Karte ist nicht für die Navigation bestimmt."
       ],
       "fr": [
-        "Le fond de carte a été réalisé par Michal Mazurowski (AI-Wall). Ma propre contribution (la sélection, le traitement, la mise en couleur et l'ombrage du relief) est placée sous licence Creative Commons Attribution - Pas d'Utilisation Commerciale 4.0 International (CC BY-NC 4.0, [https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/)).",
-        "Vous pouvez l'utiliser, le partager et l'adapter à des fins non commerciales si vous indiquez ce crédit, avec les crédits des sources : “Basemap: Michal Mazurowski (AI-Wall), something-rare.com/map-sources, CC BY-NC 4.0 ([https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/))”.",
+        "Le fond de carte a été réalisé par Michal Mazurowski. Ma propre contribution (la sélection, le traitement, la mise en couleur et l'ombrage du relief) est placée sous licence Creative Commons Attribution - Pas d'Utilisation Commerciale 4.0 International (CC BY-NC 4.0, [https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/)).",
+        "Vous pouvez l'utiliser, le partager et l'adapter à des fins non commerciales si vous indiquez ce crédit, avec les crédits des sources : “Basemap: Michal Mazurowski, something-rare.com/map-sources, CC BY-NC 4.0 ([https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/))”.",
         "La licence ne couvre que ma propre contribution. Elle n'accorde aucune licence sur les éléments de tiers contenus dans les tuiles, y compris la propriété intellectuelle du Service hydrographique du Canada (SHC, [voir son avis sur cette page](#src-nonna-100)) et les images de la NASA. Les données sources conservent leurs propres licences, indiquées ci-dessous, et rien ici ne limite vos droits sur celles-ci.",
         "Le masque terre/eau est dérivé des données OpenStreetMap (© contributeurs d'OpenStreetMap, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)). La méthode pour le reconstruire est publiée sur cette page sous ODbL 1.0, et cette licence n'impose aucune restriction aux données OpenStreetMap. Les polices de la carte relèvent de la [SIL Open Font License 1.1](https://openfontlicense.org/) et ne sont pas couvertes par la licence du fond de carte.",
         "Pour un usage commercial, contactez-moi d'abord : [m.mazurowski@ai-wall.com](mailto:m.mazurowski@ai-wall.com).",

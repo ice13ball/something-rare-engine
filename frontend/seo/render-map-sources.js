@@ -78,7 +78,6 @@ function releaseHtml(rel, lang, u) {
 function creatorHtml(lang) {
   const c = BASEMAP_SOURCES.creator;
   return esc(c.line[lang])
-    .replace('{org}', a(c.orgUrl[lang], c.org))
     .replace('{name}', a(c.nameUrl, c.name[lang]));
 }
 

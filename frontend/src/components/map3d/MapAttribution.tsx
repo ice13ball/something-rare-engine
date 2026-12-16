@@ -40,8 +40,8 @@ function toNodes(html: string, key: string): ReactNode[] {
 
 type Lang = "en" | "pl" | "de" | "fr";
 
-/** "Basemap built by AI-Wall, Michal Mazurowski, from these sources:" with the same links as on /map-sources
- * (Michał 15.12: the map itself must say who built it). The `creator` block of basemapSources.json, injected at
+/** "Basemap built by Michal Mazurowski from these sources:" with the same link (ORCID) as on /map-sources
+ * (Michał 15.12: the map itself must say who built it; 16.12: the name only, no company). The `creator` block of basemapSources.json, injected at
  * build time (vite.config.ts), so the two never drift; it lives in this code, not in the tile server's style,
  * because the style also reaches MOCA. */
 function creatorLine(lang: Lang): ReactNode[] {
@@ -49,17 +49,16 @@ function creatorLine(lang: Lang): ReactNode[] {
   const link = (href: string, text: string) => (
     <a key={href} href={href} target="_blank" rel="noopener noreferrer">{text}</a>
   );
-  return creator.short[lang].split(/(\{org\}|\{name\})/).map((part) =>
-    part === "{org}" ? link(creator.orgUrl[lang], creator.org)
-      : part === "{name}" ? link(creator.nameUrl, creator.name[lang])
-        : part,
+  return creator.short[lang].split(/(\{name\})/).map((part) =>
+    part === "{name}" ? link(creator.nameUrl, creator.name[lang]) : part,
   );
 }
 
 /** The styles' own "Map sources & licences" link, with the separator before it. */
 const STYLE_SOURCES_LINK = /\s*(?:·\s*)?<a [^>]*\/map-sources[^>]*>.*?<\/a>/g;
 
-/** The styles' own short author credit ("Basemap built by Michal Mazurowski (AI-Wall)" in en/pl/de/fr, map 6661960),
+/** The styles' own short author credit ("Basemap built by Michal Mazurowski", with or
+ * without the older " (AI-Wall)", in en/pl/de/fr, map 6661960; matched on the surname, so either style works),
  * dropped because creatorLine already says it above the credits (AI-Wall 15.12: not twice). Only that one
  * " · "-separated part goes: in the style it shares one attribution string with the GEBCO credit. */
 function withoutStyleCreator(html: string): string {

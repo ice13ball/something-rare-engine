@@ -43,7 +43,7 @@ const D = data as unknown as {
   attributionUrl: string;
   releases: Release[];
   sources: Record<string, Source>;
-  creator: { name: Tr; nameUrl: string; org: string; orgUrl: Tr; line: Tr; short: Tr };
+  creator: { name: Tr; nameUrl: string; line: Tr; short: Tr };
   ui: Record<L, Record<string, string>>;
 };
 
@@ -176,7 +176,6 @@ export function MapSourcesPage() {
           <h1 className="text-white text-sm font-semibold mb-4">{u.h1}</h1>
           <p className="rounded border-l-2 border-cyan-400 bg-white/5 px-3 py-2 text-sm text-white">
             {fill(c.line[lang], {
-              org: <A href={c.orgUrl[lang]}>{c.org}</A>,
               name: <A href={c.nameUrl}>{c.name[lang]}</A>,
             })}
           </p>
