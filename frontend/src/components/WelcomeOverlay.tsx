@@ -41,10 +41,15 @@ export function WelcomeOverlay() {
   // effect inside Map3D, which React runs AFTER this initializer. The store is
   // still empty at this moment, which is exactly why the overlay appeared over
   // a fully-specified link in the first place.
-  const fromLink = useMemo(
-    () => linkCarriesView(decodeShareState(new URLSearchParams(window.location.search).get("s"))),
-    [],
-  );
+  //
+  // ⭐ Since 16.12.2026 a link with a camera and no layers counts too (Michał: the bare
+  // basemap is worth looking at on its own, and someone may want just that). Such a
+  // link is the sender's bare map, and a refresh of one's own bare map is the same
+  // case, so neither may bring the picker back. Only a corrupt `s` still asks.
+  const fromLink = useMemo(() => {
+    const share = decodeShareState(new URLSearchParams(window.location.search).get("s"));
+    return share !== null || linkCarriesView(share);
+  }, []);
   // Skip overlay if user already has active layers (e.g. returning from a report page)
   const [visible, setVisible] = useState(() => !fromLink && activeLayers.size === 0);
 
@@ -56,7 +61,9 @@ export function WelcomeOverlay() {
   // Layer selection saved from the previous session (the app already persists
   // it as abyssal_map_state and Map3D restores it on mount). Read once, purely
   // to decide whether to offer "Continue where I left off".
-  const savedLayers = useMemo(() => loadMapState()?.activeLayers ?? [], []);
+  // A saved bare map (no layers) is a view too: Continue brings it back (Michał 16.12).
+  const saved = useMemo(() => loadMapState(), []);
+  const savedLayers = saved?.activeLayers ?? [];
 
   // Deep-link arrival (?focus= / ?fly= from a feature page or report): the
   // visitor is being sent to a specific object — don't ask them to pick a
@@ -186,7 +193,7 @@ export function WelcomeOverlay() {
           onPickMode={onPickMode}
           onExploreAll={onExploreAll}
           onGuided={onGuided}
-          onContinue={savedLayers.length > 0 ? onContinue : undefined}
+          onContinue={saved ? onContinue : undefined}
         />
         <p className="text-white/70 text-xs mt-3 leading-relaxed">
           {t("welcome.footer")}

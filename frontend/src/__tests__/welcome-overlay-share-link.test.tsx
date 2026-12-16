@@ -93,10 +93,10 @@ describe("the overlay itself", () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it("STILL asks for a camera-only link", () => {
+  it("does not ask for a camera-only link: it is the sender's bare map (Michał 16.12.2026)", () => {
     setUrl(`s=${param({})}`);
-    draw();
-    expect(screen.getAllByRole("button").length).toBeGreaterThan(0);
+    const { container } = draw();
+    expect(container.firstChild).toBeNull();
   });
 
   it("still asks when the `s` param is corrupt — broken must not look like absent", () => {
