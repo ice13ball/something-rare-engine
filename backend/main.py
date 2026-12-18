@@ -44,6 +44,7 @@ from routers.admin_api import router as admin_api_router
 from routers.org_admin_api import router as org_admin_api_router
 from routers.admin_layers_api import router as admin_layers_api_router
 from routers import admin_profiles_api
+import map_settings
 import domains
 from domains import acoustic
 from domains import arctic
@@ -402,6 +403,7 @@ app.include_router(org_admin_api_router)
 app.include_router(export_router)
 app.include_router(admin_layers_api_router)
 app.include_router(admin_profiles_api.router)
+app.include_router(map_settings.public_router); app.include_router(map_settings.admin_router)
 app.include_router(cables.router)
 app.include_router(geo_context.router)
 app.include_router(blog.router)

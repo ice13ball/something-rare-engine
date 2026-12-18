@@ -28,6 +28,7 @@ from startup_seeds import (
     ensure_startup_profiles_seed,
 )
 from layer_temporal_coverage import ensure_layer_temporal_coverage
+from map_settings import ensure_map_settings_schema
 from domains.land.schema_orchestrator import ensure_land_schema
 from domains.land.common import ensure_dams_sync_log_matches_live_table
 from land_overlaps import ensure_overlap_views
@@ -60,6 +61,7 @@ SCHEMA_STEPS: tuple[tuple[Step, str], ...] = (
     # question layer_config cannot — WHEN each layer's data is from.
     (ensure_layer_temporal_coverage,    "ensure_layer_temporal_coverage"),
     (ensure_startup_profiles_seed,      "ensure_startup_profiles_seed"),
+    (ensure_map_settings_schema,        "ensure_map_settings_schema"),
     (ensure_land_schema,                "ensure_land_schema"),
     # Must follow ensure_land_schema — it reads the `dams` table that step creates.
     # Repairs a sync_log row left behind by the 2026-09-11 GOODD -> GDW v1.0 swap,

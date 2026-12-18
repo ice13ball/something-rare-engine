@@ -501,6 +501,11 @@
  },
  {
   "method": "GET",
+  "template": "/v1/map/settings",
+  "regex": "^/v1/map/settings$"
+ },
+ {
+  "method": "GET",
   "template": "/v1/map/startup-profiles",
   "regex": "^/v1/map/startup-profiles$"
  },

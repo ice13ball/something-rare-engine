@@ -108,7 +108,7 @@ import {
   markDepthLookupFailed, depthLineFromCache,
 } from "./map3d/depthCache";
 import { fetchPipelineAtPoint } from "./map3d/pipelineLookup";
-import { BASEMAP, MAP_VIEW, USE_ABYSSAL_BASEMAP, abyssalBasemapStyle, tooltipStyle } from "./map3d/viewState";
+import { MAP_VIEW, tooltipStyle, useBasemapStyle } from "./map3d/viewState";
 import { FieldBitmapLayer } from "./map3d/fieldBitmapLayer";
 import { useLayerFetcher } from "./map3d/useLayerFetcher";
 import { glodapPoints, glodapColor, carbonDrawing, glodapYearBounds, type GlodapCastsDoc, type GlodapPoint } from "../utils/glodapPoints";
@@ -717,6 +717,7 @@ export function Map3D() {
   const mapRef = useRef<any>(null);
   const [attribFolded, setAttribFolded] = useState(false);
   const getBaseMap = useCallback(() => mapRef.current?.getMap?.(), []);
+  const basemapStyle = useBasemapStyle(i18n.language);  // admin shading (Michał 18.12)
 
   const argoTrailsFetchedRef     = useRef(false);
   const hotspotsFetchStartedRef  = useRef(false);
@@ -6293,7 +6294,7 @@ export function Map3D() {
           useDevicePixels={Math.min(window.devicePixelRatio ?? 1, 1.5)}
           style={{ touchAction: "none" }}
         >
-          <ReactMap ref={mapRef} mapStyle={USE_ABYSSAL_BASEMAP ? abyssalBasemapStyle(i18n.language) : BASEMAP} renderWorldCopies={true} canvasContextAttributes={{ antialias: false }} attributionControl={false} />
+          <ReactMap ref={mapRef} mapStyle={basemapStyle} renderWorldCopies={true} canvasContextAttributes={{ antialias: false }} attributionControl={false} />
         </DeckGL>
 
         {/* The basemap's source credits, in the corner and collapsible (Michał 13.11). */}
