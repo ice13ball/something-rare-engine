@@ -10,10 +10,10 @@
       ],
       "current": true,
       "notes": {
-        "en": "Released 2026-12-01 (online since 2026-12-02), 2026-12-14 and 2026-12-15. Release 2026-12-01 rebuilt the layers land, coast and coast14 in the tropics (within about 30° of the equator): seams at Andros, Sri Lanka, the Great Barrier Reef and Singapore are fixed and the shallow-water halo of reefs and shoals is kept; the land mask method is that of 2026-11-27. Release 2026-12-14 re-cut the Arctic coastal belt of the layer coast (zoom levels 12–13, north of about 60°N) with a mask that tells sea ice and snow from land, and on 2026-12-15 the layer land in the same belt was cut to that new shoreline, so old sea ice no longer shows through. Release 2026-12-15 re-made the coastal belt between about 60°N and 60°S (layers coast and coast14, zoom levels 12–14, about 31,000 areas) with the method of 2026-12-01: no straight cuts at tile borders, and dark patches read as land on the sea and on lakes are removed; Antarctica and 120 reviewed areas keep their earlier tiles. Since 2026-12-14 the borders of regions (first-level administrative units) are drawn only on land. Baltic depth layer (53–66°N, 9–30.5°E, EMODnet DTM 2024) added on 2026-12-09. Arctic relief shading (land north of about 82.6°N, ArcticDEM v4.1) added on 2026-12-10. Canadian depth layer (CHS NONNA-100, 40–85°N) added on 2026-12-11. On 2026-12-13 two sea-floor relief layers replaced the separate Arctic, Norway, Baltic and Canadian depth layers: one for all seas (zoom levels 3–8) and one where finer survey grids exist (zoom levels 9–11).",
-        "pl": "Wydania z 2026-12-01 (dostępne od 2026-12-02), 2026-12-14 i 2026-12-15. Wydanie 2026-12-01 przebudowało warstwy land, coast i coast14 w tropikach (do ok. 30° od równika): poprawiono szwy przy Andros, Sri Lance, Wielkiej Rafie Koralowej i Singapurze, a jasna otoczka płycizn wokół raf i mielizn została zachowana; metoda maski lądu jest taka jak 2026-11-27. Wydanie 2026-12-14 na nowo przycięło arktyczny pas przybrzeżny warstwy coast (poziomy powiększenia 12–13, na północ od ok. 60°N) maską, która odróżnia lód morski i śnieg od lądu, a 2026-12-15 warstwę land w tym samym pasie docięto do nowej linii brzegu, więc stary lód morski już nie prześwituje. Wydanie 2026-12-15 na nowo wykonało pas wybrzeży między ok. 60°N a 60°S (warstwy coast i coast14, poziomy powiększenia 12–14, ok. 31 000 obszarów) metodą z 2026-12-01: bez prostych cięć na granicach kafli, a ciemne plamy na morzu i jeziorach odczytane jako ląd są usuwane; Antarktyda i 120 obszarów odrzuconych w przeglądzie zachowują wcześniejsze kafle. Od 2026-12-14 granice regionów (jednostek administracyjnych pierwszego rzędu) są rysowane tylko na lądzie. Warstwa głębokości Bałtyku (53–66°N, 9–30,5°E, EMODnet DTM 2024) dodana 2026-12-09. Cieniowanie rzeźby Arktyki (ląd na północ od ok. 82,6°N, ArcticDEM v4.1) dodane 2026-12-10. Kanadyjska warstwa głębokości (CHS NONNA-100, 40–85°N) dodana 2026-12-11. 2026-12-13 dwie warstwy rzeźby dna zastąpiły osobne warstwy głębokości Arktyki, Norwegii, Bałtyku i Kanady: jedna obejmuje wszystkie morza (poziomy powiększenia 3–8), druga miejsca z dokładniejszymi siatkami pomiarowymi (poziomy 9–11).",
-        "de": "Veröffentlicht am 2026-12-01 (online seit 2026-12-02), am 2026-12-14 und am 2026-12-15. Die Version 2026-12-01 hat die Ebenen land, coast und coast14 in den Tropen (bis etwa 30° vom Äquator) neu erstellt: Nähte bei Andros, Sri Lanka, dem Great Barrier Reef und Singapur sind behoben, der helle Flachwassersaum um Riffe und Untiefen bleibt erhalten; die Methode der Landmaske ist die vom 2026-11-27. Die Version 2026-12-14 hat den arktischen Küstengürtel der Ebene coast (Zoomstufen 12–13, nördlich von etwa 60°N) mit einer Maske neu zugeschnitten, die Meereis und Schnee von Land unterscheidet; am 2026-12-15 wurde die Ebene land im selben Gürtel an diese neue Küstenlinie angepasst, sodass altes Meereis nicht mehr durchscheint. Die Version 2026-12-15 hat den Küstengürtel zwischen etwa 60°N und 60°S (Ebenen coast und coast14, Zoomstufen 12–14, etwa 31.000 Gebiete) mit der Methode vom 2026-12-01 neu erstellt: keine geraden Schnitte an Kachelgrenzen, und dunkle Flecken auf Meer und Seen, die als Land gelesen wurden, sind entfernt; die Antarktis und 120 bei der Prüfung ausgenommene Gebiete behalten ihre früheren Kacheln. Seit dem 2026-12-14 werden Regionsgrenzen (Verwaltungseinheiten erster Ebene) nur noch an Land gezeichnet. Ostsee-Tiefenebene (53–66°N, 9–30,5°E, EMODnet DTM 2024) am 2026-12-09 hinzugefügt. Reliefschummerung der Arktis (Land nördlich von etwa 82,6°N, ArcticDEM v4.1) am 2026-12-10 hinzugefügt. Kanadische Tiefenebene (CHS NONNA-100, 40–85°N) am 2026-12-11 hinzugefügt. Am 2026-12-13 ersetzten zwei Meeresbodenrelief-Ebenen die getrennten Tiefenebenen für Arktis, Norwegen, Ostsee und Kanada: eine für alle Meere (Zoomstufen 3–8) und eine dort, wo feinere Vermessungsgitter vorliegen (Zoomstufen 9–11).",
-        "fr": "Publiées le 2026-12-01 (en ligne depuis le 2026-12-02), le 2026-12-14 et le 2026-12-15. La version 2026-12-01 a reconstruit les couches land, coast et coast14 sous les tropiques (jusqu'à environ 30° de l'équateur) : les raccords à Andros, au Sri Lanka, sur la Grande Barrière de corail et à Singapour sont corrigés et le liseré clair des hauts-fonds autour des récifs est conservé ; la méthode du masque terrestre est celle du 2026-11-27. La version 2026-12-14 a redécoupé la bande côtière arctique de la couche coast (niveaux de zoom 12–13, au nord d'environ 60°N) avec un masque qui distingue la glace de mer et la neige de la terre, et le 2026-12-15 la couche land de la même bande a été ajustée à ce nouveau trait de côte, si bien que l'ancienne glace de mer n'apparaît plus. La version 2026-12-15 a refait la bande côtière entre environ 60°N et 60°S (couches coast et coast14, niveaux de zoom 12–14, environ 31 000 zones) avec la méthode du 2026-12-01 : plus de coupures droites aux bords des tuiles, et les taches sombres sur la mer et les lacs lues comme de la terre sont supprimées ; l'Antarctique et 120 zones écartées lors de la revue gardent leurs tuiles antérieures. Depuis le 2026-12-14, les limites des régions (unités administratives de premier niveau) ne sont tracées que sur la terre. Couche de profondeur de la Baltique (53–66°N, 9–30,5°E, EMODnet DTM 2024) ajoutée le 2026-12-09. Ombrage du relief arctique (terres au nord d'environ 82,6°N, ArcticDEM v4.1) ajouté le 2026-12-10. Couche de profondeur canadienne (CHS NONNA-100, 40–85°N) ajoutée le 2026-12-11. Le 2026-12-13, deux couches de relief du fond marin ont remplacé les couches de profondeur séparées de l'Arctique, de la Norvège, de la Baltique et du Canada : l'une pour toutes les mers (niveaux de zoom 3–8), l'autre là où existent des grilles de levé plus fines (niveaux 9–11)."
+        "en": "Released 2026-12-01 (online since 2026-12-02), 2026-12-14 and 2026-12-15. Release 2026-12-01 rebuilt the layers land, coast and coast14 in the tropics (within about 30° of the equator): seams at Andros, Sri Lanka, the Great Barrier Reef and Singapore are fixed and the shallow-water halo of reefs and shoals is kept; the land mask method is that of 2026-11-27. Release 2026-12-14 re-cut the Arctic coastal belt of the layer coast (zoom levels 12–13, north of about 60°N) with a mask that tells sea ice and snow from land, and on 2026-12-15 the layer land in the same belt was cut to that new shoreline, so old sea ice no longer shows through. Release 2026-12-15 re-made the coastal belt between about 60°N and 60°S (layers coast and coast14, zoom levels 12–14, about 31,000 areas) with the method of 2026-12-01: no straight cuts at tile borders, and dark patches read as land on the sea and on lakes are removed; Antarctica and 120 reviewed areas keep their earlier tiles. Since 2026-12-14 the borders of regions (first-level administrative units) are drawn only on land. Baltic depth layer (53–66°N, 9–30.5°E, EMODnet DTM 2024) added on 2026-12-09. Arctic relief shading (land north of about 82.6°N, ArcticDEM v4.1) added on 2026-12-10. Canadian depth layer (CHS NONNA-100, 40–85°N) added on 2026-12-11. On 2026-12-13 two sea-floor relief layers replaced the separate Arctic, Norway, Baltic and Canadian depth layers: one for all seas (zoom levels 3–8) and one where finer survey grids exist (zoom levels 9–11). On 2026-12-19 three sea-floor grids were added: the Main Hawaiian Islands synthesis (HMRG, 50 m), the German North Sea and Baltic Sea model (BSH, 50 m) and Denmark's Depth Model (50 m).",
+        "pl": "Wydania z 2026-12-01 (dostępne od 2026-12-02), 2026-12-14 i 2026-12-15. Wydanie 2026-12-01 przebudowało warstwy land, coast i coast14 w tropikach (do ok. 30° od równika): poprawiono szwy przy Andros, Sri Lance, Wielkiej Rafie Koralowej i Singapurze, a jasna otoczka płycizn wokół raf i mielizn została zachowana; metoda maski lądu jest taka jak 2026-11-27. Wydanie 2026-12-14 na nowo przycięło arktyczny pas przybrzeżny warstwy coast (poziomy powiększenia 12–13, na północ od ok. 60°N) maską, która odróżnia lód morski i śnieg od lądu, a 2026-12-15 warstwę land w tym samym pasie docięto do nowej linii brzegu, więc stary lód morski już nie prześwituje. Wydanie 2026-12-15 na nowo wykonało pas wybrzeży między ok. 60°N a 60°S (warstwy coast i coast14, poziomy powiększenia 12–14, ok. 31 000 obszarów) metodą z 2026-12-01: bez prostych cięć na granicach kafli, a ciemne plamy na morzu i jeziorach odczytane jako ląd są usuwane; Antarktyda i 120 obszarów odrzuconych w przeglądzie zachowują wcześniejsze kafle. Od 2026-12-14 granice regionów (jednostek administracyjnych pierwszego rzędu) są rysowane tylko na lądzie. Warstwa głębokości Bałtyku (53–66°N, 9–30,5°E, EMODnet DTM 2024) dodana 2026-12-09. Cieniowanie rzeźby Arktyki (ląd na północ od ok. 82,6°N, ArcticDEM v4.1) dodane 2026-12-10. Kanadyjska warstwa głębokości (CHS NONNA-100, 40–85°N) dodana 2026-12-11. 2026-12-13 dwie warstwy rzeźby dna zastąpiły osobne warstwy głębokości Arktyki, Norwegii, Bałtyku i Kanady: jedna obejmuje wszystkie morza (poziomy powiększenia 3–8), druga miejsca z dokładniejszymi siatkami pomiarowymi (poziomy 9–11). 2026-12-19 doszły trzy siatki dna: synteza głównych Wysp Hawajskich (HMRG, 50 m), model niemieckiej części Morza Północnego i Bałtyku (BSH, 50 m) oraz duński model głębokości (Denmark's Depth Model, 50 m).",
+        "de": "Veröffentlicht am 2026-12-01 (online seit 2026-12-02), am 2026-12-14 und am 2026-12-15. Die Version 2026-12-01 hat die Ebenen land, coast und coast14 in den Tropen (bis etwa 30° vom Äquator) neu erstellt: Nähte bei Andros, Sri Lanka, dem Great Barrier Reef und Singapur sind behoben, der helle Flachwassersaum um Riffe und Untiefen bleibt erhalten; die Methode der Landmaske ist die vom 2026-11-27. Die Version 2026-12-14 hat den arktischen Küstengürtel der Ebene coast (Zoomstufen 12–13, nördlich von etwa 60°N) mit einer Maske neu zugeschnitten, die Meereis und Schnee von Land unterscheidet; am 2026-12-15 wurde die Ebene land im selben Gürtel an diese neue Küstenlinie angepasst, sodass altes Meereis nicht mehr durchscheint. Die Version 2026-12-15 hat den Küstengürtel zwischen etwa 60°N und 60°S (Ebenen coast und coast14, Zoomstufen 12–14, etwa 31.000 Gebiete) mit der Methode vom 2026-12-01 neu erstellt: keine geraden Schnitte an Kachelgrenzen, und dunkle Flecken auf Meer und Seen, die als Land gelesen wurden, sind entfernt; die Antarktis und 120 bei der Prüfung ausgenommene Gebiete behalten ihre früheren Kacheln. Seit dem 2026-12-14 werden Regionsgrenzen (Verwaltungseinheiten erster Ebene) nur noch an Land gezeichnet. Ostsee-Tiefenebene (53–66°N, 9–30,5°E, EMODnet DTM 2024) am 2026-12-09 hinzugefügt. Reliefschummerung der Arktis (Land nördlich von etwa 82,6°N, ArcticDEM v4.1) am 2026-12-10 hinzugefügt. Kanadische Tiefenebene (CHS NONNA-100, 40–85°N) am 2026-12-11 hinzugefügt. Am 2026-12-13 ersetzten zwei Meeresbodenrelief-Ebenen die getrennten Tiefenebenen für Arktis, Norwegen, Ostsee und Kanada: eine für alle Meere (Zoomstufen 3–8) und eine dort, wo feinere Vermessungsgitter vorliegen (Zoomstufen 9–11). Am 2026-12-19 kamen drei Meeresbodengitter hinzu: die Synthese der Hawaii-Hauptinseln (HMRG, 50 m), das Modell der deutschen Nord- und Ostsee (BSH, 50 m) und das dänische Tiefenmodell (Denmark's Depth Model, 50 m).",
+        "fr": "Publiées le 2026-12-01 (en ligne depuis le 2026-12-02), le 2026-12-14 et le 2026-12-15. La version 2026-12-01 a reconstruit les couches land, coast et coast14 sous les tropiques (jusqu'à environ 30° de l'équateur) : les raccords à Andros, au Sri Lanka, sur la Grande Barrière de corail et à Singapour sont corrigés et le liseré clair des hauts-fonds autour des récifs est conservé ; la méthode du masque terrestre est celle du 2026-11-27. La version 2026-12-14 a redécoupé la bande côtière arctique de la couche coast (niveaux de zoom 12–13, au nord d'environ 60°N) avec un masque qui distingue la glace de mer et la neige de la terre, et le 2026-12-15 la couche land de la même bande a été ajustée à ce nouveau trait de côte, si bien que l'ancienne glace de mer n'apparaît plus. La version 2026-12-15 a refait la bande côtière entre environ 60°N et 60°S (couches coast et coast14, niveaux de zoom 12–14, environ 31 000 zones) avec la méthode du 2026-12-01 : plus de coupures droites aux bords des tuiles, et les taches sombres sur la mer et les lacs lues comme de la terre sont supprimées ; l'Antarctique et 120 zones écartées lors de la revue gardent leurs tuiles antérieures. Depuis le 2026-12-14, les limites des régions (unités administratives de premier niveau) ne sont tracées que sur la terre. Couche de profondeur de la Baltique (53–66°N, 9–30,5°E, EMODnet DTM 2024) ajoutée le 2026-12-09. Ombrage du relief arctique (terres au nord d'environ 82,6°N, ArcticDEM v4.1) ajouté le 2026-12-10. Couche de profondeur canadienne (CHS NONNA-100, 40–85°N) ajoutée le 2026-12-11. Le 2026-12-13, deux couches de relief du fond marin ont remplacé les couches de profondeur séparées de l'Arctique, de la Norvège, de la Baltique et du Canada : l'une pour toutes les mers (niveaux de zoom 3–8), l'autre là où existent des grilles de levé plus fines (niveaux 9–11). Le 2026-12-19, trois grilles du fond marin ont été ajoutées : la synthèse des principales îles d'Hawaï (HMRG, 50 m), le modèle des eaux allemandes de la mer du Nord et de la Baltique (BSH, 50 m) et le modèle de profondeur du Danemark (Denmark's Depth Model, 50 m)."
       },
       "sources": [
         "copernicus-sentinel-2-2021-2026",
@@ -46,6 +46,9 @@
         "shom-nouvelle-caledonie-100m",
         "redsea-rift-2016",
         "redsea-saudi-margin-2026",
+        "hmrg-mhi-50m-v21",
+        "bsh-dgm-50m",
+        "dk-ddm-50m",
         "arcticdem-v4-1"
       ],
       "landMaskMethodUrls": [
@@ -1355,6 +1358,115 @@
         "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
         "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
       }
+    },
+    "hmrg-mhi-50m-v21": {
+      "name": "Main Hawaiian Islands Multibeam Synthesis (HMRG, SOEST, University of Hawai'i)",
+      "providerUrl": "https://www.soest.hawaii.edu/HMRG/multibeam/",
+      "version": "v21, 50 m grid",
+      "licence": {
+        "name": "No licence stated at the source",
+        "url": "https://www.soest.hawaii.edu/HMRG/multibeam/"
+      },
+      "credit": "HMRG, SOEST, University of Hawai'i. Main Hawaiian Islands Multibeam Synthesis, 50 m bathymetry, v21.",
+      "creditLink": {
+        "text": "HMRG, SOEST, University of Hawai'i",
+        "url": "https://www.soest.hawaii.edu/HMRG/multibeam/"
+      },
+      "role": {
+        "en": "Sea-floor relief around the main Hawaiian Islands (50 m grid).",
+        "pl": "Rzeźba dna wokół głównych Wysp Hawajskich (siatka 50 m).",
+        "de": "Meeresbodenrelief um die Hawaii-Hauptinseln (50-m-Gitter).",
+        "fr": "Relief du fond marin autour des principales îles d'Hawaï (grille de 50 m)."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      },
+      "note": {
+        "en": "The source page states no licence or terms of use; the grid is credited to its authors.",
+        "pl": "Strona źródła nie podaje licencji ani warunków użycia; siatkę podpisujemy nazwą jej autorów.",
+        "de": "Die Quellseite nennt keine Lizenz und keine Nutzungsbedingungen; das Gitter wird mit dem Namen seiner Urheber gekennzeichnet.",
+        "fr": "La page de la source n'indique ni licence ni conditions d'utilisation ; la grille est créditée à ses auteurs."
+      }
+    },
+    "bsh-dgm-50m": {
+      "name": "Digitales Geländemodell der deutschen Nord- und Ostsee, 50 m (BSH)",
+      "providerUrl": "https://www.bsh.de/",
+      "version": "50 m grid",
+      "licence": {
+        "name": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2.0)",
+        "url": "https://www.govdata.de/dl-de/by-2-0"
+      },
+      "credit": "© BSH (Bundesamt für Seeschifffahrt und Hydrographie), Digitales Geländemodell der deutschen Nord- und Ostsee. Datenlizenz Deutschland - Namensnennung - Version 2.0 (dl-de/by-2.0): https://www.govdata.de/dl-de/by-2-0 Source: Bundesamt für Seeschifffahrt und Hydrographie.",
+      "creditLink": {
+        "text": "https://www.govdata.de/dl-de/by-2-0",
+        "url": "https://www.govdata.de/dl-de/by-2-0"
+      },
+      "role": {
+        "en": "Sea-floor relief in the German North Sea and Baltic Sea (50 m grid).",
+        "pl": "Rzeźba dna w niemieckiej części Morza Północnego i Bałtyku (siatka 50 m).",
+        "de": "Meeresbodenrelief in der deutschen Nord- und Ostsee (50-m-Gitter).",
+        "fr": "Relief du fond marin dans les eaux allemandes de la mer du Nord et de la Baltique (grille de 50 m)."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "dk-ddm-50m": {
+      "name": "Denmark's Depth Model, 50 m resolution (Danish Geodata Agency)",
+      "providerUrl": "https://eng.gst.dk/danish-hydrographic-office/denmark-depth-model",
+      "version": "50 m, v2.0 (downloaded 19.12.2026)",
+      "licence": {
+        "name": "Terms and conditions for the use of marine data contained in Denmark's Depth Model 50 m resolution (Case 340-3058, May 2024)",
+        "url": "https://eng.gst.dk/danish-hydrographic-office/denmark-depth-model"
+      },
+      "credit": "Contains data from the Danish Geodata Agency, Denmark's Depth Model, 50 m resolution. Downloaded 19.12.2026 from Dataforsyningen (download.dataforsyningen.dk). Model and data are not suitable for navigation.",
+      "creditLink": null,
+      "role": {
+        "en": "Sea-floor relief in Danish waters, including the Kattegat, the Danish straits and the waters around Bornholm (50 m grid).",
+        "pl": "Rzeźba dna na wodach duńskich, w tym w Kattegacie, cieśninach duńskich i wokół Bornholmu (siatka 50 m).",
+        "de": "Meeresbodenrelief in den dänischen Gewässern, darunter das Kattegat, die dänischen Meerengen und die Gewässer um Bornholm (50-m-Gitter).",
+        "fr": "Relief du fond marin dans les eaux danoises, dont le Kattegat, les détroits danois et les eaux autour de Bornholm (grille de 50 m)."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Profondeurs moyennées à l'échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      },
+      "notice": "The Danish Geodata Agency does not endorse this map."
     }
   },
   "ui": {
