@@ -78,4 +78,16 @@ export const RELIEF_REGION_TEXT: Record<string, RegionText> = {
     name: { en: "Saudi margin of the Red Sea", pl: "Saudyjski skłon Morza Czerwonego", de: "Saudi-arabischer Rand des Roten Meeres", fr: "Marge saoudienne de la mer Rouge" },
     desc: { en: "Sea-floor relief on the Saudi Arabian margin of the Red Sea.", pl: "Rzeźba dna na saudyjskim skłonie Morza Czerwonego.", de: "Meeresbodenrelief am saudi-arabischen Rand des Roten Meeres.", fr: "Relief du fond marin sur la marge saoudienne de la mer Rouge." },
   },
+  "hmrg-mhi-50m-v21": {
+    name: { en: "Main Hawaiian Islands, HMRG", pl: "Główne Wyspy Hawajskie, HMRG", de: "Hawaii-Hauptinseln, HMRG", fr: "Principales îles d'Hawaï, HMRG" },
+    desc: { en: "Sea-floor relief around the main Hawaiian Islands, 50 m grid.", pl: "Rzeźba dna wokół głównych Wysp Hawajskich, siatka 50 m.", de: "Meeresbodenrelief um die Hawaii-Hauptinseln, 50-m-Gitter.", fr: "Relief du fond marin autour des principales îles d'Hawaï, grille de 50 m." },
+  },
+  "bsh-dgm-50m": {
+    name: { en: "German North Sea and Baltic Sea, BSH", pl: "Niemieckie wody Morza Północnego i Bałtyku, BSH", de: "Deutsche Nord- und Ostsee, BSH", fr: "Eaux allemandes de la mer du Nord et de la Baltique, BSH" },
+    desc: { en: "Sea-floor relief in the German North Sea and Baltic Sea, 50 m grid.", pl: "Rzeźba dna w niemieckiej części Morza Północnego i Bałtyku, siatka 50 m.", de: "Meeresbodenrelief in der deutschen Nord- und Ostsee, 50-m-Gitter.", fr: "Relief du fond marin dans les eaux allemandes de la mer du Nord et de la Baltique, grille de 50 m." },
+  },
+  "dk-ddm-50m": {
+    name: { en: "Danish waters, Denmark's Depth Model", pl: "Wody duńskie, Denmark's Depth Model", de: "Dänische Gewässer, Denmark's Depth Model", fr: "Eaux danoises, Denmark's Depth Model" },
+    desc: { en: "Sea-floor relief in Danish waters, including the Kattegat, the Danish straits and the waters around Bornholm, 50 m grid.", pl: "Rzeźba dna na wodach duńskich, w tym w Kattegacie, cieśninach duńskich i wokół Bornholmu, siatka 50 m.", de: "Meeresbodenrelief in den dänischen Gewässern, darunter das Kattegat, die dänischen Meerengen und die Gewässer um Bornholm, 50-m-Gitter.", fr: "Relief du fond marin dans les eaux danoises, dont le Kattegat, les détroits danois et les eaux autour de Bornholm, grille de 50 m." },
+  },
 };
