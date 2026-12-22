@@ -88,7 +88,7 @@ mercantile==1.2.1
 multidict==6.9.1
 narwhals==2.24.0
 netCDF4==1.7.4
-numcodecs==0.16.5
+numcodecs==0.16.6
 numpy==2.4.4
 packaging==26.0
 pandas==2.3.3
