@@ -1,6 +1,6 @@
 # Comment la couche du socle groenlandais a été réalisée
 
-*Version du modèle : décembre 2026 (étape 11). Résultat expérimental d'un modèle, ni une mesure ni un support de navigation.*
+*Version du modèle : décembre 2026 (étape 13). Résultat expérimental d'un modèle, ni une mesure ni un support de navigation.*
 
 *Ceci est une traduction. En cas de différence, la version anglaise fait foi.*
 
@@ -42,14 +42,16 @@ Le modèle est une forêt de régression quantile (quantile regression forest) d
 - **L'intervalle à 90 %** provient de la dispersion des valeurs mesurées que les arbres jugent semblables au lieu.
 - **L'épaisseur de la glace** est la surface de la glace moins le socle estimé.
 
+**Correction par le radar proche.** La forêt lisse les mesures dont elle a appris ; aux cellules mesurées, son estimation peut donc différer du radar lui-même. Nous prenons cet écart et le répartissons aux alentours, en l'atténuant avec la distance (krigeage). Dans la glace à écoulement rapide, il s'étend plus loin dans le sens de l'écoulement qu'en travers, car les auges sont longues et étroites. Au-delà d'environ 5 km d'une mesure radar, la correction ne change presque rien.
+
 Près des lignes radar, l'intervalle peut ne faire que quelques mètres. Dans environ 0,02 % des cellules, la moyenne tombe légèrement en dehors.
 
 ## 4. Comment il a été testé
 
 **Radar indépendant.** Les levés aéroportés PROMICE de 2007 et 2011 ont utilisé un autre radar et n'ont jamais servi à l'entraînement. En 616 191 points :
 
-- l'erreur quadratique moyenne (RMSE) est de **124 m** ;
-- l'intervalle à 90 % contient **90 %** des mesures.
+- l'erreur quadratique moyenne (RMSE) est de **118 m** ;
+- l'intervalle à 90 % contient **92 %** des mesures.
 
 Ces points se trouvent surtout près de la marge de la calotte.
 
@@ -62,18 +64,23 @@ Ces points se trouvent surtout près de la marge de la calotte.
 | Intérieur | 132 m |
 | Glace plus rapide que 100 m par an | 242 m |
 
-Ce test a été réalisé avec une version du modèle sur carte graphique, dont la précision est presque identique (à 1 m près sur PROMICE).
+Ce test porte sur le modèle sans la correction par le radar proche, qui n'a presque aucun effet aussi loin des mesures. Il a été réalisé avec une version du modèle sur carte graphique, dont la précision est presque identique (à 1 m près sur PROMICE).
+
+**Vols masqués.** Nous avons masqué des vols entiers et les avons prédits à partir des autres. Dans les cellules sans autre mesure, l'erreur était de 101 m, et de 104 m sans la correction par le radar proche.
 
 Les nouveaux groupes d'entrées ont été conservés sauf s'ils dégradaient ces tests. Une idée, utiliser la profondeur mesurée du fond marin devant les glaciers, les a dégradés et a été abandonnée.
 
 ## 5. Faiblesses connues
 
-- **Les auges profondes sont trop peu profondes.** Dans les bassins masqués, les endroits où le socle se trouve à plus de 500 m sous le niveau de la mer ont été estimés en moyenne environ 600 m trop haut. La présence de mesures radar proches réduit le problème sans l'éliminer : aux cellules mesurées des glaciers Jakobshavn, Helheim et Kangerdlugssuaq, la carte reste trop peu profonde d'environ 80–140 m.
+- **Les auges profondes sont trop peu profondes.** Dans les bassins masqués, les endroits où le socle se trouve à plus de 500 m sous le niveau de la mer ont été estimés en moyenne environ 600 m trop haut. La présence de mesures radar proches réduit le problème sans l'éliminer : sur les vols masqués, ces endroits étaient en moyenne environ 170 m trop hauts lorsque l'autre mesure la plus proche se trouvait à 2 km au plus, et environ 400 m trop hauts entre 2 et 5 km.
 - **Les petites formes manquent.** Les vallées de moins d'environ 1,5 km de large ne sont pas résolues.
 - **Le temps est ignoré.** Les mesures radar s'étalent sur plus de 25 ans, alors que la surface de la glace est un instantané unique. Les données de chutes de neige datent de 1961–1990 et la vitesse de la glace de 2020–2021.
 - **L'intérieur n'a pas de test radar indépendant.** Il n'a été vérifié qu'en masquant une partie des données d'entraînement.
 - **PROMICE a aussi guidé nos choix.** Il n'a pas servi à l'entraînement, mais nous l'avons utilisé pour décider quelles entrées conserver ; l'erreur obtenue peut donc être légèrement optimiste.
-- **Tout ne s'est pas amélioré partout.** Dans un carré de 25 km au nord-ouest, la version actuelle est moins précise que la précédente.
+- **Tout ne s'est pas amélioré partout.** Dans un carré de 25 km au nord-ouest, la version actuelle est moins précise qu'une version antérieure.
+
+- **Épaisseur de glace nulle dans certaines cellules.** Dans environ 0,5 % des cellules, le modèle a placé le socle au-dessus de la surface de la glace ; nous l'avons donc ramené à cette surface et l'épaisseur indiquée est de 0 m. Il y a bien de la glace à cet endroit. La plupart de ces cellules se trouvent à moins de 2 km de la marge glaciaire et loin des mesures radar.
+- **Légères traces des lignes de vol.** Dans la glace lente de l'intérieur, des variations de quelques mètres peuvent suivre les lignes de vol radar.
 
 La glace flottante, le fond marin et les terres libres de glace ne sont pas couverts.
 

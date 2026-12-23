@@ -944,6 +944,10 @@
       "source": "Own model after the method of Palmer et al. 2025 (doi:10.1017/jog.2025.10071). Inputs: NSIDC IceBridge MCoRDS L2 and L3, CReSIS / Open Polar Radar, BedMachine Greenland v7, MEaSUREs velocity and MODIS mosaics, RACMO2.3p2 (CC BY 4.0, transformed). Test: PROMICE (CC0).",
       "dataSources": [
         {
+          "name": "How this layer was made",
+          "url": "/greenland-bed-method?lang=en"
+        },
+        {
           "name": "Palmer et al. 2025 (method), CC BY 4.0",
           "url": "https://doi.org/10.1017/jog.2025.10071"
         },

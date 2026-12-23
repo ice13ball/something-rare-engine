@@ -22,8 +22,11 @@ export interface GreenlandBedPoint {
   } | null;
 }
 
+/** Edition of the installed GeoTIFF, part of every data URL: responses are cached for a day, so bump it with each new file. */
+export const GREENLAND_BED_EDITION = "13";
+
 export async function fetchGreenlandBedPoint(lat: number, lon: number, signal?: AbortSignal): Promise<GreenlandBedPoint> {
-  const r = await fetch(`${API}/api/v1/greenland-bed/point?lat=${lat}&lon=${lon}`, { signal });
+  const r = await fetch(`${API}/api/v1/greenland-bed/point?lat=${lat}&lon=${lon}&v=${GREENLAND_BED_EDITION}`, { signal });
   if (!r.ok) throw new Error(String(r.status));
   return r.json();
 }
@@ -36,7 +39,7 @@ export function useGreenlandBedMeta(active: boolean): GreenlandBedMeta | null {
   useEffect(() => {
     if (!active) return;
     let gone = false;
-    metaPromise ??= fetch(`${API}/api/v1/greenland-bed/meta`)
+    metaPromise ??= fetch(`${API}/api/v1/greenland-bed/meta?v=${GREENLAND_BED_EDITION}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
     metaPromise
       .then((m) => { if (!gone) setMeta(m); })

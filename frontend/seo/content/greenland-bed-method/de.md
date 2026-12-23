@@ -1,6 +1,6 @@
 # Wie die Ebene des Grönland-Untergrunds entstand
 
-*Modellversion: Dezember 2026 (Stufe 11). Experimentelles Modellergebnis, keine Messung und nicht zur Navigation.*
+*Modellversion: Dezember 2026 (Stufe 13). Experimentelles Modellergebnis, keine Messung und nicht zur Navigation.*
 
 *Dies ist eine Übersetzung. Bei Abweichungen gilt die englische Fassung.*
 
@@ -42,14 +42,16 @@ Das Modell ist ein Quantile Regression Forest aus 100 Entscheidungsbäumen. Jede
 - **Der 90-%-Bereich** ergibt sich aus der Streuung der Messwerte, die die Bäume als dem Ort ähnlich einstufen.
 - **Die Eisdicke** ist die Eisoberfläche minus dem geschätzten Untergrund.
 
+**Korrektur durch nahes Radar.** Der Forest glättet die Messungen, aus denen er gelernt hat; an gemessenen Zellen kann seine Schätzung daher vom Radar selbst abweichen. Wir nehmen diese Abweichung und verteilen sie auf die Umgebung, mit der Entfernung abnehmend (Kriging). In schnell fließendem Eis reicht sie entlang der Fließrichtung weiter als quer dazu, weil Tröge lang und schmal sind. Weiter als rund 5 km von einer Radarmessung entfernt ändert sie fast nichts.
+
 Nahe an Radarlinien kann der Bereich nur wenige Meter breit sein. In rund 0,02 % der Zellen liegt der Mittelwert leicht außerhalb.
 
 ## 4. Wie es geprüft wurde
 
 **Unabhängiges Radar.** Die PROMICE-Befliegungen von 2007 und 2011 nutzten ein anderes Radar und wurden nie zum Training verwendet. An 616.191 Punkten gilt:
 
-- der mittlere quadratische Fehler (RMSE) beträgt **124 m**;
-- der 90-%-Bereich enthält **90 %** der Messungen.
+- der mittlere quadratische Fehler (RMSE) beträgt **118 m**;
+- der 90-%-Bereich enthält **92 %** der Messungen.
 
 Diese Punkte liegen überwiegend nahe am Rand des Eisschilds.
 
@@ -62,18 +64,23 @@ Diese Punkte liegen überwiegend nahe am Rand des Eisschilds.
 | Inneres | 132 m |
 | Eis schneller als 100 m pro Jahr | 242 m |
 
-Dieser Test lief auf einer Grafikkarten-Version des Modells, die nahezu die gleiche Genauigkeit erreicht (Abweichung höchstens 1 m bei PROMICE).
+Dieser Test betrifft das Modell ohne die Korrektur durch nahes Radar, die so weit von Messungen entfernt fast keine Wirkung hat. Er lief auf einer Grafikkarten-Version des Modells, die nahezu die gleiche Genauigkeit erreicht (Abweichung höchstens 1 m bei PROMICE).
+
+**Verborgene Flüge.** Wir haben ganze Flüge verborgen und sie aus den übrigen vorhergesagt. In Zellen ohne andere Messung betrug der Fehler 101 m, ohne die Korrektur durch nahes Radar 104 m.
 
 Neue Gruppen von Eingangsdaten wurden behalten, sofern sie diese Tests nicht verschlechterten. Eine Idee, die gemessene Meeresbodentiefe vor Gletschern zu nutzen, verschlechterte sie und wurde verworfen.
 
 ## 5. Bekannte Schwächen
 
-- **Tiefe Tröge sind zu flach.** In den verborgenen Einzugsgebieten wurden Stellen, an denen der Untergrund mehr als 500 m unter dem Meeresspiegel liegt, im Mittel um rund 600 m zu hoch geschätzt. Radar in der Nähe verringert das Problem, beseitigt es aber nicht: An den gemessenen Zellen der Gletscher Jakobshavn, Helheim und Kangerdlugssuaq ist die Karte immer noch rund 80–140 m zu flach.
+- **Tiefe Tröge sind zu flach.** In den verborgenen Einzugsgebieten wurden Stellen, an denen der Untergrund mehr als 500 m unter dem Meeresspiegel liegt, im Mittel um rund 600 m zu hoch geschätzt. Radar in der Nähe verringert das Problem, beseitigt es aber nicht: Auf verborgenen Flügen lagen solche Stellen im Mittel rund 170 m zu hoch, wenn die nächste andere Messung höchstens 2 km entfernt war, und rund 400 m zu hoch bei 2–5 km.
 - **Kleine Formen fehlen.** Täler, die schmaler als rund 1,5 km sind, werden nicht aufgelöst.
 - **Die Zeit bleibt unberücksichtigt.** Das Radar wurde über mehr als 25 Jahre erhoben, die Eisoberfläche ist dagegen eine einzelne Momentaufnahme. Die Schneefalldaten stammen aus 1961–1990, die Eisgeschwindigkeit aus 2020–2021.
 - **Für das Innere gibt es keinen unabhängigen Radartest.** Es wurde nur durch das Verbergen eines Teils der Trainingsdaten geprüft.
 - **PROMICE hat auch unsere Entscheidungen beeinflusst.** Es wurde nicht zum Training verwendet, aber wir haben damit entschieden, welche Eingangsdaten bleiben; der dortige Fehler kann daher etwas zu optimistisch sein.
-- **Nicht überall wurde es besser.** In einem 25-km-Quadrat im Nordwesten ist die aktuelle Version ungenauer als die vorherige.
+- **Nicht überall wurde es besser.** In einem 25-km-Quadrat im Nordwesten ist die aktuelle Version ungenauer als eine frühere.
+
+- **Eisdicke null in einigen Zellen.** In rund 0,5 % der Zellen legte das Modell den Untergrund über die Eisoberfläche; wir haben ihn daher auf die Oberfläche gesetzt, und die Dicke beträgt 0 m. Dort ist Eis vorhanden. Die meisten dieser Zellen liegen höchstens 2 km vom Eisrand entfernt und weit weg von Radarmessungen.
+- **Schwache Spuren der Fluglinien.** Im langsam fließenden Eis des Inneren können Änderungen von wenigen Metern den Radarfluglinien folgen.
 
 Schwimmendes Eis, der Meeresboden und eisfreies Land sind nicht abgedeckt.
 

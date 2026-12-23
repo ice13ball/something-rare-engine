@@ -1,6 +1,6 @@
 # Jak powstała warstwa dna Grenlandii
 
-*Wersja modelu: grudzień 2026 (etap 11). Eksperymentalny wynik modelu, nie pomiar i nie do nawigacji.*
+*Wersja modelu: grudzień 2026 (etap 13). Eksperymentalny wynik modelu, nie pomiar i nie do nawigacji.*
 
 *To tłumaczenie. W razie różnic rozstrzyga wersja angielska.*
 
@@ -42,14 +42,16 @@ Model to kwantylowy las losowy (quantile regression forest) złożony ze 100 drz
 - **Przedział 90%** wynika z rozrzutu zmierzonych wartości, które drzewa uznają za podobne do danego miejsca.
 - **Grubość lodu** to powierzchnia lodu minus oszacowane podłoże.
 
+**Poprawka z pobliskich pomiarów radarowych.** Las wygładza pomiary, na których się uczył, więc w zmierzonych komórkach jego oszacowanie może się różnić od samego radaru. Bierzemy tę różnicę i rozkładamy ją na otoczenie, coraz słabiej wraz z odległością (kriging). W szybko płynącym lodzie sięga ona dalej wzdłuż ruchu lodu niż w poprzek, bo rynny są długie i wąskie. Dalej niż około 5 km od pomiaru radarowego nie zmienia prawie nic.
+
 Blisko linii radarowych przedział może mieć tylko kilka metrów szerokości. W około 0,02% komórek średnia wypada nieco poza nim.
 
 ## 4. Jak go sprawdzono
 
 **Niezależny radar.** Przeloty PROMICE z lat 2007 i 2011 wykonano innym radarem i nigdy nie użyto ich do uczenia. W 616 191 punktach:
 
-- błąd średniokwadratowy (RMSE) wynosi **124 m**;
-- przedział 90% zawiera **90%** pomiarów.
+- błąd średniokwadratowy (RMSE) wynosi **118 m**;
+- przedział 90% zawiera **92%** pomiarów.
 
 Punkty te leżą głównie przy krawędzi lądolodu.
 
@@ -62,18 +64,23 @@ Punkty te leżą głównie przy krawędzi lądolodu.
 | Wnętrze lądolodu | 132 m |
 | Lód szybszy niż 100 m na rok | 242 m |
 
-Ten test wykonano na wersji modelu liczonej na karcie graficznej, która daje prawie taką samą dokładność (różnica do 1 m na PROMICE).
+Ten test dotyczy modelu bez poprawki z pobliskich pomiarów radarowych, która tak daleko od pomiarów nie ma prawie żadnego wpływu. Wykonano go na wersji modelu liczonej na karcie graficznej, która daje prawie taką samą dokładność (różnica do 1 m na PROMICE).
+
+**Ukryte przeloty.** Ukryliśmy całe przeloty i przewidzieliśmy je na podstawie pozostałych. W komórkach bez żadnego innego pomiaru błąd wyniósł 101 m, a bez poprawki z pobliskich pomiarów radarowych 104 m.
 
 Nowe grupy danych wejściowych zostawały, o ile nie pogarszały wyników tych testów. Jeden pomysł, użycie zmierzonej głębokości dna morskiego przed lodowcami, pogorszył je i został odrzucony.
 
 ## 5. Znane słabości
 
-- **Głębokie rynny są za płytkie.** W ukrytych zlewniach miejsca, gdzie podłoże leży ponad 500 m poniżej poziomu morza, oszacowano średnio o około 600 m za wysoko. Pobliskie pomiary radarowe zmniejszają ten problem, ale go nie usuwają: w zmierzonych komórkach lodowców Jakobshavn, Helheim i Kangerdlugssuaq mapa nadal jest o około 80–140 m za płytka.
+- **Głębokie rynny są za płytkie.** W ukrytych zlewniach miejsca, gdzie podłoże leży ponad 500 m poniżej poziomu morza, oszacowano średnio o około 600 m za wysoko. Pobliskie pomiary radarowe zmniejszają ten problem, ale go nie usuwają: na ukrytych przelotach takie miejsca wychodziły średnio o około 170 m za wysoko, gdy najbliższy inny pomiar był nie dalej niż 2 km, i o około 400 m za wysoko przy odległości 2–5 km.
 - **Brakuje małych form.** Doliny węższe niż około 1,5 km nie są odwzorowane.
 - **Czas jest pominięty.** Pomiary radarowe zbierano przez ponad 25 lat, a powierzchnia lodu to jeden moment. Dane o opadach śniegu pochodzą z lat 1961–1990, a prędkość lodu z lat 2020–2021.
 - **Wnętrze nie ma niezależnego testu radarowego.** Sprawdzono je tylko przez ukrycie części danych uczących.
 - **PROMICE wpływał też na nasze wybory.** Nie użyto go do uczenia, ale na jego podstawie decydowaliśmy, które dane wejściowe zostawić, więc podany tam błąd może być nieco zbyt optymistyczny.
-- **Nie wszędzie jest lepiej.** W jednym kwadracie o boku 25 km na północnym zachodzie obecna wersja jest mniej dokładna niż poprzednia.
+- **Nie wszędzie jest lepiej.** W jednym kwadracie o boku 25 km na północnym zachodzie obecna wersja jest mniej dokładna niż jedna z wcześniejszych.
+
+- **Zerowa grubość lodu w części komórek.** W około 0,5% komórek model umieścił podłoże powyżej powierzchni lodu, więc ustawiliśmy je na poziomie tej powierzchni i grubość wynosi 0 m. Lód tam jest. Większość tych komórek leży do 2 km od krawędzi lodu i daleko od pomiarów radarowych.
+- **Słabe ślady linii przelotów.** W wolno płynącym lodzie w głębi lądolodu zmiany rzędu kilku metrów mogą układać się wzdłuż linii przelotów radarowych.
 
 Lód pływający, dno morskie i ląd bez lodu nie są objęte modelem.
 

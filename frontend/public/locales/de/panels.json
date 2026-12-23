@@ -568,6 +568,7 @@
     }
   },
   "tooltip": {
+    "howMade": "Wie diese Ebene entstand",
     "sourceLabel": "Quelle:",
     "pairsWellWith": "Kombiniert gut mit",
     "descriptions": {
@@ -2050,6 +2051,7 @@
     "licence": "Lizenz: {{licence}}"
   },
   "greenlandBed": {
+    "iceThin": "dünnes Eis, nicht aufgelöst",
     "howMade": "Wie diese Ebene entstand",
     "badge": "Modell, 750-m-Gitter",
     "cell": "750-m-Zelle an diesem Punkt",
@@ -2057,7 +2059,7 @@
     "range": "90-%-Bereich",
     "ice": "Eisdicke",
     "radar": "Entfernung zur nächsten Radarmessung",
-    "accuracy": "RMSE 124 m gegenüber 616.191 unabhängigen PROMICE-Punkten, überwiegend nahe am Rand des Eisschilds.",
+    "accuracy": "RMSE 118 m gegenüber 616.191 unabhängigen PROMICE-Punkten, überwiegend nahe am Rand des Eisschilds.",
     "sources": "Quellen und Methode",
     "loading": "Wird geladen…",
     "failed": "Die Werte konnten nicht geladen werden. Bitte gleich noch einmal versuchen.",

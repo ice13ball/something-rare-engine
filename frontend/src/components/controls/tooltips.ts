@@ -19,6 +19,8 @@ export interface LayerTooltipMeta {
    * whose methodology deserves an in-app write-up rather than pointing offsite.
    * Mutually exclusive with sourceUrl — set at most one. */
   legendRef?: LayerId;
+  /** Our own page describing how the layer was made; `?lang=` is appended. */
+  methodPage?: string;
   pairsWith: LayerId[];
 }
 
@@ -119,6 +121,7 @@ export const LAYER_TOOLTIPS_META = {
   "greenland-bed": {
     source: "Own model (after Palmer et al. 2025) from NSIDC / CReSIS radar, BedMachine v7, MEaSUREs and RACMO inputs",
     sourceUrl: "https://doi.org/10.1017/jog.2025.10071",
+    methodPage: "/greenland-bed-method",
     pairsWith: ["arctic-catchments", "arctic-rivers", "bathymetry"],
   },
   "oxygen-deox": {

@@ -34,6 +34,10 @@ export function GreenlandBedRow({ toggle, flyToLayer, expanded, setExpanded }: P
       onExpandToggle={() => setExpanded(!expanded)}
       filterContent={
         <div className="flex flex-col gap-1">
+          <a href={greenlandBedMethodHref(i18n.resolvedLanguage)} target="_blank" rel="noopener"
+            className="text-[11px] text-sky-400 hover:underline">
+            {t("greenlandBed.howMade")} <span aria-hidden="true">↗</span>
+          </a>
           {ramp && (
             <>
               <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.scale", { units: "m" })}</span>
@@ -48,10 +52,6 @@ export function GreenlandBedRow({ toggle, flyToLayer, expanded, setExpanded }: P
             </>
           )}
           <p className="text-[11px] text-orange-300 leading-snug">{t("layers.greenlandBed.notice")}</p>
-          <a href={greenlandBedMethodHref(i18n.resolvedLanguage)} target="_blank" rel="noopener"
-            className="text-[11px] text-sky-400 hover:underline">
-            {t("greenlandBed.howMade")} <span aria-hidden="true">↗</span>
-          </a>
         </div>
       }
     />

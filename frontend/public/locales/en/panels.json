@@ -568,6 +568,7 @@
     }
   },
   "tooltip": {
+    "howMade": "How this layer was made",
     "sourceLabel": "Source:",
     "pairsWellWith": "Pairs well with",
     "descriptions": {
@@ -2050,6 +2051,7 @@
     "licence": "Licence: {{licence}}"
   },
   "greenlandBed": {
+    "iceThin": "thin ice, not resolved",
     "howMade": "How this layer was made",
     "badge": "Modelled, 750 m grid",
     "cell": "750 m cell at this point",
@@ -2057,7 +2059,7 @@
     "range": "90% range",
     "ice": "Ice thickness",
     "radar": "Distance to nearest radar measurement",
-    "accuracy": "RMSE 124 m against 616,191 independent PROMICE points, mostly near the ice-sheet margin.",
+    "accuracy": "RMSE 118 m against 616,191 independent PROMICE points, mostly near the ice-sheet margin.",
     "sources": "Sources and method",
     "loading": "Loading…",
     "failed": "The values could not be loaded. Try again in a moment.",

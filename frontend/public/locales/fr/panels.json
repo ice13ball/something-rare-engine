@@ -568,6 +568,7 @@
     }
   },
   "tooltip": {
+    "howMade": "Comment cette couche a été réalisée",
     "sourceLabel": "Source :",
     "pairsWellWith": "Se combine bien avec",
     "descriptions": {
@@ -2050,6 +2051,7 @@
     "licence": "Licence : {{licence}}"
   },
   "greenlandBed": {
+    "iceThin": "glace mince, non résolue",
     "howMade": "Comment cette couche a été réalisée",
     "badge": "Modèle, grille de 750 m",
     "cell": "Cellule de 750 m à ce point",
@@ -2057,7 +2059,7 @@
     "range": "Intervalle à 90 %",
     "ice": "Épaisseur de glace",
     "radar": "Distance à la mesure radar la plus proche",
-    "accuracy": "RMSE de 124 m sur 616 191 points PROMICE indépendants, situés surtout près de la marge de la calotte.",
+    "accuracy": "RMSE de 118 m sur 616 191 points PROMICE indépendants, situés surtout près de la marge de la calotte.",
     "sources": "Sources et méthode",
     "loading": "Chargement…",
     "failed": "Les valeurs n'ont pas pu être chargées. Réessayez dans un instant.",

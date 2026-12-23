@@ -23,12 +23,13 @@ export function GreenlandBedPanel({ props: p }: { props: Record<string, unknown>
   }, [lat, lon]);
 
   const cell = typeof state === "object" ? state.cell : null;
-  const m = (v: number) => `${Math.round(v)} m`;
+  const m = (v: number) => `${Math.round(v)}\u00a0m`;
+  // 0 m = the model put the bed above the ice surface and it was clipped there; the ice exists.
   const rows: Array<[string, string]> = cell ? [
     [t("greenlandBed.bed"), m(cell.bed_elevation_m)],
-    [t("greenlandBed.range"), `${m(cell.bed_q05_m)} … ${m(cell.bed_q95_m)}`],
-    [t("greenlandBed.ice"), m(cell.ice_thickness_m)],
-    [t("greenlandBed.radar"), `${cell.distance_to_radar_km.toFixed(1)} km`],
+    [t("greenlandBed.range"), `${m(cell.bed_q05_m)}\u00a0… ${m(cell.bed_q95_m)}`],
+    [t("greenlandBed.ice"), cell.ice_thickness_m < 0.5 ? t("greenlandBed.iceThin") : m(cell.ice_thickness_m)],
+    [t("greenlandBed.radar"), `${cell.distance_to_radar_km.toFixed(1)}\u00a0km`],
   ] : [];
 
   return (
@@ -51,7 +52,7 @@ export function GreenlandBedPanel({ props: p }: { props: Record<string, unknown>
               {rows.map(([label, value]) => (
                 <tr key={label} className="odd:bg-white/[0.025]">
                   <td className="px-2 py-1 text-white/85">{label}</td>
-                  <td className="px-2 py-1 text-right font-mono text-sky-300 whitespace-nowrap">{value}</td>
+                  <td className="px-2 py-1 text-right font-mono text-sky-300">{value}</td>
                 </tr>
               ))}
             </tbody>

@@ -4,7 +4,7 @@
 import { TileLayer } from "@deck.gl/geo-layers";
 import { BitmapLayer } from "@deck.gl/layers";
 import { wrapLongitude } from "../../types/bgcModel";
-import { fetchGreenlandBedPoint } from "../../utils/greenlandBed";
+import { fetchGreenlandBedPoint, GREENLAND_BED_EDITION } from "../../utils/greenlandBed";
 
 const API = import.meta.env.VITE_API_BASE_URL ?? "";
 
@@ -16,7 +16,7 @@ const API = import.meta.env.VITE_API_BASE_URL ?? "";
 export function greenlandBedLayer(cacheVersion: number | string, onError: (name: string) => void) {
   return new TileLayer({
     id: "greenland-bed-raster",
-    data: `${API}/api/v1/greenland-bed/raster/{z}/{x}/{y}.png?v=${cacheVersion}`,
+    data: `${API}/api/v1/greenland-bed/raster/{z}/{x}/{y}.png?v=${cacheVersion}-${GREENLAND_BED_EDITION}`,
     minZoom: 0, maxZoom: 7, tileSize: 256, refinementStrategy: "no-overlap",
     extent: [-75, 58, -8, 84.5],
     opacity: 0.85,

@@ -568,6 +568,7 @@
     }
   },
   "tooltip": {
+    "howMade": "Jak powstała ta warstwa",
     "sourceLabel": "Źródło:",
     "pairsWellWith": "Dobrze współgra z",
     "descriptions": {
@@ -2060,6 +2061,7 @@
     "licence": "Licencja: {{licence}}"
   },
   "greenlandBed": {
+    "iceThin": "cienki lód, nierozróżniony",
     "howMade": "Jak powstała ta warstwa",
     "badge": "Model, siatka 750 m",
     "cell": "Komórka 750 m w tym punkcie",
@@ -2067,7 +2069,7 @@
     "range": "Przedział 90%",
     "ice": "Grubość lodu",
     "radar": "Odległość od najbliższego pomiaru radarowego",
-    "accuracy": "Błąd RMSE 124 m na 616 191 niezależnych punktach PROMICE, leżących głównie przy brzegu lądolodu.",
+    "accuracy": "Błąd RMSE 118 m na 616 191 niezależnych punktach PROMICE, leżących głównie przy brzegu lądolodu.",
     "sources": "Źródła i metoda",
     "loading": "Wczytywanie…",
     "failed": "Nie udało się wczytać wartości. Spróbuj ponownie za chwilę.",

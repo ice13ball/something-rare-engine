@@ -187,7 +187,7 @@ function LayerTooltipPopup({
   onTipEnter: () => void;
   onTipLeave: () => void;
 }) {
-  const { t } = useTranslation(["panels", "common"]);
+  const { t, i18n } = useTranslation(["panels", "common"]);
   const [style, setStyle] = useState<React.CSSProperties>({ opacity: 0 });
   const description = (t as (k: string, opts: Record<string, unknown>) => string)(
     `tooltip.descriptions.${layerId}`,
@@ -310,6 +310,16 @@ function LayerTooltipPopup({
           <span>{tooltip.source}</span>
         )}
       </p>
+      {tooltip.methodPage && (
+        <a
+          href={`${tooltip.methodPage}?lang=${(i18n.resolvedLanguage ?? "en").slice(0, 2)}`}
+          target="_blank"
+          rel="noopener"
+          className="text-cyan-300 hover:text-cyan-200 text-sm underline underline-offset-2 mb-2 inline-block"
+        >
+          {t("tooltip.howMade")} <span aria-hidden="true">↗</span>
+        </a>
+      )}
       {tooltip.legendRef && (
         <button
           type="button"

@@ -944,6 +944,10 @@
       "source": "Modèle propre d'après la méthode de Palmer et al. 2025 (doi:10.1017/jog.2025.10071). Données d'entrée : NSIDC IceBridge MCoRDS L2 et L3, CReSIS / Open Polar Radar, BedMachine Greenland v7, mosaïques de vitesse MEaSUREs et MODIS, RACMO2.3p2 (CC BY 4.0, transformées). Test : PROMICE (CC0).",
       "dataSources": [
         {
+          "name": "Comment cette couche a été réalisée",
+          "url": "/greenland-bed-method?lang=fr"
+        },
+        {
           "name": "Palmer et al. 2025 (method), CC BY 4.0",
           "url": "https://doi.org/10.1017/jog.2025.10071"
         },

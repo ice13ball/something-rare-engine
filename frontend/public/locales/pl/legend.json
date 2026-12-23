@@ -944,6 +944,10 @@
       "source": "Własny model według metody Palmera i in. 2025 (doi:10.1017/jog.2025.10071). Dane wejściowe: NSIDC IceBridge MCoRDS L2 i L3, CReSIS / Open Polar Radar, BedMachine Greenland v7, mozaiki prędkości MEaSUREs i MODIS, RACMO2.3p2 (CC BY 4.0, przekształcone). Test: PROMICE (CC0).",
       "dataSources": [
         {
+          "name": "Jak powstała ta warstwa",
+          "url": "/greenland-bed-method?lang=pl"
+        },
+        {
           "name": "Palmer et al. 2025 (method), CC BY 4.0",
           "url": "https://doi.org/10.1017/jog.2025.10071"
         },

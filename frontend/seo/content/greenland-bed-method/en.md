@@ -1,6 +1,6 @@
 # How the Greenland bed layer was made
 
-*Model version: December 2026 (stage 11). Experimental model output, not a measurement and not for navigation.*
+*Model version: December 2026 (stage 13). Experimental model output, not a measurement and not for navigation.*
 
 ## In short
 
@@ -40,14 +40,16 @@ The model is a quantile regression forest of 100 decision trees. Each tree is tr
 - **The 90% range** comes from the spread of measured values that the trees consider similar to the location.
 - **Ice thickness** is the ice surface minus the estimated bed.
 
+**Correction from nearby radar.** The forest smooths the measurements it learned from, so at measured cells its estimate can differ from the radar itself. We take that difference and spread it to the surroundings, fading with distance (kriging). In fast-flowing ice it reaches further along the flow than across it, because troughs are long and narrow. Beyond about 5 km from a radar measurement it changes almost nothing.
+
 Close to radar lines the range can be only a few metres wide. In about 0.02% of cells the average falls slightly outside it.
 
 ## 4. How it was tested
 
 **Independent radar.** The PROMICE airborne surveys of 2007 and 2011 used a different radar and were never used for training. At 616,191 points:
 
-- the root-mean-square error is **124 m**;
-- the 90% range contains **90%** of the measurements.
+- the root-mean-square error is **118 m**;
+- the 90% range contains **92%** of the measurements.
 
 These points lie mostly near the ice-sheet margin.
 
@@ -60,18 +62,23 @@ These points lie mostly near the ice-sheet margin.
 | Interior | 132 m |
 | Ice faster than 100 m per year | 242 m |
 
-This test ran on a graphics-card version of the model that gives nearly the same accuracy (within 1 m on PROMICE).
+This test covers the model without the correction from nearby radar, which has almost no effect that far from measurements. It ran on a graphics-card version of the model that gives nearly the same accuracy (within 1 m on PROMICE).
 
 New groups of inputs were kept unless they made these tests worse. One idea, using the measured sea-floor depth in front of glaciers, made them worse and was dropped.
 
+**Hidden flights.** We hid whole flights and predicted them from the others. In cells with no other measurement the error was 101 m, and 104 m without the correction from nearby radar.
+
 ## 5. Known weaknesses
 
-- **Deep troughs are too shallow.** In hidden basins, places where the bed lies more than 500 m below sea level were estimated about 600 m too high on average. Radar nearby reduces the problem but does not remove it: at the measured cells of Jakobshavn, Helheim and Kangerdlugssuaq glaciers the map is still about 80–140 m too shallow.
+- **Deep troughs are too shallow.** In hidden basins, places where the bed lies more than 500 m below sea level were estimated about 600 m too high on average. Radar nearby reduces the problem but does not remove it: on hidden flights, such places were on average about 170 m too high when the nearest other measurement was up to 2 km away, and about 400 m too high at 2–5 km.
 - **Small features are missing.** Valleys narrower than about 1.5 km are not resolved.
 - **Time is ignored.** Radar was collected over more than 25 years, while the ice surface is a single snapshot. Snowfall data are from 1961–1990 and ice speed from 2020–2021.
 - **The interior has no independent radar test.** It was checked only by hiding part of the training data.
 - **PROMICE also guided our choices.** It was not used for training, but we did use it to decide which inputs to keep, so the error there may be slightly optimistic.
-- **Not everywhere improved.** In one 25 km square in the northwest the current version is less accurate than the previous one.
+- **Not everywhere improved.** In one 25 km square in the northwest the current version is less accurate than an earlier one.
+
+- **Zero ice thickness in some cells.** In about 0.5% of cells the model put the bed above the ice surface, so we set it to the surface and the thickness reads 0 m. There is ice there. Most of these cells lie within 2 km of the ice margin and far from radar measurements.
+- **Faint flight-line traces.** In slow-moving interior ice, changes of a few metres can follow radar flight lines.
 
 Floating ice, the sea floor and ice-free land are not covered.
 
