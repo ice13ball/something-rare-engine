@@ -2050,6 +2050,7 @@
     "licence": "Lizenz: {{licence}}"
   },
   "greenlandBed": {
+    "howMade": "Wie diese Ebene entstand",
     "badge": "Modell, 750-m-Gitter",
     "cell": "750-m-Zelle an diesem Punkt",
     "bed": "Höhe des Untergrunds (0 = etwa Meeresspiegel)",

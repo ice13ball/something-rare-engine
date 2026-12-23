@@ -67,6 +67,7 @@ export const HUB_PATHS = [
  */
 const SERVER_ONLY_FALLTHROUGH = [
   /^\/contractors$/,
+  /^\/greenland-bed-method$/,
   /^\/(oceansites|onc|river|resource|contractor|layer|cruise)\/[^/]+$/,
   // The iframe widget is a standalone document on purpose: no site chrome, no
   // bundle, embedded on third-party pages. It is not a content page.

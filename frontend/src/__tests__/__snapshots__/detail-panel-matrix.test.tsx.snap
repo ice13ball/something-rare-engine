@@ -6657,6 +6657,20 @@ exports[`DetailPanel dispatch matrix > renders greenland-bed after data loads 1`
           -38.460
           °
         </p>
+        <a
+          class="inline-block text-[13px] mb-3 text-sky-400 hover:underline"
+          href="/greenland-bed-method?lang=en"
+          rel="noopener"
+          target="_blank"
+        >
+          How this layer was made
+           
+          <span
+            aria-hidden="true"
+          >
+            ↗
+          </span>
+        </a>
         <p
           class="text-white/80 text-xs"
         >
@@ -6718,6 +6732,20 @@ exports[`DetailPanel dispatch matrix > renders greenland-bed without throwing an
           -38.460
           °
         </p>
+        <a
+          class="inline-block text-[13px] mb-3 text-sky-400 hover:underline"
+          href="/greenland-bed-method?lang=en"
+          rel="noopener"
+          target="_blank"
+        >
+          How this layer was made
+           
+          <span
+            aria-hidden="true"
+          >
+            ↗
+          </span>
+        </a>
         <p
           class="text-white/60 text-xs animate-pulse"
         >

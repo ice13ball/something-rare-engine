@@ -2060,6 +2060,7 @@
     "licence": "Licencja: {{licence}}"
   },
   "greenlandBed": {
+    "howMade": "Jak powstała ta warstwa",
     "badge": "Model, siatka 750 m",
     "cell": "Komórka 750 m w tym punkcie",
     "bed": "Wysokość podłoża (0 = ok. poziomu morza)",

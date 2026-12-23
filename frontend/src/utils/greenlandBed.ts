@@ -45,3 +45,7 @@ export function useGreenlandBedMeta(active: boolean): GreenlandBedMeta | null {
   }, [active]);
   return meta;
 }
+
+/** Server-rendered page (seo/render-greenland-bed-method.js); the app has no route for it, so link with a plain <a>. */
+export const greenlandBedMethodHref = (lang: string | undefined) =>
+  `/greenland-bed-method?lang=${(lang ?? "en").slice(0, 2)}`;

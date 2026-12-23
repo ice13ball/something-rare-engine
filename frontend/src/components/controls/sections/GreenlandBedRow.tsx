@@ -4,7 +4,7 @@
 import { useTranslation } from "react-i18next";
 import { useMapStore } from "../../../store/mapStore";
 import type { LayerId } from "../../../types/layers";
-import { useGreenlandBedMeta } from "../../../utils/greenlandBed";
+import { greenlandBedMethodHref, useGreenlandBedMeta } from "../../../utils/greenlandBed";
 import { LayerRow } from "../rows";
 
 interface Props {
@@ -17,7 +17,7 @@ interface Props {
 /** Modelled bed beneath the Greenland Ice Sheet. Opens its scale and the required notice when switched on. */
 export function GreenlandBedRow({ toggle, flyToLayer, expanded, setExpanded }: Props) {
   const active = useMapStore((s) => s.activeLayers.has("greenland-bed"));
-  const { t } = useTranslation(["panels", "common"]);
+  const { t, i18n } = useTranslation(["panels", "common"]);
   const ramp = useGreenlandBedMeta(active)?.ramp;
   const lo = ramp?.[0].value ?? 0;
   const span = ramp ? ramp[ramp.length - 1].value - lo : 1;
@@ -48,6 +48,10 @@ export function GreenlandBedRow({ toggle, flyToLayer, expanded, setExpanded }: P
             </>
           )}
           <p className="text-[11px] text-orange-300 leading-snug">{t("layers.greenlandBed.notice")}</p>
+          <a href={greenlandBedMethodHref(i18n.resolvedLanguage)} target="_blank" rel="noopener"
+            className="text-[11px] text-sky-400 hover:underline">
+            {t("greenlandBed.howMade")} <span aria-hidden="true">↗</span>
+          </a>
         </div>
       }
     />

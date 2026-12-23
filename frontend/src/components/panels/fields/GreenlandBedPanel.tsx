@@ -3,13 +3,13 @@
 
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { fetchGreenlandBedPoint, useGreenlandBedMeta, type GreenlandBedPoint } from "../../../utils/greenlandBed";
+import { fetchGreenlandBedPoint, greenlandBedMethodHref, useGreenlandBedMeta, type GreenlandBedPoint } from "../../../utils/greenlandBed";
 import { Badge, Section, WarningBanner } from "../shared/primitives";
 
 export function GreenlandBedPanel({ props: p }: { props: Record<string, unknown> }) {
   const lat = p._lat as number;
   const lon = p._lon as number;
-  const { t } = useTranslation("panels");
+  const { t, i18n } = useTranslation("panels");
   const meta = useGreenlandBedMeta(true);
   const [state, setState] = useState<GreenlandBedPoint | "loading" | "failed">("loading");
 
@@ -36,6 +36,10 @@ export function GreenlandBedPanel({ props: p }: { props: Record<string, unknown>
       <WarningBanner color="orange">{t("layers.greenlandBed.notice")}</WarningBanner>
       <Badge label={t("greenlandBed.badge")} color="text-sky-300 border-sky-500/40" />
       <p className="text-sm text-white/80 mb-3">{lat.toFixed(3)}°, {lon.toFixed(3)}°</p>
+      <a href={greenlandBedMethodHref(i18n.resolvedLanguage)} target="_blank" rel="noopener"
+        className="inline-block text-[13px] mb-3 text-sky-400 hover:underline">
+        {t("greenlandBed.howMade")} <span aria-hidden="true">↗</span>
+      </a>
 
       {state === "loading" && <p className="text-white/60 text-xs animate-pulse">{t("greenlandBed.loading")}</p>}
       {state === "failed" && <p className="text-white/80 text-xs">{t("greenlandBed.failed")}</p>}

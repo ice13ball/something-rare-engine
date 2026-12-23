@@ -2050,6 +2050,7 @@
     "licence": "Licence : {{licence}}"
   },
   "greenlandBed": {
+    "howMade": "Comment cette couche a été réalisée",
     "badge": "Modèle, grille de 750 m",
     "cell": "Cellule de 750 m à ce point",
     "bed": "Altitude du socle (0 = niveau de la mer environ)",

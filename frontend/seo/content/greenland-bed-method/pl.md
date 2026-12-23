@@ -1,0 +1,89 @@
+# Jak powstała warstwa dna Grenlandii
+
+*Wersja modelu: grudzień 2026 (etap 11). Eksperymentalny wynik modelu, nie pomiar i nie do nawigacji.*
+
+*To tłumaczenie. W razie różnic rozstrzyga wersja angielska.*
+
+## W skrócie
+
+Radary lotnicze zmierzyły grubość lądolodu Grenlandii wzdłuż linii przelotów, ale między liniami są duże luki. Na tych pomiarach nauczyliśmy model statystyczny. Uczy się on, jak podłoże wiąże się z tym, co widać z góry, na przykład z kształtem powierzchni lodu i prędkością jego ruchu, a potem szacuje podłoże wszędzie pod lodem leżącym na lądzie, na siatce 750 m. Każda komórka ma też przedział, który pokazuje, jak niepewne jest oszacowanie.
+
+Podejście opiera się na pracy Palmera, Kirkwooda, Luo i Morlighema (2025), *Journal of Glaciology*, [doi:10.1017/jog.2025.10071](https://doi.org/10.1017/jog.2025.10071). Wykonanie jest nasze własne, podobnie jak dodatkowe dane wejściowe opisane niżej.
+
+## 1. Pomiary radarowe
+
+- **Źródło:** około 34 miliony punktów z grubością lodu, zebranych przez CReSIS i NASA Operation IceBridge w latach 1993–2019, z NSIDC i Open Polar Radar.
+- **Czyszczenie:** porównaliśmy ze sobą przeloty w miejscach, gdzie się krzyżują. Usunęliśmy 5 całych przelotów i ponad 800 krótkich odcinków, które nie zgadzały się z sąsiednimi albo miały niewiarygodne skoki.
+- **Wyrównanie:** nad niektórymi lodowcami latano wiele razy, a nad innymi obszarami prawie wcale. Do uczenia wylosowaliśmy próbę około 3,3 miliona wierszy rozłożoną równomiernie po lądolodzie, żeby często oblatywane linie nie dominowały.
+- **Co model przewiduje:** wysokość podłoża, czyli wysokość powierzchni lodu minus zmierzona grubość.
+
+## 2. Na co patrzy model
+
+Dla każdego miejsca model dostaje 52 liczby:
+
+| Grupa | Liczba danych | Co opisuje |
+|---|---|---|
+| Położenie | 16 | miejsce, zapisane wzdłuż 16 kierunków |
+| Powierzchnia i ruch lodu | 6 | wysokość i szorstkość powierzchni, prędkość i kierunek ruchu lodu |
+| Rzeźba powierzchni | 11 | wypukłości, nachylenia i krzywizna w skalach od 150 m do 15 km |
+| Obraz satelitarny | 9 | wzory jasności w mozaice MODIS przy niskim słońcu, które uwydatniają subtelną rzeźbę |
+| Krawędź lodu | 6 | odległość do lądu i oceanu, szerokość doliny, pobliski odsłonięty teren |
+| Zachowanie masy | 4 | grubość lodu wynikająca z opadów śniegu i prędkości lodu |
+
+**Zachowanie masy** działa tak: śnieg, który gromadzi się w głębi lądu, musi odpłynąć do wybrzeża. Średni bilans masy na powierzchni z lat 1961–1990 poprowadziliśmy w dół po powierzchni lodu. Ilość lodu przepływająca przez dane miejsce, podzielona przez jego prędkość, daje oszacowanie grubości.
+
+BedMachine v7 dostarcza powierzchnię lodu, maskę lodu i odniesienie do poziomu morza. **Nie używamy jego podłoża ani grubości lodu jako danych wejściowych modelu.**
+
+## 3. Model
+
+Model to kwantylowy las losowy (quantile regression forest) złożony ze 100 drzew decyzyjnych. Każde drzewo uczy się na innej losowej próbie pomiarów.
+
+- **Wysokość podłoża** to średnia ze 100 drzew.
+- **Przedział 90%** wynika z rozrzutu zmierzonych wartości, które drzewa uznają za podobne do danego miejsca.
+- **Grubość lodu** to powierzchnia lodu minus oszacowane podłoże.
+
+Blisko linii radarowych przedział może mieć tylko kilka metrów szerokości. W około 0,02% komórek średnia wypada nieco poza nim.
+
+## 4. Jak go sprawdzono
+
+**Niezależny radar.** Przeloty PROMICE z lat 2007 i 2011 wykonano innym radarem i nigdy nie użyto ich do uczenia. W 616 191 punktach:
+
+- błąd średniokwadratowy (RMSE) wynosi **124 m**;
+- przedział 90% zawiera **90%** pomiarów.
+
+Punkty te leżą głównie przy krawędzi lądolodu.
+
+**Ukryte zlewnie lodowcowe.** Ukryliśmy wszystkie pomiary z całych zlewni i przewidzieliśmy je na podstawie reszty. To pokazuje, jak model zachowuje się tam, gdzie w pobliżu nie ma danych:
+
+| Obszar | Błąd średniokwadratowy (RMSE) |
+|---|---|
+| Wszystkie ukryte zlewnie | 163 m |
+| Do 50 km od krawędzi | 194 m |
+| Wnętrze lądolodu | 132 m |
+| Lód szybszy niż 100 m na rok | 242 m |
+
+Ten test wykonano na wersji modelu liczonej na karcie graficznej, która daje prawie taką samą dokładność (różnica do 1 m na PROMICE).
+
+Nowe grupy danych wejściowych zostawały, o ile nie pogarszały wyników tych testów. Jeden pomysł, użycie zmierzonej głębokości dna morskiego przed lodowcami, pogorszył je i został odrzucony.
+
+## 5. Znane słabości
+
+- **Głębokie rynny są za płytkie.** W ukrytych zlewniach miejsca, gdzie podłoże leży ponad 500 m poniżej poziomu morza, oszacowano średnio o około 600 m za wysoko. Pobliskie pomiary radarowe zmniejszają ten problem, ale go nie usuwają: w zmierzonych komórkach lodowców Jakobshavn, Helheim i Kangerdlugssuaq mapa nadal jest o około 80–140 m za płytka.
+- **Brakuje małych form.** Doliny węższe niż około 1,5 km nie są odwzorowane.
+- **Czas jest pominięty.** Pomiary radarowe zbierano przez ponad 25 lat, a powierzchnia lodu to jeden moment. Dane o opadach śniegu pochodzą z lat 1961–1990, a prędkość lodu z lat 2020–2021.
+- **Wnętrze nie ma niezależnego testu radarowego.** Sprawdzono je tylko przez ukrycie części danych uczących.
+- **PROMICE wpływał też na nasze wybory.** Nie użyto go do uczenia, ale na jego podstawie decydowaliśmy, które dane wejściowe zostawić, więc podany tam błąd może być nieco zbyt optymistyczny.
+- **Nie wszędzie jest lepiej.** W jednym kwadracie o boku 25 km na północnym zachodzie obecna wersja jest mniej dokładna niż poprzednia.
+
+Lód pływający, dno morskie i ląd bez lodu nie są objęte modelem.
+
+## 6. Źródła danych
+
+- **Radar:** IceBridge and Pre-IceBridge MCoRDS L2, [doi:10.5067/GDQ0CUCVTE2Q](https://doi.org/10.5067/GDQ0CUCVTE2Q); IceBridge MCoRDS L3, [doi:10.5067/YP1PVPR72IHG](https://doi.org/10.5067/YP1PVPR72IHG); CReSIS / [Open Polar Radar](https://data.cresis.ku.edu/)
+- **Powierzchnia lodu, maska i geoida:** BedMachine Greenland v7, [doi:10.5067/7U2049INNRMP](https://doi.org/10.5067/7U2049INNRMP)
+- **Prędkość lodu:** MEaSUREs Greenland Annual Ice Sheet Velocity Mosaics v5, NSIDC-0725
+- **Obraz satelitarny:** MEaSUREs MODIS Mosaic of Greenland v2, [doi:10.5067/9ZO79PHOTYE5](https://doi.org/10.5067/9ZO79PHOTYE5)
+- **Bilans masy na powierzchni:** RACMO2.3p2 at 1 km, 1961–1990, [doi:10.5281/zenodo.3367211](https://doi.org/10.5281/zenodo.3367211), CC BY 4.0, przekształcone
+- **Dane testowe:** PROMICE airborne radar, [doi:10.22008/FK2/KWAZGT](https://doi.org/10.22008/FK2/KWAZGT), CC0
+
+We acknowledge the use of data and/or data products from CReSIS generated with support from the University of Kansas, NASA Operation IceBridge grant NNX16AH54G, NSF grants ACI-1443054, OPP-1739003, and IIS-1838230, Lilly Endowment Incorporated, and Indiana METACyt Initiative.
