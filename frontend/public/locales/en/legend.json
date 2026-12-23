@@ -935,6 +935,59 @@
       "updateFreq": "Checked weekly; NSTA changes about twice a year, BOEM monthly",
       "description": "Offshore oil, gas and CO2 pipelines from four official registries: NSTA for the UK, Sodir for Norway, BOEM/BSEE for the US and EMODnet for the rest of Europe. Every pipeline is drawn except those recorded as removed; abandoned and out-of-service lines are dimmed. Tiles stop at zoom 12, beyond which the picture is simply enlarged. This layer is map-only: there is no download and no API, because pipelines are critical infrastructure. Pipelines in Dutch waters are absent: in November 2026 Rijkswaterstaat withdrew them from public dissemination for security reasons, and EMODnet no longer publishes them. NSTA data may be used for non-commercial purposes only.",
       "reading": "Click a line to see its name, status exactly as the source words it, operator, diameter, length, year and source. A dimmed line is abandoned or out of service, not necessarily gone from the seabed."
+    },
+    "greenland-bed": {
+      "label": "Bed beneath the Greenland Ice Sheet (modelled)",
+      "description": "Modelled elevation of the ground beneath the grounded Greenland Ice Sheet on a 750 m grid, in metres relative to the geoid (about sea level). The model combines airborne radar ice-thickness measurements with ice surface, velocity, satellite image and snow-balance data.",
+      "reading": "Blue means the bed lies below sea level, green to brown above; the colour changes sharply at 0 m. Click the ice sheet for the bed elevation, its 90% range, the ice thickness and the distance to the nearest radar measurement.",
+      "limitations": "Modelled bed elevation beneath the grounded Greenland Ice Sheet, 750 m grid. Experimental model output, not a measurement and not for navigation. About 90% of independent radar measurements fall within the stated range. Deep glacier troughs are typically shown too shallow, especially far from radar lines. RMSE 124 m against 616,191 independent PROMICE points, mostly near the ice-sheet margin.",
+      "source": "Own model after the method of Palmer et al. 2025 (doi:10.1017/jog.2025.10071). Inputs: NSIDC IceBridge MCoRDS L2 and L3, CReSIS / Open Polar Radar, BedMachine Greenland v7, MEaSUREs velocity and MODIS mosaics, RACMO2.3p2 (CC BY 4.0, transformed). Test: PROMICE (CC0).",
+      "dataSources": [
+        {
+          "name": "Palmer et al. 2025 (method), CC BY 4.0",
+          "url": "https://doi.org/10.1017/jog.2025.10071"
+        },
+        {
+          "name": "IceBridge MCoRDS L2, NSIDC",
+          "url": "https://doi.org/10.5067/GDQ0CUCVTE2Q"
+        },
+        {
+          "name": "IceBridge MCoRDS L3, NSIDC",
+          "url": "https://doi.org/10.5067/YP1PVPR72IHG"
+        },
+        {
+          "name": "BedMachine Greenland v7, NSIDC",
+          "url": "https://doi.org/10.5067/7U2049INNRMP"
+        },
+        {
+          "name": "RACMO2.3p2 1 km, CC BY 4.0",
+          "url": "https://doi.org/10.5281/zenodo.3367211"
+        },
+        {
+          "name": "PROMICE, CC0",
+          "url": "https://doi.org/10.22008/FK2/KWAZGT"
+        }
+      ],
+      "colorRamp": [
+        {
+          "label": "1,000 m below sea level or deeper"
+        },
+        {
+          "label": "200 m below sea level"
+        },
+        {
+          "label": "Just below sea level"
+        },
+        {
+          "label": "Just above sea level"
+        },
+        {
+          "label": "900 m above sea level"
+        },
+        {
+          "label": "2,500 m above sea level or higher"
+        }
+      ]
     }
   },
   "header": {
@@ -1191,7 +1244,8 @@
     "fresh_imos_zooplankton": "static snapshot of the AODN export of 15 November 2026 (samples 2002–2026); not updated automatically",
     "pipelines_title": "Offshore Pipelines — No date shown",
     "pipelines": "Each pipeline carries the status the source recorded, not a survey date. We check the four registries weekly; NSTA publishes about twice a year and BOEM monthly, so a change can take that long to appear.",
-    "fresh_pipelines": "Checked weekly; NSTA about twice a year, BOEM monthly"
+    "fresh_pipelines": "Checked weekly; NSTA about twice a year, BOEM monthly",
+    "fresh_greenland_bed": "static model output of December 2026; not updated automatically"
   },
   "verify": {
     "primaryTitle": "Primary sources",

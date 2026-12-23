@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useMapStore } from "../../../store/mapStore";
 import type { LayerId } from "../../../types/layers";
 import { DEEPDATA_CONTRACTOR_DEFS } from "../filterDefs";
+import { GreenlandBedRow } from "./GreenlandBedRow";
 import {
   LayerRow, SubGroup, CheckboxFilter,
 } from "../rows";
@@ -309,6 +310,8 @@ export function AnalysisSection({ expandedFilter, setExpandedFilter, toggleExpan
                   </div>
                 }
               />
+              <GreenlandBedRow toggle={toggle} flyToLayer={flyToLayer} expanded={expandedFilter === "greenland-bed"}
+                setExpanded={(open) => setExpandedFilter(open ? "greenland-bed" : null)} />
             </SubGroup>
   );
 }

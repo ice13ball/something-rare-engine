@@ -192,6 +192,9 @@ const LAYER_STRUCT = [
   { id: "cumulative-human-impact", layerId: "cumulative-human-impact", color: "#f0be5a", symbol: "polygon",
     syncKey: "chi",
     colorRampHex: ["#214e64", "#4ea0a0", "#f0be5a", "#961c1c"] },
+  // Hexes = RAMP in backend/services/greenland_bed.py at -1000, -200, just below 0, just above 0, 900 and 2500 m.
+  { id: "greenland-bed", layerId: "greenland-bed", color: "#4191cd", symbol: "polygon", syncKey: "greenland-bed",
+    colorRampHex: ["#081d58", "#4191cd", "#bee1f5", "#266e46", "#decb8c", "#6e4228"] },
   { id: "ais-live",      layerId: "ais-live",      color: "#22d3ee", symbol: "dot", syncKey: "ais_aois" },
   { id: "vessel-events", layerId: "vessel-events", color: "#f59e0b", symbol: "dot", syncKey: "vessel_events" },
 ] as const satisfies readonly LayerStruct[];
@@ -849,6 +852,9 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                   <li><span className="text-white/90">OBIS Species (Deep)</span> — {t("dates.fresh_obis")}{syncDates["biodiversity_hotspots"] && <span className="text-white/75 font-mono ml-1">({syncDates["biodiversity_hotspots"]})</span>}</li>
                   {layerShown("plankton-occurrences") && (
                   <li><span className="text-white/90">{t("layers.plankton-occurrences.label")}</span> — {t("dates.fresh_plankton")}{syncDates["plankton-obis"] && <span className="text-white/75 font-mono ml-1">({syncDates["plankton-obis"]})</span>}</li>
+                  )}
+                  {layerShown("greenland-bed") && (
+                  <li><span className="text-white/90">{t("layers.greenland-bed.label")}</span> — {t("dates.fresh_greenland_bed")}</li>
                   )}
                   {layerShown("imos-zooplankton") && (
                   <li><span className="text-white/90">{t("layers.imos-zooplankton.label")}</span> — {t("dates.fresh_imos_zooplankton")}{syncDates["imos-zooplankton"] && <span className="text-white/75 font-mono ml-1">({syncDates["imos-zooplankton"]})</span>}</li>

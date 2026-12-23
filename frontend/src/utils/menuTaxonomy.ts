@@ -22,7 +22,7 @@ export const LAYER_TO_SUBGROUP: Record<string, string> = {
   "monitoring-density": "sea_analysis", "deepdata-stations": "sea_analysis",
   "marine-carbon": "sea_analysis", "vme-suitability": "sea_analysis",
   "ocean-acidification": "sea_analysis", "coral-acid-exposure": "sea_analysis",
-  "cumulative-human-impact": "sea_analysis",
+  "cumulative-human-impact": "sea_analysis", "greenland-bed": "sea_analysis",
   // sea_sensors
   "argo": "sea_sensors", "oceansites": "sea_sensors", "onc": "sea_sensors",
   "onc-instruments": "sea_sensors", "hydrophone-stations": "sea_sensors",

@@ -74,6 +74,7 @@ export const POINT_LAYERS = {
   "ocean-co2-surface":       { routingKey: "ocean-co2-surface",       idPrefix: "ocean-co2-surface",       extra: "decade" },
   // Coordinate is the whole address; these panels take no selector.
   "cumulative-human-impact": { routingKey: "cumulative-human-impact", idPrefix: "cumulative-human-impact", extra: null     },
+  "greenland-bed":           { routingKey: "greenland-bed",           idPrefix: "greenland-bed",           extra: null     },
   "vme-suitability":         { routingKey: "vme-suitability",         idPrefix: "vme",                     extra: null     },
   // ⚠️ The click handler also stuffs cell_id/suitability/state into the
   // selection. `CoralExposurePanel` reads none of them — every value it shows

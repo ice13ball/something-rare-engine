@@ -420,6 +420,11 @@
     },
     "offshorePipelines": {
       "toggle": "Offshore Pipelines"
+    },
+    "greenlandBed": {
+      "toggle": "Greenland Bed (modelled)",
+      "notice": "Modelled bed elevation beneath the grounded Greenland Ice Sheet, 750 m grid. Experimental model output, not a measurement and not for navigation. About 90% of independent radar measurements fall within the stated range. Deep glacier troughs are typically shown too shallow, especially far from radar lines.",
+      "scaleHint": "Blue: bed below sea level. Green to brown: above."
     }
   },
   "filters": {
@@ -637,7 +642,8 @@
       "plankton-occurrences": "Where plankton has been observed (OBIS): copepods, krill, diatoms, coccolithophores and dinoflagellates. Colour = dominant group, size = number of observations, outline only = DNA found (eDNA). Filter by group, decade, depth and eDNA; click a place for species, years, depths, licences and datasets.",
       "imos-zooplankton": "Zooplankton abundance per m³ at Australian Continuous Plankton Recorder and National Reference Station samples, 2002–2026 (IMOS, CC BY 4.0). Colour = total copepods per m³ (log scale), hollow marker = counted and none found, faint grey = not counted. Measured data, not a model; click a sample for its taxa.",
       "wod-casts": "Individual World Ocean Database 2023 casts (OSD, CTD, profiling floats) — the real measurements behind the Ocean Climatology field. Each dot is the mean of the casts in one small cell, coloured in the field's scale for the selected variable at the selected depth; grey where no good value lies within that depth's window. Casts as measured: the field is an objectively analysed annual mean, a different product.",
-      "offshore-pipelines": "Offshore oil, gas and CO2 pipelines from four official registries (UK NSTA, Norway Sodir, US BOEM/BSEE, EMODnet for the rest of Europe). Map only: drawn as tiles, with no download and no API. Click a line for its attributes."
+      "offshore-pipelines": "Offshore oil, gas and CO2 pipelines from four official registries (UK NSTA, Norway Sodir, US BOEM/BSEE, EMODnet for the rest of Europe). Map only: drawn as tiles, with no download and no API. Click a line for its attributes.",
+      "greenland-bed": "Modelled elevation of the ground beneath the grounded Greenland Ice Sheet, 750 m grid: blue where the bed lies below sea level, green to brown above. Experimental model output, not a measurement."
     },
     "densityScaleLabel": "Records per cell",
     "argoReadingHeading": "How to read the readings",
@@ -2042,5 +2048,18 @@
     "units": "Units",
     "flaggedCount": "{{count}} adjusted level(s) flagged QC 3 or 4, shown but not used on the map.",
     "licence": "Licence: {{licence}}"
+  },
+  "greenlandBed": {
+    "badge": "Modelled, 750 m grid",
+    "cell": "750 m cell at this point",
+    "bed": "Bed elevation (about sea level = 0)",
+    "range": "90% range",
+    "ice": "Ice thickness",
+    "radar": "Distance to nearest radar measurement",
+    "accuracy": "RMSE 124 m against 616,191 independent PROMICE points, mostly near the ice-sheet margin.",
+    "sources": "Sources and method",
+    "loading": "Loading…",
+    "failed": "The values could not be loaded. Try again in a moment.",
+    "notCovered": "No grounded ice here: the model covers only the bed beneath the grounded ice sheet."
   }
 }

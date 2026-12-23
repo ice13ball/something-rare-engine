@@ -23,7 +23,7 @@ export const SEA_LAYER_IDS = [
   "woa-climatology", "ocean-nutrients-model", "ocean-colour-satellite", "oxygen-deox", "wod-oxygen", "memento", "geotraces", "methane-seeps",
   "ocean-carbon", "glodap-points", "argo-oxygen-points", "socat-points", "wod-casts", "ocean-co2-surface", "sios-svalbard", "marine-carbon", "arctic-catchments",
   "seabed-substrate", "arctic-sediment-carbon", "mosaic-sediment", "vme-suitability",
-  "ocean-acidification", "coral-acid-exposure", "cumulative-human-impact",
+  "ocean-acidification", "coral-acid-exposure", "cumulative-human-impact", "greenland-bed",
   "marhys", "coastdom", "greenland-primary-production",
   "greenland-sea-poc-aoc2025",
   "svalbard-fjords-primary-production",
@@ -512,6 +512,15 @@ export const LAYER_CONFIGS = [
     fillRgba: [240, 190, 90, 0],
     lineRgba: [240, 190, 90, 0],
     description: "MODELLED dimensionless index of total human pressure on marine ecosystems (NCEAS / Halpern et al. 2025) — the sum of ~10 anthropogenic stressors, present-state. Seabed mining is only a minor component; context, not accusation.",
+  },
+  {
+    id: "greenland-bed",
+    label: "Bed beneath the Greenland Ice Sheet",
+    color: "#4191cd",
+    // Raster colour-field layer — fill/line RGBA are placeholders to satisfy the type.
+    fillRgba: [65, 145, 205, 0],
+    lineRgba: [65, 145, 205, 0],
+    description: "MODELLED bed elevation beneath the grounded Greenland Ice Sheet, 750 m grid. Experimental model output, not a measurement.",
   },
 ] as const satisfies readonly LayerConfig[];
 

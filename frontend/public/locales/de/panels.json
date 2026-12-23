@@ -420,6 +420,11 @@
     },
     "offshorePipelines": {
       "toggle": "Offshore-Pipelines"
+    },
+    "greenlandBed": {
+      "toggle": "Grönland unter dem Eis",
+      "notice": "Modellierte Höhe des Untergrunds unter dem aufliegenden Grönländischen Eisschild, 750-m-Gitter. Experimentelles Modellergebnis, keine Messung und nicht für die Navigation. Rund 90 % der unabhängigen Radarmessungen liegen im angegebenen Bereich. Tiefe Gletschertröge werden meist zu flach dargestellt, besonders weit entfernt von Radarlinien.",
+      "scaleHint": "Blau: Untergrund unter dem Meeresspiegel. Grün bis braun: darüber."
     }
   },
   "filters": {
@@ -637,7 +642,8 @@
       "plankton-occurrences": "Wo Plankton beobachtet wurde (OBIS): Ruderfußkrebse, Krill, Kieselalgen, Coccolithophoriden und Dinoflagellaten. Farbe = vorherrschende Gruppe, Größe = Zahl der Beobachtungen, nur Umriss = DNA nachgewiesen (eDNA). Filter nach Gruppe, Jahrzehnt, Tiefe und eDNA; ein Klick auf einen Ort zeigt Arten, Jahre, Tiefen, Lizenzen und Datensätze.",
       "imos-zooplankton": "Zooplankton-Abundanz pro m³ in Proben des Australian Continuous Plankton Recorder und der National Reference Stations, 2002–2026 (IMOS, CC BY 4.0). Farbe = Summe der Ruderfußkrebse pro m³ (logarithmisch), hohler Marker = gezählt, keiner gefunden, blassgrau = nicht gezählt. Messdaten, kein Modell; Probe anklicken für ihre Taxa.",
       "wod-casts": "Einzelne Stationen der World Ocean Database 2023 (OSD, CTD, Profiling-Floats) — die realen Messungen hinter dem Feld Ozeanklimatologie. Jeder Punkt ist der Mittelwert der Stationen in einer kleinen Zelle, in der Skala des Feldes für die gewählte Variable in der gewählten Tiefe eingefärbt; grau, wo kein guter Wert im Fenster dieser Tiefe liegt. Gemessene Werte wie aufgezeichnet: Das Feld ist ein objektiv analysiertes Jahresmittel, ein anderes Produkt.",
-      "offshore-pipelines": "Offshore-Pipelines für Öl, Gas und CO2 aus vier amtlichen Registern (britische NSTA, norwegische Sodir, US-amerikanische BOEM/BSEE und EMODnet für das übrige Europa). Nur auf der Karte: Kacheln, kein Download und keine API. Klicken Sie auf eine Linie, um ihre Attribute zu sehen."
+      "offshore-pipelines": "Offshore-Pipelines für Öl, Gas und CO2 aus vier amtlichen Registern (britische NSTA, norwegische Sodir, US-amerikanische BOEM/BSEE und EMODnet für das übrige Europa). Nur auf der Karte: Kacheln, kein Download und keine API. Klicken Sie auf eine Linie, um ihre Attribute zu sehen.",
+      "greenland-bed": "Modellierte Höhe des Untergrunds unter dem aufliegenden Grönländischen Eisschild, 750-m-Gitter: blau unter dem Meeresspiegel, grün bis braun darüber. Experimentelles Modellergebnis, keine Messung."
     },
     "densityScaleLabel": "Datensätze pro Zelle",
     "argoReadingHeading": "So liest man die Messwerte",
@@ -2042,5 +2048,18 @@
     "units": "Einheiten",
     "flaggedCount": "{{count}} angepasste Stufe(n) mit QC 3 oder 4, angezeigt, aber nicht auf der Karte verwendet.",
     "licence": "Lizenz: {{licence}}"
+  },
+  "greenlandBed": {
+    "badge": "Modell, 750-m-Gitter",
+    "cell": "750-m-Zelle an diesem Punkt",
+    "bed": "Höhe des Untergrunds (0 = etwa Meeresspiegel)",
+    "range": "90-%-Bereich",
+    "ice": "Eisdicke",
+    "radar": "Entfernung zur nächsten Radarmessung",
+    "accuracy": "RMSE 124 m gegenüber 616.191 unabhängigen PROMICE-Punkten, überwiegend nahe am Rand des Eisschilds.",
+    "sources": "Quellen und Methode",
+    "loading": "Wird geladen…",
+    "failed": "Die Werte konnten nicht geladen werden. Bitte gleich noch einmal versuchen.",
+    "notCovered": "Hier liegt kein aufliegendes Eis: Das Modell umfasst nur den Untergrund unter dem aufliegenden Eisschild."
   }
 }

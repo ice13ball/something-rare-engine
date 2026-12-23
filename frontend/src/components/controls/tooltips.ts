@@ -116,6 +116,11 @@ export const LAYER_TOOLTIPS_META = {
     sourceUrl: "https://doi.org/10.1126/science.adv2906",
     pairsWith: ["vme-suitability", "ocean-acidification", "contracts"],
   },
+  "greenland-bed": {
+    source: "Own model (after Palmer et al. 2025) from NSIDC / CReSIS radar, BedMachine v7, MEaSUREs and RACMO inputs",
+    sourceUrl: "https://doi.org/10.1017/jog.2025.10071",
+    pairsWith: ["arctic-catchments", "arctic-rivers", "bathymetry"],
+  },
   "oxygen-deox": {
     source: "Ifremer/LOPS — ISAS20 BGC-Argo dissolved oxygen (SEANOE 10.17882/52367, CC-BY 4.0); baseline NOAA NCEI WOA23",
     sourceUrl: "https://doi.org/10.17882/52367",

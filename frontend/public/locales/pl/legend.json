@@ -935,6 +935,59 @@
       "updateFreq": "Sprawdzane co tydzień; NSTA zmienia się około dwa razy w roku, BOEM co miesiąc",
       "description": "Morskie rurociągi ropy, gazu i CO2 z czterech oficjalnych rejestrów: NSTA dla Wielkiej Brytanii, Sodir dla Norwegii, BOEM/BSEE dla USA i EMODnet dla reszty Europy. Rysujemy wszystkie rurociągi poza zapisanymi jako usunięte; rurociągi wycofane z eksploatacji i nieczynne są przyciemnione. Kafelki kończą się na poziomie powiększenia 12, dalej obraz jest tylko powiększany. Warstwa jest dostępna wyłącznie na mapie: nie ma pobierania ani API, ponieważ rurociągi to infrastruktura krytyczna. Brakuje rurociągów w wodach holenderskich: w listopadzie 2026 r. Rijkswaterstaat wycofał je z publicznego udostępniania ze względów bezpieczeństwa, a EMODnet już ich nie publikuje. Dane NSTA wolno wykorzystywać wyłącznie niekomercyjnie.",
       "reading": "Kliknij linię, by zobaczyć nazwę, status dokładnie w brzmieniu źródła, operatora, średnicę, długość, rok i źródło. Przyciemniona linia to rurociąg wycofany z eksploatacji lub nieczynny, niekoniecznie usunięty z dna."
+    },
+    "greenland-bed": {
+      "label": "Dno pod lądolodem Grenlandii (model)",
+      "description": "Modelowana wysokość podłoża pod lądolodem Grenlandii leżącym na lądzie, na siatce 750 m, w metrach względem geoidy (ok. poziomu morza). Model łączy lotnicze radarowe pomiary grubości lodu z danymi o powierzchni lodu, prędkości, obrazem satelitarnym i bilansem śniegu.",
+      "reading": "Niebieski oznacza podłoże poniżej poziomu morza, od zielonego do brązowego powyżej; kolor zmienia się wyraźnie na 0 m. Kliknij lądolód, aby zobaczyć wysokość podłoża, przedział 90%, grubość lodu i odległość od najbliższego pomiaru radarowego.",
+      "limitations": "Modelowana wysokość podłoża pod lądolodem Grenlandii leżącym na lądzie, siatka 750 m. Eksperymentalny wynik modelu, nie pomiar i nie do nawigacji. Około 90% niezależnych pomiarów radarowych mieści się w podanym przedziale. Głębokie rynny lodowcowe są zwykle pokazane zbyt płytko, zwłaszcza daleko od linii radarowych. Błąd RMSE 124 m na 616 191 niezależnych punktach PROMICE, leżących głównie przy brzegu lądolodu.",
+      "source": "Własny model według metody Palmera i in. 2025 (doi:10.1017/jog.2025.10071). Dane wejściowe: NSIDC IceBridge MCoRDS L2 i L3, CReSIS / Open Polar Radar, BedMachine Greenland v7, mozaiki prędkości MEaSUREs i MODIS, RACMO2.3p2 (CC BY 4.0, przekształcone). Test: PROMICE (CC0).",
+      "dataSources": [
+        {
+          "name": "Palmer et al. 2025 (method), CC BY 4.0",
+          "url": "https://doi.org/10.1017/jog.2025.10071"
+        },
+        {
+          "name": "IceBridge MCoRDS L2, NSIDC",
+          "url": "https://doi.org/10.5067/GDQ0CUCVTE2Q"
+        },
+        {
+          "name": "IceBridge MCoRDS L3, NSIDC",
+          "url": "https://doi.org/10.5067/YP1PVPR72IHG"
+        },
+        {
+          "name": "BedMachine Greenland v7, NSIDC",
+          "url": "https://doi.org/10.5067/7U2049INNRMP"
+        },
+        {
+          "name": "RACMO2.3p2 1 km, CC BY 4.0",
+          "url": "https://doi.org/10.5281/zenodo.3367211"
+        },
+        {
+          "name": "PROMICE, CC0",
+          "url": "https://doi.org/10.22008/FK2/KWAZGT"
+        }
+      ],
+      "colorRamp": [
+        {
+          "label": "1000 m poniżej poziomu morza lub głębiej"
+        },
+        {
+          "label": "200 m poniżej poziomu morza"
+        },
+        {
+          "label": "Tuż poniżej poziomu morza"
+        },
+        {
+          "label": "Tuż powyżej poziomu morza"
+        },
+        {
+          "label": "900 m nad poziomem morza"
+        },
+        {
+          "label": "2500 m nad poziomem morza lub wyżej"
+        }
+      ]
     }
   },
   "header": {
@@ -1191,7 +1244,8 @@
     "fresh_imos_zooplankton": "statyczna migawka eksportu AODN z 15 listopada 2026 (próby 2002–2026); nie jest aktualizowana automatycznie",
     "pipelines_title": "Rurociągi morskie — brak daty",
     "pipelines": "Każdy rurociąg ma status zapisany przez źródło, a nie datę pomiaru. Cztery rejestry sprawdzamy co tydzień; NSTA publikuje około dwa razy w roku, a BOEM co miesiąc, więc zmiana może pojawić się u nas dopiero po takim czasie.",
-    "fresh_pipelines": "Sprawdzane co tydzień; NSTA około dwa razy w roku, BOEM co miesiąc"
+    "fresh_pipelines": "Sprawdzane co tydzień; NSTA około dwa razy w roku, BOEM co miesiąc",
+    "fresh_greenland_bed": "statyczny wynik modelu z grudnia 2026; nie aktualizuje się automatycznie"
   },
   "verify": {
     "primaryTitle": "Źródła pierwotne",

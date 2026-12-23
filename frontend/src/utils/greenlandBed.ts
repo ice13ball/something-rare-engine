@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Based on Abyssal Claims — © 2026 Michal Mazurowski — https://something-rare.com
+
+import { useEffect, useState } from "react";
+
+const API = import.meta.env.VITE_API_BASE_URL ?? "";
+
+export interface GreenlandBedMeta {
+  ramp: Array<{ value: number; hex: string }>;
+  sources: Array<{ role: string; name: string; url: string }>;
+  acknowledgement: string;
+}
+
+export interface GreenlandBedPoint {
+  covered: boolean;
+  cell: {
+    bed_elevation_m: number;
+    bed_q05_m: number;
+    bed_q95_m: number;
+    ice_thickness_m: number;
+    distance_to_radar_km: number;
+  } | null;
+}
+
+export async function fetchGreenlandBedPoint(lat: number, lon: number, signal?: AbortSignal): Promise<GreenlandBedPoint> {
+  const r = await fetch(`${API}/api/v1/greenland-bed/point?lat=${lat}&lon=${lon}`, { signal });
+  if (!r.ok) throw new Error(String(r.status));
+  return r.json();
+}
+
+let metaPromise: Promise<GreenlandBedMeta> | null = null;
+
+/** Scale and sources, fetched once per page; a failed fetch is retried the next time it is needed. */
+export function useGreenlandBedMeta(active: boolean): GreenlandBedMeta | null {
+  const [meta, setMeta] = useState<GreenlandBedMeta | null>(null);
+  useEffect(() => {
+    if (!active) return;
+    let gone = false;
+    metaPromise ??= fetch(`${API}/api/v1/greenland-bed/meta`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
+    metaPromise
+      .then((m) => { if (!gone) setMeta(m); })
+      .catch(() => { metaPromise = null; });
+    return () => { gone = true; };
+  }, [active]);
+  return meta;
+}

@@ -935,6 +935,59 @@
       "updateFreq": "Vérifié chaque semaine ; la NSTA change environ deux fois par an, le BOEM chaque mois",
       "description": "Pipelines offshore de pétrole, de gaz et de CO2 issus de quatre registres officiels : la NSTA pour le Royaume-Uni, Sodir pour la Norvège, BOEM/BSEE pour les États-Unis et EMODnet pour le reste de l'Europe. Tous les pipelines sont tracés, sauf ceux enregistrés comme retirés ; les conduites abandonnées et hors service sont atténuées. Les tuiles s'arrêtent au niveau de zoom 12, au-delà l'image est simplement agrandie. Cette couche n'existe que sur la carte : il n'y a ni téléchargement ni API, car les pipelines sont des infrastructures critiques. Les pipelines des eaux néerlandaises sont absents : en novembre 2026, Rijkswaterstaat les a retirés de la diffusion publique pour des raisons de sécurité, et EMODnet ne les publie plus. Les données de la NSTA ne peuvent servir qu'à un usage non commercial.",
       "reading": "Cliquez sur une ligne pour voir son nom, son statut tel que la source le formule, l'exploitant, le diamètre, la longueur, l'année et la source. Une ligne atténuée est abandonnée ou hors service, pas forcément retirée du fond marin."
+    },
+    "greenland-bed": {
+      "label": "Socle sous la calotte du Groenland (modèle)",
+      "description": "Altitude modélisée du socle sous la calotte glaciaire posée du Groenland, sur une grille de 750 m, en mètres par rapport au géoïde (niveau de la mer environ). Le modèle combine des mesures radar aéroportées de l'épaisseur de glace avec des données de surface, de vitesse, d'image satellite et de bilan neigeux.",
+      "reading": "Le bleu indique un socle sous le niveau de la mer, le vert à brun au-dessus ; la couleur change nettement à 0 m. Cliquez sur la calotte pour voir l'altitude du socle, son intervalle à 90 %, l'épaisseur de glace et la distance à la mesure radar la plus proche.",
+      "limitations": "Altitude modélisée du socle sous la calotte glaciaire posée du Groenland, grille de 750 m. Résultat de modèle expérimental : ni une mesure, ni un support de navigation. Environ 90 % des mesures radar indépendantes se situent dans l'intervalle indiqué. Les auges glaciaires profondes sont généralement représentées trop peu profondes, surtout loin des lignes radar. RMSE de 124 m sur 616 191 points PROMICE indépendants, situés surtout près de la marge de la calotte.",
+      "source": "Modèle propre d'après la méthode de Palmer et al. 2025 (doi:10.1017/jog.2025.10071). Données d'entrée : NSIDC IceBridge MCoRDS L2 et L3, CReSIS / Open Polar Radar, BedMachine Greenland v7, mosaïques de vitesse MEaSUREs et MODIS, RACMO2.3p2 (CC BY 4.0, transformées). Test : PROMICE (CC0).",
+      "dataSources": [
+        {
+          "name": "Palmer et al. 2025 (method), CC BY 4.0",
+          "url": "https://doi.org/10.1017/jog.2025.10071"
+        },
+        {
+          "name": "IceBridge MCoRDS L2, NSIDC",
+          "url": "https://doi.org/10.5067/GDQ0CUCVTE2Q"
+        },
+        {
+          "name": "IceBridge MCoRDS L3, NSIDC",
+          "url": "https://doi.org/10.5067/YP1PVPR72IHG"
+        },
+        {
+          "name": "BedMachine Greenland v7, NSIDC",
+          "url": "https://doi.org/10.5067/7U2049INNRMP"
+        },
+        {
+          "name": "RACMO2.3p2 1 km, CC BY 4.0",
+          "url": "https://doi.org/10.5281/zenodo.3367211"
+        },
+        {
+          "name": "PROMICE, CC0",
+          "url": "https://doi.org/10.22008/FK2/KWAZGT"
+        }
+      ],
+      "colorRamp": [
+        {
+          "label": "1 000 m sous le niveau de la mer ou plus profond"
+        },
+        {
+          "label": "200 m sous le niveau de la mer"
+        },
+        {
+          "label": "Juste sous le niveau de la mer"
+        },
+        {
+          "label": "Juste au-dessus du niveau de la mer"
+        },
+        {
+          "label": "900 m au-dessus du niveau de la mer"
+        },
+        {
+          "label": "2 500 m au-dessus du niveau de la mer ou plus"
+        }
+      ]
     }
   },
   "header": {
@@ -1191,7 +1244,8 @@
     "fresh_imos_zooplankton": "instantané statique de l’export AODN du 15 novembre 2026 (échantillons 2002–2026) ; pas de mise à jour automatique",
     "pipelines_title": "Pipelines offshore — Aucune date affichée",
     "pipelines": "Chaque pipeline porte le statut enregistré par la source, et non une date de relevé. Nous vérifions les quatre registres chaque semaine ; la NSTA publie environ deux fois par an et le BOEM chaque mois, un changement peut donc mettre ce temps à apparaître.",
-    "fresh_pipelines": "Vérifié chaque semaine ; NSTA environ deux fois par an, BOEM chaque mois"
+    "fresh_pipelines": "Vérifié chaque semaine ; NSTA environ deux fois par an, BOEM chaque mois",
+    "fresh_greenland_bed": "résultat de modèle statique de décembre 2026 ; pas de mise à jour automatique"
   },
   "verify": {
     "primaryTitle": "Sources primaires",

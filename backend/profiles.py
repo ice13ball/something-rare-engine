@@ -43,7 +43,7 @@ KNOWN_LAYER_IDS: frozenset[str] = frozenset({
     # sea_analysis
     "monitoring-density", "deepdata-stations", "marine-carbon",
     "vme-suitability", "ocean-acidification", "coral-acid-exposure",
-    "cumulative-human-impact",
+    "cumulative-human-impact", "greenland-bed",
     # sea_sensors
     "argo", "oceansites", "onc", "onc-instruments", "hydrophone-stations",
     "ocean-currents",

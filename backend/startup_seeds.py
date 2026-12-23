@@ -115,6 +115,7 @@ LAYER_DEFAULTS_PY = [
     {"id": "ocean-acidification",    "order_idx": 69,   "default_on": False, "modes": ["ocean","continue"]},
     {"id": "coral-acid-exposure",    "order_idx": 71,   "default_on": False, "modes": ["ocean","continue"]},
     {"id": "cumulative-human-impact","order_idx": 72,   "default_on": False, "modes": ["ocean","continue"]},
+    {"id": "greenland-bed",          "order_idx": 67,   "default_on": False, "modes": ["ocean","continue"]},
     {"id": "ais-live",               "order_idx": 3400, "default_on": False, "modes": ["ocean","continue"]},
     {"id": "vessel-events",          "order_idx": 3500, "default_on": False, "modes": ["ocean","continue"]},
 ]

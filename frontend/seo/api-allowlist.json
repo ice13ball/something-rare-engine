@@ -261,6 +261,21 @@
  },
  {
   "method": "GET",
+  "template": "/v1/greenland-bed/meta",
+  "regex": "^/v1/greenland-bed/meta$"
+ },
+ {
+  "method": "GET",
+  "template": "/v1/greenland-bed/point",
+  "regex": "^/v1/greenland-bed/point$"
+ },
+ {
+  "method": "GET",
+  "template": "/v1/greenland-bed/raster/{z}/{x}/{y}.png",
+  "regex": "^/v1/greenland-bed/raster/\\d+/\\d+/\\d+\\.png$"
+ },
+ {
+  "method": "GET",
   "template": "/v1/hydrophones/{station_id}/soundscape",
   "regex": "^/v1/hydrophones/[^/]+/soundscape$"
  },

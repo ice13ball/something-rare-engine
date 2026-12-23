@@ -621,6 +621,11 @@ export const LAYER_FIXTURES: LayerFixture[] = [
     properties: { _lat: 1.23, _lon: 4.56 },
   },
   {
+    layer: "greenland-bed",
+    id: "TEST",
+    properties: { _lat: 72.58, _lon: -38.46 },
+  },
+  {
     layer: "coral-acid-exposure",
     id: "TEST",
     properties: { _lat: 1.23, _lon: 4.56 },
@@ -665,4 +670,4 @@ export const LAYER_FIXTURES: LayerFixture[] = [
 // 82 -> 83: `socat-points` observation panel added.
 // 83 -> 84: `wod-casts` cast panel added.
 // 84 -> 85: `imos-zooplankton` sample panel added.
-export const EXPECTED_LAYER_COUNT = 86;
+export const EXPECTED_LAYER_COUNT = 87;

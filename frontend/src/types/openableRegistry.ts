@@ -503,6 +503,7 @@ export const NOT_OPENABLE = [
   "ocean-acidification",
   "coral-acid-exposure",
   "cumulative-human-impact",
+  "greenland-bed",
   "forest-loss",
   "surface-water",
   "carbon-flux",

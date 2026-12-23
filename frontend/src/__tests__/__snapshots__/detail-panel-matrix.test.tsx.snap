@@ -6607,6 +6607,128 @@ exports[`DetailPanel dispatch matrix > renders glodap-points without throwing an
 </div>
 `;
 
+exports[`DetailPanel dispatch matrix > renders greenland-bed after data loads 1`] = `
+<div>
+  <div
+    aria-label="Feature details"
+    aria-live="polite"
+  >
+    <div
+      class="fixed z-overlay max-h-[80vh] overflow-y-auto custom-scrollbar rounded-xl border border-white/10 bg-surface-primary shadow-2xl"
+      style="left: 688px; top: 60px; width: 320px;"
+    >
+      <div
+        class="flex items-center justify-between px-4 py-3 border-b border-white/5 cursor-grab active:cursor-grabbing select-none"
+      >
+        <span
+          class="text-white/65 text-[13px] uppercase tracking-widest mb-1.5 font-sans truncate pr-2 mb-0"
+        >
+          Bed beneath the Greenland Ice Sheet
+        </span>
+        <button
+          aria-label="Close"
+          class="text-white/60 hover:text-white text-lg leading-none transition-colors shrink-0"
+        >
+          ×
+        </button>
+      </div>
+      <div
+        class="px-4 py-4"
+      >
+        <div
+          class="mb-3 px-2 py-1.5 rounded-lg bg-orange-500/10 border-orange-500/20 border"
+        >
+          <p
+            class="text-orange-400 text-[14px] font-sans"
+          >
+            Modelled bed elevation beneath the grounded Greenland Ice Sheet, 750 m grid. Experimental model output, not a measurement and not for navigation. About 90% of independent radar measurements fall within the stated range. Deep glacier troughs are typically shown too shallow, especially far from radar lines.
+          </p>
+        </div>
+        <span
+          class="inline-block text-[14px] font-mono border rounded px-1.5 py-0.5 mb-2 text-sky-300 border-sky-500/40"
+        >
+          Modelled, 750 m grid
+        </span>
+        <p
+          class="text-sm text-white/80 mb-3"
+        >
+          72.580
+          °, 
+          -38.460
+          °
+        </p>
+        <p
+          class="text-white/80 text-xs"
+        >
+          The values could not be loaded. Try again in a moment.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`DetailPanel dispatch matrix > renders greenland-bed without throwing and matches its snapshot 1`] = `
+<div>
+  <div
+    aria-label="Feature details"
+    aria-live="polite"
+  >
+    <div
+      class="fixed z-overlay max-h-[80vh] overflow-y-auto custom-scrollbar rounded-xl border border-white/10 bg-surface-primary shadow-2xl"
+      style="left: 688px; top: 60px; width: 320px;"
+    >
+      <div
+        class="flex items-center justify-between px-4 py-3 border-b border-white/5 cursor-grab active:cursor-grabbing select-none"
+      >
+        <span
+          class="text-white/65 text-[13px] uppercase tracking-widest mb-1.5 font-sans truncate pr-2 mb-0"
+        >
+          Bed beneath the Greenland Ice Sheet
+        </span>
+        <button
+          aria-label="Close"
+          class="text-white/60 hover:text-white text-lg leading-none transition-colors shrink-0"
+        >
+          ×
+        </button>
+      </div>
+      <div
+        class="px-4 py-4"
+      >
+        <div
+          class="mb-3 px-2 py-1.5 rounded-lg bg-orange-500/10 border-orange-500/20 border"
+        >
+          <p
+            class="text-orange-400 text-[14px] font-sans"
+          >
+            Modelled bed elevation beneath the grounded Greenland Ice Sheet, 750 m grid. Experimental model output, not a measurement and not for navigation. About 90% of independent radar measurements fall within the stated range. Deep glacier troughs are typically shown too shallow, especially far from radar lines.
+          </p>
+        </div>
+        <span
+          class="inline-block text-[14px] font-mono border rounded px-1.5 py-0.5 mb-2 text-sky-300 border-sky-500/40"
+        >
+          Modelled, 750 m grid
+        </span>
+        <p
+          class="text-sm text-white/80 mb-3"
+        >
+          72.580
+          °, 
+          -38.460
+          °
+        </p>
+        <p
+          class="text-white/60 text-xs animate-pulse"
+        >
+          Loading…
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
 exports[`DetailPanel dispatch matrix > renders greenland-primary-production after data loads 1`] = `
 <div>
   <div

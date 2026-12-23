@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Based on Abyssal Claims — © 2026 Michal Mazurowski — https://something-rare.com
+
+import { useTranslation } from "react-i18next";
+import { useMapStore } from "../../../store/mapStore";
+import type { LayerId } from "../../../types/layers";
+import { useGreenlandBedMeta } from "../../../utils/greenlandBed";
+import { LayerRow } from "../rows";
+
+interface Props {
+  toggle: (id: LayerId) => void;
+  flyToLayer: ((id: LayerId) => void) | null;
+  expanded: boolean;
+  setExpanded: (open: boolean) => void;
+}
+
+/** Modelled bed beneath the Greenland Ice Sheet. Opens its scale and the required notice when switched on. */
+export function GreenlandBedRow({ toggle, flyToLayer, expanded, setExpanded }: Props) {
+  const active = useMapStore((s) => s.activeLayers.has("greenland-bed"));
+  const { t } = useTranslation(["panels", "common"]);
+  const ramp = useGreenlandBedMeta(active)?.ramp;
+  const lo = ramp?.[0].value ?? 0;
+  const span = ramp ? ramp[ramp.length - 1].value - lo : 1;
+  const pct = (v: number) => ((v - lo) / span) * 100;
+  return (
+    <LayerRow
+      id="greenland-bed"
+      label={t("layers.greenlandBed.toggle")}
+      color="#4191cd"
+      active={active}
+      onToggle={() => { toggle("greenland-bed"); setExpanded(!active); }}
+      onLocate={() => flyToLayer?.("greenland-bed")}
+      expanded={expanded}
+      onExpandToggle={() => setExpanded(!expanded)}
+      filterContent={
+        <div className="flex flex-col gap-1">
+          {ramp && (
+            <>
+              <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.scale", { units: "m" })}</span>
+              <div className="h-3 w-full rounded-sm border border-white/10"
+                style={{ background: `linear-gradient(to right, ${ramp.map((s) => `${s.hex} ${pct(s.value)}%`).join(", ")})` }} />
+              <div className="relative h-4 text-[10px] font-mono text-white/75">
+                <span className="absolute left-0">{lo}</span>
+                <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${pct(0)}%` }}>0</span>
+                <span className="absolute right-0">{lo + span}</span>
+              </div>
+              <span className="text-[10px] text-white/70 leading-snug">{t("layers.greenlandBed.scaleHint")}</span>
+            </>
+          )}
+          <p className="text-[11px] text-orange-300 leading-snug">{t("layers.greenlandBed.notice")}</p>
+        </div>
+      }
+    />
+  );
+}

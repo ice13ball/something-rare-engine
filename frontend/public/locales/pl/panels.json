@@ -420,6 +420,11 @@
     },
     "offshorePipelines": {
       "toggle": "Rurociągi morskie"
+    },
+    "greenlandBed": {
+      "toggle": "Dno pod lodem Grenlandii",
+      "notice": "Modelowana wysokość podłoża pod lądolodem Grenlandii leżącym na lądzie, siatka 750 m. Eksperymentalny wynik modelu, nie pomiar i nie do nawigacji. Około 90% niezależnych pomiarów radarowych mieści się w podanym przedziale. Głębokie rynny lodowcowe są zwykle pokazane zbyt płytko, zwłaszcza daleko od linii radarowych.",
+      "scaleHint": "Niebieski: podłoże poniżej poziomu morza. Od zielonego do brązowego: powyżej."
     }
   },
   "filters": {
@@ -637,7 +642,8 @@
       "plankton-occurrences": "Miejsca, w których obserwowano plankton (OBIS): widłonogi, kryl, okrzemki, kokolitofory i bruzdnice. Kolor = dominująca grupa, wielkość = liczba obserwacji, sam obrys = wykryte DNA (eDNA). Filtry: grupa, dekada, głębokość i eDNA; kliknij miejsce, aby zobaczyć gatunki, lata, głębokości, licencje i zbiory danych.",
       "imos-zooplankton": "Liczebność zooplanktonu na m³ w próbach AusCPR i stacji referencyjnych Australii, 2002–2026 (IMOS, CC BY 4.0). Kolor = suma widłonogów na m³ (skala logarytmiczna), pusty znacznik = liczono i nie znaleziono, blady szary = nie liczono. Dane pomiarowe, nie model; kliknij próbę, by zobaczyć taksony.",
       "wod-casts": "Pojedyncze stacje World Ocean Database 2023 (OSD, CTD, pławy profilujące) — rzeczywiste pomiary stojące za polem Klimatologia oceanu. Każda kropka to średnia stacji w jednej małej komórce, pokolorowana w skali pola dla wybranej zmiennej na wybranej głębokości; szara tam, gdzie w oknie tej głębokości nie ma dobrej wartości. Pomiary tak, jak zapisano: pole jest obiektywnie analizowaną średnią roczną, czyli innym produktem.",
-      "offshore-pipelines": "Morskie rurociągi ropy, gazu i CO2 z czterech oficjalnych rejestrów (brytyjski NSTA, norweski Sodir, amerykański BOEM/BSEE oraz EMODnet dla reszty Europy). Tylko na mapie: kafelki, bez pobierania i bez API. Kliknij linię, by zobaczyć jej atrybuty."
+      "offshore-pipelines": "Morskie rurociągi ropy, gazu i CO2 z czterech oficjalnych rejestrów (brytyjski NSTA, norweski Sodir, amerykański BOEM/BSEE oraz EMODnet dla reszty Europy). Tylko na mapie: kafelki, bez pobierania i bez API. Kliknij linię, by zobaczyć jej atrybuty.",
+      "greenland-bed": "Modelowana wysokość podłoża pod lądolodem Grenlandii leżącym na lądzie, siatka 750 m: niebieski poniżej poziomu morza, od zielonego do brązowego powyżej. Eksperymentalny wynik modelu, nie pomiar."
     },
     "densityScaleLabel": "Rekordy na komórkę",
     "argoReadingHeading": "Jak odczytywać pomiary",
@@ -2052,5 +2058,18 @@
     "units": "Jednostki",
     "flaggedCount": "{{count}} poziom(ów) skorygowanych z flagą QC 3 lub 4, pokazane, ale niewykorzystane na mapie.",
     "licence": "Licencja: {{licence}}"
+  },
+  "greenlandBed": {
+    "badge": "Model, siatka 750 m",
+    "cell": "Komórka 750 m w tym punkcie",
+    "bed": "Wysokość podłoża (0 = ok. poziomu morza)",
+    "range": "Przedział 90%",
+    "ice": "Grubość lodu",
+    "radar": "Odległość od najbliższego pomiaru radarowego",
+    "accuracy": "Błąd RMSE 124 m na 616 191 niezależnych punktach PROMICE, leżących głównie przy brzegu lądolodu.",
+    "sources": "Źródła i metoda",
+    "loading": "Wczytywanie…",
+    "failed": "Nie udało się wczytać wartości. Spróbuj ponownie za chwilę.",
+    "notCovered": "Tu nie ma lodu leżącego na lądzie: model obejmuje tylko podłoże pod taką częścią lądolodu."
   }
 }

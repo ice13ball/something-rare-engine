@@ -106,6 +106,8 @@ export const LAYER_DEFAULTS: LayerConfig[] = [
   { id: "vme-suitability",        order_idx: 68,   default_on: false, modes: ["ocean","continue"] },
   { id: "ocean-acidification",    order_idx: 69,   default_on: false, modes: ["ocean","continue"] },
   { id: "coral-acid-exposure",    order_idx: 71,   default_on: false, modes: ["ocean","continue"] },
+  // Our own modelled bed beneath the Greenland Ice Sheet: lowest of the colour fields, under every point layer.
+  { id: "greenland-bed",          order_idx: 67,   default_on: false, modes: ["ocean","continue"] },
   { id: "cumulative-human-impact", order_idx: 72,  default_on: false, modes: ["ocean","continue"] },
 ];
 
@@ -132,6 +134,7 @@ export const DECK_TO_TOGGLE: Record<string, string> = {
   "ocean-acidification-raster":     "ocean-acidification",
   "ocean-acidification-hexes":      "ocean-acidification",
   "coral-acid-exposure-hexes":      "coral-acid-exposure",
+  "greenland-bed-raster":           "greenland-bed",
   "cumulative-human-impact-raster": "cumulative-human-impact",
   "cumulative-human-impact-hexes":  "cumulative-human-impact",
   "biodiversity-hotspots-glow":     "biodiversity-hotspots",
