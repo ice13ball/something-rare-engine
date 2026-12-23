@@ -209,13 +209,13 @@ export default function SourcesGlobe({ lang, fc, sourceNames, focus, onShowCard,
       <div className="relative">
         <div ref={el} role="region" aria-label={u("mapLabel")} className="srcglobe h-[420px] w-full overflow-hidden rounded-lg border border-white/10 bg-[#05080d]" />
         {sel.length > 0 && (
-          <div className="absolute left-2 right-2 top-2 z-10 max-h-[60%] max-w-sm overflow-y-auto rounded-md border border-white/15 bg-[#0a0e14]/95 p-3 text-xs sm:right-auto" role="status">
+          <div className="absolute left-2 right-2 top-2 z-10 max-h-[60%] max-w-sm overflow-y-auto rounded-md border border-white/15 bg-[#0a0e14]/95 p-3 text-sm sm:right-auto" role="status">
             <div className="flex items-start justify-between gap-2">
               <strong className="text-white">{REGION_TEXT[sel[0].properties.id].name[lang]}{sel.length > 1 ? " …" : ""}</strong>
               <button type="button" onClick={() => select([], false)} aria-label={u("close")} className="text-white/60 hover:text-white">×</button>
             </div>
             <p className="mt-1 text-white/75">{REGION_TEXT[sel[0].properties.id].desc[lang]}</p>
-            <p className="mt-2 text-white/50">{u("sources")}:</p>
+            <p className="mt-2 text-white/70">{u("sources")}:</p>
             <ul className="m-0 list-none p-0">
               {[...new Set(sel.flatMap((f) => f.properties.sources))].map((id) => (
                 <li key={id}><button type="button" onClick={() => onShowCard(id)} className="text-left text-[#22d3ee] hover:underline">{sourceNames[id] ?? id}</button></li>
@@ -228,7 +228,7 @@ export default function SourcesGlobe({ lang, fc, sourceNames, focus, onShowCard,
         {feats.map((f) => (
           <li key={f.properties.id}>
             <button type="button" aria-pressed={selected.includes(f.properties.id)} onClick={() => select([f.properties.id], true)}
-              className={`${btn} text-[11px]`} style={{ borderColor: KIND_COLOR[f.properties.kind] + "88" }}>
+              className={`${btn} text-sm`} style={{ borderColor: KIND_COLOR[f.properties.kind] + "88" }}>
               {REGION_TEXT[f.properties.id].name[lang]}
             </button>
           </li>

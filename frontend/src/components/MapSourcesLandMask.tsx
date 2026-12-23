@@ -33,9 +33,9 @@ export function Inline({ text }: { text: string }) {
 export function LandMaskSection({ lang }: { lang: L }) {
   return (
     <section>
-      <h2 id="land-mask-method" className="text-white text-base font-semibold mt-8 mb-2 scroll-mt-6">{M.h[lang]}</h2>
+      <h2 id="land-mask-method" className="text-white text-2xl font-semibold mt-8 mb-2 scroll-mt-6">{M.h[lang]}</h2>
       <p><Inline text={M.intro[lang]} /></p>
-      {M.note[lang] && <p className="mt-2 text-white/50">{M.note[lang]}</p>}
+      {M.note[lang] && <p className="mt-2 text-white/70">{M.note[lang]}</p>}
       {M.method.map((b, i) =>
         b.type === "p" ? (
           <p key={i} className="mt-2"><Inline text={b.text} /></p>

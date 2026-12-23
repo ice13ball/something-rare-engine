@@ -59,12 +59,12 @@ export function GlobeSection({ lang, sourceNames, focus, onReady, onShowCard }: 
 
   return (
     <section ref={box} aria-labelledby="sources-globe-h">
-      <h2 id="sources-globe-h" className="text-white text-base font-semibold mt-8 mb-2">{u("heading")}</h2>
+      <h2 id="sources-globe-h" className="text-white text-2xl font-semibold mt-8 mb-2">{u("heading")}</h2>
       <p className="mb-3">{u("intro")}</p>
       {failed ? (
         <p className="rounded-md border border-white/15 px-3 py-2 text-white/70">{u("noWebgl")}</p>
       ) : visible && fc ? (
-        <Suspense fallback={<p className="text-white/50">{u("loading")}</p>}>
+        <Suspense fallback={<p className="text-white/70">{u("loading")}</p>}>
           <SourcesGlobe key={lang} lang={lang} fc={fc} sourceNames={sourceNames} focus={focus} onShowCard={onShowCard} onFail={() => setFailed(true)} />
         </Suspense>
       ) : (

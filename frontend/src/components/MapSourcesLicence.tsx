@@ -16,8 +16,8 @@ const LIC = (data as unknown as { licence: { h: Tr; binding: Tr; paras: Record<L
 export function LicenceSection({ lang }: { lang: L }) {
   return (
     <section id="licence" className="mt-6 rounded border border-white/15 px-4 py-3">
-      <h2 className="text-white text-base font-semibold mb-2">{LIC.h[lang]}</h2>
-      {LIC.binding[lang] && <p className="mb-2 text-white/50">{LIC.binding[lang]}</p>}
+      <h2 className="text-white text-2xl font-semibold mb-2">{LIC.h[lang]}</h2>
+      {LIC.binding[lang] && <p className="mb-2 text-white/70">{LIC.binding[lang]}</p>}
       {LIC.paras[lang].map((t, i) => (
         <p key={i} className={i ? "mt-2" : undefined}><Inline text={t} /></p>
       ))}

@@ -17,6 +17,7 @@ import { GLOBE_UI } from "./sourcesGlobe/sourcesGlobeText";
 
 type L = "en" | "pl" | "de" | "fr";
 type Tr = Record<L, string>;
+const LANG_NAMES: Tr = { en: "English", pl: "Polski", de: "Deutsch", fr: "Français" };
 interface Source {
   name: string;
   providerUrl: string;
@@ -78,13 +79,13 @@ function SourceCard({ s, lang, methods, id, globe }: { s: Source; lang: L; metho
   const u = D.ui[lang];
   const Row = ({ k, children }: { k: string; children: React.ReactNode }) => (
     <>
-      <dt className="text-white/50">{k}</dt>
-      <dd className="mb-2 ml-0 text-white/80">{children}</dd>
+      <dt className="text-white/70">{k}</dt>
+      <dd className="mb-2 ml-0 text-white/90">{children}</dd>
     </>
   );
   return (
     <section id={id ? `src-${id}` : undefined} className="my-4 rounded-lg border border-white/10 p-4 scroll-mt-6">
-      <h3 className="text-white text-sm font-semibold mb-2">{s.name}</h3>
+      <h3 className="text-white text-lg font-semibold mb-2">{s.name}</h3>
       {id && globe?.onGlobe.has(id) && (
         <button type="button" onClick={() => globe.show(id)}
           className="mb-2 rounded-md border border-white/20 px-2.5 py-1 text-[#22d3ee] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#22d3ee]">
@@ -103,7 +104,7 @@ function SourceCard({ s, lang, methods, id, globe }: { s: Source; lang: L; metho
         {methods && <Row k="Land/sea mask">{methods.map((m, i) => <div key={m.id}>{i > 0 ? null : null}<A href={m.url}>{u.landMaskMethod}{methods.length > 1 ? ` — ${m.id}` : ""}</A></div>)}</Row>}
         {s.modified && <Row k={u.modified}>{u.yes} — {s.modified.how[lang]}</Row>}
       </dl>
-      {s.notice && <p className="mt-2 text-white/70"><span className="text-white/50">{u.notice}: </span><q style={{ quotes: "none" }}>{s.notice}</q></p>}
+      {s.notice && <p className="mt-2 text-white/70"><span className="text-white/70">{u.notice}: </span><q style={{ quotes: "none" }}>{s.notice}</q></p>}
       {s.note && <p className="mt-2 text-white/70">{s.note[lang]}</p>}
     </section>
   );
@@ -115,7 +116,7 @@ function ReleaseBlock({ rel, lang, globe }: { rel: Release; lang: L; globe?: Glo
   const label = rel.ids.join(" / ") + (rel.includesNextRerender ? ` ${u.also}` : "");
   return (
     <section>
-      <h2 id={`release-${first}`} className="text-white text-base font-semibold mt-8 mb-2 scroll-mt-6">
+      <h2 id={`release-${first}`} className="text-white text-2xl font-semibold mt-8 mb-2 scroll-mt-6">
         {rest.map((id) => <a key={id} id={`release-${id}`} />)}
         {u.release} {label}
         {rel.current && <small className="ml-2 text-[#22d3ee]">({u.current})</small>}
@@ -164,17 +165,25 @@ export function MapSourcesPage() {
         <meta name="twitter:description" content={u.description} />
       </Helmet>
       <div className="min-h-screen bg-[#0a0e14] flex flex-col items-center px-4 py-12">
-        <main className="w-full max-w-2xl text-xs leading-relaxed text-white/80">
-          <div className="mb-8">
+        <main className="w-full max-w-3xl text-base leading-relaxed text-white/85">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
             <button
               onClick={() => navigate("/")}
               className="text-white/60 hover:text-white/85 flex items-center gap-1 transition-colors"
             >
               ← {u.back}
             </button>
+            <div role="group" aria-label="Language" className="flex flex-wrap gap-1">
+              {(Object.keys(LANG_NAMES) as L[]).map((l) => (
+                <button key={l} type="button" lang={l} aria-pressed={l === lang} onClick={() => i18n.changeLanguage(l)}
+                  className={`rounded-md border px-3 py-1 transition-colors ${l === lang ? "border-[#22d3ee] text-white" : "border-white/20 text-[#22d3ee] hover:bg-white/10"}`}>
+                  {LANG_NAMES[l]}
+                </button>
+              ))}
+            </div>
           </div>
-          <h1 className="text-white text-sm font-semibold mb-4">{u.h1}</h1>
-          <p className="rounded border-l-2 border-cyan-400 bg-white/5 px-3 py-2 text-sm text-white">
+          <h1 className="text-white text-3xl font-semibold mb-5">{u.h1}</h1>
+          <p className="rounded border-l-2 border-cyan-400 bg-white/5 px-4 py-3 text-lg text-white">
             {fill(c.line[lang], {
               name: <A href={c.nameUrl}>{c.name[lang]}</A>,
             })}
@@ -183,14 +192,14 @@ export function MapSourcesPage() {
           <LandMaskSection lang={lang} />
           <p className="mt-6">{u.intro}</p>
           <p className="mt-2">{u.fullList} <A href={D.attributionUrl}>{D.attributionUrl}</A></p>
-          <p className="mt-2 text-white/50">{u.creditNote}</p>
+          <p className="mt-2 text-white/70">{u.creditNote}</p>
           <GlobeSection lang={lang} sourceNames={sourceNames} focus={focus} onReady={onReady} onShowCard={showCard} />
           <ReleaseBlock rel={cur} lang={lang} globe={globe} />
-          <h2 className="text-white text-base font-semibold mt-10 mb-2">{u.earlier}</h2>
-          <p className="text-white/50">{u.archiveNote}</p>
+          <h2 className="text-white text-2xl font-semibold mt-10 mb-2">{u.earlier}</h2>
+          <p className="text-white/70">{u.archiveNote}</p>
           {older.map((r) => <ReleaseBlock key={r.ids[0]} rel={r} lang={lang} />)}
           <section>
-            <h2 className="text-white text-base font-semibold mt-10 mb-2">{u.endorsementHeading}</h2>
+            <h2 className="text-white text-2xl font-semibold mt-10 mb-2">{u.endorsementHeading}</h2>
             <p>{u.endorsement}</p>
           </section>
           <p className="mt-8"><a href="/" className="text-[#22d3ee] hover:underline">← {u.back}</a></p>

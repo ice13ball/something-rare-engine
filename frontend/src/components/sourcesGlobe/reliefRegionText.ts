@@ -1,4 +1,4 @@
-/** Names and descriptions of the sea-floor relief regions on the /map-sources globe. Region id = source id. */
+/** Names and descriptions of the sea-floor relief regions (and the Svalbard rivers) on the /map-sources globe. Region id = source id. */
 import type { RegionText } from "./sourcesGlobeText";
 
 export const RELIEF_REGION_TEXT: Record<string, RegionText> = {
@@ -89,5 +89,17 @@ export const RELIEF_REGION_TEXT: Record<string, RegionText> = {
   "dk-ddm-50m": {
     name: { en: "Danish waters, Denmark's Depth Model", pl: "Wody duńskie, Denmark's Depth Model", de: "Dänische Gewässer, Denmark's Depth Model", fr: "Eaux danoises, Denmark's Depth Model" },
     desc: { en: "Sea-floor relief in Danish waters, including the Kattegat, the Danish straits and the waters around Bornholm, 50 m grid.", pl: "Rzeźba dna na wodach duńskich, w tym w Kattegacie, cieśninach duńskich i wokół Bornholmu, siatka 50 m.", de: "Meeresbodenrelief in den dänischen Gewässern, darunter das Kattegat, die dänischen Meerengen und die Gewässer um Bornholm, 50-m-Gitter.", fr: "Relief du fond marin dans les eaux danoises, dont le Kattegat, les détroits danois et les eaux autour de Bornholm, grille de 50 m." },
+  },
+  "gmrt-4-5-1": {
+    name: { en: "Ship surveys, GMRT", pl: "Pomiary ze statków, GMRT", de: "Schiffsvermessungen, GMRT", fr: "Levés de navires, GMRT" },
+    desc: { en: "Sea-floor relief in four areas: the Mariana Trench region, the East Pacific Rise (8–14°N), the Mid-Atlantic Ridge (23–31°N) and the Juan de Fuca and Gorda ridges.", pl: "Rzeźba dna w czterech miejscach: okolice Rowu Mariańskiego, Wzniesienie Wschodniopacyficzne (8–14°N), Grzbiet Śródatlantycki (23–31°N) oraz grzbiety Juan de Fuca i Gorda.", de: "Meeresbodenrelief in vier Gebieten: Region des Marianengrabens, Ostpazifischer Rücken (8–14°N), Mittelatlantischer Rücken (23–31°N) sowie Juan-de-Fuca- und Gorda-Rücken.", fr: "Relief du fond marin dans quatre zones : la région de la fosse des Mariannes, la dorsale est-Pacifique (8–14°N), la dorsale médio-atlantique (23–31°N) et les dorsales Juan de Fuca et Gorda." },
+  },
+  "ccom-marianas-100m": {
+    name: { en: "Mariana region, CCOM/JHC", pl: "Rejon Marianów, CCOM/JHC", de: "Marianen-Region, CCOM/JHC", fr: "Région des Mariannes, CCOM/JHC" },
+    desc: { en: "Sea-floor relief of the Mariana region (100 m grid).", pl: "Rzeźba dna w rejonie Marianów (siatka 100 m).", de: "Meeresbodenrelief der Marianen-Region (100-m-Gitter).", fr: "Relief du fond marin de la région des Mariannes (grille de 100 m)." },
+  },
+  "npi-s100-svalbard": {
+    name: { en: "Rivers of Svalbard", pl: "Rzeki Svalbardu", de: "Flüsse Spitzbergens", fr: "Cours d’eau du Svalbard" },
+    desc: { en: "Rivers of Svalbard in the Arctic rivers layer. Optional layer, switched off by default.", pl: "Rzeki Svalbardu w warstwie rzek Arktyki. Warstwa opcjonalna, domyślnie wyłączona.", de: "Flüsse Spitzbergens in der Ebene der arktischen Flüsse. Optionale Ebene, standardmäßig ausgeschaltet.", fr: "Cours d’eau du Svalbard dans la couche des fleuves de l’Arctique. Couche facultative, désactivée par défaut." },
   },
 };

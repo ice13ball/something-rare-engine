@@ -10,10 +10,10 @@
       ],
       "current": true,
       "notes": {
-        "en": "Released 2026-12-01 (online since 2026-12-02), 2026-12-14 and 2026-12-15. Release 2026-12-01 rebuilt the layers land, coast and coast14 in the tropics (within about 30° of the equator): seams at Andros, Sri Lanka, the Great Barrier Reef and Singapore are fixed and the shallow-water halo of reefs and shoals is kept; the land mask method is that of 2026-11-27. Release 2026-12-14 re-cut the Arctic coastal belt of the layer coast (zoom levels 12–13, north of about 60°N) with a mask that tells sea ice and snow from land, and on 2026-12-15 the layer land in the same belt was cut to that new shoreline, so old sea ice no longer shows through. Release 2026-12-15 re-made the coastal belt between about 60°N and 60°S (layers coast and coast14, zoom levels 12–14, about 31,000 areas) with the method of 2026-12-01: no straight cuts at tile borders, and dark patches read as land on the sea and on lakes are removed; Antarctica and 120 reviewed areas keep their earlier tiles. Since 2026-12-14 the borders of regions (first-level administrative units) are drawn only on land. Baltic depth layer (53–66°N, 9–30.5°E, EMODnet DTM 2024) added on 2026-12-09. Arctic relief shading (land north of about 82.6°N, ArcticDEM v4.1) added on 2026-12-10. Canadian depth layer (CHS NONNA-100, 40–85°N) added on 2026-12-11. On 2026-12-13 two sea-floor relief layers replaced the separate Arctic, Norway, Baltic and Canadian depth layers: one for all seas (zoom levels 3–8) and one where finer survey grids exist (zoom levels 9–11). On 2026-12-19 three sea-floor grids were added: the Main Hawaiian Islands synthesis (HMRG, 50 m), the German North Sea and Baltic Sea model (BSH, 50 m) and Denmark's Depth Model (50 m). On 2026-12-23 an optional Arctic rivers layer (north of 57°N, zoom levels 6–10) was added; it is switched off by default.",
-        "pl": "Wydania z 2026-12-01 (dostępne od 2026-12-02), 2026-12-14 i 2026-12-15. Wydanie 2026-12-01 przebudowało warstwy land, coast i coast14 w tropikach (do ok. 30° od równika): poprawiono szwy przy Andros, Sri Lance, Wielkiej Rafie Koralowej i Singapurze, a jasna otoczka płycizn wokół raf i mielizn została zachowana; metoda maski lądu jest taka jak 2026-11-27. Wydanie 2026-12-14 na nowo przycięło arktyczny pas przybrzeżny warstwy coast (poziomy powiększenia 12–13, na północ od ok. 60°N) maską, która odróżnia lód morski i śnieg od lądu, a 2026-12-15 warstwę land w tym samym pasie docięto do nowej linii brzegu, więc stary lód morski już nie prześwituje. Wydanie 2026-12-15 na nowo wykonało pas wybrzeży między ok. 60°N a 60°S (warstwy coast i coast14, poziomy powiększenia 12–14, ok. 31 000 obszarów) metodą z 2026-12-01: bez prostych cięć na granicach kafli, a ciemne plamy na morzu i jeziorach odczytane jako ląd są usuwane; Antarktyda i 120 obszarów odrzuconych w przeglądzie zachowują wcześniejsze kafle. Od 2026-12-14 granice regionów (jednostek administracyjnych pierwszego rzędu) są rysowane tylko na lądzie. Warstwa głębokości Bałtyku (53–66°N, 9–30,5°E, EMODnet DTM 2024) dodana 2026-12-09. Cieniowanie rzeźby Arktyki (ląd na północ od ok. 82,6°N, ArcticDEM v4.1) dodane 2026-12-10. Kanadyjska warstwa głębokości (CHS NONNA-100, 40–85°N) dodana 2026-12-11. 2026-12-13 dwie warstwy rzeźby dna zastąpiły osobne warstwy głębokości Arktyki, Norwegii, Bałtyku i Kanady: jedna obejmuje wszystkie morza (poziomy powiększenia 3–8), druga miejsca z dokładniejszymi siatkami pomiarowymi (poziomy 9–11). 2026-12-19 doszły trzy siatki dna: synteza głównych Wysp Hawajskich (HMRG, 50 m), model niemieckiej części Morza Północnego i Bałtyku (BSH, 50 m) oraz duński model głębokości (Denmark's Depth Model, 50 m). 2026-12-23 doszła opcjonalna warstwa rzek Arktyki (na północ od 57°N, poziomy powiększenia 6–10), domyślnie wyłączona.",
-        "de": "Veröffentlicht am 2026-12-01 (online seit 2026-12-02), am 2026-12-14 und am 2026-12-15. Die Version 2026-12-01 hat die Ebenen land, coast und coast14 in den Tropen (bis etwa 30° vom Äquator) neu erstellt: Nähte bei Andros, Sri Lanka, dem Great Barrier Reef und Singapur sind behoben, der helle Flachwassersaum um Riffe und Untiefen bleibt erhalten; die Methode der Landmaske ist die vom 2026-11-27. Die Version 2026-12-14 hat den arktischen Küstengürtel der Ebene coast (Zoomstufen 12–13, nördlich von etwa 60°N) mit einer Maske neu zugeschnitten, die Meereis und Schnee von Land unterscheidet; am 2026-12-15 wurde die Ebene land im selben Gürtel an diese neue Küstenlinie angepasst, sodass altes Meereis nicht mehr durchscheint. Die Version 2026-12-15 hat den Küstengürtel zwischen etwa 60°N und 60°S (Ebenen coast und coast14, Zoomstufen 12–14, etwa 31.000 Gebiete) mit der Methode vom 2026-12-01 neu erstellt: keine geraden Schnitte an Kachelgrenzen, und dunkle Flecken auf Meer und Seen, die als Land gelesen wurden, sind entfernt; die Antarktis und 120 bei der Prüfung ausgenommene Gebiete behalten ihre früheren Kacheln. Seit dem 2026-12-14 werden Regionsgrenzen (Verwaltungseinheiten erster Ebene) nur noch an Land gezeichnet. Ostsee-Tiefenebene (53–66°N, 9–30,5°E, EMODnet DTM 2024) am 2026-12-09 hinzugefügt. Reliefschummerung der Arktis (Land nördlich von etwa 82,6°N, ArcticDEM v4.1) am 2026-12-10 hinzugefügt. Kanadische Tiefenebene (CHS NONNA-100, 40–85°N) am 2026-12-11 hinzugefügt. Am 2026-12-13 ersetzten zwei Meeresbodenrelief-Ebenen die getrennten Tiefenebenen für Arktis, Norwegen, Ostsee und Kanada: eine für alle Meere (Zoomstufen 3–8) und eine dort, wo feinere Vermessungsgitter vorliegen (Zoomstufen 9–11). Am 2026-12-19 kamen drei Meeresbodengitter hinzu: die Synthese der Hawaii-Hauptinseln (HMRG, 50 m), das Modell der deutschen Nord- und Ostsee (BSH, 50 m) und das dänische Tiefenmodell (Denmark's Depth Model, 50 m). Am 2026-12-23 kam eine optionale Ebene der arktischen Flüsse hinzu (nördlich von 57°N, Zoomstufen 6–10); sie ist standardmäßig ausgeschaltet.",
-        "fr": "Publiées le 2026-12-01 (en ligne depuis le 2026-12-02), le 2026-12-14 et le 2026-12-15. La version 2026-12-01 a reconstruit les couches land, coast et coast14 sous les tropiques (jusqu'à environ 30° de l'équateur) : les raccords à Andros, au Sri Lanka, sur la Grande Barrière de corail et à Singapour sont corrigés et le liseré clair des hauts-fonds autour des récifs est conservé ; la méthode du masque terrestre est celle du 2026-11-27. La version 2026-12-14 a redécoupé la bande côtière arctique de la couche coast (niveaux de zoom 12–13, au nord d'environ 60°N) avec un masque qui distingue la glace de mer et la neige de la terre, et le 2026-12-15 la couche land de la même bande a été ajustée à ce nouveau trait de côte, si bien que l'ancienne glace de mer n'apparaît plus. La version 2026-12-15 a refait la bande côtière entre environ 60°N et 60°S (couches coast et coast14, niveaux de zoom 12–14, environ 31 000 zones) avec la méthode du 2026-12-01 : plus de coupures droites aux bords des tuiles, et les taches sombres sur la mer et les lacs lues comme de la terre sont supprimées ; l'Antarctique et 120 zones écartées lors de la revue gardent leurs tuiles antérieures. Depuis le 2026-12-14, les limites des régions (unités administratives de premier niveau) ne sont tracées que sur la terre. Couche de profondeur de la Baltique (53–66°N, 9–30,5°E, EMODnet DTM 2024) ajoutée le 2026-12-09. Ombrage du relief arctique (terres au nord d'environ 82,6°N, ArcticDEM v4.1) ajouté le 2026-12-10. Couche de profondeur canadienne (CHS NONNA-100, 40–85°N) ajoutée le 2026-12-11. Le 2026-12-13, deux couches de relief du fond marin ont remplacé les couches de profondeur séparées de l'Arctique, de la Norvège, de la Baltique et du Canada : l'une pour toutes les mers (niveaux de zoom 3–8), l'autre là où existent des grilles de levé plus fines (niveaux 9–11). Le 2026-12-19, trois grilles du fond marin ont été ajoutées : la synthèse des principales îles d'Hawaï (HMRG, 50 m), le modèle des eaux allemandes de la mer du Nord et de la Baltique (BSH, 50 m) et le modèle de profondeur du Danemark (Denmark's Depth Model, 50 m). Le 2026-12-23, une couche facultative des fleuves de l'Arctique a été ajoutée (au nord de 57°N, niveaux de zoom 6–10) ; elle est désactivée par défaut."
+        "en": "Released 2026-12-01 (online since 2026-12-02), 2026-12-14 and 2026-12-15. Release 2026-12-01 rebuilt the layers land, coast and coast14 in the tropics (within about 30° of the equator): seams at Andros, Sri Lanka, the Great Barrier Reef and Singapore are fixed and the shallow-water halo of reefs and shoals is kept; the land mask method is that of 2026-11-27. Release 2026-12-14 re-cut the Arctic coastal belt of the layer coast (zoom levels 12–13, north of about 60°N) with a mask that tells sea ice and snow from land, and on 2026-12-15 the layer land in the same belt was cut to that new shoreline, so old sea ice no longer shows through. Release 2026-12-15 re-made the coastal belt between about 60°N and 60°S (layers coast and coast14, zoom levels 12–14, about 31,000 areas) with the method of 2026-12-01: no straight cuts at tile borders, and dark patches read as land on the sea and on lakes are removed; Antarctica and 120 reviewed areas keep their earlier tiles. Since 2026-12-14 the borders of regions (first-level administrative units) are drawn only on land. Baltic depth layer (53–66°N, 9–30.5°E, EMODnet DTM 2024) added on 2026-12-09. Arctic relief shading (land north of about 82.6°N, ArcticDEM v4.1) added on 2026-12-10. Canadian depth layer (CHS NONNA-100, 40–85°N) added on 2026-12-11. On 2026-12-13 two sea-floor relief layers replaced the separate Arctic, Norway, Baltic and Canadian depth layers: one for all seas (zoom levels 3–8) and one where finer survey grids exist (zoom levels 9–11). On 2026-12-19 three sea-floor grids were added: the Main Hawaiian Islands synthesis (HMRG, 50 m), the German North Sea and Baltic Sea model (BSH, 50 m) and Denmark's Depth Model (50 m). Since 2026-12-20 the relief is sharper at zoom levels 12–13 in five small regions (Monterey Bay, Lofoten, Troms, Storegga and the Mona Passage), and ship surveys from GMRT were added in four areas of the Pacific and the Atlantic. On 2026-12-23 the 100 m grid of the Mariana region (CCOM/JHC) was added. On 2026-12-23 an optional Arctic rivers layer (north of 57°N, visible up to map zoom 11.5) was added; it is switched off by default. Rivers of Svalbard were added to it the same day.",
+        "pl": "Wydania z 2026-12-01 (dostępne od 2026-12-02), 2026-12-14 i 2026-12-15. Wydanie 2026-12-01 przebudowało warstwy land, coast i coast14 w tropikach (do ok. 30° od równika): poprawiono szwy przy Andros, Sri Lance, Wielkiej Rafie Koralowej i Singapurze, a jasna otoczka płycizn wokół raf i mielizn została zachowana; metoda maski lądu jest taka jak 2026-11-27. Wydanie 2026-12-14 na nowo przycięło arktyczny pas przybrzeżny warstwy coast (poziomy powiększenia 12–13, na północ od ok. 60°N) maską, która odróżnia lód morski i śnieg od lądu, a 2026-12-15 warstwę land w tym samym pasie docięto do nowej linii brzegu, więc stary lód morski już nie prześwituje. Wydanie 2026-12-15 na nowo wykonało pas wybrzeży między ok. 60°N a 60°S (warstwy coast i coast14, poziomy powiększenia 12–14, ok. 31 000 obszarów) metodą z 2026-12-01: bez prostych cięć na granicach kafli, a ciemne plamy na morzu i jeziorach odczytane jako ląd są usuwane; Antarktyda i 120 obszarów odrzuconych w przeglądzie zachowują wcześniejsze kafle. Od 2026-12-14 granice regionów (jednostek administracyjnych pierwszego rzędu) są rysowane tylko na lądzie. Warstwa głębokości Bałtyku (53–66°N, 9–30,5°E, EMODnet DTM 2024) dodana 2026-12-09. Cieniowanie rzeźby Arktyki (ląd na północ od ok. 82,6°N, ArcticDEM v4.1) dodane 2026-12-10. Kanadyjska warstwa głębokości (CHS NONNA-100, 40–85°N) dodana 2026-12-11. 2026-12-13 dwie warstwy rzeźby dna zastąpiły osobne warstwy głębokości Arktyki, Norwegii, Bałtyku i Kanady: jedna obejmuje wszystkie morza (poziomy powiększenia 3–8), druga miejsca z dokładniejszymi siatkami pomiarowymi (poziomy 9–11). 2026-12-19 doszły trzy siatki dna: synteza głównych Wysp Hawajskich (HMRG, 50 m), model niemieckiej części Morza Północnego i Bałtyku (BSH, 50 m) oraz duński model głębokości (Denmark's Depth Model, 50 m). Od 2026-12-20 rzeźba dna jest ostrzejsza na poziomach powiększenia 12–13 w pięciu małych rejonach (zatoka Monterey, Lofoty, Troms, Storegga i cieśnina Mona), a w czterech miejscach Pacyfiku i Atlantyku doszły pomiary ze statków z GMRT. 2026-12-23 doszła siatka 100 m rejonu Marianów (CCOM/JHC). 2026-12-23 doszła opcjonalna warstwa rzek Arktyki (na północ od 57°N, widoczna do powiększenia mapy 11,5), domyślnie wyłączona. Tego samego dnia dodano do niej rzeki Svalbardu.",
+        "de": "Veröffentlicht am 2026-12-01 (online seit 2026-12-02), am 2026-12-14 und am 2026-12-15. Die Version 2026-12-01 hat die Ebenen land, coast und coast14 in den Tropen (bis etwa 30° vom Äquator) neu erstellt: Nähte bei Andros, Sri Lanka, dem Great Barrier Reef und Singapur sind behoben, der helle Flachwassersaum um Riffe und Untiefen bleibt erhalten; die Methode der Landmaske ist die vom 2026-11-27. Die Version 2026-12-14 hat den arktischen Küstengürtel der Ebene coast (Zoomstufen 12–13, nördlich von etwa 60°N) mit einer Maske neu zugeschnitten, die Meereis und Schnee von Land unterscheidet; am 2026-12-15 wurde die Ebene land im selben Gürtel an diese neue Küstenlinie angepasst, sodass altes Meereis nicht mehr durchscheint. Die Version 2026-12-15 hat den Küstengürtel zwischen etwa 60°N und 60°S (Ebenen coast und coast14, Zoomstufen 12–14, etwa 31.000 Gebiete) mit der Methode vom 2026-12-01 neu erstellt: keine geraden Schnitte an Kachelgrenzen, und dunkle Flecken auf Meer und Seen, die als Land gelesen wurden, sind entfernt; die Antarktis und 120 bei der Prüfung ausgenommene Gebiete behalten ihre früheren Kacheln. Seit dem 2026-12-14 werden Regionsgrenzen (Verwaltungseinheiten erster Ebene) nur noch an Land gezeichnet. Ostsee-Tiefenebene (53–66°N, 9–30,5°E, EMODnet DTM 2024) am 2026-12-09 hinzugefügt. Reliefschummerung der Arktis (Land nördlich von etwa 82,6°N, ArcticDEM v4.1) am 2026-12-10 hinzugefügt. Kanadische Tiefenebene (CHS NONNA-100, 40–85°N) am 2026-12-11 hinzugefügt. Am 2026-12-13 ersetzten zwei Meeresbodenrelief-Ebenen die getrennten Tiefenebenen für Arktis, Norwegen, Ostsee und Kanada: eine für alle Meere (Zoomstufen 3–8) und eine dort, wo feinere Vermessungsgitter vorliegen (Zoomstufen 9–11). Am 2026-12-19 kamen drei Meeresbodengitter hinzu: die Synthese der Hawaii-Hauptinseln (HMRG, 50 m), das Modell der deutschen Nord- und Ostsee (BSH, 50 m) und das dänische Tiefenmodell (Denmark's Depth Model, 50 m). Seit dem 2026-12-20 ist das Relief in den Zoomstufen 12–13 in fünf kleinen Gebieten schärfer (Monterey Bay, Lofoten, Troms, Storegga und Mona-Passage), und in vier Gebieten des Pazifiks und Atlantiks kamen Schiffsvermessungen aus GMRT hinzu. Am 2026-12-23 kam das 100-m-Gitter der Marianen-Region (CCOM/JHC) hinzu. Am 2026-12-23 kam eine optionale Ebene der arktischen Flüsse hinzu (nördlich von 57°N, sichtbar bis Kartenzoom 11,5); sie ist standardmäßig ausgeschaltet. Am selben Tag kamen die Flüsse Spitzbergens hinzu.",
+        "fr": "Publiées le 2026-12-01 (en ligne depuis le 2026-12-02), le 2026-12-14 et le 2026-12-15. La version 2026-12-01 a reconstruit les couches land, coast et coast14 sous les tropiques (jusqu'à environ 30° de l'équateur) : les raccords à Andros, au Sri Lanka, sur la Grande Barrière de corail et à Singapour sont corrigés et le liseré clair des hauts-fonds autour des récifs est conservé ; la méthode du masque terrestre est celle du 2026-11-27. La version 2026-12-14 a redécoupé la bande côtière arctique de la couche coast (niveaux de zoom 12–13, au nord d'environ 60°N) avec un masque qui distingue la glace de mer et la neige de la terre, et le 2026-12-15 la couche land de la même bande a été ajustée à ce nouveau trait de côte, si bien que l'ancienne glace de mer n'apparaît plus. La version 2026-12-15 a refait la bande côtière entre environ 60°N et 60°S (couches coast et coast14, niveaux de zoom 12–14, environ 31 000 zones) avec la méthode du 2026-12-01 : plus de coupures droites aux bords des tuiles, et les taches sombres sur la mer et les lacs lues comme de la terre sont supprimées ; l'Antarctique et 120 zones écartées lors de la revue gardent leurs tuiles antérieures. Depuis le 2026-12-14, les limites des régions (unités administratives de premier niveau) ne sont tracées que sur la terre. Couche de profondeur de la Baltique (53–66°N, 9–30,5°E, EMODnet DTM 2024) ajoutée le 2026-12-09. Ombrage du relief arctique (terres au nord d'environ 82,6°N, ArcticDEM v4.1) ajouté le 2026-12-10. Couche de profondeur canadienne (CHS NONNA-100, 40–85°N) ajoutée le 2026-12-11. Le 2026-12-13, deux couches de relief du fond marin ont remplacé les couches de profondeur séparées de l'Arctique, de la Norvège, de la Baltique et du Canada : l'une pour toutes les mers (niveaux de zoom 3–8), l'autre là où existent des grilles de levé plus fines (niveaux 9–11). Le 2026-12-19, trois grilles du fond marin ont été ajoutées : la synthèse des principales îles d'Hawaï (HMRG, 50 m), le modèle des eaux allemandes de la mer du Nord et de la Baltique (BSH, 50 m) et le modèle de profondeur du Danemark (Denmark's Depth Model, 50 m). Depuis le 2026-12-20, le relief est plus net aux niveaux de zoom 12–13 dans cinq petites zones (baie de Monterey, Lofoten, Troms, Storegga et canal de la Mona), et des levés de navires issus de GMRT ont été ajoutés dans quatre zones du Pacifique et de l’Atlantique. Le 2026-12-23, la grille de 100 m de la région des Mariannes (CCOM/JHC) a été ajoutée. Le 2026-12-23, une couche facultative des fleuves de l'Arctique a été ajoutée (au nord de 57°N, visible jusqu’au zoom 11,5 de la carte) ; elle est désactivée par défaut. Les cours d’eau du Svalbard y ont été ajoutés le même jour."
       },
       "sources": [
         "copernicus-sentinel-2-2021-2026",
@@ -49,10 +49,13 @@
         "hmrg-mhi-50m-v21",
         "bsh-dgm-50m",
         "dk-ddm-50m",
+        "gmrt-4-5-1",
+        "ccom-marianas-100m",
         "arcticdem-v4-1",
         "esa-worldcover-2021-water",
         "hydrolakes-v1",
-        "hydrorivers-v1"
+        "hydrorivers-v1",
+        "npi-s100-svalbard"
       ],
       "landMaskMethodUrls": [
         {
@@ -527,10 +530,10 @@
         "url": "https://www.kartverket.no/"
       },
       "role": {
-        "en": "Sea-floor depth shading of Norwegian waters, including Svalbard.",
-        "pl": "Cieniowanie głębokości dna wód norweskich, w tym wokół Svalbardu.",
-        "de": "Schummerung der Meerestiefe in norwegischen Gewässern, einschließlich Spitzbergen.",
-        "fr": "Estompage de la profondeur des fonds des eaux norvégiennes, Svalbard compris."
+        "en": "Sea-floor depth shading of Norwegian waters, including Svalbard. The 5 m grid also gives sharper relief at zoom levels 12–13 off Lofoten, Troms and at Storegga.",
+        "pl": "Cieniowanie głębokości dna wód norweskich, w tym wokół Svalbardu. Siatka 5 m daje też ostrzejszą rzeźbę na poziomach powiększenia 12–13 przy Lofotach, Troms i Storegga.",
+        "de": "Schummerung der Meerestiefe in norwegischen Gewässern, einschließlich Spitzbergen. Das 5-m-Gitter liefert zudem ein schärferes Relief in den Zoomstufen 12–13 vor den Lofoten, Troms und bei Storegga.",
+        "fr": "Estompage de la profondeur des fonds des eaux norvégiennes, Svalbard compris. La grille de 5 m donne aussi un relief plus net aux niveaux de zoom 12–13 au large des Lofoten, de Troms et à Storegga."
       },
       "modified": {
         "value": true,
@@ -878,10 +881,10 @@
         "url": "https://doi.org/10.25921/5ZN5-KN44"
       },
       "role": {
-        "en": "Sea-floor relief off the US Atlantic, Gulf and north-west Pacific coasts, Puerto Rico and Hawaii.",
-        "pl": "Rzeźba dna u wybrzeży USA: Atlantyk, Zatoka Meksykańska i północno-zachodni Pacyfik, oraz wokół Portoryko i Hawajów.",
-        "de": "Meeresbodenrelief vor den US-Küsten am Atlantik, am Golf und am nordwestlichen Pazifik sowie um Puerto Rico und Hawaii.",
-        "fr": "Relief du fond marin au large des côtes américaines (Atlantique, golfe du Mexique, nord-ouest du Pacifique), de Porto Rico et d’Hawaï."
+        "en": "Sea-floor relief off the US Atlantic, Gulf and north-west Pacific coasts, Puerto Rico and Hawaii. Sharper relief at zoom levels 12–13 in the Mona Passage.",
+        "pl": "Rzeźba dna u wybrzeży USA: Atlantyk, Zatoka Meksykańska i północno-zachodni Pacyfik, oraz wokół Portoryko i Hawajów. Ostrzejsza rzeźba na poziomach powiększenia 12–13 w cieśninie Mona.",
+        "de": "Meeresbodenrelief vor den US-Küsten am Atlantik, am Golf und am nordwestlichen Pazifik sowie um Puerto Rico und Hawaii. Schärferes Relief in den Zoomstufen 12–13 in der Mona-Passage.",
+        "fr": "Relief du fond marin au large des côtes américaines (Atlantique, golfe du Mexique, nord-ouest du Pacifique), de Porto Rico et d’Hawaï. Relief plus net aux niveaux de zoom 12–13 dans le canal de la Mona."
       },
       "modified": {
         "value": true,
@@ -913,10 +916,10 @@
         "url": "https://doi.org/10.7289/V5V985ZM"
       },
       "role": {
-        "en": "Sea-floor relief off southern California, 31–37°N.",
-        "pl": "Rzeźba dna u wybrzeży południowej Kalifornii, 31–37°N.",
-        "de": "Meeresbodenrelief vor Südkalifornien, 31–37°N.",
-        "fr": "Relief du fond marin au large du sud de la Californie, 31–37°N."
+        "en": "Sea-floor relief off southern California, 31–37°N. Sharper relief at zoom levels 12–13 in Monterey Bay.",
+        "pl": "Rzeźba dna u wybrzeży południowej Kalifornii, 31–37°N. Ostrzejsza rzeźba na poziomach powiększenia 12–13 w zatoce Monterey.",
+        "de": "Meeresbodenrelief vor Südkalifornien, 31–37°N. Schärferes Relief in den Zoomstufen 12–13 in der Monterey Bay.",
+        "fr": "Relief du fond marin au large du sud de la Californie, 31–37°N. Relief plus net aux niveaux de zoom 12–13 dans la baie de Monterey."
       },
       "modified": {
         "value": true,
@@ -1471,6 +1474,82 @@
       },
       "notice": "The Danish Geodata Agency does not endorse this map."
     },
+    "gmrt-4-5-1": {
+      "name": "Global Multi-Resolution Topography (GMRT) 4.5.1",
+      "providerUrl": "https://www.gmrt.org/",
+      "version": "4.5.1, survey swaths only",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Ryan, W.B.F., et al. (2009). Global Multi-Resolution Topography synthesis. Geochem. Geophys. Geosyst. 10, Q03014. https://doi.org/10.1029/2008GC002332 Data: https://doi.org/10.1594/IEDA.100001",
+      "creditLink": {
+        "text": "https://doi.org/10.1029/2008GC002332",
+        "url": "https://doi.org/10.1029/2008GC002332"
+      },
+      "role": {
+        "en": "Sea-floor relief in four areas: the Mariana Trench region, the East Pacific Rise (8–14°N), the Mid-Atlantic Ridge (23–31°N) and the Juan de Fuca and Gorda ridges.",
+        "pl": "Rzeźba dna w czterech miejscach: okolice Rowu Mariańskiego, Wzniesienie Wschodniopacyficzne (8–14°N), Grzbiet Śródatlantycki (23–31°N) oraz grzbiety Juan de Fuca i Gorda.",
+        "de": "Meeresbodenrelief in vier Gebieten: Region des Marianengrabens, Ostpazifischer Rücken (8–14°N), Mittelatlantischer Rücken (23–31°N) sowie Juan-de-Fuca- und Gorda-Rücken.",
+        "fr": "Relief du fond marin dans quatre zones : la région de la fosse des Mariannes, la dorsale est-Pacifique (8–14°N), la dorsale médio-atlantique (23–31°N) et les dorsales Juan de Fuca et Gorda."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Only the parts surveyed by ships are used, blended into GEBCO; single survey tracks removed. Depths averaged to the map scale and shaded with strong vertical exaggeration.",
+          "pl": "Użyte tylko miejsca zmierzone ze statków, wtopione w GEBCO; pojedyncze linie pomiarowe usunięte. Głębokości uśrednione do skali mapy i cieniowane z dużym przewyższeniem.",
+          "de": "Nur die von Schiffen vermessenen Teile werden verwendet und in GEBCO eingeblendet; einzelne Messlinien wurden entfernt. Tiefen auf den Kartenmaßstab gemittelt und mit starker Überhöhung schattiert.",
+          "fr": "Seules les parties levées par des navires sont utilisées, fondues dans GEBCO ; les lignes de levé isolées ont été retirées. Profondeurs moyennées à l’échelle de la carte et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      }
+    },
+    "ccom-marianas-100m": {
+      "name": "Mariana region 100 m bathymetry grid, US Extended Continental Shelf data (CCOM/JHC, University of New Hampshire)",
+      "providerUrl": "https://gis.ccom.unh.edu/portal/home/item.html?id=55a00e40e2954ec58299748e7a8c83b0",
+      "version": "June 2019, 100 m grid",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "credit": "Center for Coastal and Ocean Mapping / Joint Hydrographic Center, University of New Hampshire",
+      "creditLink": {
+        "text": "Center for Coastal and Ocean Mapping / Joint Hydrographic Center, University of New Hampshire",
+        "url": "https://gis.ccom.unh.edu/portal/home/item.html?id=55a00e40e2954ec58299748e7a8c83b0"
+      },
+      "role": {
+        "en": "Sea-floor relief of the Mariana region (100 m grid).",
+        "pl": "Rzeźba dna w rejonie Marianów (siatka 100 m).",
+        "de": "Meeresbodenrelief der Marianen-Region (100-m-Gitter).",
+        "fr": "Relief du fond marin de la région des Mariannes (grille de 100 m)."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Single survey tracks removed. Depths averaged to the map scale, merged with the neighbouring grids and shaded with strong vertical exaggeration.",
+          "pl": "Pojedyncze linie pomiarowe usunięte. Głębokości uśrednione do skali mapy, połączone z sąsiednimi siatkami i cieniowane z dużym przewyższeniem.",
+          "de": "Einzelne Messlinien entfernt. Tiefen auf den Kartenmaßstab gemittelt, mit den Nachbargittern zusammengeführt und mit starker Überhöhung schattiert.",
+          "fr": "Lignes de levé isolées retirées. Profondeurs moyennées à l’échelle de la carte, fusionnées avec les grilles voisines et ombrées avec une forte exagération verticale."
+        }
+      },
+      "warning": {
+        "en": "NOT FOR NAVIGATION — this depth layer must not be used for navigation or for any purpose involving safety at sea.",
+        "pl": "NIE DO NAWIGACJI — tej warstwy głębokości nie wolno używać do nawigacji ani do żadnego celu związanego z bezpieczeństwem na morzu.",
+        "de": "NICHT FÜR DIE NAVIGATION — diese Tiefenebene darf weder zur Navigation noch für Zwecke verwendet werden, die die Sicherheit auf See betreffen.",
+        "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
+      },
+      "note": {
+        "en": "CC0 asks for no credit; we name the authors anyway.",
+        "pl": "CC0 nie wymaga podpisu; mimo to podajemy autorów.",
+        "de": "CC0 verlangt keine Namensnennung; wir nennen die Urheber trotzdem.",
+        "fr": "CC0 n’exige aucun crédit ; nous citons tout de même les auteurs."
+      }
+    },
     "esa-worldcover-2021-water": {
       "name": "ESA WorldCover 10 m 2021 (v200), water class",
       "providerUrl": "https://esa-worldcover.org/en/data-access",
@@ -1485,18 +1564,18 @@
         "url": "https://doi.org/10.5281/zenodo.7254221"
       },
       "role": {
-        "en": "Shape of the blue river colour in the Arctic rivers layer (north of 57°N, zoom levels 6–10). Optional layer, switched off by default.",
-        "pl": "Kształt niebieskiego koloru rzek w warstwie rzek Arktyki (na północ od 57°N, poziomy powiększenia 6–10). Warstwa opcjonalna, domyślnie wyłączona.",
-        "de": "Form der blauen Flussfarbe in der Ebene der arktischen Flüsse (nördlich von 57°N, Zoomstufen 6–10). Optionale Ebene, standardmäßig ausgeschaltet.",
-        "fr": "Forme de la couleur bleue des cours d'eau dans la couche des fleuves de l'Arctique (au nord de 57°N, niveaux de zoom 6–10). Couche facultative, désactivée par défaut."
+        "en": "Shape of the blue river colour in the Arctic rivers layer (north of 57°N, visible up to map zoom 11.5). Optional layer, switched off by default.",
+        "pl": "Kształt niebieskiego koloru rzek w warstwie rzek Arktyki (na północ od 57°N, widoczna do powiększenia mapy 11,5). Warstwa opcjonalna, domyślnie wyłączona.",
+        "de": "Form der blauen Flussfarbe in der Ebene der arktischen Flüsse (nördlich von 57°N, sichtbar bis Kartenzoom 11,5). Optionale Ebene, standardmäßig ausgeschaltet.",
+        "fr": "Forme de la couleur bleue des cours d'eau dans la couche des fleuves de l'Arctique (au nord de 57°N, visible jusqu’au zoom 11,5 de la carte). Couche facultative, désactivée par défaut."
       },
       "modified": {
         "value": true,
         "how": {
-          "en": "Water averaged to 80 m, lakes and small streams taken out, drawn as a plain tint.",
-          "pl": "Woda uśredniona do 80 m, usunięte jeziora i małe cieki, narysowana jednolitym kolorem.",
-          "de": "Wasser auf 80 m gemittelt, Seen und kleine Wasserläufe entfernt, als einheitliche Farbfläche dargestellt.",
-          "fr": "Eau moyennée à 80 m, lacs et petits cours d'eau retirés, dessinée en teinte unie."
+          "en": "Water averaged to 80 m, lakes (except those whose water a river replaces within a year) and small streams taken out, drawn as a plain tint.",
+          "pl": "Woda uśredniona do 80 m, usunięte jeziora (oprócz tych, w których rzeka wymienia wodę w ciągu roku) i małe cieki, narysowana jednolitym kolorem.",
+          "de": "Wasser auf 80 m gemittelt, Seen (außer solchen, deren Wasser ein Fluss innerhalb eines Jahres austauscht) und kleine Wasserläufe entfernt, als einheitliche Farbfläche dargestellt.",
+          "fr": "Eau moyennée à 80 m, lacs (sauf ceux dont un cours d'eau renouvelle l'eau en moins d'un an) et petits cours d'eau retirés, dessinée en teinte unie."
         }
       }
     },
@@ -1557,6 +1636,41 @@
           "fr": "Utilisé uniquement pour sélectionner les grands cours d'eau ; aucune ligne de cours d'eau n'est dessinée."
         }
       }
+    },
+    "npi-s100-svalbard": {
+      "name": "S100 Kartdata Svalbard 1:100 000 (Norwegian Polar Institute)",
+      "providerUrl": "https://data.npolar.no",
+      "version": "1:100 000 (downloaded 23.12.2026)",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://basemap.something-rare.com/styles/NPI-S100-Lisens_License.txt"
+      },
+      "credit": "Map data © Norwegian Polar Institute",
+      "creditLink": {
+        "text": "Norwegian Polar Institute",
+        "url": "https://npolar.no"
+      },
+      "role": {
+        "en": "Rivers of Svalbard in the Arctic rivers layer. Optional layer, switched off by default.",
+        "pl": "Rzeki Svalbardu w warstwie rzek Arktyki. Warstwa opcjonalna, domyślnie wyłączona.",
+        "de": "Flüsse Spitzbergens in der Ebene der arktischen Flüsse. Optionale Ebene, standardmäßig ausgeschaltet.",
+        "fr": "Cours d’eau du Svalbard dans la couche des fleuves de l’Arctique. Couche facultative, désactivée par défaut."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Only rivers, larger streams and gravel river plains are used; streams on glaciers are left out. Line widths are ours, drawn as a plain tint. A tinted plain marks where the river runs, not the area under water.",
+          "pl": "Użyte tylko rzeki, większe strumienie i żwirowe równiny rzeczne; strumienie na lodowcach pominięte. Grubości linii są nasze, całość narysowana jednolitym kolorem. Zabarwiona równina pokazuje, którędy płynie rzeka, a nie obszar pod wodą.",
+          "de": "Nur Flüsse, größere Bäche und Schotterebenen werden verwendet; Bäche auf Gletschern sind weggelassen. Die Linienbreiten stammen von uns, dargestellt als einheitliche Farbfläche. Eine eingefärbte Ebene zeigt, wo der Fluss verläuft, nicht die überflutete Fläche.",
+          "fr": "Seuls les rivières, les grands ruisseaux et les plaines fluviales de gravier sont utilisés ; les ruisseaux sur les glaciers sont omis. Les largeurs de trait sont les nôtres, en teinte unie. Une plaine teintée indique où passe la rivière, pas la surface sous l’eau."
+        }
+      },
+      "warning": {
+        "en": "NOT SUITED FOR NAVIGATION",
+        "pl": "NIE NADAJE SIĘ DO NAWIGACJI",
+        "de": "NICHT FÜR DIE NAVIGATION GEEIGNET",
+        "fr": "NE CONVIENT PAS À LA NAVIGATION"
+      }
     }
   },
   "ui": {
@@ -1585,7 +1699,7 @@
       "archiveNote": "Archives published before the late-November 2026 re-render have no version field; they are identified by their description and attribution (WorldCover or Copernicus Data Space Ecosystem).",
       "releases": "Releases",
       "landMaskMethod": "Land/sea mask method (ODbL 1.0)",
-      "notice": "Required notice (CHS NONNA Licence, section 7)",
+      "notice": "Required notice",
       "globeHeading": "Where the data comes from",
       "globeIntro": "Footprints of the basemap data layers on a globe. Click a region to see what it provides; the sources below link to it.",
       "globeNoWebgl": "The interactive globe needs WebGL, which is not available here. The list of sources below has the same information."
@@ -1615,7 +1729,7 @@
       "archiveNote": "Archiwa opublikowane przed re-renderem z końca listopada 2026 nie mają pola version; rozpoznaje się je po opisie i informacji o autorstwie (WorldCover lub Copernicus Data Space Ecosystem).",
       "releases": "Wydania",
       "landMaskMethod": "Land/sea mask method (ODbL 1.0)",
-      "notice": "Wymagane zastrzeżenie (licencja CHS NONNA, sekcja 7)",
+      "notice": "Wymagane zastrzeżenie",
       "globeHeading": "Skąd pochodzą dane",
       "globeIntro": "Zasięgi warstw danych mapy podkładowej na globusie. Kliknij region, aby zobaczyć, co dostarcza; poniższe źródła są z nim powiązane.",
       "globeNoWebgl": "Interaktywny glob wymaga WebGL, który nie jest tu dostępny. Lista źródeł poniżej zawiera te same informacje."
@@ -1645,7 +1759,7 @@
       "archiveNote": "Archive vor dem Re-Render Ende November 2026 haben kein Feld version; sie werden an Beschreibung und Quellenangabe erkannt (WorldCover oder Copernicus Data Space Ecosystem).",
       "releases": "Versionen",
       "landMaskMethod": "Land/sea mask method (ODbL 1.0)",
-      "notice": "Erforderlicher Hinweis (CHS-NONNA-Lizenz, Abschnitt 7)",
+      "notice": "Erforderlicher Hinweis",
       "globeHeading": "Woher die Daten stammen",
       "globeIntro": "Abdeckung der Datenebenen der Basiskarte auf einem Globus. Klicke auf eine Region, um zu sehen, was sie liefert; die Quellen unten sind verlinkt.",
       "globeNoWebgl": "Der interaktive Globus benötigt WebGL, das hier nicht verfügbar ist. Die Quellenliste unten enthält dieselben Informationen."
@@ -1675,7 +1789,7 @@
       "archiveNote": "Les archives publiées avant le nouveau rendu de fin novembre 2026 n'ont pas de champ version ; elles se reconnaissent à leur description et à leur attribution (WorldCover ou Copernicus Data Space Ecosystem).",
       "releases": "Versions",
       "landMaskMethod": "Land/sea mask method (ODbL 1.0)",
-      "notice": "Mention obligatoire (licence CHS NONNA, section 7)",
+      "notice": "Mention obligatoire",
       "globeHeading": "D'où viennent les données",
       "globeIntro": "Emprises des couches de données du fond de carte sur un globe. Cliquez sur une région pour voir ce qu'elle fournit ; les sources ci-dessous y sont liées.",
       "globeNoWebgl": "Le globe interactif nécessite WebGL, qui n'est pas disponible ici. La liste des sources ci-dessous contient les mêmes informations."

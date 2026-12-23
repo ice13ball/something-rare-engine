@@ -23,6 +23,8 @@ const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const a = (url, text) => `<a href="${esc(url)}" rel="noopener" style="color:#22d3ee">${esc(text)}</a>`;
 
+const LANG_NAMES = { en: 'English', pl: 'Polski', de: 'Deutsch', fr: 'Français' };
+
 export function pickMapSourcesLang(q) {
   return MAP_SOURCES_LANGS.includes(q) ? q : 'en';
 }
@@ -125,7 +127,11 @@ function licenceHtml(lang) {
 export function mapSourcesBody(lang) {
   const u = BASEMAP_SOURCES.ui[lang];
   const [cur, ...older] = BASEMAP_SOURCES.releases;
-  return `<h1>${esc(u.h1)}</h1>
+  const nav = Object.entries(LANG_NAMES).map(([l, name]) => (l === lang
+    ? `<span aria-current="page">${name}</span>`
+    : `<a href="/map-sources?lang=${l}" hreflang="${l}" lang="${l}" style="color:#22d3ee">${name}</a>`)).join(' · ');
+  return `<nav>${nav}</nav>
+    <h1>${esc(u.h1)}</h1>
     <p style="border-left:2px solid #22d3ee;background:rgba(255,255,255,.05);padding:8px 12px;border-radius:4px;color:#fff;font-size:1.1em">${creatorHtml(lang)}</p>
     ${licenceHtml(lang)}
     ${landMaskHtml(lang)}
