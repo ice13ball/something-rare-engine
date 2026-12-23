@@ -1,6 +1,6 @@
 # Wie die Ebene des Grönland-Untergrunds entstand
 
-*Modellversion: Dezember 2026 (Stufe 13). Experimentelles Modellergebnis, keine Messung und nicht zur Navigation.*
+*Modellversion: Dezember 2026 (Stufe 14b). Experimentelles Modellergebnis, keine Messung und nicht zur Navigation.*
 
 *Dies ist eine Übersetzung. Bei Abweichungen gilt die englische Fassung.*
 
@@ -44,13 +44,15 @@ Das Modell ist ein Quantile Regression Forest aus 100 Entscheidungsbäumen. Jede
 
 **Korrektur durch nahes Radar.** Der Forest glättet die Messungen, aus denen er gelernt hat; an gemessenen Zellen kann seine Schätzung daher vom Radar selbst abweichen. Wir nehmen diese Abweichung und verteilen sie auf die Umgebung, mit der Entfernung abnehmend (Kriging). In schnell fließendem Eis reicht sie entlang der Fließrichtung weiter als quer dazu, weil Tröge lang und schmal sind. Weiter als rund 5 km von einer Radarmessung entfernt ändert sie fast nichts.
 
+**Eisfluss zwischen den Flügen.** Wo sich das Eis schneller als 100 m pro Jahr bewegt, verlangen wir zusätzlich, dass die Flussbilanz aufgeht: Das Eis, das einen Punkt passiert, muss den nächsten erreichen, unter Berücksichtigung von Schneefall und Schmelze. Das Radar zeigt, wie viel Eis an den Fluglinien durchfließt, und Satellitengeschwindigkeiten zeigen, wohin es fließt. Die Dicke zwischen den Linien wird so angepasst, dass sie zu beidem passt, höchstens jedoch um rund 30 % der Eisdicke. Das ist dasselbe Prinzip, das BedMachine nutzt, doch wir verwenden weder dessen Untergrund noch dessen Eisdicke.
+
 Nahe an Radarlinien kann der Bereich nur wenige Meter breit sein. In rund 0,02 % der Zellen liegt der Mittelwert leicht außerhalb.
 
 ## 4. Wie es geprüft wurde
 
-**Unabhängiges Radar.** Die PROMICE-Befliegungen von 2007 und 2011 nutzten ein anderes Radar und wurden nie zum Training verwendet. An 616.191 Punkten gilt:
+**Unabhängiges Radar.** Die PROMICE-Befliegungen von 2007 und 2011 nutzten ein anderes Radar und wurden nie zum Training verwendet. An 594.986 Punkten innerhalb der Karte gilt:
 
-- der mittlere quadratische Fehler (RMSE) beträgt **118 m**;
+- der mittlere quadratische Fehler (RMSE) der Kartenzellen beträgt **120 m** und **81 m** in Eis, das schneller als 100 m pro Jahr fließt;
 - der 90-%-Bereich enthält **92 %** der Messungen.
 
 Diese Punkte liegen überwiegend nahe am Rand des Eisschilds.
@@ -64,17 +66,18 @@ Diese Punkte liegen überwiegend nahe am Rand des Eisschilds.
 | Inneres | 132 m |
 | Eis schneller als 100 m pro Jahr | 242 m |
 
-Dieser Test betrifft das Modell ohne die Korrektur durch nahes Radar, die so weit von Messungen entfernt fast keine Wirkung hat. Er lief auf einer Grafikkarten-Version des Modells, die nahezu die gleiche Genauigkeit erreicht (Abweichung höchstens 1 m bei PROMICE).
+Dieser Test betrifft nur den Forest, ohne die beiden späteren Schritte (Korrektur durch nahes Radar und Eisfluss zwischen den Flügen). Er lief auf einer Grafikkarten-Version des Modells, die nahezu die gleiche Genauigkeit erreicht (Abweichung höchstens 1 m bei PROMICE).
 
-**Verborgene Flüge.** Wir haben ganze Flüge verborgen und sie aus den übrigen vorhergesagt. In Zellen ohne andere Messung betrug der Fehler 101 m, ohne die Korrektur durch nahes Radar 104 m.
+**Verborgene Flüge.** Wir haben ganze Flüge verborgen und sie aus den übrigen vorhergesagt. In Eis, das schneller als 100 m pro Jahr fließt, betrug der Fehler in Zellen ohne andere Messung 100 m. Ohne den Eisfluss-Schritt waren es 115 m, ohne beide Schritte 123 m.
 
 Neue Gruppen von Eingangsdaten wurden behalten, sofern sie diese Tests nicht verschlechterten. Eine Idee, die gemessene Meeresbodentiefe vor Gletschern zu nutzen, verschlechterte sie und wurde verworfen.
 
 ## 5. Bekannte Schwächen
 
-- **Tiefe Tröge sind zu flach.** In den verborgenen Einzugsgebieten wurden Stellen, an denen der Untergrund mehr als 500 m unter dem Meeresspiegel liegt, im Mittel um rund 600 m zu hoch geschätzt. Radar in der Nähe verringert das Problem, beseitigt es aber nicht: Auf verborgenen Flügen lagen solche Stellen im Mittel rund 170 m zu hoch, wenn die nächste andere Messung höchstens 2 km entfernt war, und rund 400 m zu hoch bei 2–5 km.
+- **Tiefe Tröge sind zu flach.** In den verborgenen Einzugsgebieten wurden Stellen, an denen der Untergrund mehr als 500 m unter dem Meeresspiegel liegt, im Mittel um rund 600 m zu hoch geschätzt. Radar in der Nähe verringert das Problem, beseitigt es aber nicht: Auf verborgenen Flügen lagen solche Stellen in schnellem Eis im Mittel immer noch rund 130 m zu hoch.
+- **Große Eisfluss-Anpassungen sind unsicher.** In rund 400 Zellen hat der Eisfluss-Schritt den Untergrund um mehr als 300 m verschoben. Er schießt manchmal über das Ziel hinaus und hinterlässt einen einzelnen Sprung im Untergrund, selbst nahe an einer Radarlinie.
 - **Kleine Formen fehlen.** Täler, die schmaler als rund 1,5 km sind, werden nicht aufgelöst.
-- **Die Zeit bleibt unberücksichtigt.** Das Radar wurde über mehr als 25 Jahre erhoben, die Eisoberfläche ist dagegen eine einzelne Momentaufnahme. Die Schneefalldaten stammen aus 1961–1990, die Eisgeschwindigkeit aus 2020–2021.
+- **Die Zeit bleibt unberücksichtigt.** Das Radar wurde über mehr als 25 Jahre erhoben, die Eisoberfläche ist dagegen eine einzelne Momentaufnahme. Die Schneefalldaten stammen aus 1961–1990, die Eisgeschwindigkeit aus 2020–2021. In schnellem Eis liegt der Untergrund im Vergleich zu PROMICE im Mittel rund 13 m zu hoch.
 - **Für das Innere gibt es keinen unabhängigen Radartest.** Es wurde nur durch das Verbergen eines Teils der Trainingsdaten geprüft.
 - **PROMICE hat auch unsere Entscheidungen beeinflusst.** Es wurde nicht zum Training verwendet, aber wir haben damit entschieden, welche Eingangsdaten bleiben; der dortige Fehler kann daher etwas zu optimistisch sein.
 - **Nicht überall wurde es besser.** In einem 25-km-Quadrat im Nordwesten ist die aktuelle Version ungenauer als eine frühere.

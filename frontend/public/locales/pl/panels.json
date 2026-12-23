@@ -2069,7 +2069,7 @@
     "range": "Przedział 90%",
     "ice": "Grubość lodu",
     "radar": "Odległość od najbliższego pomiaru radarowego",
-    "accuracy": "Błąd RMSE 118 m na 616 191 niezależnych punktach PROMICE, leżących głównie przy brzegu lądolodu.",
+    "accuracy": "Błąd RMSE 120 m na 594 986 niezależnych punktach PROMICE, leżących głównie przy brzegu lądolodu.",
     "sources": "Źródła i metoda",
     "loading": "Wczytywanie…",
     "failed": "Nie udało się wczytać wartości. Spróbuj ponownie za chwilę.",

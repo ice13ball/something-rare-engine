@@ -2059,7 +2059,7 @@
     "range": "90% range",
     "ice": "Ice thickness",
     "radar": "Distance to nearest radar measurement",
-    "accuracy": "RMSE 118 m against 616,191 independent PROMICE points, mostly near the ice-sheet margin.",
+    "accuracy": "RMSE 120 m against 594,986 independent PROMICE points, mostly near the ice-sheet margin.",
     "sources": "Sources and method",
     "loading": "Loading…",
     "failed": "The values could not be loaded. Try again in a moment.",

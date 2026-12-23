@@ -27,7 +27,7 @@ export function GreenlandBedPanel({ props: p }: { props: Record<string, unknown>
   // 0 m = the model put the bed above the ice surface and it was clipped there; the ice exists.
   const rows: Array<[string, string]> = cell ? [
     [t("greenlandBed.bed"), m(cell.bed_elevation_m)],
-    [t("greenlandBed.range"), `${m(cell.bed_q05_m)}\u00a0… ${m(cell.bed_q95_m)}`],
+    [t("greenlandBed.range"), `${m(cell.bed_q05_m)}\u00a0…\u00a0${m(cell.bed_q95_m)}`],
     [t("greenlandBed.ice"), cell.ice_thickness_m < 0.5 ? t("greenlandBed.iceThin") : m(cell.ice_thickness_m)],
     [t("greenlandBed.radar"), `${cell.distance_to_radar_km.toFixed(1)}\u00a0km`],
   ] : [];

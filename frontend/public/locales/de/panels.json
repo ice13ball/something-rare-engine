@@ -2059,7 +2059,7 @@
     "range": "90-%-Bereich",
     "ice": "Eisdicke",
     "radar": "Entfernung zur nächsten Radarmessung",
-    "accuracy": "RMSE 118 m gegenüber 616.191 unabhängigen PROMICE-Punkten, überwiegend nahe am Rand des Eisschilds.",
+    "accuracy": "RMSE 120 m gegenüber 594.986 unabhängigen PROMICE-Punkten, überwiegend nahe am Rand des Eisschilds.",
     "sources": "Quellen und Methode",
     "loading": "Wird geladen…",
     "failed": "Die Werte konnten nicht geladen werden. Bitte gleich noch einmal versuchen.",

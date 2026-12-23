@@ -1,6 +1,6 @@
 # How the Greenland bed layer was made
 
-*Model version: December 2026 (stage 13). Experimental model output, not a measurement and not for navigation.*
+*Model version: December 2026 (stage 14b). Experimental model output, not a measurement and not for navigation.*
 
 ## In short
 
@@ -42,13 +42,15 @@ The model is a quantile regression forest of 100 decision trees. Each tree is tr
 
 **Correction from nearby radar.** The forest smooths the measurements it learned from, so at measured cells its estimate can differ from the radar itself. We take that difference and spread it to the surroundings, fading with distance (kriging). In fast-flowing ice it reaches further along the flow than across it, because troughs are long and narrow. Beyond about 5 km from a radar measurement it changes almost nothing.
 
+**Ice flow between flights.** Where ice moves faster than 100 m per year, we also require the flow to add up: the ice passing one point must reach the next, allowing for snowfall and melt. Radar shows how much ice passes at the flight lines, and satellite velocities show where it goes. The thickness between the lines is adjusted to fit both, by at most about 30% of the ice thickness. This is the same principle that BedMachine uses, but we use neither its bed nor its thickness.
+
 Close to radar lines the range can be only a few metres wide. In about 0.02% of cells the average falls slightly outside it.
 
 ## 4. How it was tested
 
-**Independent radar.** The PROMICE airborne surveys of 2007 and 2011 used a different radar and were never used for training. At 616,191 points:
+**Independent radar.** The PROMICE airborne surveys of 2007 and 2011 used a different radar and were never used for training. At 594,986 points inside the map:
 
-- the root-mean-square error is **118 m**;
+- the root-mean-square error of the map cells is **120 m**, and **81 m** in ice faster than 100 m per year;
 - the 90% range contains **92%** of the measurements.
 
 These points lie mostly near the ice-sheet margin.
@@ -62,17 +64,18 @@ These points lie mostly near the ice-sheet margin.
 | Interior | 132 m |
 | Ice faster than 100 m per year | 242 m |
 
-This test covers the model without the correction from nearby radar, which has almost no effect that far from measurements. It ran on a graphics-card version of the model that gives nearly the same accuracy (within 1 m on PROMICE).
+This test covers the forest alone, without the two later steps (correction from nearby radar and ice flow between flights). It ran on a graphics-card version of the model that gives nearly the same accuracy (within 1 m on PROMICE).
 
 New groups of inputs were kept unless they made these tests worse. One idea, using the measured sea-floor depth in front of glaciers, made them worse and was dropped.
 
-**Hidden flights.** We hid whole flights and predicted them from the others. In cells with no other measurement the error was 101 m, and 104 m without the correction from nearby radar.
+**Hidden flights.** We hid whole flights and predicted them from the others. In ice faster than 100 m per year, in cells with no other measurement, the error was 100 m. Without the ice-flow step it was 115 m, and without either step 123 m.
 
 ## 5. Known weaknesses
 
-- **Deep troughs are too shallow.** In hidden basins, places where the bed lies more than 500 m below sea level were estimated about 600 m too high on average. Radar nearby reduces the problem but does not remove it: on hidden flights, such places were on average about 170 m too high when the nearest other measurement was up to 2 km away, and about 400 m too high at 2–5 km.
+- **Deep troughs are too shallow.** In hidden basins, places where the bed lies more than 500 m below sea level were estimated about 600 m too high on average. Radar nearby reduces the problem but does not remove it: on hidden flights, such places in fast ice were still about 130 m too high on average.
+- **Large ice-flow adjustments are uncertain.** In about 400 cells the ice-flow step moved the bed by more than 300 m. It sometimes overshoots and leaves an isolated jump in the bed, even close to a radar line.
 - **Small features are missing.** Valleys narrower than about 1.5 km are not resolved.
-- **Time is ignored.** Radar was collected over more than 25 years, while the ice surface is a single snapshot. Snowfall data are from 1961–1990 and ice speed from 2020–2021.
+- **Time is ignored.** Radar was collected over more than 25 years, while the ice surface is a single snapshot. Snowfall data are from 1961–1990 and ice speed from 2020–2021. In fast ice the bed is on average about 13 m too high compared with PROMICE.
 - **The interior has no independent radar test.** It was checked only by hiding part of the training data.
 - **PROMICE also guided our choices.** It was not used for training, but we did use it to decide which inputs to keep, so the error there may be slightly optimistic.
 - **Not everywhere improved.** In one 25 km square in the northwest the current version is less accurate than an earlier one.

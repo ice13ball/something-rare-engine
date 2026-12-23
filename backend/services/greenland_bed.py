@@ -91,7 +91,7 @@ def build_meta() -> dict:
         "grid_m": GRID_M,
         "ramp": [{"value": v, "hex": "#%02x%02x%02x" % rgb} for v, rgb in RAMP],
         "notice": NOTICE,
-        "accuracy": {"rmse_m": 118, "n_points": 616191,
+        "accuracy": {"rmse_m": 120, "n_points": 594986,
                      "note": "Independent PROMICE points, mostly near the ice-sheet margin."},
         "sources": SOURCES,
         "acknowledgement": ACKNOWLEDGEMENT,

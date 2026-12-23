@@ -940,7 +940,7 @@
       "label": "Bed beneath the Greenland Ice Sheet (modelled)",
       "description": "Modelled elevation of the ground beneath the grounded Greenland Ice Sheet on a 750 m grid, in metres relative to the geoid (about sea level). The model combines airborne radar ice-thickness measurements with ice surface, velocity, satellite image and snow-balance data.",
       "reading": "Blue means the bed lies below sea level, green to brown above; the colour changes sharply at 0 m. Click the ice sheet for the bed elevation, its 90% range, the ice thickness and the distance to the nearest radar measurement.",
-      "limitations": "Modelled bed elevation beneath the grounded Greenland Ice Sheet, 750 m grid. Experimental model output, not a measurement and not for navigation. About 90% of independent radar measurements fall within the stated range. Deep glacier troughs are typically shown too shallow, especially far from radar lines. RMSE 124 m against 616,191 independent PROMICE points, mostly near the ice-sheet margin.",
+      "limitations": "Modelled bed elevation beneath the grounded Greenland Ice Sheet, 750 m grid. Experimental model output, not a measurement and not for navigation. About 90% of independent radar measurements fall within the stated range. Deep glacier troughs are typically shown too shallow, especially far from radar lines. RMSE 120 m against 594,986 independent PROMICE points, mostly near the ice-sheet margin.",
       "source": "Own model after the method of Palmer et al. 2025 (doi:10.1017/jog.2025.10071). Inputs: NSIDC IceBridge MCoRDS L2 and L3, CReSIS / Open Polar Radar, BedMachine Greenland v7, MEaSUREs velocity and MODIS mosaics, RACMO2.3p2 (CC BY 4.0, transformed). Test: PROMICE (CC0).",
       "dataSources": [
         {

@@ -2059,7 +2059,7 @@
     "range": "Intervalle à 90 %",
     "ice": "Épaisseur de glace",
     "radar": "Distance à la mesure radar la plus proche",
-    "accuracy": "RMSE de 118 m sur 616 191 points PROMICE indépendants, situés surtout près de la marge de la calotte.",
+    "accuracy": "RMSE de 120 m sur 594 986 points PROMICE indépendants, situés surtout près de la marge de la calotte.",
     "sources": "Sources et méthode",
     "loading": "Chargement…",
     "failed": "Les valeurs n'ont pas pu être chargées. Réessayez dans un instant.",
