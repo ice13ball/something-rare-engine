@@ -10,10 +10,10 @@
       ],
       "current": true,
       "notes": {
-        "en": "Released 2026-12-01 (online since 2026-12-02), 2026-12-14 and 2026-12-15. Release 2026-12-01 rebuilt the layers land, coast and coast14 in the tropics (within about 30° of the equator): seams at Andros, Sri Lanka, the Great Barrier Reef and Singapore are fixed and the shallow-water halo of reefs and shoals is kept; the land mask method is that of 2026-11-27. Release 2026-12-14 re-cut the Arctic coastal belt of the layer coast (zoom levels 12–13, north of about 60°N) with a mask that tells sea ice and snow from land, and on 2026-12-15 the layer land in the same belt was cut to that new shoreline, so old sea ice no longer shows through. Release 2026-12-15 re-made the coastal belt between about 60°N and 60°S (layers coast and coast14, zoom levels 12–14, about 31,000 areas) with the method of 2026-12-01: no straight cuts at tile borders, and dark patches read as land on the sea and on lakes are removed; Antarctica and 120 reviewed areas keep their earlier tiles. Since 2026-12-14 the borders of regions (first-level administrative units) are drawn only on land. Baltic depth layer (53–66°N, 9–30.5°E, EMODnet DTM 2024) added on 2026-12-09. Arctic relief shading (land north of about 82.6°N, ArcticDEM v4.1) added on 2026-12-10. Canadian depth layer (CHS NONNA-100, 40–85°N) added on 2026-12-11. On 2026-12-13 two sea-floor relief layers replaced the separate Arctic, Norway, Baltic and Canadian depth layers: one for all seas (zoom levels 3–8) and one where finer survey grids exist (zoom levels 9–11). On 2026-12-19 three sea-floor grids were added: the Main Hawaiian Islands synthesis (HMRG, 50 m), the German North Sea and Baltic Sea model (BSH, 50 m) and Denmark's Depth Model (50 m).",
-        "pl": "Wydania z 2026-12-01 (dostępne od 2026-12-02), 2026-12-14 i 2026-12-15. Wydanie 2026-12-01 przebudowało warstwy land, coast i coast14 w tropikach (do ok. 30° od równika): poprawiono szwy przy Andros, Sri Lance, Wielkiej Rafie Koralowej i Singapurze, a jasna otoczka płycizn wokół raf i mielizn została zachowana; metoda maski lądu jest taka jak 2026-11-27. Wydanie 2026-12-14 na nowo przycięło arktyczny pas przybrzeżny warstwy coast (poziomy powiększenia 12–13, na północ od ok. 60°N) maską, która odróżnia lód morski i śnieg od lądu, a 2026-12-15 warstwę land w tym samym pasie docięto do nowej linii brzegu, więc stary lód morski już nie prześwituje. Wydanie 2026-12-15 na nowo wykonało pas wybrzeży między ok. 60°N a 60°S (warstwy coast i coast14, poziomy powiększenia 12–14, ok. 31 000 obszarów) metodą z 2026-12-01: bez prostych cięć na granicach kafli, a ciemne plamy na morzu i jeziorach odczytane jako ląd są usuwane; Antarktyda i 120 obszarów odrzuconych w przeglądzie zachowują wcześniejsze kafle. Od 2026-12-14 granice regionów (jednostek administracyjnych pierwszego rzędu) są rysowane tylko na lądzie. Warstwa głębokości Bałtyku (53–66°N, 9–30,5°E, EMODnet DTM 2024) dodana 2026-12-09. Cieniowanie rzeźby Arktyki (ląd na północ od ok. 82,6°N, ArcticDEM v4.1) dodane 2026-12-10. Kanadyjska warstwa głębokości (CHS NONNA-100, 40–85°N) dodana 2026-12-11. 2026-12-13 dwie warstwy rzeźby dna zastąpiły osobne warstwy głębokości Arktyki, Norwegii, Bałtyku i Kanady: jedna obejmuje wszystkie morza (poziomy powiększenia 3–8), druga miejsca z dokładniejszymi siatkami pomiarowymi (poziomy 9–11). 2026-12-19 doszły trzy siatki dna: synteza głównych Wysp Hawajskich (HMRG, 50 m), model niemieckiej części Morza Północnego i Bałtyku (BSH, 50 m) oraz duński model głębokości (Denmark's Depth Model, 50 m).",
-        "de": "Veröffentlicht am 2026-12-01 (online seit 2026-12-02), am 2026-12-14 und am 2026-12-15. Die Version 2026-12-01 hat die Ebenen land, coast und coast14 in den Tropen (bis etwa 30° vom Äquator) neu erstellt: Nähte bei Andros, Sri Lanka, dem Great Barrier Reef und Singapur sind behoben, der helle Flachwassersaum um Riffe und Untiefen bleibt erhalten; die Methode der Landmaske ist die vom 2026-11-27. Die Version 2026-12-14 hat den arktischen Küstengürtel der Ebene coast (Zoomstufen 12–13, nördlich von etwa 60°N) mit einer Maske neu zugeschnitten, die Meereis und Schnee von Land unterscheidet; am 2026-12-15 wurde die Ebene land im selben Gürtel an diese neue Küstenlinie angepasst, sodass altes Meereis nicht mehr durchscheint. Die Version 2026-12-15 hat den Küstengürtel zwischen etwa 60°N und 60°S (Ebenen coast und coast14, Zoomstufen 12–14, etwa 31.000 Gebiete) mit der Methode vom 2026-12-01 neu erstellt: keine geraden Schnitte an Kachelgrenzen, und dunkle Flecken auf Meer und Seen, die als Land gelesen wurden, sind entfernt; die Antarktis und 120 bei der Prüfung ausgenommene Gebiete behalten ihre früheren Kacheln. Seit dem 2026-12-14 werden Regionsgrenzen (Verwaltungseinheiten erster Ebene) nur noch an Land gezeichnet. Ostsee-Tiefenebene (53–66°N, 9–30,5°E, EMODnet DTM 2024) am 2026-12-09 hinzugefügt. Reliefschummerung der Arktis (Land nördlich von etwa 82,6°N, ArcticDEM v4.1) am 2026-12-10 hinzugefügt. Kanadische Tiefenebene (CHS NONNA-100, 40–85°N) am 2026-12-11 hinzugefügt. Am 2026-12-13 ersetzten zwei Meeresbodenrelief-Ebenen die getrennten Tiefenebenen für Arktis, Norwegen, Ostsee und Kanada: eine für alle Meere (Zoomstufen 3–8) und eine dort, wo feinere Vermessungsgitter vorliegen (Zoomstufen 9–11). Am 2026-12-19 kamen drei Meeresbodengitter hinzu: die Synthese der Hawaii-Hauptinseln (HMRG, 50 m), das Modell der deutschen Nord- und Ostsee (BSH, 50 m) und das dänische Tiefenmodell (Denmark's Depth Model, 50 m).",
-        "fr": "Publiées le 2026-12-01 (en ligne depuis le 2026-12-02), le 2026-12-14 et le 2026-12-15. La version 2026-12-01 a reconstruit les couches land, coast et coast14 sous les tropiques (jusqu'à environ 30° de l'équateur) : les raccords à Andros, au Sri Lanka, sur la Grande Barrière de corail et à Singapour sont corrigés et le liseré clair des hauts-fonds autour des récifs est conservé ; la méthode du masque terrestre est celle du 2026-11-27. La version 2026-12-14 a redécoupé la bande côtière arctique de la couche coast (niveaux de zoom 12–13, au nord d'environ 60°N) avec un masque qui distingue la glace de mer et la neige de la terre, et le 2026-12-15 la couche land de la même bande a été ajustée à ce nouveau trait de côte, si bien que l'ancienne glace de mer n'apparaît plus. La version 2026-12-15 a refait la bande côtière entre environ 60°N et 60°S (couches coast et coast14, niveaux de zoom 12–14, environ 31 000 zones) avec la méthode du 2026-12-01 : plus de coupures droites aux bords des tuiles, et les taches sombres sur la mer et les lacs lues comme de la terre sont supprimées ; l'Antarctique et 120 zones écartées lors de la revue gardent leurs tuiles antérieures. Depuis le 2026-12-14, les limites des régions (unités administratives de premier niveau) ne sont tracées que sur la terre. Couche de profondeur de la Baltique (53–66°N, 9–30,5°E, EMODnet DTM 2024) ajoutée le 2026-12-09. Ombrage du relief arctique (terres au nord d'environ 82,6°N, ArcticDEM v4.1) ajouté le 2026-12-10. Couche de profondeur canadienne (CHS NONNA-100, 40–85°N) ajoutée le 2026-12-11. Le 2026-12-13, deux couches de relief du fond marin ont remplacé les couches de profondeur séparées de l'Arctique, de la Norvège, de la Baltique et du Canada : l'une pour toutes les mers (niveaux de zoom 3–8), l'autre là où existent des grilles de levé plus fines (niveaux 9–11). Le 2026-12-19, trois grilles du fond marin ont été ajoutées : la synthèse des principales îles d'Hawaï (HMRG, 50 m), le modèle des eaux allemandes de la mer du Nord et de la Baltique (BSH, 50 m) et le modèle de profondeur du Danemark (Denmark's Depth Model, 50 m)."
+        "en": "Released 2026-12-01 (online since 2026-12-02), 2026-12-14 and 2026-12-15. Release 2026-12-01 rebuilt the layers land, coast and coast14 in the tropics (within about 30° of the equator): seams at Andros, Sri Lanka, the Great Barrier Reef and Singapore are fixed and the shallow-water halo of reefs and shoals is kept; the land mask method is that of 2026-11-27. Release 2026-12-14 re-cut the Arctic coastal belt of the layer coast (zoom levels 12–13, north of about 60°N) with a mask that tells sea ice and snow from land, and on 2026-12-15 the layer land in the same belt was cut to that new shoreline, so old sea ice no longer shows through. Release 2026-12-15 re-made the coastal belt between about 60°N and 60°S (layers coast and coast14, zoom levels 12–14, about 31,000 areas) with the method of 2026-12-01: no straight cuts at tile borders, and dark patches read as land on the sea and on lakes are removed; Antarctica and 120 reviewed areas keep their earlier tiles. Since 2026-12-14 the borders of regions (first-level administrative units) are drawn only on land. Baltic depth layer (53–66°N, 9–30.5°E, EMODnet DTM 2024) added on 2026-12-09. Arctic relief shading (land north of about 82.6°N, ArcticDEM v4.1) added on 2026-12-10. Canadian depth layer (CHS NONNA-100, 40–85°N) added on 2026-12-11. On 2026-12-13 two sea-floor relief layers replaced the separate Arctic, Norway, Baltic and Canadian depth layers: one for all seas (zoom levels 3–8) and one where finer survey grids exist (zoom levels 9–11). On 2026-12-19 three sea-floor grids were added: the Main Hawaiian Islands synthesis (HMRG, 50 m), the German North Sea and Baltic Sea model (BSH, 50 m) and Denmark's Depth Model (50 m). On 2026-12-23 an optional Arctic rivers layer (north of 57°N, zoom levels 6–10) was added; it is switched off by default.",
+        "pl": "Wydania z 2026-12-01 (dostępne od 2026-12-02), 2026-12-14 i 2026-12-15. Wydanie 2026-12-01 przebudowało warstwy land, coast i coast14 w tropikach (do ok. 30° od równika): poprawiono szwy przy Andros, Sri Lance, Wielkiej Rafie Koralowej i Singapurze, a jasna otoczka płycizn wokół raf i mielizn została zachowana; metoda maski lądu jest taka jak 2026-11-27. Wydanie 2026-12-14 na nowo przycięło arktyczny pas przybrzeżny warstwy coast (poziomy powiększenia 12–13, na północ od ok. 60°N) maską, która odróżnia lód morski i śnieg od lądu, a 2026-12-15 warstwę land w tym samym pasie docięto do nowej linii brzegu, więc stary lód morski już nie prześwituje. Wydanie 2026-12-15 na nowo wykonało pas wybrzeży między ok. 60°N a 60°S (warstwy coast i coast14, poziomy powiększenia 12–14, ok. 31 000 obszarów) metodą z 2026-12-01: bez prostych cięć na granicach kafli, a ciemne plamy na morzu i jeziorach odczytane jako ląd są usuwane; Antarktyda i 120 obszarów odrzuconych w przeglądzie zachowują wcześniejsze kafle. Od 2026-12-14 granice regionów (jednostek administracyjnych pierwszego rzędu) są rysowane tylko na lądzie. Warstwa głębokości Bałtyku (53–66°N, 9–30,5°E, EMODnet DTM 2024) dodana 2026-12-09. Cieniowanie rzeźby Arktyki (ląd na północ od ok. 82,6°N, ArcticDEM v4.1) dodane 2026-12-10. Kanadyjska warstwa głębokości (CHS NONNA-100, 40–85°N) dodana 2026-12-11. 2026-12-13 dwie warstwy rzeźby dna zastąpiły osobne warstwy głębokości Arktyki, Norwegii, Bałtyku i Kanady: jedna obejmuje wszystkie morza (poziomy powiększenia 3–8), druga miejsca z dokładniejszymi siatkami pomiarowymi (poziomy 9–11). 2026-12-19 doszły trzy siatki dna: synteza głównych Wysp Hawajskich (HMRG, 50 m), model niemieckiej części Morza Północnego i Bałtyku (BSH, 50 m) oraz duński model głębokości (Denmark's Depth Model, 50 m). 2026-12-23 doszła opcjonalna warstwa rzek Arktyki (na północ od 57°N, poziomy powiększenia 6–10), domyślnie wyłączona.",
+        "de": "Veröffentlicht am 2026-12-01 (online seit 2026-12-02), am 2026-12-14 und am 2026-12-15. Die Version 2026-12-01 hat die Ebenen land, coast und coast14 in den Tropen (bis etwa 30° vom Äquator) neu erstellt: Nähte bei Andros, Sri Lanka, dem Great Barrier Reef und Singapur sind behoben, der helle Flachwassersaum um Riffe und Untiefen bleibt erhalten; die Methode der Landmaske ist die vom 2026-11-27. Die Version 2026-12-14 hat den arktischen Küstengürtel der Ebene coast (Zoomstufen 12–13, nördlich von etwa 60°N) mit einer Maske neu zugeschnitten, die Meereis und Schnee von Land unterscheidet; am 2026-12-15 wurde die Ebene land im selben Gürtel an diese neue Küstenlinie angepasst, sodass altes Meereis nicht mehr durchscheint. Die Version 2026-12-15 hat den Küstengürtel zwischen etwa 60°N und 60°S (Ebenen coast und coast14, Zoomstufen 12–14, etwa 31.000 Gebiete) mit der Methode vom 2026-12-01 neu erstellt: keine geraden Schnitte an Kachelgrenzen, und dunkle Flecken auf Meer und Seen, die als Land gelesen wurden, sind entfernt; die Antarktis und 120 bei der Prüfung ausgenommene Gebiete behalten ihre früheren Kacheln. Seit dem 2026-12-14 werden Regionsgrenzen (Verwaltungseinheiten erster Ebene) nur noch an Land gezeichnet. Ostsee-Tiefenebene (53–66°N, 9–30,5°E, EMODnet DTM 2024) am 2026-12-09 hinzugefügt. Reliefschummerung der Arktis (Land nördlich von etwa 82,6°N, ArcticDEM v4.1) am 2026-12-10 hinzugefügt. Kanadische Tiefenebene (CHS NONNA-100, 40–85°N) am 2026-12-11 hinzugefügt. Am 2026-12-13 ersetzten zwei Meeresbodenrelief-Ebenen die getrennten Tiefenebenen für Arktis, Norwegen, Ostsee und Kanada: eine für alle Meere (Zoomstufen 3–8) und eine dort, wo feinere Vermessungsgitter vorliegen (Zoomstufen 9–11). Am 2026-12-19 kamen drei Meeresbodengitter hinzu: die Synthese der Hawaii-Hauptinseln (HMRG, 50 m), das Modell der deutschen Nord- und Ostsee (BSH, 50 m) und das dänische Tiefenmodell (Denmark's Depth Model, 50 m). Am 2026-12-23 kam eine optionale Ebene der arktischen Flüsse hinzu (nördlich von 57°N, Zoomstufen 6–10); sie ist standardmäßig ausgeschaltet.",
+        "fr": "Publiées le 2026-12-01 (en ligne depuis le 2026-12-02), le 2026-12-14 et le 2026-12-15. La version 2026-12-01 a reconstruit les couches land, coast et coast14 sous les tropiques (jusqu'à environ 30° de l'équateur) : les raccords à Andros, au Sri Lanka, sur la Grande Barrière de corail et à Singapour sont corrigés et le liseré clair des hauts-fonds autour des récifs est conservé ; la méthode du masque terrestre est celle du 2026-11-27. La version 2026-12-14 a redécoupé la bande côtière arctique de la couche coast (niveaux de zoom 12–13, au nord d'environ 60°N) avec un masque qui distingue la glace de mer et la neige de la terre, et le 2026-12-15 la couche land de la même bande a été ajustée à ce nouveau trait de côte, si bien que l'ancienne glace de mer n'apparaît plus. La version 2026-12-15 a refait la bande côtière entre environ 60°N et 60°S (couches coast et coast14, niveaux de zoom 12–14, environ 31 000 zones) avec la méthode du 2026-12-01 : plus de coupures droites aux bords des tuiles, et les taches sombres sur la mer et les lacs lues comme de la terre sont supprimées ; l'Antarctique et 120 zones écartées lors de la revue gardent leurs tuiles antérieures. Depuis le 2026-12-14, les limites des régions (unités administratives de premier niveau) ne sont tracées que sur la terre. Couche de profondeur de la Baltique (53–66°N, 9–30,5°E, EMODnet DTM 2024) ajoutée le 2026-12-09. Ombrage du relief arctique (terres au nord d'environ 82,6°N, ArcticDEM v4.1) ajouté le 2026-12-10. Couche de profondeur canadienne (CHS NONNA-100, 40–85°N) ajoutée le 2026-12-11. Le 2026-12-13, deux couches de relief du fond marin ont remplacé les couches de profondeur séparées de l'Arctique, de la Norvège, de la Baltique et du Canada : l'une pour toutes les mers (niveaux de zoom 3–8), l'autre là où existent des grilles de levé plus fines (niveaux 9–11). Le 2026-12-19, trois grilles du fond marin ont été ajoutées : la synthèse des principales îles d'Hawaï (HMRG, 50 m), le modèle des eaux allemandes de la mer du Nord et de la Baltique (BSH, 50 m) et le modèle de profondeur du Danemark (Denmark's Depth Model, 50 m). Le 2026-12-23, une couche facultative des fleuves de l'Arctique a été ajoutée (au nord de 57°N, niveaux de zoom 6–10) ; elle est désactivée par défaut."
       },
       "sources": [
         "copernicus-sentinel-2-2021-2026",
@@ -49,7 +49,10 @@
         "hmrg-mhi-50m-v21",
         "bsh-dgm-50m",
         "dk-ddm-50m",
-        "arcticdem-v4-1"
+        "arcticdem-v4-1",
+        "esa-worldcover-2021-water",
+        "hydrolakes-v1",
+        "hydrorivers-v1"
       ],
       "landMaskMethodUrls": [
         {
@@ -1467,6 +1470,93 @@
         "fr": "NE PAS UTILISER POUR LA NAVIGATION — cette couche de profondeur ne doit pas être utilisée pour la navigation ni à aucune fin touchant à la sécurité en mer."
       },
       "notice": "The Danish Geodata Agency does not endorse this map."
+    },
+    "esa-worldcover-2021-water": {
+      "name": "ESA WorldCover 10 m 2021 (v200), water class",
+      "providerUrl": "https://esa-worldcover.org/en/data-access",
+      "version": "10 m, 2021, v200",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Zanaga, D., et al. (2022). doi:10.5281/zenodo.7254221",
+      "creditLink": {
+        "text": "doi:10.5281/zenodo.7254221",
+        "url": "https://doi.org/10.5281/zenodo.7254221"
+      },
+      "role": {
+        "en": "Shape of the blue river colour in the Arctic rivers layer (north of 57°N, zoom levels 6–10). Optional layer, switched off by default.",
+        "pl": "Kształt niebieskiego koloru rzek w warstwie rzek Arktyki (na północ od 57°N, poziomy powiększenia 6–10). Warstwa opcjonalna, domyślnie wyłączona.",
+        "de": "Form der blauen Flussfarbe in der Ebene der arktischen Flüsse (nördlich von 57°N, Zoomstufen 6–10). Optionale Ebene, standardmäßig ausgeschaltet.",
+        "fr": "Forme de la couleur bleue des cours d'eau dans la couche des fleuves de l'Arctique (au nord de 57°N, niveaux de zoom 6–10). Couche facultative, désactivée par défaut."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Water averaged to 80 m, lakes and small streams taken out, drawn as a plain tint.",
+          "pl": "Woda uśredniona do 80 m, usunięte jeziora i małe cieki, narysowana jednolitym kolorem.",
+          "de": "Wasser auf 80 m gemittelt, Seen und kleine Wasserläufe entfernt, als einheitliche Farbfläche dargestellt.",
+          "fr": "Eau moyennée à 80 m, lacs et petits cours d'eau retirés, dessinée en teinte unie."
+        }
+      }
+    },
+    "hydrolakes-v1": {
+      "name": "HydroLAKES",
+      "providerUrl": "https://www.hydrosheds.org/products/hydrolakes",
+      "version": "v1.0",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "HydroLAKES (CC BY 4.0): Messager, M.L., et al. (2016). Nature Communications 7:13603. doi:10.1038/ncomms13603",
+      "creditLink": {
+        "text": "doi:10.1038/ncomms13603",
+        "url": "https://doi.org/10.1038/ncomms13603"
+      },
+      "role": {
+        "en": "Tells lakes from rivers in the Arctic rivers layer. Optional layer, switched off by default.",
+        "pl": "Odróżnia jeziora od rzek w warstwie rzek Arktyki. Warstwa opcjonalna, domyślnie wyłączona.",
+        "de": "Unterscheidet Seen von Flüssen in der Ebene der arktischen Flüsse. Optionale Ebene, standardmäßig ausgeschaltet.",
+        "fr": "Distingue les lacs des cours d'eau dans la couche des fleuves de l'Arctique. Couche facultative, désactivée par défaut."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Lake outlines reprojected, rasterised and widened by 150 m; used only to classify water, the outlines themselves are not shown.",
+          "pl": "Obrysy jezior przeliczone na inne odwzorowanie, zamienione na siatkę i poszerzone o 150 m; służą tylko do klasyfikacji wody, samych obrysów mapa nie pokazuje.",
+          "de": "Seeumrisse umprojiziert, gerastert und um 150 m erweitert; nur zur Einordnung des Wassers verwendet, die Umrisse selbst werden nicht gezeigt.",
+          "fr": "Contours des lacs reprojetés, rastérisés et élargis de 150 m ; ils servent uniquement à classer l'eau, les contours eux-mêmes ne sont pas affichés."
+        }
+      }
+    },
+    "hydrorivers-v1": {
+      "name": "HydroRIVERS (HydroSHEDS version 1)",
+      "providerUrl": "https://www.hydrosheds.org/products/hydrorivers",
+      "version": "v1.0",
+      "licence": {
+        "name": "HydroSHEDS version 1 licence",
+        "url": "https://www.hydrosheds.org/products/hydrorivers"
+      },
+      "credit": "HydroRIVERS: Lehner, B., Grill, G. (2013). Hydrological Processes 27(15): 2171-2186. HydroSHEDS: Lehner, B., Verdin, K., Jarvis, A. (2008). Eos, Transactions, AGU, 89(10): 93-94. This product (Arctic rivers overlay) incorporates data from the HydroSHEDS version 1 database which is © World Wildlife Fund, Inc. (2006-2022) and has been used herein under license. WWF has not evaluated the data as altered and incorporated within Arctic rivers overlay, and therefore gives no warranty regarding its accuracy, completeness, currency or suitability for any particular purpose. Portions of the HydroSHEDS v1 database incorporate data which are the intellectual property rights of © USGS (2006-2008), NASA (2000-2005), ESRI (1992-1998), CIAT (2004-2006), UNEP-WCMC (1993), WWF (2004), Commonwealth of Australia (2007), and Her Royal Majesty and the British Crown and are used under license. The HydroSHEDS v1 database and more information are available at https://www.hydrosheds.org.",
+      "creditLink": {
+        "text": "https://www.hydrosheds.org",
+        "url": "https://www.hydrosheds.org"
+      },
+      "role": {
+        "en": "Tells which water is a large river (mean flow) in the Arctic rivers layer. Optional layer, switched off by default.",
+        "pl": "Wskazuje, która woda jest dużą rzeką (średni przepływ) w warstwie rzek Arktyki. Warstwa opcjonalna, domyślnie wyłączona.",
+        "de": "Zeigt, welches Wasser ein großer Fluss ist (mittlerer Abfluss), in der Ebene der arktischen Flüsse. Optionale Ebene, standardmäßig ausgeschaltet.",
+        "fr": "Indique quelle eau est un grand cours d'eau (débit moyen) dans la couche des fleuves de l'Arctique. Couche facultative, désactivée par défaut."
+      },
+      "modified": {
+        "value": true,
+        "how": {
+          "en": "Used only to select large rivers; no river line is drawn.",
+          "pl": "Służy tylko do wyboru dużych rzek; mapa nie rysuje żadnej linii rzek.",
+          "de": "Nur zur Auswahl großer Flüsse verwendet; es wird keine Flusslinie gezeichnet.",
+          "fr": "Utilisé uniquement pour sélectionner les grands cours d'eau ; aucune ligne de cours d'eau n'est dessinée."
+        }
+      }
     }
   },
   "ui": {

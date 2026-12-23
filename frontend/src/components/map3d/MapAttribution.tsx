@@ -3,6 +3,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { OVERLAY_LEGENDS } from "./useBasemapStyle";
 
 /**
  * The basemap's source credits as a compact "(i)" in the map's bottom-right corner (Michał 13.11:
@@ -20,7 +21,7 @@ import { useTranslation } from "react-i18next";
  */
 
 type MapLike = {
-  getStyle?: () => { sources?: Record<string, { attribution?: string }> } | undefined;
+  getStyle?: () => { sources?: Record<string, { attribution?: string }>; metadata?: unknown } | undefined;
   on?: (ev: string, fn: () => void) => void;
   off?: (ev: string, fn: () => void) => void;
 };
@@ -71,6 +72,7 @@ export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | nul
   const { t, i18n } = useTranslation("common");
   const [open, setOpen] = useState(true);
   const [credits, setCredits] = useState<string[]>([]);
+  const [legends, setLegends] = useState<Record<string, Partial<Record<Lang, string>>>>({});
 
   useEffect(() => { if (folded) setOpen(false); }, [folded]);
   // Counted from when the credits first show (the style has loaded), not from mount.
@@ -85,8 +87,12 @@ export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | nul
     let map: MapLike | null | undefined;
     let timer: ReturnType<typeof setInterval> | undefined;
     const read = () => {
-      let sources: Record<string, { attribution?: string }> = {};
-      try { sources = map?.getStyle?.()?.sources ?? {}; } catch { return; }  // style not parsed yet
+      let style: ReturnType<NonNullable<MapLike["getStyle"]>>;
+      try { style = map?.getStyle?.(); } catch { return; }  // style not parsed yet
+      const sources = style?.sources ?? {};
+      const meta = (style?.metadata as Record<string, typeof legends> | undefined)?.[OVERLAY_LEGENDS] ?? {};
+      const live = Object.fromEntries(Object.entries(meta).filter(([id]) => id in sources));
+      setLegends(prev => (JSON.stringify(prev) === JSON.stringify(live) ? prev : live));
       const seen = [...new Set(Object.values(sources).map(s => s.attribution && withoutStyleCreator(s.attribution.replace(STYLE_SOURCES_LINK, "")).trim()).filter(Boolean) as string[])];
       setCredits(prev => (prev.join("\n") === seen.join("\n") ? prev : seen));
     };
@@ -129,6 +135,10 @@ export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | nul
             <span aria-hidden="true">→</span>
           </a>
           <p className="mb-1 text-[11px] text-white/90">{creatorLine(lang)}</p>
+          {Object.entries(legends).map(([id, l]) => {
+            const text = l[lang] ?? l.en;
+            return text ? <p key={id} className="mb-1 text-white/90">{text}</p> : null;
+          })}
           {credits.map((c, i) => (
             <span key={i}>{i > 0 && " · "}{toNodes(c, String(i))}</span>
           ))}

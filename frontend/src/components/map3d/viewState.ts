@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Based on Abyssal Claims — © 2026 Michal Mazurowski — https://something-rare.com
 
-import { useEffect, useState } from "react";
 import { MapView } from "@deck.gl/core";
 import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from "maplibre-gl";
 
@@ -120,68 +119,3 @@ export const tooltipStyle = {
   pointerEvents: "none" as const,
   maxWidth: "260px",
 };
-
-const SHADE_KEY = "abyssal_basemap_shade";
-
-function validShade(v: unknown): number | null {
-  return typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1 ? Math.round(v * 20) / 20 : null;
-}
-
-function cachedShade(): number {
-  try {
-    const raw = localStorage.getItem(SHADE_KEY);
-    return (raw === null ? null : validShade(Number(raw))) ?? DEFAULT_SHADE;
-  } catch { return DEFAULT_SHADE; }
-}
-
-/** The published `floor-shade` style with the admin's value baked in: the global-state default, and at 0
- *  the `*_str` layers hidden from the start, so their tiles are never requested (hiding them after load
- *  is too late: the first tiles are already on the wire). Sources and their attribution are untouched. */
-function withShade(style: StyleSpecification, shade: number): StyleSpecification {
-  const st = style as StyleSpecification & { state?: Record<string, { default: unknown }> };
-  return {
-    ...st,
-    state: { ...(st.state ?? {}), shade: { default: shade } },
-    layers: st.layers.map(l => (shade === 0 && l.id.endsWith("_str")
-      ? ({ ...l, layout: { ...(l.layout ?? {}), visibility: "none" } } as LayerSpecification)
-      : l)),
-  } as StyleSpecification;
-}
-
-/** The map's style: a URL at the default shading (or the legacy object), otherwise the `floor-shade`
- *  style with the admin's value baked in (`undefined` for the moment it takes to fetch it).
- *  Starts from the value this browser saw last, so a normal visit never swaps styles, then asks
- *  GET /api/v1/map/settings; a changed value swaps the style once.
- *  ⛔ Never touches the sources' attribution (the contract forbids trimming it, also at 0). */
-export function useBasemapStyle(language: string | undefined): string | StyleSpecification | undefined {
-  const [shade, setShade] = useState(cachedShade);
-  useEffect(() => {
-    if (!USE_ABYSSAL_BASEMAP) return;
-    let gone = false;
-    fetch("/api/v1/map/settings")
-      .then(r => (r.ok ? r.json() : null))
-      .then(j => {
-        const s = validShade(j?.shade);
-        if (gone || s === null) return;
-        try { localStorage.setItem(SHADE_KEY, String(s)); } catch { /* private mode */ }
-        setShade(s);
-      })
-      .catch(() => { /* keep the last known value */ });
-    return () => { gone = true; };
-  }, []);
-  const url = abyssalBasemapStyle(language, shade);
-  const [shaded, setShaded] = useState<{ url: string; shade: number; style: StyleSpecification | null } | null>(null);
-  useEffect(() => {
-    if (!USE_ABYSSAL_BASEMAP || shade === DEFAULT_SHADE) return;
-    let gone = false;
-    fetch(url)
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((style: StyleSpecification) => { if (!gone) setShaded({ url, shade, style: withShade(style, shade) }); })
-      // Fallback: the plain URL, i.e. the style's own default shading. Heavier at 0, never a blank map.
-      .catch(() => { if (!gone) setShaded({ url, shade, style: null }); });
-    return () => { gone = true; };
-  }, [url, shade]);
-  if (!USE_ABYSSAL_BASEMAP) return BASEMAP;
-  if (shade === DEFAULT_SHADE) return url;
-  return shaded && shaded.url === url && shaded.shade === shade ? (shaded.style ?? url) : undefined;
-}

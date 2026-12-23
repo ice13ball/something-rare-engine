@@ -108,7 +108,7 @@ import {
   markDepthLookupFailed, depthLineFromCache,
 } from "./map3d/depthCache";
 import { fetchPipelineAtPoint } from "./map3d/pipelineLookup";
-import { MAP_VIEW, tooltipStyle, useBasemapStyle } from "./map3d/viewState";
+import { MAP_VIEW, tooltipStyle } from "./map3d/viewState"; import { useBasemapStyle } from "./map3d/useBasemapStyle";
 import { FieldBitmapLayer } from "./map3d/fieldBitmapLayer";
 import { useLayerFetcher } from "./map3d/useLayerFetcher";
 import { glodapPoints, glodapColor, carbonDrawing, glodapYearBounds, type GlodapCastsDoc, type GlodapPoint } from "../utils/glodapPoints";
@@ -717,7 +717,7 @@ export function Map3D() {
   const mapRef = useRef<any>(null);
   const [attribFolded, setAttribFolded] = useState(false);
   const getBaseMap = useCallback(() => mapRef.current?.getMap?.(), []);
-  const basemapStyle = useBasemapStyle(i18n.language);  // admin shading (Michał 18.12)
+  const basemapStyle = useBasemapStyle(i18n.language);  // admin shading and Arctic rivers (Michał 18.12, 23.12)
 
   const argoTrailsFetchedRef     = useRef(false);
   const hotspotsFetchStartedRef  = useRef(false);

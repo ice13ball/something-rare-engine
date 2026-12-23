@@ -3,10 +3,13 @@
 
 """Site-wide basemap settings the operator sets in the admin panel (Michał 18.12.2026).
 
-Today one value: `shade`, the strength of the seafloor relief shading, 0–1 in steps of 0.05,
-default 0.6. The contract with the basemap (style `floor-shade-{lang}`, MapLibre global state
-`shade`) is `abyssal-basemap/docs/cieniowanie-regulowane.md`. The site reads the value with
+`shade`: the strength of the seafloor relief shading, 0–1 in steps of 0.05, default 0.6.
+The contract with the basemap (style `floor-shade-{lang}`, MapLibre global state `shade`) is
+`abyssal-basemap/docs/cieniowanie-regulowane.md`. The site reads the values with
 GET /v1/map/settings; at the default it keeps today's style, so the default costs no extra bytes.
+
+`rivers`: the Arctic rivers overlay on or off, default off (Michał 23.12.2026); contract
+`abyssal-basemap/docs/rzeki-arktyki-przelacznik.md`.
 
 One row per key, value as JSONB, so the next switch (the "uncertain shore" sign) is a new key and
 a new validator, not a new table.
@@ -18,13 +21,13 @@ import time
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response
-from pydantic import BaseModel
+from pydantic import BaseModel, StrictBool
 
 import audit
 import db as _db
 from routers.admin_api import require_super_admin
 
-DEFAULTS: dict[str, float] = {"shade": 0.6}
+DEFAULTS: dict[str, float | bool] = {"shade": 0.6, "rivers": False}
 
 MAP_SETTINGS_DDL = """
 CREATE TABLE IF NOT EXISTS map_settings (
@@ -55,16 +58,25 @@ def validate_shade(value: object) -> float:
     return round(steps * 0.05, 2)
 
 
-async def read_settings() -> dict[str, float]:
+def validate_rivers(value: object) -> bool:
+    if not isinstance(value, bool):
+        raise ValueError("rivers must be true or false")
+    return value
+
+
+VALIDATORS = {"shade": validate_shade, "rivers": validate_rivers}
+
+
+async def read_settings() -> dict[str, float | bool]:
     """Stored values over the defaults. A stored value that no longer validates falls back to
     the default, so a bad row cannot break the map for every visitor."""
     out = dict(DEFAULTS)
     async with _db.pool.acquire() as conn:
         rows = await conn.fetch("SELECT key, value FROM map_settings")
     for r in rows:
-        if r["key"] == "shade":
+        if r["key"] in VALIDATORS:
             try:
-                out["shade"] = validate_shade(json.loads(r["value"]))
+                out[r["key"]] = VALIDATORS[r["key"]](json.loads(r["value"]))
             except ValueError:
                 pass
     return out
@@ -91,7 +103,9 @@ admin_router = APIRouter(prefix="/admin/api", dependencies=[Depends(require_supe
 
 
 class _SettingsBody(BaseModel):
-    shade: float
+    """Only the keys that are sent are written, so saving one setting never resets another."""
+    shade: float | None = None
+    rivers: StrictBool | None = None
 
 
 @admin_router.get("/map-settings")
@@ -103,18 +117,21 @@ async def admin_get_map_settings():
 async def admin_put_map_settings(body: _SettingsBody, admin=Depends(require_super_admin)):
     global _cache
     try:
-        shade = validate_shade(body.shade)
+        changes = {k: VALIDATORS[k](v) for k, v in body.model_dump(exclude_none=True).items()}
     except ValueError as e:
         raise HTTPException(422, str(e))
+    if not changes:
+        raise HTTPException(422, "nothing to save")
     actor = admin["username"]
-    async with _db.pool.acquire() as conn:
-        old = await conn.fetchval("SELECT value FROM map_settings WHERE key = 'shade'")
-        await conn.execute(
-            "INSERT INTO map_settings (key, value, updated_at, updated_by) VALUES ('shade', $1, now(), $2) "
-            "ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now(), "
-            "updated_by = EXCLUDED.updated_by",
-            json.dumps(shade), actor)
-        await audit.write_audit(conn, actor, "map_setting", "shade",
-                                {"old": json.loads(old) if old else None, "new": shade})
+    async with _db.pool.acquire() as conn, conn.transaction():
+        for key, value in changes.items():
+            old = await conn.fetchval("SELECT value FROM map_settings WHERE key = $1", key)
+            await conn.execute(
+                "INSERT INTO map_settings (key, value, updated_at, updated_by) VALUES ($1, $2, now(), $3) "
+                "ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now(), "
+                "updated_by = EXCLUDED.updated_by",
+                key, json.dumps(value), actor)
+            await audit.write_audit(conn, actor, "map_setting", key,
+                                    {"old": json.loads(old) if old else None, "new": value})
     _cache = None
     return await read_settings()
