@@ -992,6 +992,66 @@
           "label": "2500 m nad poziomem morza lub wyżej"
         }
       ]
+    },
+    "antarctica-bed": {
+      "label": "Dno pod lądolodem Antarktydy (model)",
+      "description": "Modelowana wysokość podłoża pod lądolodem Antarktydy leżącym na lądzie, na siatce 1 km, w metrach względem geoidy (ok. poziomu morza). Model łączy radarowe pomiary grubości lodu z danymi o powierzchni lodu, prędkości i bilansie śniegu.",
+      "reading": "Niebieski oznacza podłoże poniżej poziomu morza, od zielonego do brązowego powyżej; kolor zmienia się wyraźnie na 0 m. Kliknij lądolód, aby zobaczyć wysokość podłoża, przedział 90%, grubość lodu i odległość od najbliższego pomiaru radarowego.",
+      "limitations": "Modelowana wysokość podłoża pod lądolodem Antarktydy leżącym na lądzie, siatka 1 km. Eksperymentalny wynik modelu, nie pomiar i nie do nawigacji. Typowy błąd grubości lodu z dala od linii radarowych wynosi około 280 m, a na Wybrzeżu Siple’a i w obszarach bez pomiarów jest większy. Istnieją nowsze opublikowane mapy, które mogą być dokładniejsze. Mapa nie może pokazać obszaru wokół bieguna, na południe od ok. 85°S. Test na 232 000 komórek zmierzonych od 2013 roku: błąd RMSE grubości lodu ok. 278 m. Testowana wersja uczyła się tylko na starszych pomiarach; pokazana tu mapa korzysta ze wszystkich.",
+      "source": "Własny model według metody Palmera i in. 2025 (doi:10.1017/jog.2025.10071). Dane wejściowe: ujednolicone punkty Bedmap2 i Bedmap3 (UK Polar Data Centre, CC BY 4.0, uśrednione do siatki i oczyszczone), BedMachine Antarctica v4, prędkość lodu MEaSUREs, RACMO2.3p2 (CC BY 4.0, przekształcone).",
+      "dataSources": [
+        {
+          "name": "Jak powstała ta warstwa",
+          "url": "/antarctica-bed-method?lang=pl"
+        },
+        {
+          "name": "Palmer et al. 2025 (method), CC BY 4.0",
+          "url": "https://doi.org/10.1017/jog.2025.10071"
+        },
+        {
+          "name": "Bedmap2 standardised points, UK Polar Data Centre, CC BY 4.0",
+          "url": "https://doi.org/10.5285/2fd95199-365e-4da1-ae26-3b6d48b3e6ac"
+        },
+        {
+          "name": "Bedmap3 standardised points, UK Polar Data Centre, CC BY 4.0",
+          "url": "https://doi.org/10.5285/91523ff9-d621-46b3-87f7-ffb6efcd1847"
+        },
+        {
+          "name": "BedMachine Antarctica v4, NSIDC",
+          "url": "https://doi.org/10.5067/POJQI54A45HX"
+        },
+        {
+          "name": "MEaSUREs Antarctica ice velocity, NSIDC",
+          "url": "https://doi.org/10.5067/PZ3NJ5RXRH10"
+        },
+        {
+          "name": "RACMO2.3p2 2 km, CC BY 4.0",
+          "url": "https://doi.org/10.5281/zenodo.10007855"
+        }
+      ],
+      "colorRamp": [
+        {
+          "label": "2000 m poniżej poziomu morza lub głębiej"
+        },
+        {
+          "label": "1000 m poniżej poziomu morza"
+        },
+        {
+          "label": "200 m poniżej poziomu morza"
+        },
+        {
+          "label": "Tuż poniżej poziomu morza"
+        },
+        {
+          "label": "Tuż powyżej poziomu morza"
+        },
+        {
+          "label": "900 m nad poziomem morza"
+        },
+        {
+          "label": "2500 m nad poziomem morza lub wyżej"
+        }
+      ]
     }
   },
   "header": {
@@ -1249,7 +1309,8 @@
     "pipelines_title": "Rurociągi morskie — brak daty",
     "pipelines": "Każdy rurociąg ma status zapisany przez źródło, a nie datę pomiaru. Cztery rejestry sprawdzamy co tydzień; NSTA publikuje około dwa razy w roku, a BOEM co miesiąc, więc zmiana może pojawić się u nas dopiero po takim czasie.",
     "fresh_pipelines": "Sprawdzane co tydzień; NSTA około dwa razy w roku, BOEM co miesiąc",
-    "fresh_greenland_bed": "statyczny wynik modelu z grudnia 2026; nie aktualizuje się automatycznie"
+    "fresh_greenland_bed": "statyczny wynik modelu z grudnia 2026; nie aktualizuje się automatycznie",
+    "fresh_antarctica_bed": "statyczny wynik modelu z grudnia 2026; nie aktualizuje się automatycznie"
   },
   "verify": {
     "primaryTitle": "Źródła pierwotne",

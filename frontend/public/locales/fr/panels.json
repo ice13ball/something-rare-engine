@@ -425,6 +425,11 @@
       "toggle": "Groenland sous la glace",
       "notice": "Altitude modélisée du socle sous la calotte glaciaire posée du Groenland, grille de 750 m. Résultat de modèle expérimental : ni une mesure, ni un support de navigation. Environ 90 % des mesures radar indépendantes se situent dans l'intervalle indiqué. Les auges glaciaires profondes sont généralement représentées trop peu profondes, surtout loin des lignes radar.",
       "scaleHint": "Bleu : socle sous le niveau de la mer. Vert à brun : au-dessus."
+    },
+    "antarcticaBed": {
+      "toggle": "Antarctique sous la glace",
+      "notice": "Altitude modélisée du socle sous la calotte glaciaire posée de l’Antarctique, grille de 1 km. Résultat de modèle expérimental : ni une mesure, ni un support de navigation. L’erreur typique sur l’épaisseur de glace est d’environ 280 m loin des lignes radar, et davantage sur la côte de Siple et dans les zones sans mesures. Des cartes publiées plus récentes existent et peuvent être plus précises.",
+      "scaleHint": "Bleu : socle sous le niveau de la mer. Vert à brun : au-dessus. La carte ne peut pas montrer la zone au sud d’environ 85°S."
     }
   },
   "filters": {
@@ -644,7 +649,8 @@
       "imos-zooplankton": "Abondance du zooplancton par m³ dans les échantillons de l’Australian Continuous Plankton Recorder et des National Reference Stations, 2002–2026 (IMOS, CC BY 4.0). Couleur = total des copépodes par m³ (échelle logarithmique), marqueur creux = compté, aucun trouvé, gris pâle = non compté. Données mesurées, pas un modèle ; cliquez un échantillon pour ses taxons.",
       "wod-casts": "Stations individuelles de la World Ocean Database 2023 (OSD, CTD, flotteurs profileurs) — les mesures réelles derrière le champ Climatologie océanique. Chaque point est la moyenne des stations d’une petite cellule, coloré sur l’échelle du champ pour la variable choisie à la profondeur choisie ; gris là où aucune bonne valeur ne se trouve dans la fenêtre de cette profondeur. Mesures telles qu’enregistrées : le champ est une moyenne annuelle analysée objectivement, un produit différent.",
       "offshore-pipelines": "Pipelines offshore de pétrole, de gaz et de CO2 issus de quatre registres officiels (NSTA britannique, Sodir norvégien, BOEM/BSEE américain et EMODnet pour le reste de l'Europe). Carte uniquement : tuiles, sans téléchargement ni API. Cliquez sur une ligne pour voir ses attributs.",
-      "greenland-bed": "Altitude modélisée du socle sous la calotte glaciaire posée du Groenland, grille de 750 m : bleu sous le niveau de la mer, vert à brun au-dessus. Résultat de modèle expérimental, pas une mesure."
+      "greenland-bed": "Altitude modélisée du socle sous la calotte glaciaire posée du Groenland, grille de 750 m : bleu sous le niveau de la mer, vert à brun au-dessus. Résultat de modèle expérimental, pas une mesure.",
+      "antarctica-bed": "Altitude modélisée du socle sous la calotte glaciaire posée de l’Antarctique, grille de 1 km : bleu sous le niveau de la mer, vert à brun au-dessus. Résultat de modèle expérimental, pas une mesure."
     },
     "densityScaleLabel": "Enregistrements par cellule",
     "argoReadingHeading": "Comment lire les mesures",
@@ -2064,5 +2070,10 @@
     "loading": "Chargement…",
     "failed": "Les valeurs n'ont pas pu être chargées. Réessayez dans un instant.",
     "notCovered": "Pas de glace posée ici : le modèle couvre uniquement le socle sous la partie posée de la calotte."
+  },
+  "antarcticaBed": {
+    "badge": "Modèle, grille de 1 km",
+    "cell": "Cellule de 1 km à ce point",
+    "accuracy": "Test sur 232 000 cellules mesurées à partir de 2013 : RMSE de l’épaisseur de glace d’environ 278 m. La version testée n’a été entraînée que sur des levés plus anciens ; la carte montrée ici utilise tous les levés."
   }
 }

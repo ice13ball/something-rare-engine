@@ -3,24 +3,26 @@
 
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { fetchGreenlandBedPoint, greenlandBedMethodHref, useGreenlandBedMeta, type GreenlandBedPoint } from "../../../utils/greenlandBed";
+import { fetchIceBedPoint, ICE_BEDS, iceBedMethodHref, useIceBedMeta, type IceBedId, type IceBedPoint } from "../../../utils/iceBed";
 import { Badge, Section, WarningBanner } from "../shared/primitives";
 
-export function GreenlandBedPanel({ props: p }: { props: Record<string, unknown> }) {
+export function IceBedPanel({ id, props: p }: { id: IceBedId; props: Record<string, unknown> }) {
   const lat = p._lat as number;
   const lon = p._lon as number;
   const { t, i18n } = useTranslation("panels");
-  const meta = useGreenlandBedMeta(true);
-  const [state, setState] = useState<GreenlandBedPoint | "loading" | "failed">("loading");
+  // Texts that name the grid or the test differ per ice sheet; the rest is shared under greenlandBed.*
+  const own = ICE_BEDS[id].i18n;
+  const meta = useIceBedMeta(id, true);
+  const [state, setState] = useState<IceBedPoint | "loading" | "failed">("loading");
 
   useEffect(() => {
     setState("loading");
     const ctrl = new AbortController();
-    fetchGreenlandBedPoint(lat, lon, ctrl.signal)
+    fetchIceBedPoint(id, lat, lon, ctrl.signal)
       .then((d) => { if (!ctrl.signal.aborted) setState(d); })
       .catch(() => { if (!ctrl.signal.aborted) setState("failed"); });
     return () => ctrl.abort();
-  }, [lat, lon]);
+  }, [id, lat, lon]);
 
   const cell = typeof state === "object" ? state.cell : null;
   const m = (v: number) => `${Math.round(v)}\u00a0m`;
@@ -34,10 +36,10 @@ export function GreenlandBedPanel({ props: p }: { props: Record<string, unknown>
 
   return (
     <>
-      <WarningBanner color="orange">{t("layers.greenlandBed.notice")}</WarningBanner>
-      <Badge label={t("greenlandBed.badge")} color="text-sky-300 border-sky-500/40" />
+      <WarningBanner color="orange">{t(`layers.${own}.notice`)}</WarningBanner>
+      <Badge label={t(`${own}.badge`)} color="text-sky-300 border-sky-500/40" />
       <p className="text-sm text-white/80 mb-3">{lat.toFixed(3)}°, {lon.toFixed(3)}°</p>
-      <a href={greenlandBedMethodHref(i18n.resolvedLanguage)} target="_blank" rel="noopener"
+      <a href={iceBedMethodHref(id, i18n.resolvedLanguage)} target="_blank" rel="noopener"
         className="inline-block text-[14px] mb-3 text-sky-400 hover:underline">
         {t("greenlandBed.howMade")} <span aria-hidden="true">↗</span>
       </a>
@@ -46,7 +48,7 @@ export function GreenlandBedPanel({ props: p }: { props: Record<string, unknown>
       {state === "failed" && <p className="text-white/80 text-sm">{t("greenlandBed.failed")}</p>}
       {typeof state === "object" && !cell && <p className="text-white/80 text-sm">{t("greenlandBed.notCovered")}</p>}
       {cell && (
-        <Section title={t("greenlandBed.cell")}>
+        <Section title={t(`${own}.cell`)}>
           <table className="w-full text-[14px] rounded border border-white/10">
             <tbody>
               {rows.map(([label, value]) => (
@@ -57,7 +59,7 @@ export function GreenlandBedPanel({ props: p }: { props: Record<string, unknown>
               ))}
             </tbody>
           </table>
-          <p className="text-[13px] text-white/65 mt-1">{t("greenlandBed.accuracy")}</p>
+          <p className="text-[13px] text-white/65 mt-1">{t(`${own}.accuracy`)}</p>
         </Section>
       )}
 
@@ -73,7 +75,7 @@ export function GreenlandBedPanel({ props: p }: { props: Record<string, unknown>
               </li>
             ))}
           </ul>
-          <p className="text-[13px] text-white/65 mt-2">{meta.acknowledgement}</p>
+          {meta.acknowledgement && <p className="text-[13px] text-white/65 mt-2">{meta.acknowledgement}</p>}
         </Section>
       )}
     </>

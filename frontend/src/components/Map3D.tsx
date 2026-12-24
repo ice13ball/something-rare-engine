@@ -14,7 +14,7 @@ import { FlyToInterpolator } from "@deck.gl/core";
 import { Map as ReactMap } from "react-map-gl/maplibre";
 import "./map3d/maplibreWorker";
 import { MapAttribution } from "./map3d/MapAttribution";
-import { greenlandBedLayer, pickGreenlandBed } from "./map3d/greenlandBedLayer";
+import { iceBedLayers, pickIceBed } from "./map3d/iceBedLayer";
 import type { FeatureCollection } from "geojson";
 import { effectiveBgcMonth, effectiveBgcVariable, wrapLongitude, type BgcModelMeta } from "../types/bgcModel";
 import { effectiveOceanColourMonth, effectiveOceanColourVariable, type OceanColourMeta } from "../types/oceanColour";
@@ -375,7 +375,7 @@ const NO_FLY_TO = [
   "ocean-acidification",
   "coral-acid-exposure",
   "cumulative-human-impact",
-  "greenland-bed",
+  "greenland-bed", "antarctica-bed",
   // Point layers: each has its own deck layer, switched on by the Measurements option of the
   // parent field's Display switch, and no fly-to target. Move one into flyConfigs if its points get a fly-to.
   "glodap-points",
@@ -3028,6 +3028,7 @@ export function Map3D() {
         "marine-carbon":  { longitude: -150, latitude: 10, zoom: 2.5 },
         "arctic-catchments": { longitude: 20, latitude: 70, zoom: 3.5 },
         "greenland-bed":     { longitude: -42, latitude: 72, zoom: 2.8 },
+        "antarctica-bed":    { longitude: 20, latitude: -80, zoom: 2 },
         "seabed-substrate":  { longitude: -130, latitude: 12, zoom: 3 },
         "arctic-sediment-carbon": { longitude: 10, latitude: 80, zoom: 2.5 },
         "vme-suitability": { longitude: -20, latitude: 30, zoom: 2 },
@@ -3958,7 +3959,7 @@ export function Map3D() {
       opacity: 0.72,
     })) : null,
 
-    activeLayers.has("greenland-bed") && greenlandBedLayer(tileCacheVersion, onTileLayerError),
+    ...iceBedLayers(activeLayers, tileCacheVersion, onTileLayerError),
 
     // Cumulative Human Impact — server-rendered raster PNG tiles (field mode). Single
     // TileLayer id → exact DECK_TO_TOGGLE match → order_idx 72, so the field renders
@@ -6161,9 +6162,7 @@ export function Map3D() {
                     layer: "arctic-sediment-carbon", properties: row }); })
                 .catch(() => {});
             }
-            if (activeLayers.has("greenland-bed") && info.coordinate) {
-              pickGreenlandBed(info.coordinate).then((hit) => { if (hit) setSelectedFeature(hit); });
-            }
+            if (info.coordinate) pickIceBed(activeLayers, info.coordinate).then((hit) => { if (hit) setSelectedFeature(hit); });
             // Cumulative Human Impact field is a non-pickable BitmapLayer; resolve field
             // clicks here (empty branch) via /v1/chi/point, then open the CHI panel.
             if (activeLayers.has("cumulative-human-impact") && chiDisplayMode === "field" && info.coordinate) {

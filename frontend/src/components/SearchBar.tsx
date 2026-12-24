@@ -55,7 +55,7 @@ const NO_SEARCH = [
   "ocean-acidification",
   "coral-acid-exposure",
   "cumulative-human-impact",
-  "greenland-bed",
+  "greenland-bed", "antarctica-bed",
   // SOCAT v2026 Measurements (MVT-only: the client never holds the observations). Cruise search arrives with the
   // cruise pages, final stage of the SOCAT work; until then there is no name-shaped thing to search.
   "socat-points",

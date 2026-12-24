@@ -425,6 +425,11 @@
       "toggle": "Greenland Bed (modelled)",
       "notice": "Modelled bed elevation beneath the grounded Greenland Ice Sheet, 750 m grid. Experimental model output, not a measurement and not for navigation. About 90% of independent radar measurements fall within the stated range. Deep glacier troughs are typically shown too shallow, especially far from radar lines.",
       "scaleHint": "Blue: bed below sea level. Green to brown: above."
+    },
+    "antarcticaBed": {
+      "toggle": "Antarctica Bed (modelled)",
+      "notice": "Modelled bed elevation beneath the grounded Antarctic Ice Sheet, 1 km grid. Experimental model output, not a measurement and not for navigation. Typical error of ice thickness is about 280 m away from radar lines, and more on the Siple Coast and in areas without measurements. Newer published maps exist and may be more accurate.",
+      "scaleHint": "Blue: bed below sea level. Green to brown: above. The map cannot show the area south of about 85°S."
     }
   },
   "filters": {
@@ -644,7 +649,8 @@
       "imos-zooplankton": "Zooplankton abundance per m³ at Australian Continuous Plankton Recorder and National Reference Station samples, 2002–2026 (IMOS, CC BY 4.0). Colour = total copepods per m³ (log scale), hollow marker = counted and none found, faint grey = not counted. Measured data, not a model; click a sample for its taxa.",
       "wod-casts": "Individual World Ocean Database 2023 casts (OSD, CTD, profiling floats) — the real measurements behind the Ocean Climatology field. Each dot is the mean of the casts in one small cell, coloured in the field's scale for the selected variable at the selected depth; grey where no good value lies within that depth's window. Casts as measured: the field is an objectively analysed annual mean, a different product.",
       "offshore-pipelines": "Offshore oil, gas and CO2 pipelines from four official registries (UK NSTA, Norway Sodir, US BOEM/BSEE, EMODnet for the rest of Europe). Map only: drawn as tiles, with no download and no API. Click a line for its attributes.",
-      "greenland-bed": "Modelled elevation of the ground beneath the grounded Greenland Ice Sheet, 750 m grid: blue where the bed lies below sea level, green to brown above. Experimental model output, not a measurement."
+      "greenland-bed": "Modelled elevation of the ground beneath the grounded Greenland Ice Sheet, 750 m grid: blue where the bed lies below sea level, green to brown above. Experimental model output, not a measurement.",
+      "antarctica-bed": "Modelled elevation of the ground beneath the grounded Antarctic Ice Sheet, 1 km grid: blue where the bed lies below sea level, green to brown above. Experimental model output, not a measurement."
     },
     "densityScaleLabel": "Records per cell",
     "argoReadingHeading": "How to read the readings",
@@ -2064,5 +2070,10 @@
     "loading": "Loading…",
     "failed": "The values could not be loaded. Try again in a moment.",
     "notCovered": "No grounded ice here: the model covers only the bed beneath the grounded ice sheet."
+  },
+  "antarcticaBed": {
+    "badge": "Modelled, 1 km grid",
+    "cell": "1 km cell at this point",
+    "accuracy": "Test on 232,000 cells surveyed from 2013 on: RMSE of ice thickness about 278 m. The tested version was trained on older surveys only; the map shown here uses all surveys."
   }
 }

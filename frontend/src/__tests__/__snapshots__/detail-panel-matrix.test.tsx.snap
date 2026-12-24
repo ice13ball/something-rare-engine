@@ -657,6 +657,156 @@ exports[`DetailPanel dispatch matrix > renders ais-live without throwing and mat
 </div>
 `;
 
+exports[`DetailPanel dispatch matrix > renders antarctica-bed after data loads 1`] = `
+<div>
+  <div
+    aria-label="Feature details"
+    aria-live="polite"
+  >
+    <div
+      class="fixed z-overlay max-h-[80vh] overflow-y-auto custom-scrollbar rounded-xl border border-white/10 bg-surface-primary shadow-2xl"
+      style="left: 688px; top: 60px; width: 320px;"
+    >
+      <div
+        class="flex items-center justify-between px-4 py-3 border-b border-white/5 cursor-grab active:cursor-grabbing select-none"
+      >
+        <span
+          class="text-white/65 text-[14px] uppercase tracking-widest mb-1.5 font-sans truncate pr-2 mb-0"
+        >
+          Bed beneath the Antarctic Ice Sheet
+        </span>
+        <button
+          aria-label="Close"
+          class="text-white/60 hover:text-white text-lg leading-none transition-colors shrink-0"
+        >
+          ×
+        </button>
+      </div>
+      <div
+        class="px-4 py-4"
+      >
+        <div
+          class="mb-3 px-2 py-1.5 rounded-lg bg-orange-500/10 border-orange-500/20 border"
+        >
+          <p
+            class="text-orange-400 text-[15px] font-sans"
+          >
+            Modelled bed elevation beneath the grounded Antarctic Ice Sheet, 1 km grid. Experimental model output, not a measurement and not for navigation. Typical error of ice thickness is about 280 m away from radar lines, and more on the Siple Coast and in areas without measurements. Newer published maps exist and may be more accurate.
+          </p>
+        </div>
+        <span
+          class="inline-block text-[15px] font-mono border rounded px-1.5 py-0.5 mb-2 text-sky-300 border-sky-500/40"
+        >
+          Modelled, 1 km grid
+        </span>
+        <p
+          class="text-sm text-white/80 mb-3"
+        >
+          -78.000
+          °, 
+          53.000
+          °
+        </p>
+        <a
+          class="inline-block text-[14px] mb-3 text-sky-400 hover:underline"
+          href="/antarctica-bed-method?lang=en"
+          rel="noopener"
+          target="_blank"
+        >
+          How this layer was made
+           
+          <span
+            aria-hidden="true"
+          >
+            ↗
+          </span>
+        </a>
+        <p
+          class="text-white/80 text-sm"
+        >
+          The values could not be loaded. Try again in a moment.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`DetailPanel dispatch matrix > renders antarctica-bed without throwing and matches its snapshot 1`] = `
+<div>
+  <div
+    aria-label="Feature details"
+    aria-live="polite"
+  >
+    <div
+      class="fixed z-overlay max-h-[80vh] overflow-y-auto custom-scrollbar rounded-xl border border-white/10 bg-surface-primary shadow-2xl"
+      style="left: 688px; top: 60px; width: 320px;"
+    >
+      <div
+        class="flex items-center justify-between px-4 py-3 border-b border-white/5 cursor-grab active:cursor-grabbing select-none"
+      >
+        <span
+          class="text-white/65 text-[14px] uppercase tracking-widest mb-1.5 font-sans truncate pr-2 mb-0"
+        >
+          Bed beneath the Antarctic Ice Sheet
+        </span>
+        <button
+          aria-label="Close"
+          class="text-white/60 hover:text-white text-lg leading-none transition-colors shrink-0"
+        >
+          ×
+        </button>
+      </div>
+      <div
+        class="px-4 py-4"
+      >
+        <div
+          class="mb-3 px-2 py-1.5 rounded-lg bg-orange-500/10 border-orange-500/20 border"
+        >
+          <p
+            class="text-orange-400 text-[15px] font-sans"
+          >
+            Modelled bed elevation beneath the grounded Antarctic Ice Sheet, 1 km grid. Experimental model output, not a measurement and not for navigation. Typical error of ice thickness is about 280 m away from radar lines, and more on the Siple Coast and in areas without measurements. Newer published maps exist and may be more accurate.
+          </p>
+        </div>
+        <span
+          class="inline-block text-[15px] font-mono border rounded px-1.5 py-0.5 mb-2 text-sky-300 border-sky-500/40"
+        >
+          Modelled, 1 km grid
+        </span>
+        <p
+          class="text-sm text-white/80 mb-3"
+        >
+          -78.000
+          °, 
+          53.000
+          °
+        </p>
+        <a
+          class="inline-block text-[14px] mb-3 text-sky-400 hover:underline"
+          href="/antarctica-bed-method?lang=en"
+          rel="noopener"
+          target="_blank"
+        >
+          How this layer was made
+           
+          <span
+            aria-hidden="true"
+          >
+            ↗
+          </span>
+        </a>
+        <p
+          class="text-white/60 text-sm animate-pulse"
+        >
+          Loading…
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
 exports[`DetailPanel dispatch matrix > renders apeis without throwing and matches its snapshot 1`] = `
 <div>
   <div

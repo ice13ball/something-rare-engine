@@ -195,6 +195,9 @@ const LAYER_STRUCT = [
   // Hexes = RAMP in backend/services/greenland_bed.py at -1000, -200, just below 0, just above 0, 900 and 2500 m.
   { id: "greenland-bed", layerId: "greenland-bed", color: "#4191cd", symbol: "polygon", syncKey: "greenland-bed",
     colorRampHex: ["#081d58", "#4191cd", "#bee1f5", "#266e46", "#decb8c", "#6e4228"] },
+  // The same scale with one more stop, -2000 m (backend/services/antarctica_bed.py).
+  { id: "antarctica-bed", layerId: "antarctica-bed", color: "#4191cd", symbol: "polygon", syncKey: "antarctica-bed",
+    colorRampHex: ["#040c2c", "#081d58", "#4191cd", "#bee1f5", "#266e46", "#decb8c", "#6e4228"] },
   { id: "ais-live",      layerId: "ais-live",      color: "#22d3ee", symbol: "dot", syncKey: "ais_aois" },
   { id: "vessel-events", layerId: "vessel-events", color: "#f59e0b", symbol: "dot", syncKey: "vessel_events" },
 ] as const satisfies readonly LayerStruct[];
@@ -855,6 +858,9 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                   )}
                   {layerShown("greenland-bed") && (
                   <li><span className="text-white/90">{t("layers.greenland-bed.label")}</span> — {t("dates.fresh_greenland_bed")}</li>
+                  )}
+                  {layerShown("antarctica-bed") && (
+                  <li><span className="text-white/90">{t("layers.antarctica-bed.label")}</span> — {t("dates.fresh_antarctica_bed")}</li>
                   )}
                   {layerShown("imos-zooplankton") && (
                   <li><span className="text-white/90">{t("layers.imos-zooplankton.label")}</span> — {t("dates.fresh_imos_zooplankton")}{syncDates["imos-zooplankton"] && <span className="text-white/75 font-mono ml-1">({syncDates["imos-zooplankton"]})</span>}</li>

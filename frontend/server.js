@@ -16,7 +16,7 @@ import { canonicalUrl, encodeSegment, normaliseJsonLd, normaliseUrl } from './se
 import { forceHttpsMiddleware, wwwRedirectMiddleware } from './seo/canonical-hosts.js';
 import { renderSeoPage, fetchSeoData, renderBlogIndex, renderBlogArticle, renderContractor, renderResource, renderVentReport, renderRiverPage, renderCruisePage, wrapHtml, siteCitation, renderHubPage, hubNavHtml, BackendUnavailable, EntityGone } from './seo/render-page.js';
 import { fetchUpstream } from './seo/upstream-fetch.js';
-import { greenlandBedMethodHandler } from './seo/render-greenland-bed-method.js';
+import { bedMethodHandler } from './seo/render-bed-method.js';
 import { mapSourcesBody, mapSourcesMeta, pickMapSourcesLang } from './seo/render-map-sources.js';
 import { createApiProxy } from './seo/api-proxy.js';
 import { createApiGate } from './seo/api-gate.js';
@@ -1167,7 +1167,7 @@ app.get('/map-sources', (req, res) => {
   res.type('html').send(wrapHtml(head, body, { hydrate: hydrates(req.path) }).replace('<html lang="en">', `<html lang="${lang}">`));
 });
 
-app.get('/greenland-bed-method', greenlandBedMethodHandler(SITE));
+for (const bed of ['greenland-bed', 'antarctica-bed']) app.get(`/${bed}-method`, bedMethodHandler(SITE, bed));
 
 // /cite is a URL researchers guess — make it a real 301 to the citation section
 // of /about (where the DOI + APA + BibTeX live), not a soft catch-all to the SPA.
@@ -1250,7 +1250,7 @@ app.get('/sitemap-core.xml', async (req, res) => {
     const { entries } = await apiRes.json();
 
     entries.push({ loc: `${SITE}/map-sources`, changefreq: 'monthly', priority: '0.5' });
-    entries.push({ loc: `${SITE}/greenland-bed-method`, changefreq: 'monthly', priority: '0.5' });
+    for (const bed of ['greenland-bed', 'antarctica-bed']) entries.push({ loc: `${SITE}/${bed}-method`, changefreq: 'monthly', priority: '0.5' });
 
     // Append blog articles
     try {

@@ -992,6 +992,66 @@
           "label": "2 500 m au-dessus du niveau de la mer ou plus"
         }
       ]
+    },
+    "antarctica-bed": {
+      "label": "Socle sous la calotte de l’Antarctique (modèle)",
+      "description": "Altitude modélisée du socle sous la calotte glaciaire posée de l’Antarctique, sur une grille de 1 km, en mètres par rapport au géoïde (niveau de la mer environ). Le modèle combine des mesures radar de l’épaisseur de glace avec des données de surface, de vitesse et de bilan neigeux.",
+      "reading": "Le bleu indique un socle sous le niveau de la mer, le vert à brun au-dessus ; la couleur change nettement à 0 m. Cliquez sur la calotte pour voir l'altitude du socle, son intervalle à 90 %, l'épaisseur de glace et la distance à la mesure radar la plus proche.",
+      "limitations": "Altitude modélisée du socle sous la calotte glaciaire posée de l’Antarctique, grille de 1 km. Résultat de modèle expérimental : ni une mesure, ni un support de navigation. L’erreur typique sur l’épaisseur de glace est d’environ 280 m loin des lignes radar, et davantage sur la côte de Siple et dans les zones sans mesures. Des cartes publiées plus récentes existent et peuvent être plus précises. La carte ne peut pas montrer la zone autour du pôle, au sud d’environ 85°S. Test sur 232 000 cellules mesurées à partir de 2013 : RMSE de l’épaisseur de glace d’environ 278 m. La version testée n’a été entraînée que sur des levés plus anciens ; la carte montrée ici utilise tous les levés.",
+      "source": "Modèle propre d’après la méthode de Palmer et al. 2025 (doi:10.1017/jog.2025.10071). Données d’entrée : points standardisés Bedmap2 et Bedmap3 (UK Polar Data Centre, CC BY 4.0, mis en grille et nettoyés), BedMachine Antarctica v4, vitesse de la glace MEaSUREs, RACMO2.3p2 (CC BY 4.0, transformées).",
+      "dataSources": [
+        {
+          "name": "Comment cette couche a été réalisée",
+          "url": "/antarctica-bed-method?lang=fr"
+        },
+        {
+          "name": "Palmer et al. 2025 (method), CC BY 4.0",
+          "url": "https://doi.org/10.1017/jog.2025.10071"
+        },
+        {
+          "name": "Bedmap2 standardised points, UK Polar Data Centre, CC BY 4.0",
+          "url": "https://doi.org/10.5285/2fd95199-365e-4da1-ae26-3b6d48b3e6ac"
+        },
+        {
+          "name": "Bedmap3 standardised points, UK Polar Data Centre, CC BY 4.0",
+          "url": "https://doi.org/10.5285/91523ff9-d621-46b3-87f7-ffb6efcd1847"
+        },
+        {
+          "name": "BedMachine Antarctica v4, NSIDC",
+          "url": "https://doi.org/10.5067/POJQI54A45HX"
+        },
+        {
+          "name": "MEaSUREs Antarctica ice velocity, NSIDC",
+          "url": "https://doi.org/10.5067/PZ3NJ5RXRH10"
+        },
+        {
+          "name": "RACMO2.3p2 2 km, CC BY 4.0",
+          "url": "https://doi.org/10.5281/zenodo.10007855"
+        }
+      ],
+      "colorRamp": [
+        {
+          "label": "2 000 m sous le niveau de la mer ou plus profond"
+        },
+        {
+          "label": "1 000 m sous le niveau de la mer"
+        },
+        {
+          "label": "200 m sous le niveau de la mer"
+        },
+        {
+          "label": "Juste sous le niveau de la mer"
+        },
+        {
+          "label": "Juste au-dessus du niveau de la mer"
+        },
+        {
+          "label": "900 m au-dessus du niveau de la mer"
+        },
+        {
+          "label": "2 500 m au-dessus du niveau de la mer ou plus"
+        }
+      ]
     }
   },
   "header": {
@@ -1249,7 +1309,8 @@
     "pipelines_title": "Pipelines offshore — Aucune date affichée",
     "pipelines": "Chaque pipeline porte le statut enregistré par la source, et non une date de relevé. Nous vérifions les quatre registres chaque semaine ; la NSTA publie environ deux fois par an et le BOEM chaque mois, un changement peut donc mettre ce temps à apparaître.",
     "fresh_pipelines": "Vérifié chaque semaine ; NSTA environ deux fois par an, BOEM chaque mois",
-    "fresh_greenland_bed": "résultat de modèle statique de décembre 2026 ; pas de mise à jour automatique"
+    "fresh_greenland_bed": "résultat de modèle statique de décembre 2026 ; pas de mise à jour automatique",
+    "fresh_antarctica_bed": "résultat de modèle statique de décembre 2026 ; pas de mise à jour automatique"
   },
   "verify": {
     "primaryTitle": "Sources primaires",

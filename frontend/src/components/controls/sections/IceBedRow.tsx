@@ -4,37 +4,39 @@
 import { useTranslation } from "react-i18next";
 import { useMapStore } from "../../../store/mapStore";
 import type { LayerId } from "../../../types/layers";
-import { greenlandBedMethodHref, useGreenlandBedMeta } from "../../../utils/greenlandBed";
+import { ICE_BEDS, iceBedMethodHref, useIceBedMeta, type IceBedId } from "../../../utils/iceBed";
 import { LayerRow } from "../rows";
 
 interface Props {
+  id: IceBedId;
   toggle: (id: LayerId) => void;
   flyToLayer: ((id: LayerId) => void) | null;
   expanded: boolean;
   setExpanded: (open: boolean) => void;
 }
 
-/** Modelled bed beneath the Greenland Ice Sheet. Opens its scale and the required notice when switched on. */
-export function GreenlandBedRow({ toggle, flyToLayer, expanded, setExpanded }: Props) {
-  const active = useMapStore((s) => s.activeLayers.has("greenland-bed"));
+/** Modelled bed beneath an ice sheet. Opens its scale and the required notice when switched on. */
+export function IceBedRow({ id, toggle, flyToLayer, expanded, setExpanded }: Props) {
+  const active = useMapStore((s) => s.activeLayers.has(id));
   const { t, i18n } = useTranslation(["panels", "common"]);
-  const ramp = useGreenlandBedMeta(active)?.ramp;
+  const text = (key: "toggle" | "scaleHint" | "notice") => t(`layers.${ICE_BEDS[id].i18n}.${key}`);
+  const ramp = useIceBedMeta(id, active)?.ramp;
   const lo = ramp?.[0].value ?? 0;
   const span = ramp ? ramp[ramp.length - 1].value - lo : 1;
   const pct = (v: number) => ((v - lo) / span) * 100;
   return (
     <LayerRow
-      id="greenland-bed"
-      label={t("layers.greenlandBed.toggle")}
+      id={id}
+      label={text("toggle")}
       color="#4191cd"
       active={active}
-      onToggle={() => { toggle("greenland-bed"); setExpanded(!active); }}
-      onLocate={() => flyToLayer?.("greenland-bed")}
+      onToggle={() => { toggle(id); setExpanded(!active); }}
+      onLocate={() => flyToLayer?.(id)}
       expanded={expanded}
       onExpandToggle={() => setExpanded(!expanded)}
       filterContent={
         <div className="flex flex-col gap-1">
-          <a href={greenlandBedMethodHref(i18n.resolvedLanguage)} target="_blank" rel="noopener"
+          <a href={iceBedMethodHref(id, i18n.resolvedLanguage)} target="_blank" rel="noopener"
             className="text-[13px] text-sky-400 hover:underline">
             {t("greenlandBed.howMade")} <span aria-hidden="true">↗</span>
           </a>
@@ -48,10 +50,10 @@ export function GreenlandBedRow({ toggle, flyToLayer, expanded, setExpanded }: P
                 <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${pct(0)}%` }}>0</span>
                 <span className="absolute right-0">{lo + span}</span>
               </div>
-              <span className="text-[12px] text-white/70 leading-snug">{t("layers.greenlandBed.scaleHint")}</span>
+              <span className="text-[12px] text-white/70 leading-snug">{text("scaleHint")}</span>
             </>
           )}
-          <p className="text-[13px] text-orange-300 leading-snug">{t("layers.greenlandBed.notice")}</p>
+          <p className="text-[13px] text-orange-300 leading-snug">{text("notice")}</p>
         </div>
       }
     />

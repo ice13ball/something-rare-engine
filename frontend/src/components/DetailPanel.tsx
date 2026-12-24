@@ -28,7 +28,7 @@ import { OceanColourPanel } from "./panels/fields/OceanColourPanel";
 import { CarbonPointPanel } from "./panels/fields/CarbonPointPanel";
 import { AcidificationPointPanel } from "./panels/fields/AcidificationPointPanel";
 import { ChiPanel } from "./panels/fields/ChiPanel";
-import { GreenlandBedPanel } from "./panels/fields/GreenlandBedPanel";
+import { IceBedPanel } from "./panels/fields/IceBedPanel";
 import { UnifiedCarbonPanel } from "./panels/fields/UnifiedCarbonPanel";
 import { VmeSuitabilityPanel } from "./panels/fields/VmeSuitabilityPanel";
 import { CoralExposurePanel } from "./panels/fields/CoralExposurePanel";
@@ -197,7 +197,8 @@ function PanelContent({ feature }: { feature: SelectedFeature }) {
   if (layer === "marine-carbon")             return <UnifiedCarbonPanel props={properties} />;
   if (layer === "vme-suitability")           return <VmeSuitabilityPanel props={properties} />;
   if (layer === "ocean-acidification")       return <AcidificationPointPanel props={properties} />;
-  if (layer === "greenland-bed")             return <GreenlandBedPanel props={properties} />;
+  if (layer === "greenland-bed")             return <IceBedPanel id={layer} props={properties} />;
+  if (layer === "antarctica-bed")            return <IceBedPanel id={layer} props={properties} />;
   if (layer === "cumulative-human-impact")   return <ChiPanel props={properties} />;
   if (layer === "coral-acid-exposure")       return <CoralExposurePanel props={properties} />;
   if (layer === "ocean-co2-surface")         return <Co2PointPanel props={properties} />;
@@ -281,6 +282,7 @@ const LAYER_TITLE: Record<string, string> = {
   "coral-acid-exposure": "Coral Acidification Exposure",
   "coral-acid-exposure-hexes": "Coral Acidification Exposure",
   "greenland-bed": "Bed beneath the Greenland Ice Sheet",
+  "antarctica-bed": "Bed beneath the Antarctic Ice Sheet",
   "cumulative-human-impact": "Cumulative Human Impact",
   "cumulative-human-impact-hexes": "Cumulative Human Impact",
   "marine-carbon-hexes": "Marine Carbon",

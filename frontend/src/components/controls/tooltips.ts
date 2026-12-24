@@ -124,6 +124,12 @@ export const LAYER_TOOLTIPS_META = {
     methodPage: "/greenland-bed-method",
     pairsWith: ["arctic-catchments", "arctic-rivers", "bathymetry"],
   },
+  "antarctica-bed": {
+    source: "Own model (after Palmer et al. 2025) from Bedmap2 and Bedmap3 radar points, BedMachine Antarctica v4, MEaSUREs and RACMO inputs",
+    sourceUrl: "https://doi.org/10.1017/jog.2025.10071",
+    methodPage: "/antarctica-bed-method",
+    pairsWith: ["greenland-bed", "bathymetry"],
+  },
   "oxygen-deox": {
     source: "Ifremer/LOPS — ISAS20 BGC-Argo dissolved oxygen (SEANOE 10.17882/52367, CC-BY 4.0); baseline NOAA NCEI WOA23",
     sourceUrl: "https://doi.org/10.17882/52367",

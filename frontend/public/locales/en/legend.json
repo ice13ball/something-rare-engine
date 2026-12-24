@@ -992,6 +992,66 @@
           "label": "2,500 m above sea level or higher"
         }
       ]
+    },
+    "antarctica-bed": {
+      "label": "Bed beneath the Antarctic Ice Sheet (modelled)",
+      "description": "Modelled elevation of the ground beneath the grounded Antarctic Ice Sheet on a 1 km grid, in metres relative to the geoid (about sea level). The model combines radar ice-thickness measurements with ice surface, velocity and snow-balance data.",
+      "reading": "Blue means the bed lies below sea level, green to brown above; the colour changes sharply at 0 m. Click the ice sheet for the bed elevation, its 90% range, the ice thickness and the distance to the nearest radar measurement.",
+      "limitations": "Modelled bed elevation beneath the grounded Antarctic Ice Sheet, 1 km grid. Experimental model output, not a measurement and not for navigation. Typical error of ice thickness is about 280 m away from radar lines, and more on the Siple Coast and in areas without measurements. Newer published maps exist and may be more accurate. The map cannot show the area south of about 85°S, around the pole. Test on 232,000 cells surveyed from 2013 on: RMSE of ice thickness about 278 m. The tested version was trained on older surveys only; the map shown here uses all surveys.",
+      "source": "Own model after the method of Palmer et al. 2025 (doi:10.1017/jog.2025.10071). Inputs: Bedmap2 and Bedmap3 standardised points (UK Polar Data Centre, CC BY 4.0, gridded and cleaned), BedMachine Antarctica v4, MEaSUREs ice velocity, RACMO2.3p2 (CC BY 4.0, transformed).",
+      "dataSources": [
+        {
+          "name": "How this layer was made",
+          "url": "/antarctica-bed-method?lang=en"
+        },
+        {
+          "name": "Palmer et al. 2025 (method), CC BY 4.0",
+          "url": "https://doi.org/10.1017/jog.2025.10071"
+        },
+        {
+          "name": "Bedmap2 standardised points, UK Polar Data Centre, CC BY 4.0",
+          "url": "https://doi.org/10.5285/2fd95199-365e-4da1-ae26-3b6d48b3e6ac"
+        },
+        {
+          "name": "Bedmap3 standardised points, UK Polar Data Centre, CC BY 4.0",
+          "url": "https://doi.org/10.5285/91523ff9-d621-46b3-87f7-ffb6efcd1847"
+        },
+        {
+          "name": "BedMachine Antarctica v4, NSIDC",
+          "url": "https://doi.org/10.5067/POJQI54A45HX"
+        },
+        {
+          "name": "MEaSUREs Antarctica ice velocity, NSIDC",
+          "url": "https://doi.org/10.5067/PZ3NJ5RXRH10"
+        },
+        {
+          "name": "RACMO2.3p2 2 km, CC BY 4.0",
+          "url": "https://doi.org/10.5281/zenodo.10007855"
+        }
+      ],
+      "colorRamp": [
+        {
+          "label": "2,000 m below sea level or deeper"
+        },
+        {
+          "label": "1,000 m below sea level"
+        },
+        {
+          "label": "200 m below sea level"
+        },
+        {
+          "label": "Just below sea level"
+        },
+        {
+          "label": "Just above sea level"
+        },
+        {
+          "label": "900 m above sea level"
+        },
+        {
+          "label": "2,500 m above sea level or higher"
+        }
+      ]
     }
   },
   "header": {
@@ -1249,7 +1309,8 @@
     "pipelines_title": "Offshore Pipelines — No date shown",
     "pipelines": "Each pipeline carries the status the source recorded, not a survey date. We check the four registries weekly; NSTA publishes about twice a year and BOEM monthly, so a change can take that long to appear.",
     "fresh_pipelines": "Checked weekly; NSTA about twice a year, BOEM monthly",
-    "fresh_greenland_bed": "static model output of December 2026; not updated automatically"
+    "fresh_greenland_bed": "static model output of December 2026; not updated automatically",
+    "fresh_antarctica_bed": "static model output of December 2026; not updated automatically"
   },
   "verify": {
     "primaryTitle": "Primary sources",

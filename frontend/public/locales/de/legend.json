@@ -992,6 +992,66 @@
           "label": "2500 m über dem Meeresspiegel oder höher"
         }
       ]
+    },
+    "antarctica-bed": {
+      "label": "Untergrund des Antarktischen Eisschilds (Modell)",
+      "description": "Modellierte Höhe des Untergrunds unter dem aufliegenden Antarktischen Eisschild auf einem 1-km-Gitter, in Metern bezogen auf das Geoid (etwa Meeresspiegel). Das Modell verbindet Radarmessungen der Eisdicke mit Daten zu Eisoberfläche, Geschwindigkeit und Schneebilanz.",
+      "reading": "Blau bedeutet Untergrund unter dem Meeresspiegel, grün bis braun darüber; bei 0 m wechselt die Farbe deutlich. Ein Klick auf den Eisschild zeigt die Höhe des Untergrunds, den 90-%-Bereich, die Eisdicke und die Entfernung zur nächsten Radarmessung.",
+      "limitations": "Modellierte Höhe des Untergrunds unter dem aufliegenden Antarktischen Eisschild, 1-km-Gitter. Experimentelles Modellergebnis, keine Messung und nicht für die Navigation. Der typische Fehler der Eisdicke beträgt abseits von Radarlinien etwa 280 m, an der Siple-Küste und in Gebieten ohne Messungen mehr. Es gibt neuere veröffentlichte Karten, die genauer sein können. Das Gebiet um den Pol, südlich von etwa 85°S, kann die Karte nicht zeigen. Test an 232.000 ab 2013 vermessenen Zellen: RMSE der Eisdicke etwa 278 m. Die getestete Version wurde nur mit älteren Messungen trainiert; die hier gezeigte Karte nutzt alle Messungen.",
+      "source": "Eigenes Modell nach der Methode von Palmer et al. 2025 (doi:10.1017/jog.2025.10071). Eingangsdaten: standardisierte Punkte aus Bedmap2 und Bedmap3 (UK Polar Data Centre, CC BY 4.0, gerastert und bereinigt), BedMachine Antarctica v4, MEaSUREs-Eisgeschwindigkeit, RACMO2.3p2 (CC BY 4.0, umgerechnet).",
+      "dataSources": [
+        {
+          "name": "Wie diese Ebene entstand",
+          "url": "/antarctica-bed-method?lang=de"
+        },
+        {
+          "name": "Palmer et al. 2025 (method), CC BY 4.0",
+          "url": "https://doi.org/10.1017/jog.2025.10071"
+        },
+        {
+          "name": "Bedmap2 standardised points, UK Polar Data Centre, CC BY 4.0",
+          "url": "https://doi.org/10.5285/2fd95199-365e-4da1-ae26-3b6d48b3e6ac"
+        },
+        {
+          "name": "Bedmap3 standardised points, UK Polar Data Centre, CC BY 4.0",
+          "url": "https://doi.org/10.5285/91523ff9-d621-46b3-87f7-ffb6efcd1847"
+        },
+        {
+          "name": "BedMachine Antarctica v4, NSIDC",
+          "url": "https://doi.org/10.5067/POJQI54A45HX"
+        },
+        {
+          "name": "MEaSUREs Antarctica ice velocity, NSIDC",
+          "url": "https://doi.org/10.5067/PZ3NJ5RXRH10"
+        },
+        {
+          "name": "RACMO2.3p2 2 km, CC BY 4.0",
+          "url": "https://doi.org/10.5281/zenodo.10007855"
+        }
+      ],
+      "colorRamp": [
+        {
+          "label": "2000 m unter dem Meeresspiegel oder tiefer"
+        },
+        {
+          "label": "1000 m unter dem Meeresspiegel"
+        },
+        {
+          "label": "200 m unter dem Meeresspiegel"
+        },
+        {
+          "label": "Knapp unter dem Meeresspiegel"
+        },
+        {
+          "label": "Knapp über dem Meeresspiegel"
+        },
+        {
+          "label": "900 m über dem Meeresspiegel"
+        },
+        {
+          "label": "2500 m über dem Meeresspiegel oder höher"
+        }
+      ]
     }
   },
   "header": {
@@ -1249,7 +1309,8 @@
     "pipelines_title": "Offshore-Pipelines — Kein Datum angezeigt",
     "pipelines": "Jede Pipeline trägt den Status, den die Quelle erfasst hat, kein Erhebungsdatum. Wir prüfen die vier Register wöchentlich; die NSTA veröffentlicht etwa zweimal im Jahr und BOEM monatlich, eine Änderung kann also so lange auf sich warten lassen.",
     "fresh_pipelines": "Wöchentlich geprüft; NSTA etwa zweimal im Jahr, BOEM monatlich",
-    "fresh_greenland_bed": "statisches Modellergebnis vom Dezember 2026; keine automatische Aktualisierung"
+    "fresh_greenland_bed": "statisches Modellergebnis vom Dezember 2026; keine automatische Aktualisierung",
+    "fresh_antarctica_bed": "statisches Modellergebnis vom Dezember 2026; keine automatische Aktualisierung"
   },
   "verify": {
     "primaryTitle": "Primärquellen",

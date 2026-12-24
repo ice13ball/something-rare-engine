@@ -23,7 +23,7 @@ export const SEA_LAYER_IDS = [
   "woa-climatology", "ocean-nutrients-model", "ocean-colour-satellite", "oxygen-deox", "wod-oxygen", "memento", "geotraces", "methane-seeps",
   "ocean-carbon", "glodap-points", "argo-oxygen-points", "socat-points", "wod-casts", "ocean-co2-surface", "sios-svalbard", "marine-carbon", "arctic-catchments",
   "seabed-substrate", "arctic-sediment-carbon", "mosaic-sediment", "vme-suitability",
-  "ocean-acidification", "coral-acid-exposure", "cumulative-human-impact", "greenland-bed",
+  "ocean-acidification", "coral-acid-exposure", "cumulative-human-impact", "greenland-bed", "antarctica-bed",
   "marhys", "coastdom", "greenland-primary-production",
   "greenland-sea-poc-aoc2025",
   "svalbard-fjords-primary-production",
@@ -521,6 +521,14 @@ export const LAYER_CONFIGS = [
     fillRgba: [65, 145, 205, 0],
     lineRgba: [65, 145, 205, 0],
     description: "MODELLED bed elevation beneath the grounded Greenland Ice Sheet, 750 m grid. Experimental model output, not a measurement.",
+  },
+  {
+    id: "antarctica-bed",
+    label: "Bed beneath the Antarctic Ice Sheet",
+    color: "#4191cd",
+    fillRgba: [65, 145, 205, 0],
+    lineRgba: [65, 145, 205, 0],
+    description: "MODELLED bed elevation beneath the grounded Antarctic Ice Sheet, 1 km grid. Experimental model output, not a measurement.",
   },
 ] as const satisfies readonly LayerConfig[];
 

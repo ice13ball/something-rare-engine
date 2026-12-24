@@ -425,6 +425,11 @@
       "toggle": "Grönland unter dem Eis",
       "notice": "Modellierte Höhe des Untergrunds unter dem aufliegenden Grönländischen Eisschild, 750-m-Gitter. Experimentelles Modellergebnis, keine Messung und nicht für die Navigation. Rund 90 % der unabhängigen Radarmessungen liegen im angegebenen Bereich. Tiefe Gletschertröge werden meist zu flach dargestellt, besonders weit entfernt von Radarlinien.",
       "scaleHint": "Blau: Untergrund unter dem Meeresspiegel. Grün bis braun: darüber."
+    },
+    "antarcticaBed": {
+      "toggle": "Antarktis unter dem Eis",
+      "notice": "Modellierte Höhe des Untergrunds unter dem aufliegenden Antarktischen Eisschild, 1-km-Gitter. Experimentelles Modellergebnis, keine Messung und nicht für die Navigation. Der typische Fehler der Eisdicke beträgt abseits von Radarlinien etwa 280 m, an der Siple-Küste und in Gebieten ohne Messungen mehr. Es gibt neuere veröffentlichte Karten, die genauer sein können.",
+      "scaleHint": "Blau: Untergrund unter dem Meeresspiegel. Grün bis braun: darüber. Das Gebiet südlich von etwa 85°S kann die Karte nicht zeigen."
     }
   },
   "filters": {
@@ -644,7 +649,8 @@
       "imos-zooplankton": "Zooplankton-Abundanz pro m³ in Proben des Australian Continuous Plankton Recorder und der National Reference Stations, 2002–2026 (IMOS, CC BY 4.0). Farbe = Summe der Ruderfußkrebse pro m³ (logarithmisch), hohler Marker = gezählt, keiner gefunden, blassgrau = nicht gezählt. Messdaten, kein Modell; Probe anklicken für ihre Taxa.",
       "wod-casts": "Einzelne Stationen der World Ocean Database 2023 (OSD, CTD, Profiling-Floats) — die realen Messungen hinter dem Feld Ozeanklimatologie. Jeder Punkt ist der Mittelwert der Stationen in einer kleinen Zelle, in der Skala des Feldes für die gewählte Variable in der gewählten Tiefe eingefärbt; grau, wo kein guter Wert im Fenster dieser Tiefe liegt. Gemessene Werte wie aufgezeichnet: Das Feld ist ein objektiv analysiertes Jahresmittel, ein anderes Produkt.",
       "offshore-pipelines": "Offshore-Pipelines für Öl, Gas und CO2 aus vier amtlichen Registern (britische NSTA, norwegische Sodir, US-amerikanische BOEM/BSEE und EMODnet für das übrige Europa). Nur auf der Karte: Kacheln, kein Download und keine API. Klicken Sie auf eine Linie, um ihre Attribute zu sehen.",
-      "greenland-bed": "Modellierte Höhe des Untergrunds unter dem aufliegenden Grönländischen Eisschild, 750-m-Gitter: blau unter dem Meeresspiegel, grün bis braun darüber. Experimentelles Modellergebnis, keine Messung."
+      "greenland-bed": "Modellierte Höhe des Untergrunds unter dem aufliegenden Grönländischen Eisschild, 750-m-Gitter: blau unter dem Meeresspiegel, grün bis braun darüber. Experimentelles Modellergebnis, keine Messung.",
+      "antarctica-bed": "Modellierte Höhe des Untergrunds unter dem aufliegenden Antarktischen Eisschild, 1-km-Gitter: blau unter dem Meeresspiegel, grün bis braun darüber. Experimentelles Modellergebnis, keine Messung."
     },
     "densityScaleLabel": "Datensätze pro Zelle",
     "argoReadingHeading": "So liest man die Messwerte",
@@ -2064,5 +2070,10 @@
     "loading": "Wird geladen…",
     "failed": "Die Werte konnten nicht geladen werden. Bitte gleich noch einmal versuchen.",
     "notCovered": "Hier liegt kein aufliegendes Eis: Das Modell umfasst nur den Untergrund unter dem aufliegenden Eisschild."
+  },
+  "antarcticaBed": {
+    "badge": "Modell, 1-km-Gitter",
+    "cell": "1-km-Zelle an diesem Punkt",
+    "accuracy": "Test an 232.000 ab 2013 vermessenen Zellen: RMSE der Eisdicke etwa 278 m. Die getestete Version wurde nur mit älteren Messungen trainiert; die hier gezeigte Karte nutzt alle Messungen."
   }
 }

@@ -102,9 +102,11 @@ LAYER_OPS: dict[str, LayerOps] = {
     "imos-zooplankton":    {"sync_source": None, "log_source": "imos-zooplankton",
                              "tables": None, "count_sql": None},
 
-    # Greenland bed: one GeoTIFF installed by hand (`python -m ingestion.greenland_bed <tif> <sha256>`). No upstream to
+    # Beds under the ice sheets: one GeoTIFF each, installed by hand (`python -m ingestion.ice_bed`). No upstream to
     # sync from and no table to purge. Health = the installer's sync_log row.
     "greenland-bed":       {"sync_source": None, "log_source": "greenland-bed",
+                             "tables": None, "count_sql": None},
+    "antarctica-bed":      {"sync_source": None, "log_source": "antarctica-bed",
                              "tables": None, "count_sql": None},
 
     # --- derived rollup: refreshed matview, no own sync_log row ---

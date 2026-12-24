@@ -261,6 +261,21 @@
  },
  {
   "method": "GET",
+  "template": "/v1/antarctica-bed/meta",
+  "regex": "^/v1/antarctica-bed/meta$"
+ },
+ {
+  "method": "GET",
+  "template": "/v1/antarctica-bed/point",
+  "regex": "^/v1/antarctica-bed/point$"
+ },
+ {
+  "method": "GET",
+  "template": "/v1/antarctica-bed/raster/{z}/{x}/{y}.png",
+  "regex": "^/v1/antarctica-bed/raster/\\d+/\\d+/\\d+\\.png$"
+ },
+ {
+  "method": "GET",
   "template": "/v1/greenland-bed/meta",
   "regex": "^/v1/greenland-bed/meta$"
  },
