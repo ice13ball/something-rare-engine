@@ -61,17 +61,17 @@ export function AisVesselPanel({ properties: p }: { properties: Record<string, u
     <div className="space-y-2 text-sm">
       <div>
         <h3 className="text-white/90 font-semibold text-base">{name}</h3>
-        <p className="text-xs text-white/50">
+        <p className="text-sm text-white/50">
           {shipTypeLabel(p.ship_type as number | null)}
           {p.flag ? ` · ${p.flag}` : ""}
         </p>
       </div>
 
-      <div className="rounded border border-cyan-400/30 bg-cyan-400/10 px-2 py-1.5 text-xs text-cyan-200">
+      <div className="rounded border border-cyan-400/30 bg-cyan-400/10 px-2 py-1.5 text-sm text-cyan-200">
         Live AIS · ingested by Abyssal Claims from AISStream.io. No third-party processing.
       </div>
 
-      <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-xs">
+      <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-sm">
         <span className="text-white/40">MMSI</span>          <span className="text-white/80 font-mono">{mmsi}</span>
         {p.imo != null && (<><span className="text-white/40">IMO</span><span className="text-white/80 font-mono">{String(p.imo)}</span></>)}
         {p.callsign != null && (<><span className="text-white/40">Callsign</span><span className="text-white/80 font-mono">{String(p.callsign)}</span></>)}
@@ -88,12 +88,12 @@ export function AisVesselPanel({ properties: p }: { properties: Record<string, u
 
       <button
         onClick={() => setShowTrack(v => !v)}
-        className="text-xs text-cyan-300 hover:text-cyan-200 transition"
+        className="text-sm text-cyan-300 hover:text-cyan-200 transition"
       >
         {showTrack ? "Hide 30-day track" : "Show 30-day track →"}
       </button>
       {showTrack && track && (track.properties as any)?.count > 0 && (
-        <p className="text-xs text-white/50">
+        <p className="text-sm text-white/50">
           {(track.properties as any).count} of {(track.properties as any).total_points} points
         </p>
       )}

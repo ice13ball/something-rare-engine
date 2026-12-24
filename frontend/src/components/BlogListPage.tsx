@@ -53,7 +53,7 @@ export function BlogListPage() {
           <h1 className="text-2xl font-semibold mt-6 mb-2 text-white">
             Abyssal Claims Blog
           </h1>
-          <p className="text-white/65 text-sm mb-10">
+          <p className="text-white/65 text-base mb-10">
             Deep-sea mining, ocean governance, and the ecosystems at stake.
           </p>
 
@@ -89,7 +89,7 @@ export function BlogListPage() {
                     <div className="flex items-center gap-3 mb-2">
                       <time
                         dateTime={article.published_at}
-                        className="text-white/60 text-xs font-mono"
+                        className="text-white/60 text-sm font-mono"
                       >
                         {new Date(article.published_at).toLocaleDateString("en-GB", {
                           year: "numeric",
@@ -97,16 +97,16 @@ export function BlogListPage() {
                           day: "numeric",
                         })}
                       </time>
-                      <span className="text-white/50 text-xs">·</span>
-                      <span className="text-white/60 text-xs">
+                      <span className="text-white/50 text-sm">·</span>
+                      <span className="text-white/60 text-sm">
                         {article.reading_time_min} min read
                       </span>
                     </div>
 
-                    <h2 className="text-base font-semibold text-white group-hover:text-white transition-colors mb-1">
+                    <h2 className="text-lg font-semibold text-white group-hover:text-white transition-colors mb-1">
                       {article.title}
                     </h2>
-                    <p className="text-white/70 text-sm leading-relaxed">
+                    <p className="text-white/70 text-base leading-relaxed">
                       {article.description}
                     </p>
 
@@ -114,7 +114,7 @@ export function BlogListPage() {
                       {article.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-xs px-2 py-0.5 rounded-full bg-white/[0.06] text-white/70 border border-white/10"
+                          className="text-sm px-2 py-0.5 rounded-full bg-white/[0.06] text-white/70 border border-white/10"
                         >
                           {tag}
                         </span>

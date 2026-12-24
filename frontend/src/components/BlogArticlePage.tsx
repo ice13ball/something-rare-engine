@@ -95,15 +95,15 @@ export function BlogArticlePage() {
           </Link>
 
           <div className="flex items-center gap-3 mt-6 mb-3">
-            <time dateTime={article.published_at} className="text-white/60 text-xs font-mono">
+            <time dateTime={article.published_at} className="text-white/60 text-sm font-mono">
               {new Date(article.published_at).toLocaleDateString("en-GB", {
                 year: "numeric",
                 month: "long",
                 day: "numeric",
               })}
             </time>
-            <span className="text-white/50 text-xs">·</span>
-            <span className="text-white/60 text-xs">{article.reading_time_min} min read</span>
+            <span className="text-white/50 text-sm">·</span>
+            <span className="text-white/60 text-sm">{article.reading_time_min} min read</span>
           </div>
 
           <h1 className="text-2xl font-semibold text-white mb-4">{article.title}</h1>
@@ -112,7 +112,7 @@ export function BlogArticlePage() {
             {article.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-xs px-2 py-0.5 rounded-full bg-white/[0.06] text-white/70 border border-white/10"
+                className="text-sm px-2 py-0.5 rounded-full bg-white/[0.06] text-white/70 border border-white/10"
               >
                 {tag}
               </span>
@@ -120,7 +120,7 @@ export function BlogArticlePage() {
             {article.ai_generated && (
               <span
                 title="This article was drafted with the assistance of an AI language model and reviewed for factual accuracy. EU AI Act Article 50 disclosure."
-                className="text-xs px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-400/70 border border-slate-500/20 cursor-help"
+                className="text-sm px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-400/70 border border-slate-500/20 cursor-help"
               >
                 AI-assisted
               </span>

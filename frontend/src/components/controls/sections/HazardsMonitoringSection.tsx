@@ -66,12 +66,12 @@ export function HazardsMonitoringSection({
           </div>
           <label className="flex items-center gap-2 py-0.5 pb-1.5 mb-0.5 border-b border-white/10 cursor-pointer">
             <input type="checkbox" checked={firesNearMiningOnly} onChange={toggleFiresNearMiningOnly} className="accent-orange-400 w-3 h-3" />
-            <span className="text-white/85 text-[13px]">{t("filters.fires.nearMiningOnly")}</span>
+            <span className="text-white/85 text-[14px]">{t("filters.fires.nearMiningOnly")}</span>
           </label>
           {(["High", "Nominal", "Low"] as const).map(c => (
             <label key={c} className="flex items-center gap-2 py-0.5 cursor-pointer">
               <input type="checkbox" checked={fireConfidenceFilters.has(c)} onChange={() => toggleFireConfidenceFilter(c)} className="accent-orange-400 w-3 h-3" />
-              <span className="text-white/75 text-[13px]">{t(`filters.fires.confidenceLevels.${c}` as any)}</span>
+              <span className="text-white/75 text-[14px]">{t(`filters.fires.confidenceLevels.${c}` as any)}</span>
             </label>
           ))}
         </>

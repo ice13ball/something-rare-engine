@@ -61,8 +61,8 @@ export function UnifiedCarbonPanel({ props: p }: { props: Record<string, unknown
     return () => { aborted = true; ctrl.abort(); };
   }, [lat, lon]);
 
-  if (loading) return <p className="text-white/60 text-xs animate-pulse">Loading…</p>;
-  if (!data)   return <p className="text-white/60 text-xs">No data found.</p>;
+  if (loading) return <p className="text-white/60 text-sm animate-pulse">Loading…</p>;
+  if (!data)   return <p className="text-white/60 text-sm">No data found.</p>;
 
   const allNull = data.groups.every(g => g.variables.every(v => v.value == null));
 
@@ -95,7 +95,7 @@ export function UnifiedCarbonPanel({ props: p }: { props: Record<string, unknown
         Nearest cells · {lat.toFixed(2)}°, {lon.toFixed(2)}° · {depth} m
       </p>
       <div className="mb-3 rounded border border-orange-500/30 bg-orange-500/10 px-2 py-1.5">
-        <p className="text-[11px] text-white/75 leading-relaxed">
+        <p className="text-[13px] text-white/75 leading-relaxed">
           Co-located samples from four independent climatologies at different native
           resolutions, periods and depths — not a single combined measurement. Surface
           CO₂ is always sampled at the surface (latest decade) regardless of the depth shown.
@@ -104,7 +104,7 @@ export function UnifiedCarbonPanel({ props: p }: { props: Record<string, unknown
 
       {belowSeafloor && (
         <div className="mb-3 rounded border border-sky-500/30 bg-sky-500/10 px-2 py-1.5">
-          <p className="text-[11px] text-white/75 leading-relaxed">
+          <p className="text-[13px] text-white/75 leading-relaxed">
             {t("unifiedCarbon.belowSeafloor", {
               defaultValue: "Selected depth {{depth}} m is below the seafloor here ({{seafloor}} m, GEBCO). Only surface and fixed values apply.",
               depth,
@@ -115,7 +115,7 @@ export function UnifiedCarbonPanel({ props: p }: { props: Record<string, unknown
       )}
 
       {allNull ? (
-        <p className="text-white/65 text-xs">No data here (land or unsampled).</p>
+        <p className="text-white/65 text-sm">No data here (land or unsampled).</p>
       ) : data.groups.map(g => {
         // depth_invariant vars (horizon/shift/seafloor depth/substrate) don't change with
         // the panel's depth selector — a single shared caption per group, not per-row
@@ -124,7 +124,7 @@ export function UnifiedCarbonPanel({ props: p }: { props: Record<string, unknown
         return (
           <Section key={g.group} title={g.group}>
             <div className="overflow-x-auto rounded border border-white/10">
-              <table className="w-full text-[11px] font-mono">
+              <table className="w-full text-[13px] font-mono">
                 <tbody>
                   {g.variables.map(v => {
                     const hasLabel = typeof v.value_label === "string" && v.value_label.trim().length > 0;
@@ -150,7 +150,7 @@ export function UnifiedCarbonPanel({ props: p }: { props: Record<string, unknown
               </table>
             </div>
             {invariantLabels.length > 0 && (
-              <p className="text-[10px] text-white/50 mt-1 italic">
+              <p className="text-[12px] text-white/50 mt-1 italic">
                 {t("unifiedCarbon.depthInvariantNote", {
                   defaultValue: "{{fields}} — fixed values; do not change with the depth selector.",
                   fields: invariantLabels.join(", "),
@@ -162,31 +162,31 @@ export function UnifiedCarbonPanel({ props: p }: { props: Record<string, unknown
       })}
 
       <Section title={t("unifiedCarbon.nearestObs.title", { defaultValue: "Nearest measurements" })}>
-        <p className="text-[10px] text-white/50 mb-1.5 italic">
+        <p className="text-[12px] text-white/50 mb-1.5 italic">
           {t("unifiedCarbon.nearestObs.caption", {
             defaultValue: "Nearest real in-situ measurement per source — not necessarily representative of this exact point.",
           })}
         </p>
         {nearestObsError ? (
-          <p className="text-white/50 text-[11px]">
+          <p className="text-white/50 text-[13px]">
             {t("unifiedCarbon.nearestObs.unavailable", { defaultValue: "Measurements unavailable." })}
           </p>
         ) : nearestObs === null ? (
-          <p className="text-white/40 text-[11px] animate-pulse">Loading…</p>
+          <p className="text-white/40 text-[13px] animate-pulse">Loading…</p>
         ) : nearestObs.length === 0 ? (
           // ⛔ NOT null. The section header and its caption render above this,
           // so an empty array left a titled section with nothing under it —
           // which reads as our panel being broken, not as the ocean being
           // unsampled here. "we found none" and "we did not look" must not
           // render the same (check 24e / 23a).
-          <p className="text-white/50 text-[11px]">
+          <p className="text-white/50 text-[13px]">
             {t("unifiedCarbon.nearestObs.none", {
               defaultValue: "No in-situ measurement within the search radius.",
             })}
           </p>
         ) : (
           <div className="overflow-x-auto rounded border border-white/10">
-            <table className="w-full text-[11px] font-mono">
+            <table className="w-full text-[13px] font-mono">
               <tbody>
                 {nearestObs.map(o => (
                   <Fragment key={o.source}>
@@ -222,7 +222,7 @@ export function UnifiedCarbonPanel({ props: p }: { props: Record<string, unknown
                       </td>
                     </tr>
                     <tr className="odd:bg-white/[0.025]">
-                      <td colSpan={3} className="px-2 pb-1 pt-0 text-[10px] text-white/55 whitespace-normal break-words">
+                      <td colSpan={3} className="px-2 pb-1 pt-0 text-[12px] text-white/55 whitespace-normal break-words">
                         {o.summary}
                       </td>
                     </tr>
@@ -236,9 +236,9 @@ export function UnifiedCarbonPanel({ props: p }: { props: Record<string, unknown
 
       {data.citations && data.citations.filter(Boolean).length > 0 && (
         <div className="mt-3 rounded border border-white/10 bg-white/[0.03] px-2 py-1.5">
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-white/55 mb-1">Attribution</p>
+          <p className="text-[12px] font-semibold uppercase tracking-wide text-white/55 mb-1">Attribution</p>
           {data.citations.filter(Boolean).map((c, i) => (
-            <p key={i} className="text-[11px] text-white/70 leading-relaxed break-words mb-1 last:mb-0">{c}</p>
+            <p key={i} className="text-[13px] text-white/70 leading-relaxed break-words mb-1 last:mb-0">{c}</p>
           ))}
         </div>
       )}

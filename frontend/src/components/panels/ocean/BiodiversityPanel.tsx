@@ -67,13 +67,13 @@ export function BiodiversityPanel({ properties: p }: { properties: Record<string
                 href={safe}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-cyan-400 text-[13px] underline"
+                className="text-cyan-400 text-[14px] underline"
               >
                 {t("biodiversity.wormsLink")}
               </a>
             );
           })()}
-          <p className="text-white/40 text-[11px] mt-2">{t("biodiversity.wormsCitation")}</p>
+          <p className="text-white/40 text-[13px] mt-2">{t("biodiversity.wormsCitation")}</p>
         </Section>
       )}
 

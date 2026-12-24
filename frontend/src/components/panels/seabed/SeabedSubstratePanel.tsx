@@ -28,11 +28,11 @@ export function SeabedSubstratePanel({ feature }: { feature: any }) {
         <p className="text-sm text-white/70">{(t as any)(`panels:seabed.gloss.${p.class_key}`)}</p>
       )}
       {p.lat != null && (
-        <p className="text-xs text-white/50 font-mono">{Number(p.lat).toFixed(3)}, {Number(p.lon).toFixed(3)}</p>
+        <p className="text-sm text-white/50 font-mono">{Number(p.lat).toFixed(3)}, {Number(p.lon).toFixed(3)}</p>
       )}
       <WarningBanner>{t("panels:seabed.licenseBadge")}</WarningBanner>
-      <p className="text-xs text-white/50">{t("panels:seabed.caveat")}</p>
-      <p className="text-xs text-white/40">
+      <p className="text-sm text-white/50">{t("panels:seabed.caveat")}</p>
+      <p className="text-sm text-white/40">
         {t("panels:seabed.citation")}{" "}
         <a className="text-cyan-400" href="https://www.earthbyte.org/seafloor-lithology-of-the-ocean-basins/"
            target="_blank" rel="noreferrer">EarthByte</a>

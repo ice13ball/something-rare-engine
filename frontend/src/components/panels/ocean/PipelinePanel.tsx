@@ -48,7 +48,7 @@ export function PipelinePanel({ properties: p }: { properties: Record<string, un
         {route && <Row label={t("pipeline.routeLabel")} value={route} />}
         {str(p.country) && <Row label={t("pipeline.countryLabel")} value={String(p.country)} />}
       </Section>
-      <p className="text-[12px] text-white/50 mt-2">
+      <p className="text-[14px] text-white/50 mt-2">
         {t("pipeline.sourceLabel")}:{" "}
         {url ? (
           <a href={url} target="_blank" rel="noopener noreferrer" className="underline hover:text-white/80">
@@ -57,8 +57,8 @@ export function PipelinePanel({ properties: p }: { properties: Record<string, un
         ) : (src?.toUpperCase() ?? "—")}
         {licence ? ` · ${licence}` : ""}
       </p>
-      {src === "nsta" && <p className="text-[12px] text-amber-300/80 mt-1">{t("pipeline.nstaNote")}</p>}
-      <p className="text-[12px] text-white/40 mt-2">{t("pipeline.mapOnlyNote")}</p>
+      {src === "nsta" && <p className="text-[14px] text-amber-300/80 mt-1">{t("pipeline.nstaNote")}</p>}
+      <p className="text-[14px] text-white/40 mt-2">{t("pipeline.mapOnlyNote")}</p>
     </>
   );
 }

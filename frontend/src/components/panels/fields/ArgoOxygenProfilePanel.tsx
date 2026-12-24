@@ -136,14 +136,14 @@ export function ArgoOxygenProfilePanel({ id }: { id: string }) {
     return () => ctrl.abort();
   }, [id, attempt]);
 
-  if (state === "loading") return <p className="text-white/60 text-xs animate-pulse">{t("argoProfile.loading")}</p>;
+  if (state === "loading") return <p className="text-white/60 text-sm animate-pulse">{t("argoProfile.loading")}</p>;
   if (state === "missing") return <p className="text-white/70 text-sm" role="status">{t("argoProfile.missing")}</p>;
   if (state === "error" || !data) {
     return (
       <div role="alert">
         <p className="text-amber-300/90 text-sm mb-2">{t("argoProfile.unavailable")}</p>
         <button type="button" onClick={() => setAttempt((n) => n + 1)}
-          className="text-xs text-cyan-300 border border-cyan-500/40 rounded px-2 py-1 hover:bg-cyan-500/10">
+          className="text-sm text-cyan-300 border border-cyan-500/40 rounded px-2 py-1 hover:bg-cyan-500/10">
           {t("argoProfile.retry")}
         </button>
       </div>
@@ -172,7 +172,7 @@ export function ArgoOxygenProfilePanel({ id }: { id: string }) {
   return (
     <div data-testid="argo-profile-panel">
       <PanelHeader>{t("argoProfile.title", { wmo: data.platform_number, cycle: data.cycle_number })}</PanelHeader>
-      <p className="text-white/65 text-xs mb-3">{dir} · {data.product}</p>
+      <p className="text-white/65 text-sm mb-3">{dir} · {data.product}</p>
 
       {!data.drawable && <WarningBanner color="orange">{t("argoProfile.notDrawn")}</WarningBanner>}
 
@@ -180,10 +180,10 @@ export function ArgoOxygenProfilePanel({ id }: { id: string }) {
         <>
           <ArgoProfileChart good={good} field={fieldPoints} window={win} units={units}
             label={t("argoProfile.oxygen")} depthLabel={t("argoProfile.depthAxis")} ariaLabel={t("argoProfile.chartAria")} />
-          <p className="text-white/60 text-[11px] mb-3">{t("argoProfile.chartCaption")}</p>
+          <p className="text-white/60 text-[13px] mb-3">{t("argoProfile.chartCaption")}</p>
         </>
       ) : (
-        <p className="text-white/65 text-xs mb-3" data-testid="argo-no-good">{t("argoProfile.noChart")}</p>
+        <p className="text-white/65 text-sm mb-3" data-testid="argo-no-good">{t("argoProfile.noChart")}</p>
       )}
 
       <Section title={t("argoProfile.atDepth", { depth: oxygenDepth })}>
@@ -211,13 +211,13 @@ export function ArgoOxygenProfilePanel({ id }: { id: string }) {
         <Row label={t("argoProfile.pressure")} value={t(presSourceKey(data.pres_source))} />
         <Row label={t("argoProfile.levels")} value={t("argoProfile.goodCount", { good: data.n_good, total: data.n_levels_source })} />
         {other.adjustedFlagged > 0 && (
-          <p className="text-white/55 text-[11px] leading-snug mt-1">{t("argoProfile.flaggedCount", { count: other.adjustedFlagged, stored: data.n_levels })}</p>)}
+          <p className="text-white/55 text-[13px] leading-snug mt-1">{t("argoProfile.flaggedCount", { count: other.adjustedFlagged, stored: data.n_levels })}</p>)}
         {other.rawOnly > 0 && (
-          <p className="text-white/55 text-[11px] leading-snug mt-1">{t("argoProfile.rawCount", { count: other.rawOnly, stored: data.n_levels })}</p>)}
+          <p className="text-white/55 text-[13px] leading-snug mt-1">{t("argoProfile.rawCount", { count: other.rawOnly, stored: data.n_levels })}</p>)}
       </Section>
 
       <Section title={t("argoProfile.sectionSource")}>
-        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs mb-2">
+        <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm mb-2">
           <a href={data.source_url} target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">
             {t("argoProfile.dataFile")} <span aria-hidden="true">↗</span>
           </a>
@@ -225,8 +225,8 @@ export function ArgoOxygenProfilePanel({ id }: { id: string }) {
             {t("argoProfile.sourceHome")} <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <p className="text-white/55 text-[11px] leading-snug mb-1">{t("argoProfile.fieldProductLabel", { product: data.field_product })}</p>
-        {credits.map((c) => <p key={c} className="text-white/55 text-[11px] leading-snug mb-1">{c}</p>)}
+        <p className="text-white/55 text-[13px] leading-snug mb-1">{t("argoProfile.fieldProductLabel", { product: data.field_product })}</p>
+        {credits.map((c) => <p key={c} className="text-white/55 text-[13px] leading-snug mb-1">{c}</p>)}
       </Section>
     </div>
   );

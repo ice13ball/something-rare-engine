@@ -125,12 +125,12 @@ export function ConcessionDossierV2({ data }: { data: ConcessionV2Data }) {
   const insideCount = data.species_inside_count;
   const breakdownSummary = (
     <div className="space-y-1">
-      <p className="text-xs text-white/70">
+      <p className="text-sm text-white/70">
         <span className="font-mono text-white/85">{insideCount ?? "n/a"}</span> inside boundary
         {" · "}
         <span className="font-mono text-white/85">{data.species.length}</span> within {radiusKm} km
       </p>
-      <div className="flex flex-wrap gap-2 text-xs text-white/70">
+      <div className="flex flex-wrap gap-2 text-sm text-white/70">
         {Object.keys(iucnBreakdown)
           .sort((a, b) => (IUCN_ORDER[a] ?? 99) - (IUCN_ORDER[b] ?? 99))
           .map(cat => (

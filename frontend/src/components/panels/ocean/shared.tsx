@@ -76,11 +76,11 @@ function WoaSeasonalExplorer({ lat, lon, deepDepth, profileMonth, t }: {
   return (
     <Section title={t("argo.woaSeasonalTitle")}>
       <div className="flex items-center gap-2 mb-1">
-        <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("argo.woaSeasonalMonthLabel")}</span>
+        <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("argo.woaSeasonalMonthLabel")}</span>
         <select
           value={month}
           onChange={(e) => setMonth(Number(e.target.value))}
-          className="bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
+          className="bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
         >
           {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
             <option key={m} value={m}>
@@ -90,7 +90,7 @@ function WoaSeasonalExplorer({ lat, lon, deepDepth, profileMonth, t }: {
         </select>
       </div>
       {loading ? (
-        <BodyText className="text-white/65 text-xs">{t("argo.woaSeasonalLoading")}</BodyText>
+        <BodyText className="text-white/65 text-sm">{t("argo.woaSeasonalLoading")}</BodyText>
       ) : hasAny ? (
         <>
           {vals!.woa_surface_temp_c != null && <Row label={t("argo.surfaceTempLabel")} value={fmt(vals!.woa_surface_temp_c, 2, " °C")} />}
@@ -100,9 +100,9 @@ function WoaSeasonalExplorer({ lat, lon, deepDepth, profileMonth, t }: {
           {vals!.woa_deep_oxygen_umol_kg != null && <Row label={t("argo.oxygenLabel")} value={fmt(vals!.woa_deep_oxygen_umol_kg, 1, " µmol/kg")} />}
         </>
       ) : (
-        <BodyText className="text-white/65 text-xs">{t("argo.woaSeasonalNoData")}</BodyText>
+        <BodyText className="text-white/65 text-sm">{t("argo.woaSeasonalNoData")}</BodyText>
       )}
-      <BodyText className="text-white/65 text-xs mt-1">{t("argo.woaSeasonalNote")}</BodyText>
+      <BodyText className="text-white/65 text-sm mt-1">{t("argo.woaSeasonalNote")}</BodyText>
     </Section>
   );
 }
@@ -135,7 +135,7 @@ export function WoaSections({ p, t }: { p: Record<string, unknown>; t: TFunction
           {aDT && <Row label={t("argo.deepTempLabel")} value={aDT} />}
           {aDS && <Row label={t("argo.deepSalinityLabel")} value={aDS} />}
           {aO2 && <Row label={t("argo.oxygenLabel")} value={aO2} />}
-          <BodyText className="text-white/65 text-xs mt-1">{t("argo.woaAnomalyNote")}</BodyText>
+          <BodyText className="text-white/65 text-sm mt-1">{t("argo.woaAnomalyNote")}</BodyText>
         </Section>
       )}
       {hasCtx && (
@@ -145,7 +145,7 @@ export function WoaSections({ p, t }: { p: Record<string, unknown>; t: TFunction
           {p.woa_deep_phosphate != null && <Row label={t("argo.phosphateLabel")} value={ctx(p.woa_deep_phosphate, 2, " µmol/kg")!} />}
           {p.woa_deep_silicate != null && <Row label={t("argo.silicateLabel")} value={ctx(p.woa_deep_silicate, 1, " µmol/kg")!} />}
           {p.woa_deep_nitrate != null && <Row label={t("argo.nitrateLabel")} value={ctx(p.woa_deep_nitrate, 1, " µmol/kg")!} />}
-          <BodyText className="text-white/65 text-xs mt-1">{t("argo.woaContextNote")}</BodyText>
+          <BodyText className="text-white/65 text-sm mt-1">{t("argo.woaContextNote")}</BodyText>
         </Section>
       )}
       {(() => {

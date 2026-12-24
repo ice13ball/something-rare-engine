@@ -219,7 +219,7 @@ export function WodCastPanel({ castId, cell, k, years, version }: {
 
   const retryButton = (onClick: () => void) => (
     <button type="button" onClick={onClick}
-      className="text-xs text-cyan-300 border border-cyan-500/40 rounded px-2 py-1 hover:bg-cyan-500/10">
+      className="text-sm text-cyan-300 border border-cyan-500/40 rounded px-2 py-1 hover:bg-cyan-500/10">
       {t("wodCast.retry")}
     </button>
   );
@@ -230,23 +230,23 @@ export function WodCastPanel({ castId, cell, k, years, version }: {
 
   let cellBlock: ReactNode = null;
   if (wantsCell) {
-    if (cellState === "loading") cellBlock = <p className="text-white/60 text-xs animate-pulse mb-3">{t("wodCast.cell.loading")}</p>;
-    else if (cellState === "missing") cellBlock = <p className="text-white/70 text-xs mb-3" role="status">{t("wodCast.cell.missing")}</p>;
+    if (cellState === "loading") cellBlock = <p className="text-white/60 text-sm animate-pulse mb-3">{t("wodCast.cell.loading")}</p>;
+    else if (cellState === "missing") cellBlock = <p className="text-white/70 text-sm mb-3" role="status">{t("wodCast.cell.missing")}</p>;
     else if (cellState === "error" || !cellData) {
       cellBlock = (
         <div role="alert" className="mb-3">
-          <p className="text-amber-300/90 text-xs mb-2">{t("wodCast.cell.error")}</p>
+          <p className="text-amber-300/90 text-sm mb-2">{t("wodCast.cell.error")}</p>
           {retryButton(() => setCellAttempt((n) => n + 1))}
         </div>
       );
     } else {
       cellBlock = (
         <div className="mb-3" data-testid="wod-cell-list">
-          <p className="text-white/80 text-xs mb-1">
+          <p className="text-white/80 text-sm mb-1">
             {t("wodCast.cell.summary", { k: cellData.n_casts, from: cellData.year_min ?? "—", to: cellData.year_max ?? "—" })}
           </p>
-          <p className="text-white/55 text-[11px] leading-snug mb-2">{t("wodCast.cell.meanNote")}</p>
-          <ul className="text-xs max-h-48 overflow-y-auto">
+          <p className="text-white/55 text-[13px] leading-snug mb-2">{t("wodCast.cell.meanNote")}</p>
+          <ul className="text-sm max-h-48 overflow-y-auto">
             {cellData.casts.map((c) => (
               <li key={c.cast_id}>
                 <button type="button" onClick={() => setShownId(String(c.cast_id))}
@@ -254,7 +254,7 @@ export function WodCastPanel({ castId, cell, k, years, version }: {
                   <span className="block">
                     {castMoment({ date: c.date, time: null, time_precision: c.time_precision }).date ?? String(c.year)} · {instrumentLabel(c)}
                   </span>
-                  <span className="block text-white/55 text-[11px]">
+                  <span className="block text-white/55 text-[13px]">
                     {[identity(c), `${c.lat.toFixed(2)}°, ${c.lon.toFixed(2)}°`].filter(Boolean).join(" · ")}
                   </span>
                 </button>
@@ -262,14 +262,14 @@ export function WodCastPanel({ castId, cell, k, years, version }: {
             ))}
           </ul>
           {cellData.truncated && (
-            <p className="text-white/55 text-[11px] mt-1">{t("wodCast.cell.truncated", { shown: cellData.casts.length, k: cellData.n_casts })}</p>)}
+            <p className="text-white/55 text-[13px] mt-1">{t("wodCast.cell.truncated", { shown: cellData.casts.length, k: cellData.n_casts })}</p>)}
         </div>
       );
     }
   }
 
   let body: ReactNode;
-  if (castState === "loading") body = <p className="text-white/60 text-xs animate-pulse">{t("wodCast.loading")}</p>;
+  if (castState === "loading") body = <p className="text-white/60 text-sm animate-pulse">{t("wodCast.loading")}</p>;
   else if (castState === "missing") body = <p className="text-white/70 text-sm" role="status">{t("wodCast.missing")}</p>;
   else if (castState === "error" || !cast) {
     body = (
@@ -301,9 +301,9 @@ export function WodCastPanel({ castId, cell, k, years, version }: {
     body = (
       <div data-testid="wod-cast-panel">
         <PanelHeader>{header}</PanelHeader>
-        <p className="text-white/65 text-xs mb-3">{t("wodCast.productNote", { product: cast.product })}</p>
+        <p className="text-white/65 text-sm mb-3">{t("wodCast.productNote", { product: cast.product })}</p>
         {!measured && (
-          <p className="text-amber-300/80 text-[11px] leading-snug mb-2" data-testid="wod-unmeasured-note">{t("wodCast.unmeasuredNote")}</p>)}
+          <p className="text-amber-300/80 text-[13px] leading-snug mb-2" data-testid="wod-unmeasured-note">{t("wodCast.unmeasuredNote")}</p>)}
 
         {good.length > 0 ? (
           <>
@@ -311,12 +311,12 @@ export function WodCastPanel({ castId, cell, k, years, version }: {
               picked={pick && pick.depth !== null ? [pick.depth, pick.value] : null}
               units={units} label={varName} depthLabel={t("wodCast.depthAxis")}
               ariaLabel={t("wodCast.chartAria", { variable: varName })} />
-            <p className="text-white/60 text-[11px] mb-3">
+            <p className="text-white/60 text-[13px] mb-3">
               {t("wodCast.legend")}{fieldPoints.length > 0 ? ` ${t("wodCast.legendField")}` : ""}
             </p>
           </>
         ) : (
-          <p className="text-white/65 text-xs mb-3" data-testid="wod-no-acceptable">{t("wodCast.noAcceptable", { variable: varName })}</p>
+          <p className="text-white/65 text-sm mb-3" data-testid="wod-no-acceptable">{t("wodCast.noAcceptable", { variable: varName })}</p>
         )}
 
         <Section title={t("wodCast.sectionValues")}>
@@ -328,10 +328,10 @@ export function WodCastPanel({ castId, cell, k, years, version }: {
                   : withUnits(pick.value, units))
                 : t("wodCast.noValueInWindow", { window: wodWindowLabel(woaDepth) })} />
           ) : (
-            <p className="text-white/60 text-[11px] mb-1">{t("wodCast.depthNotDrawn", { depth: woaDepth })}</p>)}
+            <p className="text-white/60 text-[13px] mb-1">{t("wodCast.depthNotDrawn", { depth: woaDepth })}</p>)}
           <Row label={t("wodCast.fieldHere", { variable: varName, depth: woaDepth })}
             value={fieldHere !== null && fieldHere !== undefined ? withUnits(fieldHere, units) : t("wodCast.noField")} />
-          <p className="text-white/55 text-[11px] leading-snug mt-1">{t("wodCast.fieldNote")}</p>
+          <p className="text-white/55 text-[13px] leading-snug mt-1">{t("wodCast.fieldNote")}</p>
         </Section>
 
         <Section title={t("wodCast.sectionCast")}>
@@ -354,7 +354,7 @@ export function WodCastPanel({ castId, cell, k, years, version }: {
         </Section>
 
         {tableRows.length > 0 && (
-          <details className="mb-3 text-xs" data-testid="wod-level-table">
+          <details className="mb-3 text-sm" data-testid="wod-level-table">
             <summary className="cursor-pointer text-cyan-300">
               {t("wodCast.levelsSummary", { variable: varName })}
               {nSrc !== undefined && variable !== "nstar" ? ` — ${t("wodCast.levelsShown", { n: tableRows.length, m: nSrc })}` : ""}
@@ -384,7 +384,7 @@ export function WodCastPanel({ castId, cell, k, years, version }: {
         )}
 
         <Section title={t("wodCast.sectionSource")}>
-          <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs mb-2">
+          <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm mb-2">
             {cast.accession_url && (
               <a href={cast.accession_url} target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">
                 {t("wodCast.accession")} <span aria-hidden="true">↗</span>
@@ -397,8 +397,8 @@ export function WodCastPanel({ castId, cell, k, years, version }: {
               {t("wodCast.wodLink")} <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <p className="text-white/55 text-[11px] leading-snug mb-1">{cast.citation}</p>
-          <p className="text-white/55 text-[11px] leading-snug mt-2">{cast.licence}</p>
+          <p className="text-white/55 text-[13px] leading-snug mb-1">{cast.citation}</p>
+          <p className="text-white/55 text-[13px] leading-snug mt-2">{cast.licence}</p>
         </Section>
       </div>
     );

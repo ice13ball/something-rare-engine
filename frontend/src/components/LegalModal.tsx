@@ -23,19 +23,19 @@ const TABS: { id: LegalTab; label: string }[] = [
 function DocRenderer({ doc, updatedLabel }: { doc: LegalDoc; updatedLabel: string }) {
   return (
     <div className="space-y-1">
-      <p className="text-white/60 text-xs mb-4">{updatedLabel}: {doc.updated}</p>
+      <p className="text-white/60 text-base mb-4">{updatedLabel}: {doc.updated}</p>
       {doc.sections.map((section, i) => (
         <div key={i} className="mb-4">
-          <h3 className="text-white/90 text-xs font-semibold uppercase tracking-wider mb-1.5">
+          <h3 className="text-white/90 text-base font-semibold uppercase tracking-wider mb-1.5">
             {section.heading}
           </h3>
           {section.paragraphs.map((p, j) => {
             if (typeof p === "string") {
-              return <p key={j} className="text-white/75 text-xs leading-relaxed mb-2">{p}</p>;
+              return <p key={j} className="text-white/75 text-base leading-relaxed mb-2">{p}</p>;
             }
             if ("code" in p) {
               return (
-                <pre key={j} className="text-white/75 text-[11px] leading-relaxed mb-2 p-3 bg-white/5 border border-white/10 rounded overflow-x-auto font-mono whitespace-pre">
+                <pre key={j} className="text-white/75 text-[13px] leading-relaxed mb-2 p-3 bg-white/5 border border-white/10 rounded overflow-x-auto font-mono whitespace-pre">
                   {p.code}
                 </pre>
               );
@@ -43,7 +43,7 @@ function DocRenderer({ doc, updatedLabel }: { doc: LegalDoc; updatedLabel: strin
             return (
               <ul key={j} className="mb-2 space-y-1 ml-3">
                 {p.list.map((item, k) => (
-                  <li key={k} className="text-white/75 text-xs leading-relaxed flex gap-2">
+                  <li key={k} className="text-white/75 text-base leading-relaxed flex gap-2">
                     <span className="text-white/60 flex-shrink-0">—</span>
                     <span>{item}</span>
                   </li>
@@ -89,7 +89,7 @@ export function LegalModal({ initialTab = "about", onClose }: LegalModalProps) {
               <button
                 key={t.id}
                 onClick={() => setTab(t.id)}
-                className={`px-3 py-1.5 rounded text-xs font-medium transition-colors ${
+                className={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
                   tab === t.id ? "bg-white/10 text-white" : "text-white/65 hover:text-white/85"
                 }`}
               >

@@ -62,14 +62,14 @@ export function ArgoBgcProfilePanel({ id }: { id: string }) {
     return () => ctrl.abort();
   }, [id, attempt]);
 
-  if (state === "loading") return <p className="text-white/60 text-xs animate-pulse">{t("argoProfile.loading")}</p>;
+  if (state === "loading") return <p className="text-white/60 text-sm animate-pulse">{t("argoProfile.loading")}</p>;
   if (state === "missing") return <p className="text-white/70 text-sm" role="status">{t("argoProfile.missing")}</p>;
   if (state === "error" || !data) {
     return (
       <div role="alert">
         <p className="text-amber-300/90 text-sm mb-2">{t("argoProfile.unavailable")}</p>
         <button type="button" onClick={() => setAttempt((n) => n + 1)}
-          className="text-xs text-cyan-300 border border-cyan-500/40 rounded px-2 py-1 hover:bg-cyan-500/10">
+          className="text-sm text-cyan-300 border border-cyan-500/40 rounded px-2 py-1 hover:bg-cyan-500/10">
           {t("argoProfile.retry")}
         </button>
       </div>
@@ -93,13 +93,13 @@ export function ArgoBgcProfilePanel({ id }: { id: string }) {
   return (
     <div data-testid="argo-bgc-profile-panel">
       <PanelHeader>{t("argoProfile.title", { wmo: data.platform_number, cycle: data.cycle_number })}</PanelHeader>
-      <p className="text-white/65 text-xs mb-3">{dir}</p>
+      <p className="text-white/65 text-sm mb-3">{dir}</p>
 
       {names.length > 1 && (
         <div className="flex flex-wrap gap-1 mb-3" role="group" aria-label={t("argoBgcProfile.variables")}>
           {names.map((n) => (
             <button key={n} type="button" aria-pressed={n === cur} onClick={() => setPicked(n)}
-              className={`text-[11px] font-mono rounded px-2 py-1 border transition-colors ${n === cur ? "bg-cyan-400/20 border-cyan-400/50 text-cyan-300" : "bg-white/5 border-white/10 text-white/80 hover:bg-white/10"}`}>
+              className={`text-[13px] font-mono rounded px-2 py-1 border transition-colors ${n === cur ? "bg-cyan-400/20 border-cyan-400/50 text-cyan-300" : "bg-white/5 border-white/10 text-white/80 hover:bg-white/10"}`}>
               {isArgoBgcVariable(n) ? t(`layers.oxygenDeox.points.bgc.variables.${n}`) : n}
             </button>
           ))}
@@ -107,7 +107,7 @@ export function ArgoBgcProfilePanel({ id }: { id: string }) {
       )}
 
       {!vb || !series ? (
-        <p className="text-white/65 text-xs mb-3">{t("argoBgcProfile.noVariables")}</p>
+        <p className="text-white/65 text-sm mb-3">{t("argoBgcProfile.noVariables")}</p>
       ) : (
         <>
           {!vb.drawable && <WarningBanner color="orange">{t("argoProfile.notDrawn")}</WarningBanner>}
@@ -117,13 +117,13 @@ export function ArgoBgcProfilePanel({ id }: { id: string }) {
                 units={vb.units} depthLabel={t("argoProfile.depthAxis")}
                 label={isArgoBgcVariable(cur) ? t(`layers.oxygenDeox.points.bgc.variables.${cur}`) : cur}
                 ariaLabel={t("argoBgcProfile.chartAria")} />
-              <p className="text-white/60 text-[11px] mb-2">{t("argoBgcProfile.chartCaption")}</p>
+              <p className="text-white/60 text-[13px] mb-2">{t("argoBgcProfile.chartCaption")}</p>
             </>
           ) : (
-            <p className="text-white/65 text-xs mb-3" data-testid="argo-bgc-no-good">{t("argoBgcProfile.noChart")}</p>
+            <p className="text-white/65 text-sm mb-3" data-testid="argo-bgc-no-good">{t("argoBgcProfile.noChart")}</p>
           )}
           {series.raw.length > 0 && (
-            <label className="flex items-start gap-2 text-[11px] text-white/70 mb-3 cursor-pointer">
+            <label className="flex items-start gap-2 text-[13px] text-white/70 mb-3 cursor-pointer">
               <input type="checkbox" checked={showRaw} onChange={(e) => setShowRaw(e.target.checked)} className="mt-0.5" />
               <span>{t("argoBgcProfile.showRaw", { count: series.raw.length })}</span>
             </label>
@@ -141,7 +141,7 @@ export function ArgoBgcProfilePanel({ id }: { id: string }) {
             <Row label={t("argoProfile.dataMode")} value={t(modeLabelKey(vb.mode))} />
             <Row label={t("argoProfile.levels")} value={t("argoProfile.goodCount", { good: vb.n_good, total: vb.n_levels_source })} />
             {series.flagged.length > 0 && (
-              <p className="text-white/55 text-[11px] leading-snug mt-1">{t("argoBgcProfile.flaggedCount", { count: series.flagged.length })}</p>)}
+              <p className="text-white/55 text-[13px] leading-snug mt-1">{t("argoBgcProfile.flaggedCount", { count: series.flagged.length })}</p>)}
           </Section>
         </>
       )}
@@ -157,7 +157,7 @@ export function ArgoBgcProfilePanel({ id }: { id: string }) {
       </Section>
 
       <Section title={t("argoProfile.sectionSource")}>
-        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs mb-2">
+        <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm mb-2">
           <a href={data.gdac_file_url} target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">
             {t("argoProfile.dataFile")} <span aria-hidden="true">↗</span>
           </a>
@@ -165,8 +165,8 @@ export function ArgoBgcProfilePanel({ id }: { id: string }) {
             {t("argoProfile.sourceHome")} <span aria-hidden="true">↗</span>
           </a>
         </div>
-        {data.licence && <p className="text-white/55 text-[11px] leading-snug mb-1">{t("argoBgcProfile.licence", { licence: data.licence })}</p>}
-        {credits.map((c) => <p key={c} className="text-white/55 text-[11px] leading-snug mb-1">{c}</p>)}
+        {data.licence && <p className="text-white/55 text-[13px] leading-snug mb-1">{t("argoBgcProfile.licence", { licence: data.licence })}</p>}
+        {credits.map((c) => <p key={c} className="text-white/55 text-[13px] leading-snug mb-1">{c}</p>)}
       </Section>
     </div>
   );

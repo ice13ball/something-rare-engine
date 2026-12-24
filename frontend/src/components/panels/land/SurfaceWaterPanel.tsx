@@ -12,7 +12,7 @@ export function SurfaceWaterPanel() {
       <Badge label={t("surfaceWater.panelBadge")} color="text-cyan-300 border-cyan-500/40" />
       <PanelHeader>{t("surfaceWater.panelTitle")}</PanelHeader>
       <Section title={t("surfaceWater.aboutSectionTitle")}>
-        <p className="text-white/70 text-xs leading-relaxed">
+        <p className="text-white/70 text-sm leading-relaxed">
           Water occurrence frequency 1984–2021 at 30m resolution. Blue = permanent water, lighter = seasonal.
           Raster layer — click individual features on other layers for details.
         </p>

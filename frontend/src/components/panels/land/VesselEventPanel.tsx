@@ -15,7 +15,7 @@ export function VesselEventPanel({ feature }: { feature: any }) {
            : p.vessel_name ?? (p.matched_mmsi ? `MMSI ${p.matched_mmsi}` : "Vessel event")}
         </p>
         {p.ts && (
-          <p className="text-xs text-white/50 mt-0.5">
+          <p className="text-sm text-white/50 mt-0.5">
             {new Date(p.ts as string).toUTCString().slice(0, 22)}
           </p>
         )}
@@ -23,7 +23,7 @@ export function VesselEventPanel({ feature }: { feature: any }) {
 
       <div className="flex flex-wrap gap-1">
         <span className={
-          "px-2 py-0.5 rounded-full text-xs " +
+          "px-2 py-0.5 rounded-full text-sm " +
           (classification === "matched" ? "bg-emerald-500/20 text-emerald-300"
            : classification === "dark"  ? "bg-red-500/20 text-red-300"
                                         : "bg-amber-500/20 text-amber-300")
@@ -32,7 +32,7 @@ export function VesselEventPanel({ feature }: { feature: any }) {
         </span>
         {p.contractor_name && (
           <span
-            className="px-2 py-0.5 rounded-full text-xs bg-cyan-500/20 text-cyan-300"
+            className="px-2 py-0.5 rounded-full text-sm bg-cyan-500/20 text-cyan-300"
             title={p.contractor_role ? `Role: ${p.contractor_role}` : undefined}
           >
             {p.contractor_short ?? p.contractor_name}
@@ -40,7 +40,7 @@ export function VesselEventPanel({ feature }: { feature: any }) {
         )}
         {p.inside_polygon_type && (
           <span
-            className="px-2 py-0.5 rounded-full text-xs bg-violet-500/20 text-violet-300"
+            className="px-2 py-0.5 rounded-full text-sm bg-violet-500/20 text-violet-300"
             title={
               p.inside_polygon_type === "isa_concession"
                 ? `ISA concession ${p.inside_polygon_id ?? ""}`
@@ -82,13 +82,13 @@ export function VesselEventPanel({ feature }: { feature: any }) {
         {p.sar_detection_id && (
           <div className="flex justify-between">
             <span className="text-white/50">SAR detection</span>
-            <span className="text-white/80 font-mono text-xs">{p.sar_detection_id}</span>
+            <span className="text-white/80 font-mono text-sm">{p.sar_detection_id}</span>
           </div>
         )}
         {p.inside_polygon_type === "isa_concession" && p.inside_polygon_id && (
           <div className="flex justify-between">
             <span className="text-white/50">ISA contract</span>
-            <span className="text-white/80 font-mono text-xs">{String(p.inside_polygon_id)}</span>
+            <span className="text-white/80 font-mono text-sm">{String(p.inside_polygon_id)}</span>
           </div>
         )}
         <div className="flex justify-between">
@@ -101,20 +101,20 @@ export function VesselEventPanel({ feature }: { feature: any }) {
 
       {p.s2_thumbnail_url && (
         <div>
-          <p className="text-xs text-white/40 uppercase tracking-wide mb-1">Sentinel-2 confirmation</p>
+          <p className="text-sm text-white/40 uppercase tracking-wide mb-1">Sentinel-2 confirmation</p>
           <img src={p.s2_thumbnail_url as string} alt="S2 optical thumbnail" className="rounded border border-white/10" />
         </div>
       )}
 
       {classification !== "matched" && (
-        <div className="pt-2 border-t border-white/10 text-xs text-white/40">
+        <div className="pt-2 border-t border-white/10 text-sm text-white/40">
           {classification === "dark"
             ? "‘Dark’: no AIS match though other vessels’ AIS was received here at this time — a credible AIS-off signal, not proof of wrongdoing."
             : "‘Ambiguous’: no AIS reception nearby, so a dark vessel cannot be distinguished from an AIS-coverage gap."}
         </div>
       )}
 
-      <div className="pt-2 border-t border-white/10 text-xs text-white/40">
+      <div className="pt-2 border-t border-white/10 text-sm text-white/40">
         Sources: Sentinel-1 SAR (CDSE, Copernicus) × raw AIS (AISStream.io). Correlation by Abyssal Claims.
       </div>
     </div>

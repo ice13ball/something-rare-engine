@@ -54,15 +54,15 @@ export function FocusUnavailableNotice({ failures, onDismiss }: Props) {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
-          <p className="text-sky-300 text-[13px] font-semibold uppercase tracking-wider mb-1">
+          <p className="text-sky-300 text-[14px] font-semibold uppercase tracking-wider mb-1">
             {t("focusUnavailable.title")}
           </p>
-          <p className="text-white/75 text-[13px] mb-1.5">{t("focusUnavailable.body")}</p>
+          <p className="text-white/75 text-[14px] mb-1.5">{t("focusUnavailable.body")}</p>
           <ul className="space-y-0.5">
             {failures.map(f => (
               <li
                 key={`${f.layerId} ${f.featureId}`}
-                className="text-white/65 text-xs flex items-center gap-1.5"
+                className="text-white/65 text-sm flex items-center gap-1.5"
               >
                 <span className="w-1 h-1 rounded-full bg-sky-400/60 shrink-0" />
                 <span className="truncate">
@@ -76,7 +76,7 @@ export function FocusUnavailableNotice({ failures, onDismiss }: Props) {
             ))}
           </ul>
           {anyRegenerates && (
-            <p className="text-white/55 text-xs mt-2">{t("focusUnavailable.staleId")}</p>
+            <p className="text-white/55 text-sm mt-2">{t("focusUnavailable.staleId")}</p>
           )}
         </div>
         <button

@@ -61,7 +61,7 @@ export const ProfilePlot = memo(function ProfilePlot({
   return (
     <div>
       {caption && (
-        <p className="text-[10px] text-white/60 mb-1">{caption}</p>
+        <p className="text-[12px] text-white/60 mb-1">{caption}</p>
       )}
       <svg viewBox={`0 0 ${width} ${height}`} width="100%" style={{ display: "block" }}>
         {/* Depth axis */}
@@ -83,7 +83,7 @@ export const ProfilePlot = memo(function ProfilePlot({
       {/* Legend */}
       <div className="flex flex-wrap gap-2 mt-1">
         {lines.map(v => (
-          <span key={v.key} className="text-[11px] flex items-center gap-1">
+          <span key={v.key} className="text-[13px] flex items-center gap-1">
             <span className="inline-block w-3 border-t-2" style={{ borderColor: v.color }} />
             <span style={{ color: v.color }}>{v.label}</span>
             <span className="text-white/60">({v.unit})</span>

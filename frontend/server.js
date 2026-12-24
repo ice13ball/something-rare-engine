@@ -1121,7 +1121,8 @@ app.get(['/privacy', '/terms', '/about', '/api-docs'], async (req, res, next) =>
          requirements travel with the data — see <a href="/about#citation">how to cite</a>.</p>` : '';
   const apiDocsEndpoints = tab === 'api-docs' ? await renderEndpointList(`${VPS_API_URL}/openapi.json`) : '';
   const body = `
-    <main style="max-width:720px;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif;color:#c9d1d9">
+    <style>main a{color:#22d3ee}</style>
+    <main style="max-width:760px;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif;color:#c9d1d9;line-height:1.6">
       <h1>${escapeHtml(page.heading)}</h1>
       <p>${escapeHtml(page.intro)}</p>
       ${aboutExtra}

@@ -88,7 +88,7 @@ export function ProfilePicker({ profiles, lang, onPickProfile, onPickMode, onExp
             </svg>
             <div>
               <span className="font-semibold">{t("welcome.guided.title")}</span>
-              <span className="block text-xs text-violet-400/50 mt-0.5">{t("welcome.guided.summary")}</span>
+              <span className="block text-sm text-violet-400/50 mt-0.5">{t("welcome.guided.summary")}</span>
             </div>
           </button>
         )}
@@ -104,7 +104,7 @@ export function ProfilePicker({ profiles, lang, onPickProfile, onPickMode, onExp
           </svg>
           <div>
             <span className="font-semibold">{t("welcome.ocean.title")}</span>
-            <span className="block text-xs text-cyan-400/50 mt-0.5">{t("welcome.ocean.summary")}</span>
+            <span className="block text-sm text-cyan-400/50 mt-0.5">{t("welcome.ocean.summary")}</span>
           </div>
         </button>
 
@@ -118,7 +118,7 @@ export function ProfilePicker({ profiles, lang, onPickProfile, onPickMode, onExp
           </svg>
           <div>
             <span className="font-semibold">{t("welcome.land.title")}</span>
-            <span className="block text-xs text-emerald-400/50 mt-0.5">{t("welcome.land.summary")}</span>
+            <span className="block text-sm text-emerald-400/50 mt-0.5">{t("welcome.land.summary")}</span>
           </div>
         </button>
 
@@ -141,7 +141,7 @@ export function ProfilePicker({ profiles, lang, onPickProfile, onPickMode, onExp
     <div className="grid grid-cols-1 gap-2.5">
       <button
         onClick={() => setSection(null)}
-        className="flex items-center gap-1.5 self-start text-white/50 hover:text-white/80 text-xs px-1 py-1 transition-colors"
+        className="flex items-center gap-1.5 self-start text-white/50 hover:text-white/80 text-sm px-1 py-1 transition-colors"
       >
         <svg aria-hidden="true" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
@@ -158,7 +158,7 @@ export function ProfilePicker({ profiles, lang, onPickProfile, onPickMode, onExp
         >
           <div>
             <span className="font-semibold">{pickLocale(p.label, lang)}</span>
-            <span className={`block text-xs ${sectionColor.summary} mt-0.5`}>{pickLocale(p.description, lang)}</span>
+            <span className={`block text-sm ${sectionColor.summary} mt-0.5`}>{pickLocale(p.description, lang)}</span>
           </div>
         </button>
       ))}

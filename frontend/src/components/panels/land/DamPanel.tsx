@@ -49,7 +49,7 @@ export function DamPanel({ properties: p }: { properties: Record<string, unknown
       {/* A nameless barrier is the majority case in GDW. Say so, so that an
           absent name never reads as a fetch that failed. */}
       {!name && (
-        <p className="text-xs text-white/65 italic mt-1">{t("dam.unnamedNote")}</p>
+        <p className="text-sm text-white/65 italic mt-1">{t("dam.unnamedNote")}</p>
       )}
       <SourceAttribution link={sourceLinkFor("global-dam-watch", p)} />
       <ExternalLinks>

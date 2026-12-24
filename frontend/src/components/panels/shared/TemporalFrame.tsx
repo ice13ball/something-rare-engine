@@ -64,15 +64,15 @@ function spanText(c: Coverage): string {
 export function TemporalFrame({ coverage, label = "Data from →" }: { coverage?: Coverage | null; label?: string }) {
   if (!coverage) return null;
   return (
-    <p className="text-white/80 text-[15px] leading-[1.6] mb-2">
-      <span className="text-white/75 font-mono text-[13px] uppercase tracking-wider">
+    <p className="text-white/80 text-[16px] leading-[1.6] mb-2">
+      <span className="text-white/75 font-mono text-[14px] uppercase tracking-wider">
         {label}{" "}
       </span>
       <span className="font-mono text-white/95">{spanText(coverage)}</span>
       <span className="text-white/60"> · {KIND_MEANING[coverage.kind]}</span>
       {/* The publisher's own words, so the claim above is checkable rather than
           taken on trust. Small, but present — not a hover. */}
-      <span className="block text-white/50 text-[12px] leading-snug mt-0.5">
+      <span className="block text-white/50 text-[14px] leading-snug mt-0.5">
         {coverage.wording}
         {coverage.source_url ? (
           <>

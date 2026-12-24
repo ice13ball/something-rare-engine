@@ -75,7 +75,7 @@ export function DeepDataStationPanel({ properties: p }: { properties: Record<str
 
       {topPhyla && topPhyla.length > 0 && (
         <Section title={t("deepDataStation.phylaObservedSectionTitle")}>
-          <p className="text-white/80 text-xs leading-relaxed">
+          <p className="text-white/80 text-sm leading-relaxed">
             {topPhyla.join(" · ")}
           </p>
         </Section>
@@ -83,12 +83,12 @@ export function DeepDataStationPanel({ properties: p }: { properties: Record<str
 
       {topSpecies && topSpecies.length > 0 && (
         <Section title={`Top species${speciesCount && speciesCount > topSpecies.length ? ` (showing ${topSpecies.length} of ${speciesCount})` : ""}`}>
-          <ul className="text-white/75 text-xs leading-relaxed space-y-0.5 list-none">
+          <ul className="text-white/75 text-sm leading-relaxed space-y-0.5 list-none">
             {topSpecies.map((s, i) => (
               <li key={i} className="italic">{s}</li>
             ))}
           </ul>
-          <p className="text-white/60 text-[11px] mt-1.5">
+          <p className="text-white/60 text-[13px] mt-1.5">
             Most-frequent identifications across {occCount.toLocaleString()} raw record{occCount === 1 ? "" : "s"}.
           </p>
         </Section>
@@ -96,10 +96,10 @@ export function DeepDataStationPanel({ properties: p }: { properties: Record<str
 
       {horizons && horizons.length > 0 && (
         <Section title={t("deepDataStation.sedimentHorizonsSectionTitle")}>
-          <p className="text-white/80 text-xs leading-relaxed">
+          <p className="text-white/80 text-sm leading-relaxed">
             {horizons.join(" · ")}
           </p>
-          <p className="text-white/60 text-[11px] mt-1">
+          <p className="text-white/60 text-[13px] mt-1">
             Parsed from eventID; sub-core depth slices in cm.
           </p>
         </Section>
@@ -107,10 +107,10 @@ export function DeepDataStationPanel({ properties: p }: { properties: Record<str
 
       {eventIdRaw && (
         <Section title={t("deepDataStation.auditTrailSectionTitle")}>
-          <p className="text-white/65 text-[11px] font-mono break-all leading-relaxed">
+          <p className="text-white/65 text-[13px] font-mono break-all leading-relaxed">
             {eventIdRaw}
           </p>
-          <p className="text-white/60 text-[11px] mt-1">
+          <p className="text-white/60 text-[13px] mt-1">
             Verbatim eventID from the contractor's submission.
           </p>
         </Section>
@@ -118,9 +118,9 @@ export function DeepDataStationPanel({ properties: p }: { properties: Record<str
 
       {(archiveCitation || archiveTitle) && (
         <Section title={t("deepDataStation.citationSectionTitle")}>
-          {archiveTitle && <p className="text-white/85 text-xs italic mb-1.5">{archiveTitle}</p>}
+          {archiveTitle && <p className="text-white/85 text-sm italic mb-1.5">{archiveTitle}</p>}
           {archiveCitation && (
-            <p className="text-white/75 text-xs leading-relaxed"><Linkify text={archiveCitation} /></p>
+            <p className="text-white/75 text-sm leading-relaxed"><Linkify text={archiveCitation} /></p>
           )}
           <div className="mt-2 space-y-0.5">
             {archiveRights  && <Row label={t("deepDataStation.rightsHolderLabel")} value={archiveRights} />}
@@ -131,7 +131,7 @@ export function DeepDataStationPanel({ properties: p }: { properties: Record<str
       )}
 
       {slug && (
-        <p className="text-white/65 text-[11px] mt-2 flex gap-3">
+        <p className="text-white/65 text-[13px] mt-2 flex gap-3">
           <a
             href={`https://datasets.obis.org/hosted/isa/${slug}/index.html`}
             target="_blank"

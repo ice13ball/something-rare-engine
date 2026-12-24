@@ -36,18 +36,18 @@ export function ColourScale({ v }: { v: BgcModelVariable }) {
     : v.scale === "sqrt" ? t("nutrients.scaleSqrt") : null;
   return (
     <div className="flex flex-col gap-1 mt-1">
-      <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">
+      <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">
         {t("controls.fieldLayer.scale", { units: v.unit })}
       </span>
       <div className="h-3 w-full rounded-sm border border-white/10" style={{ background: `linear-gradient(to right, ${stops})` }} />
-      <div className="relative h-3 text-[10px] font-mono text-white/75">
+      <div className="relative h-3 text-[12px] font-mono text-white/75">
         {v.ticks.map((tk) => (
           <span key={tk.value} className="absolute whitespace-nowrap" style={{ left: `${tk.pos * 100}%`, transform: tickShift(tk.pos) }}>
             {formatScaleTick(tk.value)}
           </span>
         ))}
       </div>
-      {scaleNote && <span className="text-[10px] text-white/55 leading-snug">{scaleNote}</span>}
+      {scaleNote && <span className="text-[12px] text-white/55 leading-snug">{scaleNote}</span>}
     </div>
   );
 }
@@ -78,13 +78,13 @@ export function OceanNutrientsModelRow({ expandedFilter, setExpandedFilter, togg
       filterContent={
         nutrientsMeta && nutrientsMeta.months.length > 0 ? (
           <div className="flex flex-col gap-2">
-            <span className="text-[11px] text-orange-300 leading-snug">{t("nutrients.modelWarning")}</span>
+            <span className="text-[13px] text-orange-300 leading-snug">{t("nutrients.modelWarning")}</span>
             <div className="flex flex-col gap-1">
-              <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.variable")}</span>
+              <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.variable")}</span>
               <select
                 value={varKey ?? ""}
                 onChange={(e) => setNutrientsVariable(e.target.value)}
-                className="w-full bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
+                className="w-full bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
               >
                 {nutrientsMeta.variables.map((v) => (
                   <option key={v.key} value={v.key}>{varLabel(v)} ({v.unit})</option>
@@ -92,13 +92,13 @@ export function OceanNutrientsModelRow({ expandedFilter, setExpandedFilter, togg
               </select>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.month")}</span>
+              <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.month")}</span>
               <select
                 value={month ?? ""}
                 // The newest month is stored as null ("latest"), so a link keeps following
                 // the product instead of freezing on the month that was newest when it was made.
                 onChange={(e) => setNutrientsMonth(e.target.value === nutrientsMeta.latest ? null : e.target.value)}
-                className="w-full bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
+                className="w-full bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
               >
                 {[...nutrientsMeta.months].reverse().map((m) => (
                   <option key={m} value={m}>{m}</option>
@@ -107,13 +107,13 @@ export function OceanNutrientsModelRow({ expandedFilter, setExpandedFilter, togg
             </div>
             {current && <ColourScale v={current} />}
             {current?.key === "nppv" && (
-              <span className="text-[10px] text-white/55 leading-snug">{t("nutrients.nppvHint")}</span>
+              <span className="text-[12px] text-white/55 leading-snug">{t("nutrients.nppvHint")}</span>
             )}
             {current?.key === "nstar" && (
-              <span className="text-[10px] text-white/55 leading-snug">{t("woaPoint.nstarHint")}</span>
+              <span className="text-[12px] text-white/55 leading-snug">{t("woaPoint.nstarHint")}</span>
             )}
-            <span className="text-[10px] text-white/55 leading-snug">{t("nutrients.clickHint")}</span>
-            <span className="text-[10px] text-white/45 leading-snug">{nutrientsMeta.attribution}</span>
+            <span className="text-[12px] text-white/55 leading-snug">{t("nutrients.clickHint")}</span>
+            <span className="text-[12px] text-white/45 leading-snug">{nutrientsMeta.attribution}</span>
           </div>
         ) : null
       }

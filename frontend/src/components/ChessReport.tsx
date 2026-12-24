@@ -89,7 +89,7 @@ export function ChessReport() {
             ].map(s => (
               <div key={s.label} className="bg-white/[0.03] border border-white/10 rounded-xl p-4 text-center">
                 <div className="text-2xl font-semibold text-white">{s.value}</div>
-                <div className="text-[13px] text-white/65 uppercase tracking-widest mt-1">{s.label}</div>
+                <div className="text-[14px] text-white/65 uppercase tracking-widest mt-1">{s.label}</div>
               </div>
             ))}
           </div>
@@ -97,10 +97,10 @@ export function ChessReport() {
           {/* Phyla */}
           {report.phyla.length > 0 && (
             <div className="mb-6 bg-white/[0.03] border border-white/10 rounded-xl p-4">
-              <h2 className="text-[13px] uppercase tracking-widest text-white/65 mb-3">Phyla Present</h2>
+              <h2 className="text-[14px] uppercase tracking-widest text-white/65 mb-3">Phyla Present</h2>
               <div className="flex flex-wrap gap-2">
                 {report.phyla.map(p => (
-                  <span key={p} className="px-2 py-1 rounded-md text-[14px] border border-white/10 text-white/80 bg-white/[0.05]">
+                  <span key={p} className="px-2 py-1 rounded-md text-[15px] border border-white/10 text-white/80 bg-white/[0.05]">
                     {p}
                   </span>
                 ))}
@@ -111,11 +111,11 @@ export function ChessReport() {
           {/* Species table */}
           {report.species_list.length > 0 && (
             <div className="mb-6 bg-white/[0.03] border border-white/10 rounded-xl overflow-hidden">
-              <h2 className="text-[13px] uppercase tracking-widest text-white/65 p-4 pb-2">
+              <h2 className="text-[14px] uppercase tracking-widest text-white/65 p-4 pb-2">
                 Species ({report.species_list.length})
               </h2>
               <div className="max-h-72 overflow-y-auto">
-                <table className="w-full text-[14px]">
+                <table className="w-full text-[15px]">
                   <thead className="sticky top-0 bg-[#0a0e14] border-b border-white/10">
                     <tr className="text-white/60 text-left">
                       <th className="px-4 py-2 font-normal">Species</th>
@@ -140,10 +140,10 @@ export function ChessReport() {
           {/* Nearby mining claims */}
           {report.nearby_claims.length > 0 ? (
             <div className="mb-6 bg-white/[0.03] border border-white/10 rounded-xl overflow-hidden">
-              <h2 className="text-[13px] uppercase tracking-widest text-white/65 p-4 pb-2">
+              <h2 className="text-[14px] uppercase tracking-widest text-white/65 p-4 pb-2">
                 Nearby Mining Claims (50 km)
               </h2>
-              <table className="w-full text-[14px]">
+              <table className="w-full text-[15px]">
                 <thead className="border-b border-white/10">
                   <tr className="text-white/60 text-left">
                     <th className="px-4 py-2 font-normal">Contractor</th>
@@ -164,7 +164,7 @@ export function ChessReport() {
             </div>
           ) : (
             <div className="mb-6 bg-white/[0.03] border border-white/10 rounded-xl p-4">
-              <h2 className="text-[13px] uppercase tracking-widest text-white/65 mb-1">Nearby Mining Claims</h2>
+              <h2 className="text-[14px] uppercase tracking-widest text-white/65 mb-1">Nearby Mining Claims</h2>
               <p className="text-white/60 text-sm">No active mining claims within 50 km.</p>
             </div>
           )}
@@ -172,10 +172,10 @@ export function ChessReport() {
           {/* Nearby vents */}
           {report.nearby_vents.length > 0 && (
             <div className="mb-6 bg-white/[0.03] border border-white/10 rounded-xl overflow-hidden">
-              <h2 className="text-[13px] uppercase tracking-widest text-white/65 p-4 pb-2">
+              <h2 className="text-[14px] uppercase tracking-widest text-white/65 p-4 pb-2">
                 Nearby Hydrothermal Vents (50 km)
               </h2>
-              <table className="w-full text-[14px]">
+              <table className="w-full text-[15px]">
                 <thead className="border-b border-white/10">
                   <tr className="text-white/60 text-left">
                     <th className="px-4 py-2 font-normal">Vent</th>
@@ -188,7 +188,7 @@ export function ChessReport() {
                     <tr key={i} className="border-t border-white/[0.04] hover:bg-white/[0.03]">
                       <td className="px-4 py-1.5 text-white/85">{v.name}</td>
                       <td className="px-4 py-1.5">
-                        <span className={`text-[13px] ${isActiveVentStatus(v.status) ? "text-orange-400" : "text-white/60"}`}>
+                        <span className={`text-[14px] ${isActiveVentStatus(v.status) ? "text-orange-400" : "text-white/60"}`}>
                           {v.status}
                         </span>
                       </td>
@@ -201,7 +201,7 @@ export function ChessReport() {
           )}
 
           {/* Footer */}
-          <div className="mt-8 pt-6 border-t border-white/10 text-[13px] text-white/55 space-y-1">
+          <div className="mt-8 pt-6 border-t border-white/10 text-[14px] text-white/55 space-y-1">
             <p>Data source: <a href="https://www.gbif.org/dataset/dc5abc9f-84d5-4046-a3ef-9ab24ae53756" className="underline hover:text-white/70">ChEssBase via GBIF</a> · CC BY 4.0</p>
             <p>Generated {new Date(report.generated_at).toLocaleString()}</p>
             <p><Link to="/" className="underline hover:text-white/70">Abyssal Claims</Link> · something-rare.com</p>

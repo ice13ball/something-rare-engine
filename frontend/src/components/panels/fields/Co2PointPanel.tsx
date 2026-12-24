@@ -44,8 +44,8 @@ export function Co2PointPanel({ props: p }: { props: Record<string, unknown> }) 
     return () => { aborted = true; ctrl.abort(); };
   }, [lat, lon, decade]);
 
-  if (loading) return <p className="text-white/60 text-xs animate-pulse">Loading…</p>;
-  if (!data)   return <p className="text-white/60 text-xs">No data found.</p>;
+  if (loading) return <p className="text-white/60 text-sm animate-pulse">Loading…</p>;
+  if (!data)   return <p className="text-white/60 text-sm">No data found.</p>;
 
   const allNull = data.variables.every(v => v.value == null);
 
@@ -57,11 +57,11 @@ export function Co2PointPanel({ props: p }: { props: Record<string, unknown> }) 
       </p>
 
       {allNull ? (
-        <p className="text-white/65 text-xs">No data here (sparse SOCAT coverage).</p>
+        <p className="text-white/65 text-sm">No data here (sparse SOCAT coverage).</p>
       ) : (
         <Section title="Variables">
           <div className="overflow-x-auto rounded border border-white/10">
-            <table className="w-full text-[11px] font-mono">
+            <table className="w-full text-[13px] font-mono">
               <thead className="sticky top-0 bg-black/70 text-white/70">
                 <tr>
                   <th className="text-left px-2 py-1 font-normal">Variable</th>
@@ -82,7 +82,7 @@ export function Co2PointPanel({ props: p }: { props: Record<string, unknown> }) 
               </tbody>
             </table>
           </div>
-          <p className="text-[11px] text-white/60 mt-1">
+          <p className="text-[13px] text-white/60 mt-1">
             Decadal average for this 1° cell — SOCAT coverage is sparse; many cells have no data.
           </p>
         </Section>
@@ -90,12 +90,12 @@ export function Co2PointPanel({ props: p }: { props: Record<string, unknown> }) 
 
       {data.citation && (
         <div className="mt-3 rounded border border-orange-500/30 bg-orange-500/10 px-2 py-1.5">
-          <p className="text-[10px] font-semibold text-orange-300 mb-0.5">Citation required</p>
-          <p className="text-[11px] text-white/75 leading-relaxed break-words">{data.citation}</p>
+          <p className="text-[12px] font-semibold text-orange-300 mb-0.5">Citation required</p>
+          <p className="text-[13px] text-white/75 leading-relaxed break-words">{data.citation}</p>
         </div>
       )}
 
-      <p className="text-[11px] text-white/65 mt-2">
+      <p className="text-[13px] text-white/65 mt-2">
         Source:{" "}
         <a
           href="https://www.socat.info"

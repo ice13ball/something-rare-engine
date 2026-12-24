@@ -28,7 +28,7 @@ export function PlumeOriginPanel({ properties: p }: { properties: Record<string,
         <Row label={t("plume.lonLabel")} value={p.origin_lon != null ? `${Number(p.origin_lon).toFixed(5)}°` : "—"} />
         <Row label={t("plume.latLabel")} value={p.origin_lat != null ? `${Number(p.origin_lat).toFixed(5)}°` : "—"} />
       </Section>
-      <p className="text-white/60 text-xs mt-2">Generated using E.U. Copernicus Marine Service Information;</p>
+      <p className="text-white/60 text-sm mt-2">Generated using E.U. Copernicus Marine Service Information;</p>
       <div className="flex flex-wrap gap-x-3 gap-y-1">
         {showNrt && <ExternalLink href="https://doi.org/10.48670/moi-00016" label="doi:10.48670/moi-00016" />}
         {showReanalysis && <ExternalLink href="https://doi.org/10.48670/moi-00021" label="doi:10.48670/moi-00021" />}

@@ -252,13 +252,13 @@ export function OncPanel({ properties: p }: { properties: Record<string, unknown
 
       {p.description != null && String(p.description).trim() !== "" && (
         <Section title={t("onc.descriptionSectionTitle")}>
-          <p className="text-[13px] text-white/70 leading-relaxed">{String(p.description)}</p>
+          <p className="text-[14px] text-white/70 leading-relaxed">{String(p.description)}</p>
         </Section>
       )}
 
       <Section title={t("onc.latestReadingsSectionTitle")}>
         {sensorKeys.length === 0 ? (
-          <p className="text-xs text-white/65 italic">
+          <p className="text-sm text-white/65 italic">
             {t(noScalarReasonKey(p.device_categories) ?? "onc.noReadingsText")}{" "}
             <a href={`https://data.oceannetworks.ca/DataSearch?locationCode=${locationCode}`}
                target="_blank" rel="noopener noreferrer"
@@ -275,7 +275,7 @@ export function OncPanel({ properties: p }: { properties: Record<string, unknown
                 : [];
               return (
                 <div key={key} className="flex items-center justify-between py-0.5">
-                  <span className="text-[12px] text-white/70">{s.label}</span>
+                  <span className="text-[14px] text-white/70">{s.label}</span>
                   <div className="flex items-center gap-2">
                     {slSamples.length > 1 && (
                       <Sparkline samples={slSamples} color="#2dd4bf" width={80} height={24} />
@@ -285,7 +285,7 @@ export function OncPanel({ properties: p }: { properties: Record<string, unknown
                         "no reading" and "doubtful reading" back on one path. */}
                     {isDoubtful(s.qc) && (
                       <span
-                        className="text-[10px] px-1 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30"
+                        className="text-[12px] px-1 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30"
                         title={t("onc.qcDoubtfulTooltip", { flag: s.qc })}
                       >
                         {t("onc.qcDoubtfulBadge")}
@@ -294,8 +294,8 @@ export function OncPanel({ properties: p }: { properties: Record<string, unknown
                     <span
                       className={
                         isDoubtful(s.qc)
-                          ? "text-[12px] text-amber-300/90 font-mono"
-                          : "text-[12px] text-white/90 font-mono"
+                          ? "text-[14px] text-amber-300/90 font-mono"
+                          : "text-[14px] text-white/90 font-mono"
                       }
                     >
                       {s.value.toFixed(decimals)} {s.unit}
@@ -315,14 +315,14 @@ export function OncPanel({ properties: p }: { properties: Record<string, unknown
                 .filter((t): t is string => Boolean(t))
                 .sort();
               if (!times.length) return fetchedAt ? (
-                <p className="text-xs text-white/60 mt-1">
+                <p className="text-sm text-white/60 mt-1">
                   Fetched {fetchedAt.slice(0, 16).replace("T", " ")} UTC · ONC gave no measurement time
                 </p>
               ) : null;
               const first = times[0].slice(0, 16).replace("T", " ");
               const last = times[times.length - 1].slice(0, 16).replace("T", " ");
               return (
-                <p className="text-xs text-white/60 mt-1">
+                <p className="text-sm text-white/60 mt-1">
                   {first === last
                     ? `Measured ${first} UTC`
                     : `Measured ${first} — ${last} UTC (readings differ in age)`}
@@ -330,7 +330,7 @@ export function OncPanel({ properties: p }: { properties: Record<string, unknown
               );
             })()}
             {sparklines === null && (
-              <p className="text-[10px] text-white/50 mt-1 italic">Loading trends…</p>
+              <p className="text-[12px] text-white/50 mt-1 italic">Loading trends…</p>
             )}
           </>
         )}
@@ -339,7 +339,7 @@ export function OncPanel({ properties: p }: { properties: Record<string, unknown
       {/* ADCP backscatter */}
       {adcpLoaded && adcp !== null && (
         <Section title={t("onc.adcpSectionTitle")}>
-          <p className="text-[10px] text-white/60 mb-1">
+          <p className="text-[12px] text-white/60 mb-1">
             {adcp.bin_count} depth bins · mean backscatter{adcp.units ? ` (${adcp.units})` : ""}
           </p>
           <AdcpHeatmap
@@ -374,19 +374,19 @@ export function OncPanel({ properties: p }: { properties: Record<string, unknown
       {quakeState !== "loading" && (
         <Section title={t("onc.earthquakesSectionTitle")}>
           {quakeState === "error" && (
-            <p className="text-xs text-white/65 italic">{t("onc.earthquakesUnavailable")}</p>
+            <p className="text-sm text-white/65 italic">{t("onc.earthquakesUnavailable")}</p>
           )}
           {quakeState === "ok" && earthquakes?.length === 0 && (
-            <p className="text-xs text-white/65 italic">{t("onc.earthquakesNone")}</p>
+            <p className="text-sm text-white/65 italic">{t("onc.earthquakesNone")}</p>
           )}
           {quakeState === "ok" && !!earthquakes?.length && (
           <div className="space-y-1">
             {earthquakes.slice(0, 8).map(eq => (
-              <div key={eq.usgs_id} className="flex items-center justify-between text-[11px]">
+              <div key={eq.usgs_id} className="flex items-center justify-between text-[13px]">
                 <span className={`font-mono font-bold ${magColor(eq.magnitude)}`}>
                   {eq.mag_type ? eq.mag_type : "M"}{eq.magnitude?.toFixed(1) ?? "?"}
                   {eq.status === "automatic" && (
-                    <span className="ml-1 text-[9px] font-normal text-amber-400"
+                    <span className="ml-1 text-[12px] font-normal text-amber-400"
                           title={t("onc.earthquakeAutomatic")}>
                       {t("onc.earthquakeAutomaticShort")}
                     </span>
@@ -399,7 +399,7 @@ export function OncPanel({ properties: p }: { properties: Record<string, unknown
           </div>
           )}
           {quakeState === "ok" && !!earthquakes?.length && (
-            <p className="text-[10px] text-white/50 mt-1">
+            <p className="text-[12px] text-white/50 mt-1">
               {t("onc.earthquakesTotal", { count: earthquakes.length })}
             </p>
           )}

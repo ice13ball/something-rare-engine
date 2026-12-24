@@ -55,7 +55,7 @@ export function SensorsSection({
                 filterContent={
                   <CheckboxFilter
                     header={t("filters.argo.showOnlyFloatsWith")}
-                    headerClassName="text-white/65 text-[13px] mb-0.5"
+                    headerClassName="text-white/65 text-[14px] mb-0.5"
                     defs={ALARM_DEFS}
                     activeSet={argoAlarmFilters}
                     onToggle={(key) => { toggleArgoAlarm(key); analytics.toggleAlarmFilter(key, !argoAlarmFilters.has(key)); }}
@@ -86,14 +86,14 @@ export function SensorsSection({
                         is OceanOPS's own word; only the gloss beside it is ours. */}
                     <CheckboxFilter
                       header={t("filters.oceansites.statusHeader")}
-                      headerClassName="text-white/65 text-[13px] mb-0.5"
+                      headerClassName="text-white/65 text-[14px] mb-0.5"
                       defs={OCEANSITES_STATUS_DEFS.map(({ key, labelKey, color }) => ({
                         key, color, label: t(labelKey),
                       }))}
                       activeSet={oceansitesStatusFilters}
                       onToggle={toggleOceansitesStatusFilter}
                     />
-                    <p className="text-white/60 text-[10px] font-mono uppercase tracking-[0.12em] pt-1.5 pb-0.5">
+                    <p className="text-white/60 text-[12px] font-mono uppercase tracking-[0.12em] pt-1.5 pb-0.5">
                       {t("filters.oceansites.networkHeader")}
                     </p>
                     {OCEANSITES_NETWORK_DEFS.map(({ key, label, color }) => {
@@ -104,7 +104,7 @@ export function SensorsSection({
                           onClick={() => toggleOceansitesNetworkFilter(key)}
                           aria-label={`Filter by ${label} network`}
                           aria-pressed={oceansitesNetworkFilters.has(key)}
-                          className={`flex items-center gap-1.5 w-full text-left text-[13px] py-0.5 transition-opacity ${
+                          className={`flex items-center gap-1.5 w-full text-left text-[14px] py-0.5 transition-opacity ${
                             oceansitesNetworkFilters.size > 0 && !active ? "opacity-60" : "opacity-100"
                           }`}
                         >
@@ -135,7 +135,7 @@ export function SensorsSection({
                 filterContent={
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center justify-between mb-1">
-                      <p className="text-white/65 text-[11px] leading-tight">{t("filters.onc.eovFilterHint")}</p>
+                      <p className="text-white/65 text-[13px] leading-tight">{t("filters.onc.eovFilterHint")}</p>
                       <FilterResetLink
                         show={oncEovFilters.size > 0}
                         onReset={() => oncEovFilters.forEach(toggleOncEovFilter)}
@@ -149,7 +149,7 @@ export function SensorsSection({
                           onChange={() => toggleOncEovFilter(eov)}
                           className="accent-teal-400 w-3 h-3"
                         />
-                        <span className="text-white/75 text-[13px]">{ONC_EOV_LABELS[eov]}</span>
+                        <span className="text-white/75 text-[14px]">{ONC_EOV_LABELS[eov]}</span>
                       </label>
                     ))}
                   </div>
@@ -193,7 +193,7 @@ export function SensorsSection({
                         }}
                       />
                     </div>
-                    <p className="text-white/70 text-[10px] uppercase tracking-wider mt-1 mb-1">
+                    <p className="text-white/70 text-[12px] uppercase tracking-wider mt-1 mb-1">
                       {t("controls.hydrophone.source" as any)}
                     </p>
                     {HYDROPHONE_SOURCE_DEFS.map(({ key, label, color }) => {
@@ -204,7 +204,7 @@ export function SensorsSection({
                           onClick={() => toggleHydrophoneSourceFilter(key)}
                           aria-label={`Toggle ${label}`}
                           aria-pressed={!disabled}
-                          className={`flex items-center gap-1.5 w-full text-left text-[13px] py-0.5 transition-opacity ${disabled ? "opacity-60" : "opacity-100"}`}
+                          className={`flex items-center gap-1.5 w-full text-left text-[14px] py-0.5 transition-opacity ${disabled ? "opacity-60" : "opacity-100"}`}
                         >
                           <span
                             className="w-2 h-2 rounded-full flex-shrink-0 border"
@@ -214,7 +214,7 @@ export function SensorsSection({
                         </button>
                       );
                     })}
-                    <p className="text-white/70 text-[10px] uppercase tracking-wider mt-2 mb-1">
+                    <p className="text-white/70 text-[12px] uppercase tracking-wider mt-2 mb-1">
                       {t("controls.hydrophone.status" as any)}
                     </p>
                     {([
@@ -228,10 +228,10 @@ export function SensorsSection({
                           onChange={() => toggleHydrophoneStatusFilter(key)}
                           className="accent-fuchsia-400 w-3 h-3"
                         />
-                        <span className="text-white/75 text-[13px]">{label}</span>
+                        <span className="text-white/75 text-[14px]">{label}</span>
                       </label>
                     ))}
-                    <p className="text-white/70 text-[10px] uppercase tracking-wider mt-2 mb-1">
+                    <p className="text-white/70 text-[12px] uppercase tracking-wider mt-2 mb-1">
                       {t("controls.hydrophone.depth" as any)}
                     </p>
                     {([
@@ -246,7 +246,7 @@ export function SensorsSection({
                           onChange={() => toggleHydrophoneDepthFilter(key)}
                           className="accent-fuchsia-400 w-3 h-3"
                         />
-                        <span className="text-white/75 text-[13px]">{label}</span>
+                        <span className="text-white/75 text-[14px]">{label}</span>
                       </label>
                     ))}
                   </>
@@ -268,7 +268,7 @@ export function SensorsSection({
                           key={d}
                           onClick={() => setCurrentsDepth(d)}
                           className={
-                            "px-2 py-0.5 rounded text-[11px] font-mono transition-colors " +
+                            "px-2 py-0.5 rounded text-[13px] font-mono transition-colors " +
                             (currentsDepth === d
                               ? "bg-teal-400/20 text-teal-200 ring-1 ring-teal-400/40"
                               : "text-white/70 hover:text-white/90")
@@ -293,7 +293,7 @@ export function SensorsSection({
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => setCurrentsPlaying?.(!currentsPlaying)}
-                              className="px-1.5 py-0.5 rounded text-[11px] bg-teal-400/15 text-teal-200 ring-1 ring-teal-400/30 hover:bg-teal-400/25"
+                              className="px-1.5 py-0.5 rounded text-[13px] bg-teal-400/15 text-teal-200 ring-1 ring-teal-400/30 hover:bg-teal-400/25"
                               aria-label={currentsPlaying
                                 ? t("controls.layers.currentsPause" as any)
                                 : t("controls.layers.currentsPlay" as any)}
@@ -313,7 +313,7 @@ export function SensorsSection({
                               className="flex-1 accent-teal-400"
                             />
                           </div>
-                          <div className="text-[11px] font-mono text-white/80 text-center">
+                          <div className="text-[13px] font-mono text-white/80 text-center">
                             {cur}{atLatest ? ` · ${t("controls.layers.currentsLatest" as any)}` : ""}
                           </div>
                         </div>

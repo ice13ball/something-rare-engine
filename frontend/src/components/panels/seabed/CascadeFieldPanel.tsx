@@ -35,10 +35,10 @@ export function CascadeFieldPanel({ feature }: { feature: any }) {
               />
             }
           />
-          <p className="text-white/60 text-xs mt-1">{t(`panels:${ctx.caveat_key}` as any)}</p>
+          <p className="text-white/60 text-sm mt-1">{t(`panels:${ctx.caveat_key}` as any)}</p>
         </>
       ) : null}
-      <div className="text-xs text-white/40 mt-2">CASCADE v2 · Martens et al. 2021 · CC-BY 4.0</div>
+      <div className="text-sm text-white/40 mt-2">CASCADE v2 · Martens et al. 2021 · CC-BY 4.0</div>
     </div>
   );
 }

@@ -27,7 +27,7 @@ export function MosaicHexPanel({ properties }: { properties: Record<string, unkn
         label={t("sampleDate.range")}
         value={<SampleYearRange yearMin={yearMin} yearMax={yearMax} count={count} nUndated={nUndated} />}
       />
-      <p className="text-white/60 text-xs">
+      <p className="text-white/60 text-sm">
         Density view — switch this layer to <span className="text-white/80">Dots</span> and click an
         individual core to open its sediment-carbon depth profile.
       </p>

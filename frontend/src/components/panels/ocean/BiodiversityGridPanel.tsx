@@ -25,7 +25,7 @@ export function BiodiversityGridPanel({ properties: p }: { properties: Record<st
       {topSpecies.length > 0 && (
         <Section title={t("biodiversityGrid.topSpeciesSectionTitle")}>
           {topSpecies.map((sp, i) => (
-            <div key={i} className="flex items-center justify-between text-[14px] py-0.5">
+            <div key={i} className="flex items-center justify-between text-[15px] py-0.5">
               <span className="text-white/80 italic truncate mr-2">{sp.name}</span>
               <div className="flex items-center gap-1.5">
                 {sp.iucn && <span className="text-white/65 font-mono">{sp.iucn}</span>}
@@ -38,7 +38,7 @@ export function BiodiversityGridPanel({ properties: p }: { properties: Record<st
       {hasCoords && flyTo && (
         <button
           onClick={() => flyTo(p._lon as number, p._lat as number)}
-          className="w-full mt-2 py-1.5 text-[14px] font-medium rounded-lg
+          className="w-full mt-2 py-1.5 text-[15px] font-medium rounded-lg
                      bg-emerald-500/20 text-emerald-300 border border-emerald-500/30
                      hover:bg-emerald-500/30 transition-colors"
         >

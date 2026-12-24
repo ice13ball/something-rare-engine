@@ -50,15 +50,15 @@ export function SeafleaPanel({ properties: p }: { properties: Record<string, unk
       )}
       {p.source_ref && (
         <Section title="Source">
-          <p className="text-white/70 text-xs">{String(p.source_ref)}</p>
+          <p className="text-white/70 text-sm">{String(p.source_ref)}</p>
           {srcUrl && (
-            <a href={srcUrl} target="_blank" rel="noreferrer" className="text-cyan-400 text-xs underline">
+            <a href={srcUrl} target="_blank" rel="noreferrer" className="text-cyan-400 text-sm underline">
               {srcUrl}
             </a>
           )}
         </Section>
       )}
-      <p className="text-white/50 text-[11px] mt-3">
+      <p className="text-white/50 text-[13px] mt-3">
         SEAFLEA is a frozen Feb-2019 compilation; not updated since.
       </p>
     </>

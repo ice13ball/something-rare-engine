@@ -176,7 +176,7 @@ export function SocatObsPanel({ obsKey, cell, year, k, lod, lodMean, version }: 
 
   const retryButton = (onClick: () => void) => (
     <button type="button" onClick={onClick}
-      className="text-xs text-cyan-300 border border-cyan-500/40 rounded px-2 py-1 hover:bg-cyan-500/10">
+      className="text-sm text-cyan-300 border border-cyan-500/40 rounded px-2 py-1 hover:bg-cyan-500/10">
       {t("socatObs.retry")}
     </button>
   );
@@ -185,26 +185,26 @@ export function SocatObsPanel({ obsKey, cell, year, k, lod, lodMean, version }: 
 
   let cellBlock: ReactNode = null;
   if (wantsCell) {
-    if (cellState === "loading") cellBlock = <p className="text-white/60 text-xs animate-pulse mb-3">{t("socatObs.cell.loading")}</p>;
-    else if (cellState === "missing") cellBlock = <p className="text-white/70 text-xs mb-3" role="status">{t("socatObs.cell.missing")}</p>;
+    if (cellState === "loading") cellBlock = <p className="text-white/60 text-sm animate-pulse mb-3">{t("socatObs.cell.loading")}</p>;
+    else if (cellState === "missing") cellBlock = <p className="text-white/70 text-sm mb-3" role="status">{t("socatObs.cell.missing")}</p>;
     else if (cellState === "error" || !cellData) {
       cellBlock = (
         <div role="alert" className="mb-3">
-          <p className="text-amber-300/90 text-xs mb-2">{t("socatObs.cell.error")}</p>
+          <p className="text-amber-300/90 text-sm mb-2">{t("socatObs.cell.error")}</p>
           {retryButton(() => setCellAttempt((n) => n + 1))}
         </div>
       );
     } else {
       cellBlock = (
         <div className="mb-3" data-testid="socat-cell-list">
-          <p className="text-white/80 text-xs mb-2">
+          <p className="text-white/80 text-sm mb-2">
             {t("socatObs.cell.summary", { k: cellData.n_obs, c: cellData.n_cruises, size: cellSizeMetres(cellData.z), year: cellData.year })}
           </p>
           <Row label={t("socatObs.cell.meanLabel", { variable: t(`socatObs.${col.col === "fco2_uatm" ? "fco2" : col.col === "sst_c" ? "sst" : "salinity"}`) })}
             value={meanText(cellData.mean[col.col])} />
-          <p className="text-white/55 text-[11px] leading-snug mb-2">{t(co2Variable === "density" ? "socatObs.cell.meanNoteDensity" : "socatObs.cell.meanNote", { k: cellData.n_obs, year: cellData.year })}</p>
+          <p className="text-white/55 text-[13px] leading-snug mb-2">{t(co2Variable === "density" ? "socatObs.cell.meanNoteDensity" : "socatObs.cell.meanNote", { k: cellData.n_obs, year: cellData.year })}</p>
           <Section title={t("socatObs.cell.cruises")}>
-            <ul className="text-xs">
+            <ul className="text-sm">
               {cellData.cruises.map((c) => (
                 <li key={c.expocode}>
                   <button type="button" onClick={() => setShownKey(c.obs_key)}
@@ -215,10 +215,10 @@ export function SocatObsPanel({ obsKey, cell, year, k, lod, lodMean, version }: 
               ))}
             </ul>
             {cellData.cruises_truncated && (
-              <p className="text-white/55 text-[11px] mt-1">{t("socatObs.cell.cruisesTruncated", { shown: cellData.cruises.length, c: cellData.n_cruises })}</p>)}
+              <p className="text-white/55 text-[13px] mt-1">{t("socatObs.cell.cruisesTruncated", { shown: cellData.cruises.length, c: cellData.n_cruises })}</p>)}
           </Section>
           <Section title={t("socatObs.cell.observations")}>
-            <ul className="text-xs max-h-40 overflow-y-auto">
+            <ul className="text-sm max-h-40 overflow-y-auto">
               {cellData.observations.map((o) => (
                 <li key={o.obs_key}>
                   <button type="button" onClick={() => setShownKey(o.obs_key)}
@@ -230,7 +230,7 @@ export function SocatObsPanel({ obsKey, cell, year, k, lod, lodMean, version }: 
               ))}
             </ul>
             {cellData.observations_truncated && (
-              <p className="text-white/55 text-[11px] mt-1">{t("socatObs.cell.observationsTruncated", { shown: cellData.observations.length, k: cellData.n_obs })}</p>)}
+              <p className="text-white/55 text-[13px] mt-1">{t("socatObs.cell.observationsTruncated", { shown: cellData.observations.length, k: cellData.n_obs })}</p>)}
           </Section>
         </div>
       );
@@ -239,13 +239,13 @@ export function SocatObsPanel({ obsKey, cell, year, k, lod, lodMean, version }: 
 
   const lodLine = lod ? (
     <div className="mb-3" data-testid="socat-lod-note">
-      <p className="text-white/70 text-xs mb-1">{t("socatObs.lod", { k: k ?? 0 })}</p>
+      <p className="text-white/70 text-sm mb-1">{t("socatObs.lod", { k: k ?? 0 })}</p>
       {lodMean && <Row label={t("socatObs.lodMeanLabel", { variable: t(`socatObs.${col.col === "fco2_uatm" ? "fco2" : col.col === "sst_c" ? "sst" : "salinity"}`) })} value={meanText(lodMean[col.col])} />}
     </div>
   ) : null;
 
   let body: ReactNode;
-  if (obsState === "loading") body = <p className="text-white/60 text-xs animate-pulse">{t("socatObs.loading")}</p>;
+  if (obsState === "loading") body = <p className="text-white/60 text-sm animate-pulse">{t("socatObs.loading")}</p>;
   else if (obsState === "missing") body = <p className="text-white/70 text-sm" role="status">{t("socatObs.missing")}</p>;
   else if (obsState === "error" || !obs) {
     body = (
@@ -269,7 +269,7 @@ export function SocatObsPanel({ obsKey, cell, year, k, lod, lodMean, version }: 
     body = (
       <div data-testid="socat-obs-panel">
         <PanelHeader>{c.platform_name ? `${c.platform_name} · ${c.expocode}` : c.expocode}</PanelHeader>
-        <p className="text-white/65 text-xs mb-3">{t("socatObs.productNote")}</p>
+        <p className="text-white/65 text-sm mb-3">{t("socatObs.productNote")}</p>
         <Section title={t("socatObs.sectionValues")}>
           <Row label={t("socatObs.fco2")} value={`${fmt(obs.fco2_uatm, 1)} µatm`} />
           <Row label={t("socatObs.sst")} value={`${fmt(obs.sst_c, 2)} °C`} />
@@ -278,18 +278,18 @@ export function SocatObsPanel({ obsKey, cell, year, k, lod, lodMean, version }: 
           <Row label={t("socatObs.position")} value={`${obs.lat.toFixed(4)}°, ${obs.lon.toFixed(4)}°`} />
           <Row label={t("socatObs.fco2Src")} value={obs.fco2_src === null || obs.fco2_src === undefined ? "—" : t("socatObs.fco2SrcValue", { code: obs.fco2_src })} />
         </Section>
-        <p className="text-white/55 text-[11px] leading-snug mb-3">{obs.fco2_src_note}</p>
+        <p className="text-white/55 text-[13px] leading-snug mb-3">{obs.fco2_src_note}</p>
         {lodLine}
         {cellBlock}
         <Section title={t("socatObs.sectionSeries", { variable: t(`socatObs.var.${col.col}`) })}>
           <Sparkline times={seg.time} values={serie} index={seg.index} label={t(`socatObs.var.${col.col}`)} />
-          <p className="text-white/55 text-[11px] mb-1">{t("socatObs.seriesNote", { n: seg.n_obs })}</p>
+          <p className="text-white/55 text-[13px] mb-1">{t("socatObs.seriesNote", { n: seg.n_obs })}</p>
         </Section>
         <Section title={t("socatObs.sectionField")}>
           <Row label={t("socatObs.fieldLabel")}
             value={obs.field?.fco2_decadal_uatm === null || obs.field?.fco2_decadal_uatm === undefined
               ? t("socatObs.fieldNone") : `${obs.field.fco2_decadal_uatm.toFixed(1)} µatm`} />
-          <p className="text-white/55 text-[11px] leading-snug mt-1">{t("socatObs.fieldNote")}</p>
+          <p className="text-white/55 text-[13px] leading-snug mt-1">{t("socatObs.fieldNote")}</p>
         </Section>
         <Section title={t("socatObs.sectionCruise")}>
           <Row label={t("socatObs.expocode")} value={c.expocode} />
@@ -298,9 +298,9 @@ export function SocatObsPanel({ obsKey, cell, year, k, lod, lodMean, version }: 
           <Row label={t("socatObs.qc")} value={qcMeaning ? `${c.qc_flag} — ${qcMeaning}` : c.qc_flag} />
           {c.version && <Row label={t("socatObs.version")} value={c.version} />}
         </Section>
-        <p className="text-white/55 text-[11px] leading-snug mb-3">{t("socatObs.qcNote")}</p>
+        <p className="text-white/55 text-[13px] leading-snug mb-3">{t("socatObs.qcNote")}</p>
         <Section title={t("socatObs.sectionSource")}>
-          <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs mb-2">
+          <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm mb-2">
             <a href={obs.source_url} target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">
               {t("socatObs.socatLink")} <span aria-hidden="true">↗</span>
             </a>
@@ -317,8 +317,8 @@ export function SocatObsPanel({ obsKey, cell, year, k, lod, lodMean, version }: 
                 {t("socatObs.cruisePage")} <span aria-hidden="true">↗</span>
               </a>)}
           </div>
-          {credits.map((cr) => <p key={cr} className="text-white/55 text-[11px] leading-snug mb-1">{cr}</p>)}
-          <p className="text-white/55 text-[11px] leading-snug mt-2">{obs.acknowledgement}</p>
+          {credits.map((cr) => <p key={cr} className="text-white/55 text-[13px] leading-snug mb-1">{cr}</p>)}
+          <p className="text-white/55 text-[13px] leading-snug mt-2">{obs.acknowledgement}</p>
         </Section>
       </div>
     );

@@ -60,95 +60,95 @@ export function FooterLinks({ onReopenConsent, onOpenFeedback }: { onReopenConse
     // The map's source credits are MapLibre's compact attribution in the map's bottom-right
     // corner (Map3D), not a line here: that line covered the map (Michał 13.11).
     <div className="hidden fixed bottom-2 left-1/2 -translate-x-1/2 z-10 sm:flex flex-col items-center gap-0.5 pointer-events-none">
-    <div className="flex flex-wrap justify-center items-center gap-x-3 whitespace-nowrap pointer-events-auto bg-surface-dim rounded-full px-4 py-1">
+    <div className="flex flex-wrap justify-center items-center gap-x-1.5 whitespace-nowrap pointer-events-auto bg-surface-dim rounded-full px-3 py-1">
       <Link
         to="/blog"
-        className="text-white/80 hover:text-white/90 text-xs transition-colors font-medium"
+        className="text-white/80 hover:text-white/90 text-[13px] transition-colors font-medium"
       >
         {tc("site.footer.blog")}
       </Link>
-      <span className="text-white/60 text-xs">·</span>
-      <Link to="/about" className="text-white/80 hover:text-white/90 text-xs transition-colors">
+      <span className="text-white/60 text-[13px]">·</span>
+      <Link to="/about" className="text-white/80 hover:text-white/90 text-[13px] transition-colors">
         {tc("site.footer.about")}
       </Link>
-      <span className="text-white/60 text-xs" aria-hidden="true">·</span>
-      <Link to="/api-docs" className="text-white/80 hover:text-white/90 text-xs transition-colors">
+      <span className="text-white/60 text-[13px]" aria-hidden="true">·</span>
+      <Link to="/api-docs" className="text-white/80 hover:text-white/90 text-[13px] transition-colors">
         {tc("site.footer.api")}
       </Link>
-      <span className="text-white/60 text-xs" aria-hidden="true">·</span>
+      <span className="text-white/60 text-[13px]" aria-hidden="true">·</span>
       <a
         href={toolsUrl(i18n.resolvedLanguage)}
-        className="text-white/80 hover:text-white/90 text-xs transition-colors"
+        className="text-white/80 hover:text-white/90 text-[13px] transition-colors"
         title={tc("site.footer.toolsHint")}
       >
         {tc("site.footer.tools")}
       </a>
-      <span className="text-white/60 text-xs" aria-hidden="true">·</span>
+      <span className="text-white/60 text-[13px]" aria-hidden="true">·</span>
       <button
         onClick={() => setExportPanelOpen(true)}
-        className="text-white/80 hover:text-white/90 text-xs transition-colors"
+        className="text-white/80 hover:text-white/90 text-[13px] transition-colors"
       >
         {(t as any)("export.opener")}
       </button>
-      <span className="text-white/60 text-xs" aria-hidden="true">·</span>
+      <span className="text-white/60 text-[13px]" aria-hidden="true">·</span>
       <button
         onClick={shareView}
-        className="text-white/80 hover:text-white/90 text-xs transition-colors"
+        className="text-white/80 hover:text-white/90 text-[13px] transition-colors"
       >
         {shareNote ?? (t as any)("share.opener")}
       </button>
-      <span className="text-white/60 text-xs" aria-hidden="true">·</span>
+      <span className="text-white/60 text-[13px]" aria-hidden="true">·</span>
       {onOpenFeedback && (
         <>
           <button
             onClick={onOpenFeedback}
-            className="text-white/80 hover:text-white/90 text-xs transition-colors"
+            className="text-white/80 hover:text-white/90 text-[13px] transition-colors"
           >
             {tc("site.footer.feedback")}
           </button>
-          <span className="text-white/60 text-xs" aria-hidden="true">·</span>
+          <span className="text-white/60 text-[13px]" aria-hidden="true">·</span>
         </>
       )}
-      <Link to="/privacy" className="text-white/80 hover:text-white/90 text-xs transition-colors">
+      <Link to="/privacy" className="text-white/80 hover:text-white/90 text-[13px] transition-colors">
         {tc("site.footer.privacy")}
       </Link>
-      <span className="text-white/60 text-xs" aria-hidden="true">·</span>
-      <Link to="/terms" className="text-white/80 hover:text-white/90 text-xs transition-colors">
+      <span className="text-white/60 text-[13px]" aria-hidden="true">·</span>
+      <Link to="/terms" className="text-white/80 hover:text-white/90 text-[13px] transition-colors">
         {tc("site.footer.terms")}
       </Link>
-      <span className="text-white/60 text-xs" aria-hidden="true">·</span>
-      <Link to="/about#citation" className="text-white/80 hover:text-white/90 text-xs transition-colors">
+      <span className="text-white/60 text-[13px]" aria-hidden="true">·</span>
+      <Link to="/about#citation" className="text-white/80 hover:text-white/90 text-[13px] transition-colors">
         {tc("site.footer.cite")}
       </Link>
-      <span className="text-white/60 text-xs" aria-hidden="true">·</span>
+      <span className="text-white/60 text-[13px]" aria-hidden="true">·</span>
       <a
         href="https://github.com/ice13ball/something-rare-engine"
         target="_blank"
         rel="noopener noreferrer"
-        className="text-white/80 hover:text-white/90 text-xs transition-colors"
+        className="text-white/80 hover:text-white/90 text-[13px] transition-colors"
         title={tc("site.footer.sourceTitle")}
       >
         {tc("site.footer.source")}
       </a>
-      <span className="text-white/60 text-xs" aria-hidden="true">·</span>
+      <span className="text-white/60 text-[13px]" aria-hidden="true">·</span>
       <a
         href="https://emodnet.ec.europa.eu/en/use-case/abyssal-claims-open-map-placing-emodnet-data-beside-deep-sea-mining-claims"
         target="_blank"
         rel="noopener noreferrer"
-        className="text-white/80 hover:text-white/90 text-xs transition-colors"
+        className="text-white/80 hover:text-white/90 text-[13px] transition-colors"
       >
         {tc("site.footer.emodnet")}
       </a>
-      <span className="text-white/60 text-xs" aria-hidden="true">·</span>
-      <Link to="/terms#source-code-licence" className="text-white/80 hover:text-white/90 text-xs transition-colors">
+      <span className="text-white/60 text-[13px]" aria-hidden="true">·</span>
+      <Link to="/terms#source-code-licence" className="text-white/80 hover:text-white/90 text-[13px] transition-colors">
         AGPL-3.0
       </Link>
       {onReopenConsent && (
         <>
-          <span className="text-white/60 text-xs" aria-hidden="true">·</span>
+          <span className="text-white/60 text-[13px]" aria-hidden="true">·</span>
           <button
             onClick={onReopenConsent}
-            className="text-white/80 hover:text-white/90 text-xs transition-colors"
+            className="text-white/80 hover:text-white/90 text-[13px] transition-colors"
           >
             {tc("site.footer.cookieSettings")}
           </button>

@@ -17,12 +17,12 @@ export function LayerUnavailableNotice({ layers, onDismiss, onRetry }: Props) {
     <div role="alert" className="absolute bottom-6 left-1/2 -translate-x-1/2 z-overlay w-80 max-w-[calc(100vw-2rem)] bg-surface-primary border border-yellow-500/30 rounded-xl shadow-2xl px-4 py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
-          <p className="text-yellow-400 text-[13px] font-semibold uppercase tracking-wider mb-1">
+          <p className="text-yellow-400 text-[14px] font-semibold uppercase tracking-wider mb-1">
             {t("layerUnavailable.title")}
           </p>
           <ul className="space-y-0.5">
             {layers.map(name => (
-              <li key={name} className="text-white/75 text-[13px] flex items-center gap-1.5">
+              <li key={name} className="text-white/75 text-[14px] flex items-center gap-1.5">
                 <span className="w-1 h-1 rounded-full bg-yellow-500/60 shrink-0" />
                 {name}
               </li>
@@ -31,12 +31,12 @@ export function LayerUnavailableNotice({ layers, onDismiss, onRetry }: Props) {
           <div className="flex items-center gap-3 mt-2">
             <button
               onClick={onRetry ?? (() => window.location.reload())}
-              className="text-yellow-400/80 hover:text-yellow-300 text-xs font-medium transition-colors"
+              className="text-yellow-400/80 hover:text-yellow-300 text-sm font-medium transition-colors"
             >
               {t("actions.retry")}
             </button>
-            <span className="text-white/45 text-xs">·</span>
-            <p className="text-white/65 text-xs">{t("layerUnavailable.otherLayersOperational")}</p>
+            <span className="text-white/45 text-sm">·</span>
+            <p className="text-white/65 text-sm">{t("layerUnavailable.otherLayersOperational")}</p>
           </div>
         </div>
         <button

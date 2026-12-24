@@ -1493,20 +1493,11 @@ async def get_dataset_counts():
 
 @app.get("/health")
 async def health():
+    """Public readiness probe: 200 only when a pooled connection answers a query.
+
+    No key, so nothing beyond the state itself: the per-source sync list it used to
+    return is behind the key in /v1/sync/status (Michal, 2026-12-24: scanners read it).
+    """
     async with _pool.acquire() as conn:
-        sources = await conn.fetch(
-            "SELECT source, last_synced_at, records_added, total_records FROM sync_log ORDER BY source"
-        )
-    return {
-        "status": "ok",
-        "schema": SCHEMA_STATE,
-        "sync": [
-            {
-                "source": r["source"],
-                "last_synced_at": r["last_synced_at"].isoformat() if r["last_synced_at"] else None,
-                "records_added": r["records_added"],
-                "total_records": r["total_records"],
-            }
-            for r in sources
-        ],
-    }
+        await conn.fetchval("SELECT 1")
+    return {"status": "ok", "schema": SCHEMA_STATE}

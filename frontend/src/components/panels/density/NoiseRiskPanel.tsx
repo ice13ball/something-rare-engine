@@ -29,7 +29,7 @@ export function NoiseRiskPanel({ properties: p }: { properties: Record<string, u
       <PanelHeader>
         <span className={NOISE_LEVEL_COLORS[riskLevel] ?? "text-white/65"}>
           {riskLevel.toUpperCase().replace("_", " ")}
-          {dataGap && <span className="ml-2 text-xs font-normal text-slate-300">(data gap)</span>}
+          {dataGap && <span className="ml-2 text-sm font-normal text-slate-300">(data gap)</span>}
         </span>
       </PanelHeader>
 

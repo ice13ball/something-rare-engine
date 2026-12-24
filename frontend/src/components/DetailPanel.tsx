@@ -204,7 +204,7 @@ function PanelContent({ feature }: { feature: SelectedFeature }) {
   if (layer === "seabed-substrate")          return <SeabedSubstratePanel feature={feature} />;
   if (layer === "arctic-sediment-carbon-stations") return <CascadeStationPanel feature={feature} />;
   if (layer === "arctic-sediment-carbon")          return <CascadeFieldPanel feature={feature} />;
-  return <p className="text-white/60 text-xs">No details available.</p>;
+  return <p className="text-white/60 text-sm">No details available.</p>;
 }
 
 

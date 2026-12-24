@@ -39,13 +39,13 @@ export function MosaicSedimentRow({ expandedFilter, toggleExpand, toggle, flyToL
                   <div className="flex flex-col gap-3">
                     {/* Variable selector (display state — not a filter Set) */}
                     <div className="flex flex-col gap-1">
-                      <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("layers.mosaicSediment.variableLabel")}</span>
+                      <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("layers.mosaicSediment.variableLabel")}</span>
                       <div className="flex gap-1 flex-wrap">
                         {MOSAIC_VARS.map((v) => (
                           <button
                             key={v.key}
                             onClick={() => setMosaicVariable(v.key)}
-                            className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors ${
+                            className={`px-2 py-0.5 rounded text-[13px] font-mono border transition-colors ${
                               mosaicVariable === v.key
                                 ? "bg-emerald-500 border-emerald-500 text-white"
                                 : "border-white/20 text-white/65 bg-white/5"
@@ -58,13 +58,13 @@ export function MosaicSedimentRow({ expandedFilter, toggleExpand, toggle, flyToL
                     </div>
                     {/* Dots / Hexagons display mode toggle */}
                     <div className="flex flex-col gap-1">
-                      <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("layers.mosaicSediment.view")}</span>
+                      <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("layers.mosaicSediment.view")}</span>
                       <div className="flex gap-1">
                         {(["dots", "hexes"] as const).map((m) => (
                           <button
                             key={m}
                             onClick={() => setMosaicDisplayMode(m)}
-                            className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors ${
+                            className={`px-2 py-0.5 rounded text-[13px] font-mono border transition-colors ${
                               mosaicDisplayMode === m
                                 ? "bg-emerald-500 border-emerald-500 text-white"
                                 : "border-white/20 text-white/65 bg-white/5"
@@ -78,7 +78,7 @@ export function MosaicSedimentRow({ expandedFilter, toggleExpand, toggle, flyToL
                     {/* Decade filter — chips covering the MOSAIC compilation range */}
                     <div className="flex flex-col gap-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("layers.mosaicSediment.decade")}</span>
+                        <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("layers.mosaicSediment.decade")}</span>
                         {mosaicDecadeFilters.size > 0 && (
                           <FilterResetLink
                             show
@@ -95,7 +95,7 @@ export function MosaicSedimentRow({ expandedFilter, toggleExpand, toggle, flyToL
                             <button
                               key={decade}
                               onClick={() => toggleMosaicDecadeFilter(decade)}
-                              className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors ${
+                              className={`px-2 py-0.5 rounded text-[13px] font-mono border transition-colors ${
                                 active
                                   ? "border-transparent text-white"
                                   : "border-white/20 text-white/65 bg-white/5"
@@ -112,7 +112,7 @@ export function MosaicSedimentRow({ expandedFilter, toggleExpand, toggle, flyToL
                             <button
                               key="undated"
                               onClick={() => toggleMosaicDecadeFilter("undated")}
-                              className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors ${
+                              className={`px-2 py-0.5 rounded text-[13px] font-mono border transition-colors ${
                                 active
                                   ? "border-transparent text-white"
                                   : "border-white/20 text-white/65 bg-white/5"

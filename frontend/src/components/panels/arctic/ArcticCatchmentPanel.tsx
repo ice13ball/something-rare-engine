@@ -56,11 +56,11 @@ function SocDepthChart({ values }: { values: (number | null)[] }) {
     <div className="mt-2 space-y-1">
       {clean.map(({ v, i }) => (
         <div key={i} className="flex items-center gap-2">
-          <span className="text-[10px] text-white/50 w-24 shrink-0">{DEPTH_LABELS[i] ?? `Layer ${i + 1}`}</span>
+          <span className="text-[12px] text-white/50 w-24 shrink-0">{DEPTH_LABELS[i] ?? `Layer ${i + 1}`}</span>
           <div className="flex-1">
             <MiniBar pct={v / max} color="#34d399" />
           </div>
-          <span className="text-[10px] text-white/75 w-12 text-right">{v.toFixed(0)}</span>
+          <span className="text-[12px] text-white/75 w-12 text-right">{v.toFixed(0)}</span>
         </div>
       ))}
     </div>
@@ -83,8 +83,8 @@ export function ArcticCatchmentPanel({ gid }: { gid: number | string }) {
     return () => { aborted = true; ctrl.abort(); };
   }, [gid]);
 
-  if (loading) return <p className="text-white/60 text-xs animate-pulse">Loading…</p>;
-  if (!data)   return <p className="text-white/60 text-xs">No data found.</p>;
+  if (loading) return <p className="text-white/60 text-sm animate-pulse">Loading…</p>;
+  if (!data)   return <p className="text-white/60 text-sm">No data found.</p>;
 
   const title = data.name ?? `Catchment #${data.gid}`;
   const p = data.params;
@@ -119,7 +119,7 @@ export function ArcticCatchmentPanel({ gid }: { gid: number | string }) {
         )}
         {p && p.soc_depth.some(v => v != null) && (
           <div className="mt-1">
-            <p className="text-white/50 text-[11px] mb-1">SOC by depth (t/ha)</p>
+            <p className="text-white/50 text-[13px] mb-1">SOC by depth (t/ha)</p>
             <SocDepthChart values={p.soc_depth} />
           </div>
         )}
@@ -152,9 +152,9 @@ export function ArcticCatchmentPanel({ gid }: { gid: number | string }) {
               const val = raw ?? 0;
               return (
                 <div key={cls.key} className="flex items-center gap-2">
-                  <span className="text-[10px] text-white/50 w-24 shrink-0">{cls.label}</span>
+                  <span className="text-[12px] text-white/50 w-24 shrink-0">{cls.label}</span>
                   <div className="flex-1"><MiniBar pct={val} color={cls.color} /></div>
-                  <span className="text-[10px] text-white/75 w-10 text-right">
+                  <span className="text-[12px] text-white/75 w-10 text-right">
                     {raw == null ? "—" : `${(val * 100).toFixed(0)} %`}
                   </span>
                 </div>
@@ -168,7 +168,7 @@ export function ArcticCatchmentPanel({ gid }: { gid: number | string }) {
       </Section>
 
       {/* ── Citation ── */}
-      <p className="text-[11px] text-white/65 mt-2">
+      <p className="text-[13px] text-white/65 mt-2">
         Source:{" "}
         <a href="https://doi.org/10.34894/U9HSPV" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:underline">
           ARCADE v1 (DataVerse doi:10.34894/U9HSPV) ↗

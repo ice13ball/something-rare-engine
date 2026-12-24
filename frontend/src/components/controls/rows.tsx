@@ -29,7 +29,7 @@ export function FilterResetLink({ show, onReset, label = "Reset filters" }: { sh
     <button
       type="button"
       onClick={onReset}
-      className="text-cyan-300 hover:text-cyan-200 text-[11px]"
+      className="text-cyan-300 hover:text-cyan-200 text-[13px]"
     >
       {label}
     </button>
@@ -38,7 +38,7 @@ export function FilterResetLink({ show, onReset, label = "Reset filters" }: { sh
 
 export function CheckboxFilter({
   header,
-  headerClassName = "text-white/60 text-[10px] font-mono uppercase tracking-[0.12em] pb-0.5",
+  headerClassName = "text-white/60 text-[12px] font-mono uppercase tracking-[0.12em] pb-0.5",
   defs,
   activeSet,
   onToggle,
@@ -64,9 +64,9 @@ export function CheckboxFilter({
             className="w-3 h-3"
             style={{ accentColor: d.color }}
           />
-          <span className="text-white/75 text-[13px] flex items-center gap-1.5">
+          <span className="text-white/75 text-[14px] flex items-center gap-1.5">
             {d.code && (
-              <span className="font-mono text-[13px] font-bold" style={{ color: d.color }}>{d.code}</span>
+              <span className="font-mono text-[14px] font-bold" style={{ color: d.color }}>{d.code}</span>
             )}
             {d.dot && (
               <span className="inline-block w-2 h-2 rounded-full flex-shrink-0" style={{ background: d.color }} />
@@ -79,7 +79,7 @@ export function CheckboxFilter({
         <button
           onClick={() => defs.forEach(d => activeSet.has(d.key) && onToggle(d.key))}
           aria-label={t("common:tooltips.clearFilters")}
-          className="mt-0.5 text-white/70 hover:text-white/80 text-[13px] transition-colors"
+          className="mt-0.5 text-white/70 hover:text-white/80 text-[14px] transition-colors"
         >
           {clearLabel}
         </button>
@@ -134,8 +134,8 @@ export function SubGroup({ label, storageKey, defaultExpanded = false, children 
         aria-label={t("common:tooltips.toggleSubSection", { label })}
         className="flex items-center justify-between w-full text-left pt-2 pb-1 border-t border-white/[0.06] group"
       >
-        <span className="text-white/70 text-[10px] font-mono uppercase tracking-[0.12em] group-hover:text-white/85 transition-colors">{label}</span>
-        <span className="text-white/55 text-[10px] font-mono group-hover:text-white/70 transition-colors">{expanded ? "▴" : "▾"}</span>
+        <span className="text-white/70 text-[12px] font-mono uppercase tracking-[0.12em] group-hover:text-white/85 transition-colors">{label}</span>
+        <span className="text-white/55 text-[12px] font-mono group-hover:text-white/70 transition-colors">{expanded ? "▴" : "▾"}</span>
       </button>
       {expanded && <div className="mt-0.5">{children}</div>}
     </div>
@@ -153,10 +153,10 @@ export function GroupHeader({ label, expanded, onToggle, badge }: {
       aria-label={t("common:tooltips.toggleSection", { label })}
       className="flex items-center justify-between w-full text-left py-1.5 group"
     >
-      <span className="text-white/80 text-[10px] font-mono uppercase tracking-[0.15em] group-hover:text-white/90 transition-colors">
+      <span className="text-white/80 text-[12px] font-mono uppercase tracking-[0.15em] group-hover:text-white/90 transition-colors">
         {label}{badge ? <span className="ml-1 text-white/60 font-normal">{badge}</span> : null}
       </span>
-      <span className="text-white/60 text-[10px] font-mono group-hover:text-white/70 transition-colors">
+      <span className="text-white/60 text-[12px] font-mono group-hover:text-white/70 transition-colors">
         {expanded ? "▴" : "▾"}
       </span>
     </button>
@@ -221,14 +221,14 @@ function LayerTooltipPopup({
       {description && <p className="text-white/85 text-sm leading-relaxed mb-2">{description}</p>}
       {layerId === "argo" && (
         <div className="mb-2 space-y-1">
-          <p className="text-white/70 text-[11px] uppercase tracking-wider mb-1">{t("tooltip.argoReadingHeading")}</p>
-          <p className="text-white/80 text-[13px] leading-relaxed">{t("tooltip.argoOxygenGuide")}</p>
-          <p className="text-white/80 text-[13px] leading-relaxed">{t("tooltip.argoPhGuide")}</p>
+          <p className="text-white/70 text-[13px] uppercase tracking-wider mb-1">{t("tooltip.argoReadingHeading")}</p>
+          <p className="text-white/80 text-[14px] leading-relaxed">{t("tooltip.argoOxygenGuide")}</p>
+          <p className="text-white/80 text-[14px] leading-relaxed">{t("tooltip.argoPhGuide")}</p>
         </div>
       )}
       {layerId === "monitoring-density" && (
         <div className="mb-2">
-          <p className="text-white/70 text-[11px] uppercase tracking-wider mb-1">{t("tooltip.densityScaleLabel")}</p>
+          <p className="text-white/70 text-[13px] uppercase tracking-wider mb-1">{t("tooltip.densityScaleLabel")}</p>
           {/* Swatches MUST stay in sync with getFillColor in Map3D.tsx and
               colorRampHex in LegendPanel.tsx — one scale, three render sites. */}
           <div className="space-y-0.5">
@@ -243,7 +243,7 @@ function LayerTooltipPopup({
       )}
       {layerId === "vme-suitability" && (
         <div className="mb-2">
-          <p className="text-white/70 text-[11px] uppercase tracking-wider mb-1">{t("tooltip.vmeScaleLabel")}</p>
+          <p className="text-white/70 text-[13px] uppercase tracking-wider mb-1">{t("tooltip.vmeScaleLabel")}</p>
           {/* Swatches MUST stay in sync with VME_RAMP in Map3D.tsx and
               colorRampHex in LegendPanel.tsx — one scale, three render sites. */}
           <div className="space-y-0.5">
@@ -258,7 +258,7 @@ function LayerTooltipPopup({
       )}
       {layerId === "ocean-acidification" && (
         <div className="mb-2">
-          <p className="text-white/70 text-[11px] uppercase tracking-wider mb-1">{t("tooltip.acidScaleLabel")}</p>
+          <p className="text-white/70 text-[13px] uppercase tracking-wider mb-1">{t("tooltip.acidScaleLabel")}</p>
           {/* Diverging Ω ramp MUST stay in sync with div_acid in acidification.py and
               colorRampHex in LegendPanel.tsx — one scale, three render sites. */}
           <div className="space-y-0.5">
@@ -269,14 +269,14 @@ function LayerTooltipPopup({
               </div>
             ))}
           </div>
-          <p className="text-white/60 text-[11px] mt-1 leading-snug">
+          <p className="text-white/60 text-[13px] mt-1 leading-snug">
             Horizon view uses a separate shallow→deep ramp (shallow = corrosive water near surface).
           </p>
         </div>
       )}
       {layerId === "coral-acid-exposure" && (
         <div className="mb-2">
-          <p className="text-white/70 text-[11px] uppercase tracking-wider mb-1">{t("tooltip.coralExposureScaleLabel")}</p>
+          <p className="text-white/70 text-[13px] uppercase tracking-wider mb-1">{t("tooltip.coralExposureScaleLabel")}</p>
           {/* Swatches MUST stay in sync with STATE_COLORS in
               backend/services/coral_acid_exposure.py and the /meta response
               consumed by Map3D.tsx getFillColor — one scale, two render sites. */}
@@ -288,7 +288,7 @@ function LayerTooltipPopup({
               </div>
             ))}
           </div>
-          <p className="text-white/60 text-[11px] mt-1 leading-snug">
+          <p className="text-white/60 text-[13px] mt-1 leading-snug">
             Exposure, not loss — see the click panel for the full disclosure.
           </p>
         </div>
@@ -331,10 +331,10 @@ function LayerTooltipPopup({
       )}
       {tooltip.pairsWith.some(pid => !isLayerHidden(pid)) && (
         <div>
-          <p className="text-white/70 text-[11px] uppercase tracking-wider mb-1">{t("tooltip.pairsWellWith")}</p>
+          <p className="text-white/70 text-[13px] uppercase tracking-wider mb-1">{t("tooltip.pairsWellWith")}</p>
           <div className="flex flex-wrap gap-1">
             {tooltip.pairsWith.filter(pid => !isLayerHidden(pid)).map(pid => (
-              <span key={pid} className="text-[13px] text-white/80 bg-white/[0.06] rounded px-1.5 py-0.5">
+              <span key={pid} className="text-[14px] text-white/80 bg-white/[0.06] rounded px-1.5 py-0.5">
                 {(t as (k: string, opts: Record<string, unknown>) => string)(
                   `layers.${dashToCamel(pid)}.toggle`,
                   { defaultValue: LAYER_LABEL_MAP[pid] ?? pid },
@@ -427,7 +427,7 @@ export function LayerRow({ id, label, color, active, onToggle, onLocate, locateD
               aria-expanded={expanded}
               className="w-full h-full flex items-center justify-center text-white/70 hover:text-white/85 transition-colors relative -m-2 p-2"
             >
-              <span className="text-[13px] leading-none font-mono">{expanded ? "−" : "+"}</span>
+              <span className="text-[14px] leading-none font-mono">{expanded ? "−" : "+"}</span>
               {filterActive && !expanded && (
                 <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-yellow-400/80" />
               )}
@@ -448,7 +448,7 @@ export function LayerRow({ id, label, color, active, onToggle, onLocate, locateD
               borderColor: color,
             }}
           />
-          <span className="text-[13px] text-white/85 truncate">{label}</span>
+          <span className="text-[14px] text-white/85 truncate">{label}</span>
         </label>
         {tooltip && (
           <button

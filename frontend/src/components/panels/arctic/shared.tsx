@@ -29,14 +29,14 @@ export function MiniLineChart({
   const points = data.map(([, v], i) => `${px(i).toFixed(1)},${py(v).toFixed(1)}`).join(" ");
   return (
     <div className="mt-1 mb-2">
-      <p className="text-[11px] text-white/65 mb-0.5">{label}</p>
+      <p className="text-[13px] text-white/65 mb-0.5">{label}</p>
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="block overflow-visible">
         <polyline points={points} fill="none" stroke={color} strokeOpacity={0.85} strokeWidth={1.5} strokeLinejoin="round" />
         {data.map(([, v], i) => (
           <circle key={i} cx={px(i)} cy={py(v)} r={1.8} fill={color} />
         ))}
       </svg>
-      <div className="flex justify-between text-[10px] text-white/60 font-mono mt-0.5">
+      <div className="flex justify-between text-[12px] text-white/60 font-mono mt-0.5">
         <span>{data[0][0].slice(0, 7)}</span>
         <span>{max.toLocaleString(undefined, { maximumFractionDigits: 1 })} {unit}</span>
         <span>{data[data.length - 1][0].slice(0, 7)}</span>

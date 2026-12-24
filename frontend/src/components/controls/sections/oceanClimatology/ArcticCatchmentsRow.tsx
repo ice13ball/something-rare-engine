@@ -34,11 +34,11 @@ export function ArcticCatchmentsRow({ expandedFilter, toggleExpand, toggle, flyT
                 filterContent={
                   <div className="flex flex-col gap-2">
                     <div className="flex flex-col gap-1">
-                      <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.variable")}</span>
+                      <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.variable")}</span>
                       <select
                         value={arcticCatchmentsVariable}
                         onChange={(e) => setArcticCatchmentsVariable(e.target.value as ArcticCatchmentVariable)}
-                        className="w-full bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
+                        className="w-full bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
                       >
                         <option value="ocs_mean">{t("layers.arcticCatchments.var.ocs")}</option>
                         <option value="oc_tot">{t("layers.arcticCatchments.var.octot")}</option>

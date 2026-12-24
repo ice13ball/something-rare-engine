@@ -77,7 +77,7 @@ export function PermafrostThawPanel({ properties: p }: { properties: Record<stri
     <>
       <PanelHeader>Permafrost Thaw Feature</PanelHeader>
       {p.source && (
-        <div className="text-white/60 text-[11px] mb-1">
+        <div className="text-white/60 text-[13px] mb-1">
           {p.source === "arts_panarctic" ? "Pan-Arctic Slumps (ARTS)" : "Alaska Thaw DB"}
         </div>
       )}
@@ -91,7 +91,7 @@ export function PermafrostThawPanel({ properties: p }: { properties: Record<stri
         {authors && <Row label="Authors" value={authors} />}
         {method && <Row label="Method" value={method} />}
         {doiUrl && (
-          <a href={doiUrl} target="_blank" rel="noreferrer" className="text-cyan-400 text-xs underline">
+          <a href={doiUrl} target="_blank" rel="noreferrer" className="text-cyan-400 text-sm underline">
             {doi}
           </a>
         )}
@@ -111,7 +111,7 @@ export function PermafrostThawPanel({ properties: p }: { properties: Record<stri
         {contributed && <Row label="Digitised (contributed)" value={contributed} />}
         {imagery && <Row label="Imagery" value={imagery} />}
       </Section>
-      <p className="text-white/50 text-[11px] mt-3">
+      <p className="text-white/50 text-[13px] mt-3">
         {p.source === "arts_panarctic"
           ? "Circumpolar retrogressive thaw slumps. Point = centroid of a digitised polygon; observations are unevenly sampled. whrc/ARTS v6.0.0 (Yang et al. 2025, Sci. Data), CC0."
           : "Observed occurrences, unevenly sampled — denser near roads and field sites; absence of points ≠ absence of thaw. Alaska only. Webb et al. 2026 (ESSD), CC-BY 4.0."}

@@ -49,12 +49,12 @@ export function AirQualityPanel({ properties: p }: { properties: Record<string, 
       <Section title={t("airQuality.stationSectionTitle")}>
         {isMonitorKnown && (
           <Row label={t("airQuality.typeLabel")} value={
-            <span className={`text-xs px-1.5 py-0.5 rounded-full border ${isMonitor ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30" : "bg-amber-500/10 text-amber-400 border-amber-500/30"}`}>
+            <span className={`text-sm px-1.5 py-0.5 rounded-full border ${isMonitor ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30" : "bg-amber-500/10 text-amber-400 border-amber-500/30"}`}>
               {isMonitor ? "Reference Monitor" : "Low-cost Sensor"}
             </span>
           } />
         )}
-        {isMobile && <Row label={t("airQuality.mobilityLabel")} value={<span className="text-xs px-1.5 py-0.5 rounded-full border bg-sky-500/10 text-sky-400 border-sky-500/30">Mobile</span>} />}
+        {isMobile && <Row label={t("airQuality.mobilityLabel")} value={<span className="text-sm px-1.5 py-0.5 rounded-full border bg-sky-500/10 text-sky-400 border-sky-500/30">Mobile</span>} />}
         {p.provider != null && String(p.provider) !== "" && <Row label={t("airQuality.providerLabel")} value={String(p.provider)} />}
         {p.owner != null && String(p.owner) !== "" && <Row label={t("airQuality.ownerLabel")}          value={String(p.owner)} />}
         {p.datetime_first != null && <Row label={t("airQuality.activeSinceLabel")} value={new Date(String(p.datetime_first)).getFullYear().toString()} />}
@@ -88,7 +88,7 @@ export function AirQualityPanel({ properties: p }: { properties: Record<string, 
       <Section title={t("airQuality.dataQualitySectionTitle")}>
         {p.coverage_pct != null && (
           <Row label={t("airQuality.coverageLabel")} value={
-            <span className={`text-xs font-mono ${Number(p.coverage_pct) >= 80 ? "text-emerald-400" : Number(p.coverage_pct) >= 40 ? "text-amber-400" : "text-red-400"}`}>
+            <span className={`text-sm font-mono ${Number(p.coverage_pct) >= 80 ? "text-emerald-400" : Number(p.coverage_pct) >= 40 ? "text-amber-400" : "text-red-400"}`}>
               {Number(p.coverage_pct).toFixed(0)}%
             </span>
           } />

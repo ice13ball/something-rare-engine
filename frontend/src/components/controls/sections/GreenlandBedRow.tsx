@@ -35,23 +35,23 @@ export function GreenlandBedRow({ toggle, flyToLayer, expanded, setExpanded }: P
       filterContent={
         <div className="flex flex-col gap-1">
           <a href={greenlandBedMethodHref(i18n.resolvedLanguage)} target="_blank" rel="noopener"
-            className="text-[11px] text-sky-400 hover:underline">
+            className="text-[13px] text-sky-400 hover:underline">
             {t("greenlandBed.howMade")} <span aria-hidden="true">↗</span>
           </a>
           {ramp && (
             <>
-              <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.scale", { units: "m" })}</span>
+              <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.scale", { units: "m" })}</span>
               <div className="h-3 w-full rounded-sm border border-white/10"
                 style={{ background: `linear-gradient(to right, ${ramp.map((s) => `${s.hex} ${pct(s.value)}%`).join(", ")})` }} />
-              <div className="relative h-4 text-[10px] font-mono text-white/75">
+              <div className="relative h-4 text-[12px] font-mono text-white/75">
                 <span className="absolute left-0">{lo}</span>
                 <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${pct(0)}%` }}>0</span>
                 <span className="absolute right-0">{lo + span}</span>
               </div>
-              <span className="text-[10px] text-white/70 leading-snug">{t("layers.greenlandBed.scaleHint")}</span>
+              <span className="text-[12px] text-white/70 leading-snug">{t("layers.greenlandBed.scaleHint")}</span>
             </>
           )}
-          <p className="text-[11px] text-orange-300 leading-snug">{t("layers.greenlandBed.notice")}</p>
+          <p className="text-[13px] text-orange-300 leading-snug">{t("layers.greenlandBed.notice")}</p>
         </div>
       }
     />

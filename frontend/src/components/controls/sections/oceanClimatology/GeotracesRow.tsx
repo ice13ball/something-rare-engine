@@ -40,13 +40,13 @@ export function GeotracesRow({ expandedFilter, toggleExpand, toggle, flyToLayer 
                   <div className="flex flex-col gap-3">
                     {/* Element selector (display state — not a filter Set) */}
                     <div className="flex flex-col gap-1">
-                      <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("layers.geotraces.elementLabel")}</span>
+                      <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("layers.geotraces.elementLabel")}</span>
                       <div className="flex gap-1 flex-wrap">
                         {(["mn", "fe", "co", "ni", "cu"] as const).map((el) => (
                           <button
                             key={el}
                             onClick={() => setGeotracesElement(el)}
-                            className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors ${
+                            className={`px-2 py-0.5 rounded text-[13px] font-mono border transition-colors ${
                               geotracesElement === el
                                 ? "bg-violet-500 border-violet-500 text-white"
                                 : "border-white/20 text-white/65 bg-white/5"
@@ -59,13 +59,13 @@ export function GeotracesRow({ expandedFilter, toggleExpand, toggle, flyToLayer 
                     </div>
                     {/* Dots / Hexagons display mode toggle */}
                     <div className="flex flex-col gap-1">
-                      <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">View</span>
+                      <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">View</span>
                       <div className="flex gap-1">
                         {(["dots", "hexes"] as const).map((m) => (
                           <button
                             key={m}
                             onClick={() => setGeotracesDisplayMode(m)}
-                            className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors ${
+                            className={`px-2 py-0.5 rounded text-[13px] font-mono border transition-colors ${
                               geotracesDisplayMode === m
                                 ? "bg-violet-500 border-violet-500 text-white"
                                 : "border-white/20 text-white/65 bg-white/5"
@@ -79,7 +79,7 @@ export function GeotracesRow({ expandedFilter, toggleExpand, toggle, flyToLayer 
                     {/* Decade filter — 3 chips covering GEOTRACES IDP2025 range (~2003–2023) */}
                     <div className="flex flex-col gap-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("layers.geotraces.decade")}</span>
+                        <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("layers.geotraces.decade")}</span>
                         {geotracesDecadeFilters.size > 0 && (
                           <FilterResetLink
                             show
@@ -96,7 +96,7 @@ export function GeotracesRow({ expandedFilter, toggleExpand, toggle, flyToLayer 
                             <button
                               key={decade}
                               onClick={() => toggleGeotracesDecadeFilter(decade)}
-                              className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors ${
+                              className={`px-2 py-0.5 rounded text-[13px] font-mono border transition-colors ${
                                 active
                                   ? "border-transparent text-white"
                                   : "border-white/20 text-white/65 bg-white/5"

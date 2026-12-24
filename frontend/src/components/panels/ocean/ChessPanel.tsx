@@ -39,15 +39,15 @@ export function ChessPanel({ properties: p }: { properties: Record<string, unkno
         <Section title="">
           <button
             onClick={() => setExpanded(e => !e)}
-            className="flex items-center gap-1.5 text-white/70 hover:text-white/90 text-[14px] transition-colors"
+            className="flex items-center gap-1.5 text-white/70 hover:text-white/90 text-[15px] transition-colors"
           >
             <span>{speciesList.length} species</span>
-            <span className="text-xs">{expanded ? "▲" : "▼"}</span>
+            <span className="text-sm">{expanded ? "▲" : "▼"}</span>
           </button>
           {expanded && (
             <ul className="mt-1 space-y-1 max-h-48 overflow-y-auto pr-1">
               {speciesList.map((s, i) => (
-                <li key={i} className="text-[13px] text-white/80">
+                <li key={i} className="text-[14px] text-white/80">
                   <span className="italic">{s.species || "—"}</span>
                   {s.phylum ? <span className="text-white/60 ml-1">({s.phylum})</span> : null}
                   {s.depth_m != null ? <span className="text-white/60 ml-1">· {s.depth_m} m</span> : null}
@@ -78,7 +78,7 @@ export function ChessPanel({ properties: p }: { properties: Record<string, unkno
               useMapStore.getState().updateReportJob(locality, "failed", msg);
             });
           }}
-          className="w-full text-center py-2 text-[14px] rounded-lg bg-teal-500/10 border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition-colors"
+          className="w-full text-center py-2 text-[15px] rounded-lg bg-teal-500/10 border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition-colors"
         >
           {t("chess.generateReportButton")}
         </button>

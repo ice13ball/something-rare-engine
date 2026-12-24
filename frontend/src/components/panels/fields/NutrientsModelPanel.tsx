@@ -65,8 +65,8 @@ export function NutrientsModelPanel({ props: p }: { props: Record<string, unknow
     return () => ctrl.abort();
   }, [lat, lon, month]);
 
-  if (failed) return <p className="text-white/60 text-xs">{t("nutrients.panel.failed")}</p>;
-  if (!rows || !meta) return <p className="text-white/60 text-xs animate-pulse">Loading…</p>;
+  if (failed) return <p className="text-white/60 text-sm">{t("nutrients.panel.failed")}</p>;
+  if (!rows || !meta) return <p className="text-white/60 text-sm animate-pulse">Loading…</p>;
 
   const status = rows[0].point?.status ?? "no_data";
   const label = (key: string) => t(`nutrients.variable.${key}`, {
@@ -82,13 +82,13 @@ export function NutrientsModelPanel({ props: p }: { props: Record<string, unknow
       </p>
 
       {status === "not_covered" ? (
-        <p className="text-white/65 text-xs">{t("nutrients.panel.notCovered")}</p>
+        <p className="text-white/65 text-sm">{t("nutrients.panel.notCovered")}</p>
       ) : status === "no_data" ? (
-        <p className="text-white/65 text-xs">{t("nutrients.panel.noData")}</p>
+        <p className="text-white/65 text-sm">{t("nutrients.panel.noData")}</p>
       ) : (
         <Section title={t("nutrients.panel.section")}>
           <div className="overflow-x-auto rounded border border-white/10">
-            <table className="w-full text-[11px] font-mono">
+            <table className="w-full text-[13px] font-mono">
               <tbody>
                 {rows.map(({ key, point }) => {
                   const raw = point ? point[point.value_field] : null;
@@ -106,13 +106,13 @@ export function NutrientsModelPanel({ props: p }: { props: Record<string, unknow
               </tbody>
             </table>
           </div>
-          <p className="text-[11px] text-white/60 mt-1">{t("nutrients.panel.footnote")}</p>
-          <p className="text-[11px] text-white/60 mt-1">{t("nutrients.nppvHint")}</p>
-          <p className="text-[11px] text-white/60 mt-1">{t("woaPoint.nstarHint")}</p>
+          <p className="text-[13px] text-white/60 mt-1">{t("nutrients.panel.footnote")}</p>
+          <p className="text-[13px] text-white/60 mt-1">{t("nutrients.nppvHint")}</p>
+          <p className="text-[13px] text-white/60 mt-1">{t("woaPoint.nstarHint")}</p>
         </Section>
       )}
 
-      <p className="text-[11px] text-white/65 mt-2">
+      <p className="text-[13px] text-white/65 mt-2">
         {meta.attribution}{" "}
         <a
           href={meta.product.url}

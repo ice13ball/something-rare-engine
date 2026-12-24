@@ -122,19 +122,19 @@ export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | nul
     <>
       {open && (
         <div
-          className="absolute z-[21] bottom-2 right-16 sm:bottom-24 sm:right-[132px] pointer-events-auto rounded bg-black/60 px-2 py-1 text-[10px] leading-snug text-white/75 [&_a]:text-white/90 [&_a]:underline-offset-2 [&_a:hover]:underline"
+          className="absolute z-[21] bottom-2 right-16 sm:bottom-24 sm:right-[132px] pointer-events-auto rounded bg-black/60 px-2 py-1 text-[12px] leading-snug text-white/75 [&_a]:text-white/90 [&_a]:underline-offset-2 [&_a:hover]:underline"
           style={{ maxWidth: "min(330px, calc(100vw - 72px))" }}
         >
           <a
             href={`/map-sources?lang=${i18n.resolvedLanguage ?? "en"}`}
             target="_blank"
             rel="noopener"
-            className="mb-1 flex items-center justify-between gap-3 border-b border-white/15 py-1.5 text-[13px] font-medium"
+            className="mb-1 flex items-center justify-between gap-3 border-b border-white/15 py-1.5 text-[14px] font-medium"
           >
             {sourcesLabel}
             <span aria-hidden="true">→</span>
           </a>
-          <p className="mb-1 text-[11px] text-white/90">{creatorLine(lang)}</p>
+          <p className="mb-1 text-[13px] text-white/90">{creatorLine(lang)}</p>
           {Object.entries(legends).map(([id, l]) => {
             const text = l[lang] ?? l.en;
             return text ? <p key={id} className="mb-1 text-white/90">{text}</p> : null;
@@ -150,7 +150,7 @@ export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | nul
         aria-label={sourcesLabel}
         aria-expanded={open}
         title={sourcesLabel}
-        className="absolute z-[21] bottom-2 right-2 h-6 w-6 rounded-full bg-black/60 text-white/80 hover:text-white text-xs font-serif italic leading-6 text-center pointer-events-auto"
+        className="absolute z-[21] bottom-2 right-2 h-6 w-6 rounded-full bg-black/60 text-white/80 hover:text-white text-sm font-serif italic leading-6 text-center pointer-events-auto"
       >
         i
       </button>

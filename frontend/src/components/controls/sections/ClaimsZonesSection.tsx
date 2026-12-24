@@ -66,7 +66,7 @@ export function ClaimsZonesSection({ claimsData, expandedFilter, toggleExpand, t
         filterContent={
           <>
             <div className="flex items-center justify-between pb-0.5">
-              <p className="text-white/60 text-[10px] font-mono uppercase tracking-[0.12em]">{t("filters.contracts.riskFiltersHeading")}</p>
+              <p className="text-white/60 text-[12px] font-mono uppercase tracking-[0.12em]">{t("filters.contracts.riskFiltersHeading")}</p>
               <FilterResetLink
                 show={claimRiskFilters.size > 0}
                 onReset={() => claimRiskFilters.forEach(toggleClaimRisk)}
@@ -75,18 +75,18 @@ export function ClaimsZonesSection({ claimsData, expandedFilter, toggleExpand, t
             {RISK_FILTERS.map(r => (
               <label key={r.key} className="flex items-center gap-2 py-0.5 cursor-pointer">
                 <input type="checkbox" checked={claimRiskFilters.has(r.key)} onChange={() => toggleClaimRisk(r.key)} className="accent-red-400 w-3 h-3" />
-                <span className="text-white/75 text-[13px]">{t(`filters.contracts.risk.${r.key}` as any)}</span>
+                <span className="text-white/75 text-[14px]">{t(`filters.contracts.risk.${r.key}` as any)}</span>
               </label>
             ))}
             {contractorKeys.length > 0 && (
               <>
                 <div className="flex items-center gap-1.5 pt-1.5 pb-0.5">
-                  <p className="text-white/60 text-[10px] font-mono uppercase tracking-[0.12em] flex-1">
+                  <p className="text-white/60 text-[12px] font-mono uppercase tracking-[0.12em] flex-1">
                     {t("filters.contracts.contractorsHeading", { visible: contractorKeys.length - hiddenContractors.size, total: contractorKeys.length })}
                   </p>
-                  <button onClick={() => { for (const k of contractorKeys) { if (hiddenContractors.has(k)) toggleContractor(k); } }} aria-label={t("common:actions.all")} className="text-xs text-white/70 hover:text-white/90 transition-colors">{t("common:actions.all")}</button>
-                  <span className="text-white/45 text-xs">·</span>
-                  <button onClick={() => { for (const k of contractorKeys) { if (!hiddenContractors.has(k)) toggleContractor(k); } }} aria-label={t("common:actions.none")} className="text-xs text-white/70 hover:text-white/90 transition-colors">{t("common:actions.none")}</button>
+                  <button onClick={() => { for (const k of contractorKeys) { if (hiddenContractors.has(k)) toggleContractor(k); } }} aria-label={t("common:actions.all")} className="text-sm text-white/70 hover:text-white/90 transition-colors">{t("common:actions.all")}</button>
+                  <span className="text-white/45 text-sm">·</span>
+                  <button onClick={() => { for (const k of contractorKeys) { if (!hiddenContractors.has(k)) toggleContractor(k); } }} aria-label={t("common:actions.none")} className="text-sm text-white/70 hover:text-white/90 transition-colors">{t("common:actions.none")}</button>
                 </div>
                 {contractorKeys.map(key => {
                   const [name, resource] = key.split("::");
@@ -94,7 +94,7 @@ export function ClaimsZonesSection({ claimsData, expandedFilter, toggleExpand, t
                   return (
                     <label key={key} className="flex items-center gap-2 py-0.5 cursor-pointer">
                       <input type="checkbox" checked={visible} onChange={() => toggleContractor(key)} className="accent-white/70 w-3 h-3" />
-                      <span className={`text-[13px] truncate ${visible ? "text-white/75" : "text-white/50"}`}>
+                      <span className={`text-[14px] truncate ${visible ? "text-white/75" : "text-white/50"}`}>
                         {name}
                         {resource && <span className="text-white/70 ml-1">· {resource.replace("Polymetallic ", "")}</span>}
                       </span>
@@ -133,7 +133,7 @@ export function ClaimsZonesSection({ claimsData, expandedFilter, toggleExpand, t
         onExpandToggle={() => toggleExpand("offshore-activities")}
         filterContent={
           <>
-            <div className="text-white/65 text-[13px] mb-0.5 flex items-center justify-between">
+            <div className="text-white/65 text-[14px] mb-0.5 flex items-center justify-between">
               <span>{t("filters.offshoreActivities.activityTypeHeading")}</span>
               <FilterResetLink
                 show={offshoreActivityFilters.size > 0}
@@ -153,7 +153,7 @@ export function ClaimsZonesSection({ claimsData, expandedFilter, toggleExpand, t
                   onClick={() => toggleOffshoreActivityFilter(key)}
                   aria-label={`Toggle ${label}`}
                   aria-pressed={!disabled}
-                  className={`flex items-center gap-1.5 w-full text-left text-[13px] py-0.5 transition-opacity ${disabled ? "opacity-60" : "opacity-100"}`}
+                  className={`flex items-center gap-1.5 w-full text-left text-[14px] py-0.5 transition-opacity ${disabled ? "opacity-60" : "opacity-100"}`}
                 >
                   <span
                     className="w-2 h-2 rounded-full flex-shrink-0 border"
@@ -163,19 +163,19 @@ export function ClaimsZonesSection({ claimsData, expandedFilter, toggleExpand, t
                 </button>
               );
             })}
-            <div className="text-white/65 text-[13px] mt-1.5 mb-0.5 flex items-center justify-between">
+            <div className="text-white/65 text-[14px] mt-1.5 mb-0.5 flex items-center justify-between">
               <span>{t("filters.offshoreActivities.countryHeading")}</span>
               {offshoreActivityCountryFilters.size > 0 && (
                 <button
                   onClick={() => offshoreActivityCountryFilters.forEach(toggleOffshoreActivityCountryFilter)}
-                  className="text-white/65 hover:text-white text-[11px]"
+                  className="text-white/65 hover:text-white text-[13px]"
                 >
                   {t("filters.offshoreActivities.clearCount", { count: offshoreActivityCountryFilters.size })}
                 </button>
               )}
             </div>
             {offshoreCountries === null ? (
-              <div className="text-white/60 text-[11px]">{t("common:actions.loading")}</div>
+              <div className="text-white/60 text-[13px]">{t("common:actions.loading")}</div>
             ) : (
               <div className="max-h-44 overflow-y-auto pr-1 -mr-1">
                 {offshoreCountries.map(({ sovereign, count }) => {
@@ -186,16 +186,16 @@ export function ClaimsZonesSection({ claimsData, expandedFilter, toggleExpand, t
                       key={sovereign}
                       onClick={() => toggleOffshoreActivityCountryFilter(sovereign)}
                       aria-pressed={active}
-                      className={`flex items-center justify-between w-full text-left text-[13px] py-0.5 transition-opacity ${dimmed ? "opacity-60" : "opacity-100"}`}
+                      className={`flex items-center justify-between w-full text-left text-[14px] py-0.5 transition-opacity ${dimmed ? "opacity-60" : "opacity-100"}`}
                     >
                       <span className={dimmed ? "text-white/70" : "text-white"}>{sovereign}</span>
-                      <span className="text-white/60 text-[11px] tabular-nums">{count.toLocaleString()}</span>
+                      <span className="text-white/60 text-[13px] tabular-nums">{count.toLocaleString()}</span>
                     </button>
                   );
                 })}
               </div>
             )}
-            <div className="text-white/60 text-[11px] mt-1 leading-snug">
+            <div className="text-white/60 text-[13px] mt-1 leading-snug">
               {t("filters.offshoreActivities.sourcesNote")}
             </div>
           </>

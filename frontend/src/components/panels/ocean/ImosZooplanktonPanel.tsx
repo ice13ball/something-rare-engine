@@ -38,7 +38,7 @@ const nf = (n: number) =>
 
 function TaxonList({ rows }: { rows: Taxon[] }) {
   return (
-    <ul className="text-xs text-white/85">
+    <ul className="text-sm text-white/85">
       {rows.map((r) => (
         <li key={`${r.is_copepod}:${r.taxon}`} className="flex justify-between gap-3">
           <i>{r.taxon}</i><span className="font-mono text-white/90">{nf(r.abundance_m3)}</span>
@@ -69,14 +69,14 @@ export function ImosZooplanktonPanel({ sampleKey }: { sampleKey: string }) {
     return () => ctrl.abort();
   }, [sampleKey, attempt]);
 
-  if (state === "loading") return <p className="text-white/60 text-xs animate-pulse">{t("imosZooplankton.loading")}</p>;
+  if (state === "loading") return <p className="text-white/60 text-sm animate-pulse">{t("imosZooplankton.loading")}</p>;
   if (state === "missing") return <p className="text-white/70 text-sm" role="status">{t("imosZooplankton.missing")}</p>;
   if (state === "error" || !data) {
     return (
       <div role="alert">
         <p className="text-amber-300/90 text-sm mb-2">{t("imosZooplankton.error")}</p>
         <button type="button" onClick={() => setAttempt((n) => n + 1)}
-          className="text-xs text-cyan-300 border border-cyan-500/40 rounded px-2 py-1 hover:bg-cyan-500/10">
+          className="text-sm text-cyan-300 border border-cyan-500/40 rounded px-2 py-1 hover:bg-cyan-500/10">
           {t("imosZooplankton.retry")}
         </button>
       </div>
@@ -95,8 +95,8 @@ export function ImosZooplanktonPanel({ sampleKey }: { sampleKey: string }) {
   return (
     <div data-testid="imos-zooplankton-panel">
       <PanelHeader>{t(s.programme === "auscpr" ? "imosZooplankton.titleCpr" : "imosZooplankton.titleNrs")}</PanelHeader>
-      {where && <p className="text-white/80 text-xs mb-1">{where}</p>}
-      <p className="text-white/70 text-xs font-mono mb-2">{`${Number(s.lat).toFixed(4)}, ${Number(s.lon).toFixed(4)}`}</p>
+      {where && <p className="text-white/80 text-sm mb-1">{where}</p>}
+      <p className="text-white/70 text-sm font-mono mb-2">{`${Number(s.lat).toFixed(4)}, ${Number(s.lon).toFixed(4)}`}</p>
       <Row label={t("imosZooplankton.time")} value={when} />
       {s.sample_depth_m !== null && <Row label={t("imosZooplankton.depth")} value={`${nf(s.sample_depth_m)} m`} />}
       {s.sample_volume_m3 !== null && <Row label={t("imosZooplankton.volume")} value={`${nf(s.sample_volume_m3)} m³`} />}
@@ -109,24 +109,24 @@ export function ImosZooplanktonPanel({ sampleKey }: { sampleKey: string }) {
 
       <Section title={t("imosZooplankton.copepods", { n: copPresent.length })}>
         {copPresent.length > 0 ? <TaxonList rows={copPresent} /> : (
-          <p className="text-xs text-white/70">{t("imosZooplankton.noneFound")}</p>
+          <p className="text-sm text-white/70">{t("imosZooplankton.noneFound")}</p>
         )}
-        <p className="text-[11px] text-white/60 mt-1">
+        <p className="text-[13px] text-white/60 mt-1">
           {t("imosZooplankton.absentCounted", { n: cop.length - copPresent.length })}
         </p>
       </Section>
       <Section title={t("imosZooplankton.nonCopepods", { n: nonPresent.length })}>
         {nonPresent.length > 0 ? <TaxonList rows={nonPresent} /> : (
-          <p className="text-xs text-white/70">{t("imosZooplankton.noneListed")}</p>
+          <p className="text-sm text-white/70">{t("imosZooplankton.noneListed")}</p>
         )}
-        <p className="text-[11px] text-white/60 mt-1">
+        <p className="text-[13px] text-white/60 mt-1">
           {s.noncopepod_zeros_explicit
             ? t("imosZooplankton.absentCounted", { n: nonAbsent })
             : t("imosZooplankton.absencesNotRecorded")}
         </p>
       </Section>
-      <p className="text-[11px] text-white/60 mt-2">{t("imosZooplankton.unitNote")}</p>
-      <p className="text-[11px] text-white/60 mt-1">
+      <p className="text-[13px] text-white/60 mt-2">{t("imosZooplankton.unitNote")}</p>
+      <p className="text-[13px] text-white/60 mt-1">
         {data.attribution}{s.programme === "auscpr" ? ` ${data.attribution_cpr}` : ""}{" "}
         <a href={data.licence_url} target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">
           {data.licence}

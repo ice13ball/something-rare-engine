@@ -15,9 +15,9 @@ export function VesselTrackPointPanel({ properties: p }: { properties: Record<st
     <div className="space-y-2 text-sm">
       <div>
         <h3 className="text-white/90 font-semibold text-base">{name}</h3>
-        <p className="text-xs text-white/50">Track point · MMSI {String(p.mmsi)}</p>
+        <p className="text-sm text-white/50">Track point · MMSI {String(p.mmsi)}</p>
       </div>
-      <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-xs">
+      <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-sm">
         {when && (<><span className="text-white/40">Time (UTC)</span><span className="text-white/80 font-mono">{when.toISOString().replace("T", " ").slice(0, 16)}</span></>)}
         {lat != null && lon != null && (<>
           <span className="text-white/40">Position</span>

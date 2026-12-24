@@ -169,7 +169,7 @@ export function WelcomeOverlay() {
         onClick={e => e.stopPropagation()}
       >
         <h1 className="text-white text-xl font-semibold mb-2">{t("welcome.title")}</h1>
-        <p className="text-white/65 text-xs uppercase tracking-widest font-mono mb-4">
+        <p className="text-white/65 text-sm uppercase tracking-widest font-mono mb-4">
           {t("welcome.tagline")}
         </p>
         <p className="text-white/80 text-sm leading-relaxed mb-4 sm:mb-6">
@@ -185,7 +185,7 @@ export function WelcomeOverlay() {
         </div>
 
         {/* ── Layer mode selector ────────────────────────── */}
-        <p className="text-white/70 text-[13px] mb-2 sm:mb-3 font-medium">{t("welcome.subtitle")}</p>
+        <p className="text-white/70 text-[14px] mb-2 sm:mb-3 font-medium">{t("welcome.subtitle")}</p>
         <ProfilePicker
           profiles={profiles}
           lang={i18n.language}
@@ -195,7 +195,7 @@ export function WelcomeOverlay() {
           onGuided={onGuided}
           onContinue={saved ? onContinue : undefined}
         />
-        <p className="text-white/70 text-xs mt-3 leading-relaxed">
+        <p className="text-white/70 text-sm mt-3 leading-relaxed">
           {t("welcome.footer")}
         </p>
       </div>
@@ -226,7 +226,7 @@ function Hint({ icon, text }: { icon: string; text: string }) {
   return (
     <div className="flex items-start gap-3">
       {ICONS[icon]}
-      <span className="text-white/70 text-[13px] leading-relaxed">{text}</span>
+      <span className="text-white/70 text-[14px] leading-relaxed">{text}</span>
     </div>
   );
 }

@@ -69,7 +69,7 @@ export function ReportToast() {
       {jobs.map((job) => (
         <div
           key={job.platformId}
-          className={`flex items-center gap-3 px-4 py-3 rounded-xl border shadow-lg text-[13px] ${
+          className={`flex items-center gap-3 px-4 py-3 rounded-xl border shadow-lg text-[14px] ${
             job.status === "generating"
               ? "bg-surface-overlay border-white/20 text-white/85"
               : job.status === "ready"
@@ -82,7 +82,7 @@ export function ReportToast() {
               <div className="w-4 h-4 border-2 border-white/30 border-t-white/70 rounded-full animate-spin flex-shrink-0" />
               <div className="flex-1 min-w-0">
                 <p className="font-medium truncate">{job.type === "claim" ? "Claim" : job.type === "chess" ? "Site" : "Float"} {job.platformId}</p>
-                <p className="text-xs text-white/60">Generating report...</p>
+                <p className="text-sm text-white/60">Generating report...</p>
               </div>
             </>
           )}
@@ -94,7 +94,7 @@ export function ReportToast() {
               </svg>
               <div className="flex-1 min-w-0">
                 <p className="font-medium truncate">{job.type === "claim" ? "Claim" : job.type === "chess" ? "Site" : "Float"} {job.platformId}</p>
-                <p className="text-xs text-white/60">Report ready</p>
+                <p className="text-sm text-white/60">Report ready</p>
               </div>
               <button
                 onClick={() => {
@@ -105,7 +105,7 @@ export function ReportToast() {
                     : `/report/${job.platformId}`
                   );
                 }}
-                className="px-2 py-1 rounded bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 text-xs font-medium flex-shrink-0"
+                className="px-2 py-1 rounded bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 text-sm font-medium flex-shrink-0"
               >
                 View
               </button>
@@ -119,7 +119,7 @@ export function ReportToast() {
               </svg>
               <div className="flex-1 min-w-0">
                 <p className="font-medium truncate">{job.type === "claim" ? "Claim" : job.type === "chess" ? "Site" : "Float"} {job.platformId}</p>
-                <p className="text-[10px] font-mono text-white/60 truncate" title={job.error}>
+                <p className="text-[12px] font-mono text-white/60 truncate" title={job.error}>
                   {job.error || "Generation failed"}
                 </p>
               </div>
@@ -153,7 +153,7 @@ export function ReportToast() {
                     useMapStore.getState().updateReportJob(job.platformId, "failed", msg);
                   });
                 }}
-                className="px-2 py-1 rounded bg-red-500/15 text-red-300/80 hover:bg-red-500/25 text-xs font-mono flex-shrink-0 transition-colors"
+                className="px-2 py-1 rounded bg-red-500/15 text-red-300/80 hover:bg-red-500/25 text-sm font-mono flex-shrink-0 transition-colors"
               >
                 Retry
               </button>
@@ -162,7 +162,7 @@ export function ReportToast() {
 
           <button
             onClick={() => dismissJob(job.platformId)}
-            className="text-white/65 hover:text-white/80 text-[14px] leading-none flex-shrink-0"
+            className="text-white/65 hover:text-white/80 text-[15px] leading-none flex-shrink-0"
           >
             &times;
           </button>

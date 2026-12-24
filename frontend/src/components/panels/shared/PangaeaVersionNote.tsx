@@ -11,7 +11,7 @@ export function PangaeaVersionNote({ layerId }: { layerId: string }) {
   const v = usePangaeaWaterMeta(layerId);
   if (!v) return null;
   return (
-    <p className="text-white/75 text-[13px] leading-[1.5] mb-2 font-mono">
+    <p className="text-white/75 text-[14px] leading-[1.5] mb-2 font-mono">
       {t("pangaeaWater.version", { date: v.date_published ?? "—", sha: v.sha256.slice(0, 12) })}
       {v.rows_unmappable > 0 && <> · {t("pangaeaWater.unmappable", { count: v.rows_unmappable })}</>}
     </p>

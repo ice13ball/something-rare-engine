@@ -39,8 +39,8 @@ export function OxygenPointPanel({ props: p }: { props: Record<string, unknown> 
     return () => { aborted = true; ctrl.abort(); };
   }, [lat, lon, depth]);
 
-  if (loading) return <p className="text-white/60 text-xs animate-pulse">Loading…</p>;
-  if (!data)   return <p className="text-white/60 text-xs">No data found.</p>;
+  if (loading) return <p className="text-white/60 text-sm animate-pulse">Loading…</p>;
+  if (!data)   return <p className="text-white/60 text-sm">No data found.</p>;
 
   const noData = data.recent_o2 == null && data.baseline_o2 == null;
   const units  = data.units ?? "µmol/kg";
@@ -67,7 +67,7 @@ export function OxygenPointPanel({ props: p }: { props: Record<string, unknown> 
       </WarningBanner>
 
       {noData ? (
-        <p className="text-white/65 text-xs mt-2">No data here (land or unsampled).</p>
+        <p className="text-white/65 text-sm mt-2">No data here (land or unsampled).</p>
       ) : (
         <Section title="Dissolved oxygen">
           <Row label="Recent O₂ (2014–2018)"  value={fmtO2(data.recent_o2)} />
@@ -76,7 +76,7 @@ export function OxygenPointPanel({ props: p }: { props: Record<string, unknown> 
         </Section>
       )}
 
-      <p className="text-[11px] text-white/65 mt-2">
+      <p className="text-[13px] text-white/65 mt-2">
         Source:{" "}
         <a
           href="https://doi.org/10.17882/52367"

@@ -309,14 +309,14 @@ export function ExportPanel() {
       <div className="fixed right-4 top-20 z-overlay w-80 max-h-[calc(100vh-6rem)] flex flex-col bg-[#0d1117] border border-white/10 rounded-xl shadow-2xl pointer-events-auto">
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 shrink-0">
-          <span className="text-white/90 text-xs font-semibold uppercase tracking-wider">
+          <span className="text-white/90 text-sm font-semibold uppercase tracking-wider">
             {te("title")}
           </span>
           <div className="flex items-center gap-2">
             {storedKey && (
               <button
                 onClick={handleForgetKey}
-                className="text-white/50 hover:text-red-400 text-[10px] font-mono transition-colors"
+                className="text-white/50 hover:text-red-400 text-[12px] font-mono transition-colors"
                 title="Remove stored API key from this browser"
               >
                 {te("forgetKey")}
@@ -335,16 +335,16 @@ export function ExportPanel() {
         {/* AOI / key status */}
         <div className="px-4 pt-3 pb-1 shrink-0 space-y-0.5">
           {aoiLabel ? (
-            <p className="text-white/60 text-[10px] font-mono">
+            <p className="text-white/60 text-[12px] font-mono">
               {te("aoiLabel")} {aoiLabel}
             </p>
           ) : (
-            <p className="text-amber-400/80 text-[10px]">
+            <p className="text-amber-400/80 text-[12px]">
               {te("noAoiHint")}
             </p>
           )}
           {!storedKey && (
-            <p className="text-white/30 text-[10px]">
+            <p className="text-white/30 text-[12px]">
               {te("noKeyHint")}
             </p>
           )}
@@ -356,7 +356,7 @@ export function ExportPanel() {
             <button
               onClick={handleSelectAll}
               disabled={selectableIds.length === 0}
-              className="text-cyan-400/70 hover:text-cyan-300 disabled:text-white/20 disabled:cursor-not-allowed text-[10px] font-medium uppercase tracking-wide transition-colors"
+              className="text-cyan-400/70 hover:text-cyan-300 disabled:text-white/20 disabled:cursor-not-allowed text-[12px] font-medium uppercase tracking-wide transition-colors"
             >
               {allSelected ? te("deselectAll") : te("selectAll")}
             </button>
@@ -366,13 +366,13 @@ export function ExportPanel() {
         {/* Layer list — grouped by family (only active map layers shown) */}
         <div className="overflow-y-auto custom-scrollbar flex-1 px-3 py-2 space-y-3">
           {visibleLayers.length === 0 && (
-            <p className="text-white/35 text-[11px] px-1 py-4 text-center leading-relaxed">
+            <p className="text-white/35 text-[13px] px-1 py-4 text-center leading-relaxed">
               {te("noActiveLayers")}
             </p>
           )}
           {layerGroups.map(({ family, layers }) => (
             <div key={family}>
-              <p className="text-white/30 text-[9px] font-semibold uppercase tracking-widest px-1 pb-1">
+              <p className="text-white/30 text-[12px] font-semibold uppercase tracking-widest px-1 pb-1">
                 {te(`families.${FAMILY_KEY[family] ?? family}`)}
               </p>
               <div className="space-y-1.5">
@@ -409,11 +409,11 @@ export function ExportPanel() {
                           className="mt-0.5 accent-cyan-400 shrink-0 disabled:opacity-40"
                         />
                         <div className="min-w-0">
-                          <span className="text-white/85 text-xs font-medium">
+                          <span className="text-white/85 text-sm font-medium">
                             {layer.label}
                           </span>
                           {isComposite && (
-                            <span className="ml-1.5 text-cyan-400/70 text-[9px] font-mono uppercase">
+                            <span className="ml-1.5 text-cyan-400/70 text-[12px] font-mono uppercase">
                               composite
                             </span>
                           )}
@@ -422,7 +422,7 @@ export function ExportPanel() {
 
                       {/* Availability / feature count — shown once AOI + key set */}
                       {aoiSelection && storedKey && (
-                        <div className="pl-5 text-[10px] text-white/60 min-h-[14px]">
+                        <div className="pl-5 text-[12px] text-white/60 min-h-[14px]">
                           {countState === "loading" && (
                             <span className="animate-pulse text-white/40">
                               {te("counting")}
@@ -481,7 +481,7 @@ export function ExportPanel() {
 
                       {/* Citation + verify-at-source link — only when checked */}
                       {checked && !isEmpty && (
-                        <div className="pl-5 text-[9px] text-white/35 space-y-0.5">
+                        <div className="pl-5 text-[12px] text-white/35 space-y-0.5">
                           {layer.citation && <p>{layer.citation}</p>}
                           <a
                             href={layer.sourceUrl}
@@ -505,12 +505,12 @@ export function ExportPanel() {
         <div className="px-4 py-3 border-t border-white/[0.08] shrink-0 space-y-2">
           {/* Format toggle */}
           <div className="flex items-center gap-1.5">
-            <span className="text-white/40 text-[10px] font-mono">{te("formatLabel")}</span>
+            <span className="text-white/40 text-[12px] font-mono">{te("formatLabel")}</span>
             {(["geojson", "csv"] as const).map((fmt) => (
               <button
                 key={fmt}
                 onClick={() => setExportFormat(fmt)}
-                className={`px-2 py-0.5 rounded text-[10px] font-mono transition-colors border ${
+                className={`px-2 py-0.5 rounded text-[12px] font-mono transition-colors border ${
                   exportFormat === fmt
                     ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40"
                     : "bg-white/[0.06] text-white/50 hover:text-white/80 border-transparent"
@@ -526,14 +526,14 @@ export function ExportPanel() {
             <button
               onClick={handleBundleDownload}
               disabled={!canDownload}
-              className="flex-1 px-2 py-1.5 rounded bg-cyan-500/15 hover:bg-cyan-500/25 disabled:opacity-30 text-cyan-300 text-[11px] font-mono transition-colors border border-cyan-500/20 disabled:cursor-not-allowed"
+              className="flex-1 px-2 py-1.5 rounded bg-cyan-500/15 hover:bg-cyan-500/25 disabled:opacity-30 text-cyan-300 text-[13px] font-mono transition-colors border border-cyan-500/20 disabled:cursor-not-allowed"
             >
               {downloading[BUNDLE_KEY] ? te("downloading") : te("downloadZip")}
             </button>
             <button
               onClick={handleBundleCopyCurl}
               disabled={!canDownload}
-              className="px-2 py-1.5 rounded bg-white/[0.08] hover:bg-white/[0.15] disabled:opacity-30 text-white/70 text-[10px] font-mono transition-colors disabled:cursor-not-allowed"
+              className="px-2 py-1.5 rounded bg-white/[0.08] hover:bg-white/[0.15] disabled:opacity-30 text-white/70 text-[12px] font-mono transition-colors disabled:cursor-not-allowed"
               title="Copy curl command for bundle"
             >
               {bundleCopied ? te("copied") : te("curl")}
@@ -542,13 +542,13 @@ export function ExportPanel() {
 
           {/* Bundle error */}
           {downloadErrors[BUNDLE_KEY] && (
-            <p className="text-red-400/80 text-[10px]">
+            <p className="text-red-400/80 text-[12px]">
               ✗ {downloadErrors[BUNDLE_KEY]}
             </p>
           )}
 
           {/* Footer note */}
-          <p className="text-[9px] text-white/25 leading-relaxed">
+          <p className="text-[12px] text-white/25 leading-relaxed">
             {te("footer")}
           </p>
         </div>

@@ -40,13 +40,13 @@ export function MementoRow({ expandedFilter, toggleExpand, toggle, flyToLayer }:
                   <div className="flex flex-col gap-3">
                     {/* CH₄ / N₂O gas selector (display state — not a filter Set) */}
                     <div className="flex flex-col gap-1">
-                      <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">Show gas</span>
+                      <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">Show gas</span>
                       <div className="flex gap-1">
                         {(["ch4", "n2o"] as const).map((g) => (
                           <button
                             key={g}
                             onClick={() => setMementoGas(g)}
-                            className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors ${
+                            className={`px-2 py-0.5 rounded text-[13px] font-mono border transition-colors ${
                               mementoGas === g
                                 ? "bg-teal-500 border-teal-500 text-white"
                                 : "border-white/20 text-white/65 bg-white/5"
@@ -59,13 +59,13 @@ export function MementoRow({ expandedFilter, toggleExpand, toggle, flyToLayer }:
                     </div>
                     {/* Dots / Hexagons display mode toggle */}
                     <div className="flex flex-col gap-1">
-                      <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">View</span>
+                      <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">View</span>
                       <div className="flex gap-1">
                         {(["dots", "hexes"] as const).map((m) => (
                           <button
                             key={m}
                             onClick={() => setMementoDisplayMode(m)}
-                            className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors ${
+                            className={`px-2 py-0.5 rounded text-[13px] font-mono border transition-colors ${
                               mementoDisplayMode === m
                                 ? "bg-teal-500 border-teal-500 text-white"
                                 : "border-white/20 text-white/65 bg-white/5"
@@ -79,7 +79,7 @@ export function MementoRow({ expandedFilter, toggleExpand, toggle, flyToLayer }:
                     {/* Gas-presence filter */}
                     <div className="flex flex-col gap-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">Has gas</span>
+                        <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">Has gas</span>
                         {mementoGasFilters.size > 0 && (
                           <FilterResetLink
                             show
@@ -94,7 +94,7 @@ export function MementoRow({ expandedFilter, toggleExpand, toggle, flyToLayer }:
                             <button
                               key={g}
                               onClick={() => toggleMementoGasFilter(g)}
-                              className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors ${
+                              className={`px-2 py-0.5 rounded text-[13px] font-mono border transition-colors ${
                                 active
                                   ? "bg-teal-600 border-teal-600 text-white"
                                   : "border-white/20 text-white/65 bg-white/5"
@@ -109,7 +109,7 @@ export function MementoRow({ expandedFilter, toggleExpand, toggle, flyToLayer }:
                     {/* Decade filter — mirroring wod-oxygen */}
                     <div className="flex flex-col gap-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">Decade</span>
+                        <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">Decade</span>
                         {mementoDecadeFilters.size > 0 && (
                           <FilterResetLink
                             show
@@ -126,7 +126,7 @@ export function MementoRow({ expandedFilter, toggleExpand, toggle, flyToLayer }:
                             <button
                               key={decade}
                               onClick={() => toggleMementoDecadeFilter(decade)}
-                              className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors ${
+                              className={`px-2 py-0.5 rounded text-[13px] font-mono border transition-colors ${
                                 active
                                   ? "border-transparent text-white"
                                   : "border-white/20 text-white/65 bg-white/5"

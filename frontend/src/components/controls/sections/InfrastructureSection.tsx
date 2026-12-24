@@ -39,7 +39,7 @@ export function InfrastructureSection({
         onExpandToggle={() => toggleExpand("submarine-cables")}
         filterContent={
           <>
-            <div className="text-white/65 text-[13px] mb-0.5 flex items-center justify-between">
+            <div className="text-white/65 text-[14px] mb-0.5 flex items-center justify-between">
               <span>{t("filters.submarineCables.dataSourcesHeading")}</span>
               <FilterResetLink
                 show={cableSourceFilters.size > 0}
@@ -61,7 +61,7 @@ export function InfrastructureSection({
                   onClick={() => toggleCableSourceFilter(key)}
                   aria-label={`Toggle ${label}`}
                   aria-pressed={!disabled}
-                  className={`flex items-center gap-1.5 w-full text-left text-[13px] py-0.5 transition-opacity ${disabled ? "opacity-60" : "opacity-100"}`}
+                  className={`flex items-center gap-1.5 w-full text-left text-[14px] py-0.5 transition-opacity ${disabled ? "opacity-60" : "opacity-100"}`}
                 >
                   <span
                     className="w-2 h-2 rounded-full flex-shrink-0 border"
@@ -71,7 +71,7 @@ export function InfrastructureSection({
                 </button>
               );
             })}
-            <div className="text-white/60 text-[11px] mt-1 leading-snug">
+            <div className="text-white/60 text-[13px] mt-1 leading-snug">
               {t("filters.submarineCables.sourcesNote")}
             </div>
           </>

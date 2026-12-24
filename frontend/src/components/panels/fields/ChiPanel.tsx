@@ -32,8 +32,8 @@ export function ChiPanel({ props: p }: { props: Record<string, unknown> }) {
     return () => { aborted = true; ctrl.abort(); };
   }, [lat, lon]);
 
-  if (loading) return <p className="text-white/60 text-xs animate-pulse">Loading…</p>;
-  if (!data)   return <p className="text-white/60 text-xs">No data found.</p>;
+  if (loading) return <p className="text-white/60 text-sm animate-pulse">Loading…</p>;
+  if (!data)   return <p className="text-white/60 text-sm">No data found.</p>;
 
   return (
     <>
@@ -50,7 +50,7 @@ export function ChiPanel({ props: p }: { props: Record<string, unknown> }) {
 
       <Section title="Cumulative impact index">
         <div className="overflow-x-auto rounded border border-white/10">
-          <table className="w-full text-[11px] font-mono">
+          <table className="w-full text-[13px] font-mono">
             <tbody>
               <tr className="odd:bg-white/[0.025]">
                 <td className="px-2 py-0.5 text-white/85">Cumulative human impact</td>
@@ -61,19 +61,19 @@ export function ChiPanel({ props: p }: { props: Record<string, unknown> }) {
             </tbody>
           </table>
         </div>
-        <p className="text-[11px] text-white/60 mt-1">
+        <p className="text-[13px] text-white/60 mt-1">
           Dimensionless index — higher = greater total human pressure. Present-state; no future projection.
         </p>
       </Section>
 
       {data.citation && (
         <div className="mt-3 rounded border border-orange-500/30 bg-orange-500/10 px-2 py-1.5">
-          <p className="text-[10px] font-semibold text-orange-300 mb-0.5">Citation required</p>
-          <p className="text-[11px] text-white/75 leading-relaxed break-words">{data.citation}</p>
+          <p className="text-[12px] font-semibold text-orange-300 mb-0.5">Citation required</p>
+          <p className="text-[13px] text-white/75 leading-relaxed break-words">{data.citation}</p>
         </div>
       )}
 
-      <p className="text-[11px] text-white/65 mt-2">
+      <p className="text-[13px] text-white/65 mt-2">
         Source:{" "}
         <a
           href="https://doi.org/10.1126/science.adv2906"

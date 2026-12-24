@@ -81,7 +81,7 @@ export function LifeGeologySection({ expandedFilter, toggleExpand, toggle, flyTo
                 />
                 {/* The raw InterRidge value stays visible verbatim (mono) — never
                     translated, only annotated. See ventStatus.ts and enums.json. */}
-                <span className="text-white/75 text-[13px]">
+                <span className="text-white/75 text-[14px]">
                   <span className="font-mono text-white/55">{d.key}</span>
                   {" — "}{t(`filters.hydrothermalVents.statusOptions.${d.i18nKey}` as any)}
                 </span>

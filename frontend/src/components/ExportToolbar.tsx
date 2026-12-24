@@ -17,7 +17,7 @@ export function ExportToolbar() {
   const Btn = ({ m, tKey }: { m: "box" | "polygon" | "hexes"; tKey: string }) => (
     <button
       onClick={() => setMode(mode === m ? null : m)}
-      className={`px-2 py-1 rounded text-xs ${
+      className={`px-2 py-1 rounded text-sm ${
         mode === m
           ? "bg-white/20 text-white"
           : "bg-white/5 text-white/70 hover:bg-white/10"
@@ -41,13 +41,13 @@ export function ExportToolbar() {
         <Btn m="hexes" tKey="hexes" />
         <button
           onClick={clear}
-          className="px-2 py-1 rounded text-xs bg-white/5 text-white/70 hover:bg-white/10"
+          className="px-2 py-1 rounded text-sm bg-white/5 text-white/70 hover:bg-white/10"
         >
           {te("clear")}
         </button>
       </div>
       {hint && (
-        <div className="text-xs text-white/60 bg-[#0d1117]/80 px-3 py-1 rounded-lg border border-white/10">
+        <div className="text-sm text-white/60 bg-[#0d1117]/80 px-3 py-1 rounded-lg border border-white/10">
           {hint}
         </div>
       )}

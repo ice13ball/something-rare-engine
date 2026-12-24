@@ -34,7 +34,7 @@ export function ArcticRiversRow({ expandedFilter, toggleExpand, toggle, flyToLay
                 onExpandToggle={() => toggleExpand("arctic-rivers")}
                 filterContent={
                   <>
-                    <div className="text-white/65 text-[13px] mb-0.5 flex items-center justify-between">
+                    <div className="text-white/65 text-[14px] mb-0.5 flex items-center justify-between">
                       <span>Data source</span>
                       <FilterResetLink
                         show={arcticRiverSourceFilters.size > 0}
@@ -52,7 +52,7 @@ export function ArcticRiversRow({ expandedFilter, toggleExpand, toggle, flyToLay
                           onClick={() => toggleArcticRiverSourceFilter(key)}
                           aria-label={`Toggle ${label}`}
                           aria-pressed={!disabled}
-                          className={`flex items-center gap-1.5 w-full text-left text-[13px] py-0.5 transition-opacity ${disabled ? "opacity-60" : "opacity-100"}`}
+                          className={`flex items-center gap-1.5 w-full text-left text-[14px] py-0.5 transition-opacity ${disabled ? "opacity-60" : "opacity-100"}`}
                         >
                           <span
                             className="w-2 h-2 rounded-full flex-shrink-0 border"

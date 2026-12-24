@@ -20,7 +20,7 @@ export const Sparkline = memo(function Sparkline({
   height = 40,
 }: Props) {
   if (samples.length < 2) {
-    return <div style={{ width, height }} className="flex items-center justify-center text-white/50 text-[10px]">—</div>;
+    return <div style={{ width, height }} className="flex items-center justify-center text-white/50 text-[12px]">—</div>;
   }
 
   const PAD = { l: 2, r: 2, t: 4, b: 4 };

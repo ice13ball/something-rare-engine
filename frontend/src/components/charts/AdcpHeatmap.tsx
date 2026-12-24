@@ -121,7 +121,7 @@ export const AdcpHeatmap = memo(function AdcpHeatmap({
         </text>
       </svg>
       {/* Colorbar legend */}
-      <div className="flex justify-between text-[9px] text-white/55 mt-0.5">
+      <div className="flex justify-between text-[12px] text-white/55 mt-0.5">
         <span>{`${minVal.toFixed(1)} ${units}`}</span>
         <span>{`${maxVal.toFixed(1)} ${units}`}</span>
       </div>

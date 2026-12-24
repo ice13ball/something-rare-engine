@@ -145,8 +145,8 @@ export function MosaicPanel({ coreId }: { coreId: number | string }) {
     return () => { aborted = true; ctrl.abort(); };
   }, [coreId]);
 
-  if (loading) return <p className="text-white/60 text-xs animate-pulse">Loading…</p>;
-  if (!data)   return <p className="text-white/60 text-xs">No data found.</p>;
+  if (loading) return <p className="text-white/60 text-sm animate-pulse">Loading…</p>;
+  if (!data)   return <p className="text-white/60 text-sm">No data found.</p>;
 
   const { core, samples } = data;
   const varInfo  = MOSAIC_VARS.find(v => v.key === mosaicVariable) ?? MOSAIC_VARS[0];
@@ -185,14 +185,14 @@ export function MosaicPanel({ coreId }: { coreId: number | string }) {
         // nothing at all — so "we could not load them" read as "there are
         // none". Check 24e; the same rule as the ONC drifters.
         <Section title="Samples">
-          <p className="text-white/50 text-[11px]">
+          <p className="text-white/50 text-[13px]">
             No sections recorded for this core in MOSAIC.
           </p>
         </Section>
       ) : (
         <Section title={`Samples (${samples.length})`}>
           <div className="max-h-44 overflow-y-auto rounded border border-white/10">
-            <table className="w-full text-[11px] font-mono">
+            <table className="w-full text-[13px] font-mono">
               <thead className="sticky top-0 bg-black/80">
                 <tr>
                   <th className="px-2 py-0.5 text-left text-white/50 font-normal">Depth (cm)</th>
@@ -252,7 +252,7 @@ export function MosaicPanel({ coreId }: { coreId: number | string }) {
 
       {doiMap.size > 0 && (
         <Section title="Sources">
-          <div className="flex flex-col gap-1 text-[11px]">
+          <div className="flex flex-col gap-1 text-[13px]">
             {Array.from(doiMap.entries()).map(([doi, info]) => (
               <a
                 key={doi}
@@ -269,7 +269,7 @@ export function MosaicPanel({ coreId }: { coreId: number | string }) {
         </Section>
       )}
 
-      <p className="text-[11px] text-white/65 mt-2">
+      <p className="text-[13px] text-white/65 mt-2">
         Van der Voort et al. 2021, ESSD 13:2135 · MOSAIC DOI{" "}
         <a href="https://doi.org/10.5168/mosaic019.1" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:underline">
           10.5168/mosaic019.1 ↗

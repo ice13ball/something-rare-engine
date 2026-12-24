@@ -83,7 +83,7 @@ export function OffshoreActivityPanel({ properties: p }: { properties: Record<st
         {p.licensing_round != null && <Row label={t("offshore.roundLabel")}        value={String(p.licensing_round)} />}
         {p.awarded_date    != null && <Row label={t("offshore.awardedLabel")}      value={String(p.awarded_date).slice(0, 10)} />}
         {p.expires_date    != null && <Row label={t("offshore.expiresLabel")}      value={String(p.expires_date).slice(0, 10)} />}
-        {p.source_id       != null && <Row label={t("offshore.registryIdLabel")}   value={<span className="font-mono text-xs">{String(p.source_id)}</span>} />}
+        {p.source_id       != null && <Row label={t("offshore.registryIdLabel")}   value={<span className="font-mono text-sm">{String(p.source_id)}</span>} />}
       </Section>
       {p?.id != null && <BathymetryConfidenceBlock featureType="offshore_activity" fid={String(p.id)} />}
       <SourceAttribution

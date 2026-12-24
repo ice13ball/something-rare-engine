@@ -90,7 +90,7 @@ export function OncInstrumentPanel({ properties: p }: { properties: Record<strin
       <PanelHeader>{String(p.device_name ?? p.device_code ?? "Instrument")}</PanelHeader>
       {/* Compact context strip — depth + station so the user knows what they're looking at */}
       {(p.depth_m != null || p.location_name != null) && (
-        <div className="mb-2 text-xs text-zinc-400 flex flex-wrap gap-x-3 gap-y-0.5">
+        <div className="mb-2 text-sm text-zinc-400 flex flex-wrap gap-x-3 gap-y-0.5">
           {p.depth_m != null && (
             <span><span className="text-zinc-500">Depth:</span> <span className="text-zinc-200">{Math.round(Number(p.depth_m))} m</span></span>
           )}
@@ -102,7 +102,7 @@ export function OncInstrumentPanel({ properties: p }: { properties: Record<strin
       {/* Latest Readings — TOP priority. Real ocean values are what users come for. */}
       {readings.length > 0 ? (
         <Section title={`${t("onc.latestReadingsSectionTitle")}${readingsAt ? ` · ${readingsAt}` : ""}`}>
-          <ul className="text-xs space-y-0.5">
+          <ul className="text-sm space-y-0.5">
             {readings.map((r) => (
               <li key={r.code} className="flex justify-between gap-2">
                 <span className="text-zinc-400 truncate">{r.label}</span>
@@ -114,12 +114,12 @@ export function OncInstrumentPanel({ properties: p }: { properties: Record<strin
           </ul>
         </Section>
       ) : (
-        <p className="mb-3 text-xs text-zinc-500 italic">
+        <p className="mb-3 text-sm text-zinc-500 italic">
           {t("oncInstrument.noReadingsText")}
         </p>
       )}
       {blurb && (
-        <p className="mb-3 text-xs text-zinc-400 leading-relaxed">{blurb}</p>
+        <p className="mb-3 text-sm text-zinc-400 leading-relaxed">{blurb}</p>
       )}
       {(start || end) && (
         <Section title={t("oncInstrument.deploySectionTitle")}>
@@ -151,7 +151,7 @@ export function OncInstrumentPanel({ properties: p }: { properties: Record<strin
       )}
       {products.length > 0 && (
         <Section title={t("oncInstrument.dataProductsSectionTitle")}>
-          <ul className="text-xs text-zinc-300 space-y-0.5 list-disc list-inside">
+          <ul className="text-sm text-zinc-300 space-y-0.5 list-disc list-inside">
             {products.slice(0, 10).map((dp) => (
               <li key={dp.code}>
                 {dp.help_url ? (
@@ -170,7 +170,7 @@ export function OncInstrumentPanel({ properties: p }: { properties: Record<strin
         </Section>
       )}
       {deviceLink && (
-        <div className="mt-3 flex flex-wrap gap-2 text-xs">
+        <div className="mt-3 flex flex-wrap gap-2 text-sm">
           <a href={deviceLink} target="_blank" rel="noopener noreferrer"
              className="px-2.5 py-1 rounded border border-violet-500/40 text-violet-200 hover:bg-violet-500/10">
             Device on ONC ↗
@@ -178,7 +178,7 @@ export function OncInstrumentPanel({ properties: p }: { properties: Record<strin
         </div>
       )}
       {description && (
-        <p className="mt-3 text-[11px] text-zinc-500 leading-relaxed italic">
+        <p className="mt-3 text-[13px] text-zinc-500 leading-relaxed italic">
           Cite: {description}
         </p>
       )}

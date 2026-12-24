@@ -49,14 +49,14 @@ export function VmeSuitabilityPanel({ props: p }: { props: Record<string, unknow
       </p>
 
       {loading ? (
-        <p className="text-white/60 text-xs animate-pulse">Loading…</p>
+        <p className="text-white/60 text-sm animate-pulse">Loading…</p>
       ) : !data ? (
-        <p className="text-white/60 text-xs">No data found.</p>
+        <p className="text-white/60 text-sm">No data found.</p>
       ) : (
         <>
           <Section title="Model output">
             <div className="overflow-x-auto rounded border border-white/10">
-              <table className="w-full text-[11px] font-mono">
+              <table className="w-full text-[13px] font-mono">
                 <tbody>
                   <tr className="odd:bg-white/[0.025]">
                     <td className="px-2 py-0.5 text-white/85">Suitability</td>
@@ -74,7 +74,7 @@ export function VmeSuitabilityPanel({ props: p }: { props: Record<string, unknow
               </table>
             </div>
             {data.extrapolated && (
-              <p className="text-[11px] text-orange-300 mt-1">
+              <p className="text-[13px] text-orange-300 mt-1">
                 Environment at this location is extrapolated beyond the sampled predictor range —
                 treat the estimate with extra caution.
               </p>
@@ -84,7 +84,7 @@ export function VmeSuitabilityPanel({ props: p }: { props: Record<string, unknow
           {data.top_predictors && data.top_predictors.length > 0 && (
             <Section title="Top predictors">
               <div className="overflow-x-auto rounded border border-white/10">
-                <table className="w-full text-[11px] font-mono">
+                <table className="w-full text-[13px] font-mono">
                   <tbody>
                     {data.top_predictors.map(pr => (
                       <tr key={pr.key} className="odd:bg-white/[0.025]">
@@ -100,21 +100,21 @@ export function VmeSuitabilityPanel({ props: p }: { props: Record<string, unknow
             </Section>
           )}
 
-          <p className="text-[11px] text-white/60 mt-2 leading-relaxed">
+          <p className="text-[13px] text-white/60 mt-2 leading-relaxed">
             A MaxEnt model trained on NOAA DSCRTP coral occurrences and seafloor environmental predictors
             (GEBCO, WOA23, ISAS20, GLODAP, substrate).
           </p>
           <button
             onClick={() => openLegendForLayer("vme-suitability")}
-            className="mt-2 text-[12px] text-cyan-300/90 hover:text-cyan-200 underline decoration-dotted"
+            className="mt-2 text-[14px] text-cyan-300/90 hover:text-cyan-200 underline decoration-dotted"
           >
             {t("vme.fullMethodology", { defaultValue: "Full methodology & data sources →" })}
           </button>
 
           {data.citation && (
             <div className="mt-3 rounded border border-orange-500/30 bg-orange-500/10 px-2 py-1.5">
-              <p className="text-[10px] font-semibold text-orange-300 mb-0.5">Citation required</p>
-              <p className="text-[11px] text-white/75 leading-relaxed break-words">{data.citation}</p>
+              <p className="text-[12px] font-semibold text-orange-300 mb-0.5">Citation required</p>
+              <p className="text-[13px] text-white/75 leading-relaxed break-words">{data.citation}</p>
             </div>
           )}
         </>

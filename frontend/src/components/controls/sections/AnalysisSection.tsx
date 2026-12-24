@@ -119,11 +119,11 @@ export function AnalysisSection({ expandedFilter, setExpandedFilter, toggleExpan
                 filterContent={
                   <div className="flex flex-col gap-2">
                     <div className="flex flex-col gap-1">
-                      <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.variable")}</span>
+                      <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.variable")}</span>
                       <select
                         value={marineCarbonVariable}
                         onChange={(e) => setMarineCarbonVariable(e.target.value)}
-                        className="w-full bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
+                        className="w-full bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
                       >
                         <option value="co2_fco2">{t("layers.marineCarbon.var.fco2")}</option>
                         <option value="dic">{t("layers.marineCarbon.var.dic")}</option>
@@ -132,11 +132,11 @@ export function AnalysisSection({ expandedFilter, setExpandedFilter, toggleExpan
                       </select>
                     </div>
                     <div className="flex flex-col gap-1">
-                      <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.depth")}</span>
+                      <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.depth")}</span>
                       <select
                         value={marineCarbonDepth}
                         onChange={(e) => setMarineCarbonDepth(Number(e.target.value))}
-                        className="w-full bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
+                        className="w-full bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
                       >
                         {[0, 100, 500, 1000, 2000].map((d) => (
                           <option key={d} value={d}>{d === 0 ? "Surface" : `${d} m`}</option>
@@ -159,11 +159,11 @@ export function AnalysisSection({ expandedFilter, setExpandedFilter, toggleExpan
                 onExpandToggle={() => toggleExpand("vme-suitability")}
                 filterContent={
                   <div className="flex flex-col gap-1">
-                    <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.variable")}</span>
+                    <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.variable")}</span>
                     <select
                       value={vmeView}
                       onChange={(e) => setVmeView(e.target.value as "suitability" | "uncertainty")}
-                      className="w-full bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
+                      className="w-full bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
                     >
                       <option value="suitability">{t("layers.vmeSuitability.view.suitability")}</option>
                       <option value="uncertainty">{t("layers.vmeSuitability.view.uncertainty")}</option>
@@ -185,26 +185,26 @@ export function AnalysisSection({ expandedFilter, setExpandedFilter, toggleExpan
                   acidMeta ? (
                     <div className="flex flex-col gap-2">
                       <div className="flex flex-col gap-1">
-                        <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.display")}</span>
+                        <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.display")}</span>
                         <div className="flex gap-1">
                           {(["field", "hexes"] as const).map((m) => (
                             <button
                               key={m}
                               onClick={() => setAcidificationDisplayMode(m)}
-                              className={`flex-1 text-[12px] font-mono rounded px-2 py-1 border transition-colors ${acidificationDisplayMode === m ? "bg-cyan-400/20 border-cyan-400/50 text-cyan-300" : "bg-white/5 border-white/10 text-white/80 hover:bg-white/10"}`}
+                              className={`flex-1 text-[14px] font-mono rounded px-2 py-1 border transition-colors ${acidificationDisplayMode === m ? "bg-cyan-400/20 border-cyan-400/50 text-cyan-300" : "bg-white/5 border-white/10 text-white/80 hover:bg-white/10"}`}
                             >
                               {m === "field" ? t("controls.fieldLayer.field") : t("controls.fieldLayer.hexagons")}
                             </button>
                           ))}
                         </div>
-                        <span className="text-[10px] text-white/55 leading-snug">{t("controls.hexValueHint")}</span>
+                        <span className="text-[12px] text-white/55 leading-snug">{t("controls.hexValueHint")}</span>
                       </div>
                       <div className="flex flex-col gap-1">
-                        <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.variable")}</span>
+                        <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.variable")}</span>
                         <select
                           value={acidificationVariable}
                           onChange={(e) => setAcidificationVariable(e.target.value as "aragonite" | "calcite" | "horizon" | "horizon-shift")}
-                          className="w-full bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
+                          className="w-full bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
                         >
                           {acidMeta.variables.map((v) => (
                             <option key={v.key} value={v.key}>
@@ -215,11 +215,11 @@ export function AnalysisSection({ expandedFilter, setExpandedFilter, toggleExpan
                       </div>
                       {acidificationVariable !== "horizon" && acidificationVariable !== "horizon-shift" && (
                         <div className="flex flex-col gap-1">
-                          <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.depth")}</span>
+                          <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.depth")}</span>
                           <select
                             value={acidificationDepth}
                             onChange={(e) => setAcidificationDepth(Number(e.target.value))}
-                            className="w-full bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
+                            className="w-full bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
                           >
                             {acidMeta.depths.map((d) => (
                               <option key={d} value={d}>
@@ -238,9 +238,9 @@ export function AnalysisSection({ expandedFilter, setExpandedFilter, toggleExpan
                         const fmt = (n: number) => (Math.abs(n) >= 100 || Number.isInteger(n) ? n.toFixed(0) : n.toFixed(1));
                         return (
                           <div className="flex flex-col gap-1 mt-1">
-                            <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.scale", { units: vm.units })}</span>
+                            <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.scale", { units: vm.units })}</span>
                             <div className="h-3 w-full rounded-sm border border-white/10" style={{ background: `linear-gradient(to right, ${stops})` }} />
-                            <div className="flex justify-between text-[10px] font-mono text-white/75">
+                            <div className="flex justify-between text-[12px] font-mono text-white/75">
                               <span>{fmt(vm.vmin)}</span>
                               {vm.center != null && <span>{fmt(vm.center)}</span>}
                               <span>{fmt(vm.vmax)}</span>
@@ -275,19 +275,19 @@ export function AnalysisSection({ expandedFilter, setExpandedFilter, toggleExpan
                 filterContent={
                   <div className="flex flex-col gap-2">
                     <div className="flex flex-col gap-1">
-                      <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.display")}</span>
+                      <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.display")}</span>
                       <div className="flex gap-1">
                         {(["field", "hexes"] as const).map((m) => (
                           <button
                             key={m}
                             onClick={() => setChiDisplayMode(m)}
-                            className={`flex-1 text-[12px] font-mono rounded px-2 py-1 border transition-colors ${chiDisplayMode === m ? "bg-cyan-400/20 border-cyan-400/50 text-cyan-300" : "bg-white/5 border-white/10 text-white/80 hover:bg-white/10"}`}
+                            className={`flex-1 text-[14px] font-mono rounded px-2 py-1 border transition-colors ${chiDisplayMode === m ? "bg-cyan-400/20 border-cyan-400/50 text-cyan-300" : "bg-white/5 border-white/10 text-white/80 hover:bg-white/10"}`}
                           >
                             {m === "field" ? t("controls.fieldLayer.field") : t("controls.fieldLayer.hexagons")}
                           </button>
                         ))}
                       </div>
-                      <span className="text-[10px] text-white/55 leading-snug">{t("controls.hexValueHint")}</span>
+                      <span className="text-[12px] text-white/55 leading-snug">{t("controls.hexValueHint")}</span>
                     </div>
                     {(() => {
                       const vm = chiMeta?.variables.find((v) => v.key === "impact");
@@ -298,9 +298,9 @@ export function AnalysisSection({ expandedFilter, setExpandedFilter, toggleExpan
                       const fmt = (n: number) => (Math.abs(n) >= 100 || Number.isInteger(n) ? n.toFixed(0) : n.toFixed(1));
                       return (
                         <div className="flex flex-col gap-1 mt-1">
-                          <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.scale", { units: vm.units })}</span>
+                          <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.scale", { units: vm.units })}</span>
                           <div className="h-3 w-full rounded-sm border border-white/10" style={{ background: `linear-gradient(to right, ${stops})` }} />
-                          <div className="flex justify-between text-[10px] font-mono text-white/75">
+                          <div className="flex justify-between text-[12px] font-mono text-white/75">
                             <span>{fmt(vm.vmin)}</span>
                             <span>{fmt(vm.vmax)}</span>
                           </div>

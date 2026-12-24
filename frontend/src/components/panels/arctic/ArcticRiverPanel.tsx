@@ -170,7 +170,7 @@ export function ArcticRiverPanel({ properties: p }: { properties: Record<string,
               <Section title="Water Properties">
                 {physParams.map(valueRow)}
                 {(physParams.includes("d18o") || physParams.includes("dd")) && (
-                  <p className="text-[11px] text-white/60 leading-relaxed mt-1.5">
+                  <p className="text-[13px] text-white/60 leading-relaxed mt-1.5">
                     δ¹⁸O and δD are stable water-isotope ratios (per mil, ‰, relative to
                     ocean water). Strongly negative values point to snow and glacial
                     meltwater — a fingerprint of where the river's freshwater comes from.
@@ -197,12 +197,12 @@ export function ArcticRiverPanel({ properties: p }: { properties: Record<string,
       {/* Citation — mandatory attribution */}
       {p.citation != null && (
         <Section title="Citation">
-          <p className="text-[11px] text-white/75 leading-relaxed break-words"><Linkify text={String(p.citation)} /></p>
+          <p className="text-[13px] text-white/75 leading-relaxed break-words"><Linkify text={String(p.citation)} /></p>
         </Section>
       )}
 
       {/* Source links */}
-      <p className="text-[11px] text-white/65 mt-2">
+      <p className="text-[13px] text-white/65 mt-2">
         {src === "arcticgro" ? (
           <>
             Source:{" "}

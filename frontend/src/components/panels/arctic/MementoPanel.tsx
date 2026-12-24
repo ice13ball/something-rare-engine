@@ -140,7 +140,7 @@ function GasCell({ value, atmospheric, className }: {
   return (
     <td className={className} title="Atmospheric mole fraction (ppb), not dissolved gas">
       <span className="text-white/40">{txt}</span>
-      <span className="ml-1 text-[9px] text-amber-300/80">air</span>
+      <span className="ml-1 text-[12px] text-amber-300/80">air</span>
     </td>
   );
 }
@@ -162,8 +162,8 @@ export function MementoPanel({ id }: { id: number | string }) {
     return () => { aborted = true; ctrl.abort(); };
   }, [id]);
 
-  if (loading) return <p className="text-white/60 text-xs animate-pulse">Loading…</p>;
-  if (!data)   return <p className="text-white/60 text-xs">No data found.</p>;
+  if (loading) return <p className="text-white/60 text-sm animate-pulse">Loading…</p>;
+  if (!data)   return <p className="text-white/60 text-sm">No data found.</p>;
 
   // ⛔ A month-precision cast must NOT print a day. MEMENTO's source pads such
   // a record to day 01 at midnight, so `2009-01-01` here can mean either "the
@@ -213,7 +213,7 @@ export function MementoPanel({ id }: { id: number | string }) {
       {!isSingle && samples.length > 0 && (
         <Section title={`Samples (${samples.length})`}>
           <div className="max-h-44 overflow-y-auto rounded border border-white/10">
-            <table className="w-full text-[11px] font-mono">
+            <table className="w-full text-[13px] font-mono">
               <thead className="sticky top-0 bg-black/70 text-white/70">
                 <tr>
                   <th className="text-left px-2 py-1 font-normal">Depth (m)</th>
@@ -264,7 +264,7 @@ export function MementoPanel({ id }: { id: number | string }) {
               const txt = typeof v === "number" && v !== -999 ? `${v.toFixed(2)} ${p.unit}` : "—";
               return <Row key={p.key} label={p.label} value={txt} />;
             })}
-            <p className="mt-2 text-[10px] leading-snug text-white/45">
+            <p className="mt-2 text-[12px] leading-snug text-white/45">
               Values shown for the shallowest sample. Some rows are the same measurement
               expressed in different units (e.g. Methane in nmol/l, nmol/kg and nl/l).
             </p>
@@ -301,7 +301,7 @@ export function MementoPanel({ id }: { id: number | string }) {
         {data.has_n2o && <Row label="Has N₂O" value="yes" />}
       </Section>
 
-      <p className="text-[11px] text-white/65 mt-2">
+      <p className="text-[13px] text-white/65 mt-2">
         Source:{" "}
         <a href="https://portal.geomar.de/memento" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:underline">
           GEOMAR MEMENTO portal ↗

@@ -61,7 +61,7 @@ export function StatusStrip({ zoom, degraded }: { zoom: number; degraded: boolea
   return (
     <div
       aria-label={t("statusStrip.ariaLabel")}
-      className="absolute bottom-2 left-4 z-10 flex items-center gap-3 text-[10px] font-mono tracking-wider text-white/65 pointer-events-none select-none"
+      className="absolute bottom-2 left-4 z-10 flex items-center gap-3 text-[12px] font-mono tracking-wider text-white/65 pointer-events-none select-none"
     >
       {/* System dot + state — desktop only */}
       <span className="hidden sm:flex items-center gap-1.5">

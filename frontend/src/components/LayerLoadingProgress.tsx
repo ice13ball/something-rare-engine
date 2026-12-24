@@ -48,8 +48,8 @@ export function LayerLoadingProgress() {
             }`}
           >
             <div className="flex items-center justify-between mb-1">
-              <span className="text-white/70 text-[14px] truncate mr-2">{name}</span>
-              <span className="text-white/70 text-[13px] font-mono shrink-0">
+              <span className="text-white/70 text-[15px] truncate mr-2">{name}</span>
+              <span className="text-white/70 text-[14px] font-mono shrink-0">
                 {done ? "\u2713" : indeterminate ? "" : `${pct}%`}
               </span>
             </div>

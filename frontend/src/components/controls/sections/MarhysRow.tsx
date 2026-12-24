@@ -85,7 +85,7 @@ export function MarhysRow({ expandedFilter, toggleExpand, toggle, flyToLayer }: 
         <div className="flex flex-col gap-3">
           {/* View — display state, NOT a filter. Both views draw the same rows. */}
           <div className="flex flex-col gap-1">
-            <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">
+            <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">
               {t("layers.marhys.view")}
             </span>
             <div className="flex gap-1">
@@ -93,7 +93,7 @@ export function MarhysRow({ expandedFilter, toggleExpand, toggle, flyToLayer }: 
                 <button
                   key={v}
                   onClick={() => setMarhysView(v)}
-                  className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors ${
+                  className={`px-2 py-0.5 rounded text-[13px] font-mono border transition-colors ${
                     marhysView === v
                       ? "bg-orange-500 border-orange-500 text-white"
                       : "border-white/20 text-white/65 bg-white/5"
@@ -109,7 +109,7 @@ export function MarhysRow({ expandedFilter, toggleExpand, toggle, flyToLayer }: 
           {mappableTypes.length > 0 && (
             <div className="flex flex-col gap-1">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">
+                <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">
                   {t("layers.marhys.sampleType")}
                 </span>
                 {marhysTypeFilters.size > 0 && (
@@ -129,7 +129,7 @@ export function MarhysRow({ expandedFilter, toggleExpand, toggle, flyToLayer }: 
                       title={TYPE_LABEL_KEY[code as keyof typeof TYPE_LABEL_KEY]
                         ? t(TYPE_LABEL_KEY[code as keyof typeof TYPE_LABEL_KEY])
                         : code}
-                      className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors flex items-center gap-1 ${
+                      className={`px-2 py-0.5 rounded text-[13px] font-mono border transition-colors flex items-center gap-1 ${
                         active
                           ? "bg-white/15 border-white/40 text-white"
                           : "border-white/20 text-white/50 bg-white/5"
@@ -153,7 +153,7 @@ export function MarhysRow({ expandedFilter, toggleExpand, toggle, flyToLayer }: 
               documentation quotes the larger one invites the reader to think
               883 samples were lost. Saying it here costs one line. */}
           {meta && unplaceable > 0 && (
-            <p className="text-[10px] leading-snug text-white/45 font-mono">
+            <p className="text-[12px] leading-snug text-white/45 font-mono">
               {t("layers.marhys.unplaceable", {
                 count: unplaceable,
                 // Both numbers get the locale's own grouping. Without this the

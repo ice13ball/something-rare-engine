@@ -50,7 +50,7 @@ export function MobileMenuButton({
               <div className="w-8 h-1 rounded-full bg-white/20" />
             </div>
             <div className="flex items-center justify-between px-4 py-2 shrink-0 border-b border-white/[0.06]">
-              <p className="text-white/80 text-xs font-mono uppercase tracking-wider">{t("site.menu.heading")}</p>
+              <p className="text-white/80 text-sm font-mono uppercase tracking-wider">{t("site.menu.heading")}</p>
               <button
                 onClick={close}
                 aria-label={t("site.menu.close")}
@@ -64,7 +64,7 @@ export function MobileMenuButton({
               <Link to="/about"         onClick={close} className="block px-4 py-3 text-white/85 hover:text-white text-sm">{t("site.footer.about")}</Link>
               <a href={toolsUrl(i18n.resolvedLanguage)} onClick={close} className="block px-4 py-3 text-white/85 hover:text-white text-sm">
                 {t("site.footer.tools")}
-                <span className="block text-white/55 text-xs mt-0.5">{t("site.footer.toolsHint")}</span>
+                <span className="block text-white/55 text-sm mt-0.5">{t("site.footer.toolsHint")}</span>
               </a>
               {onOpenFeedback && (
                 <button

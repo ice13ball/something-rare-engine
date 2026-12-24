@@ -61,7 +61,7 @@ export function ExportKeyModal({
         <p className="text-white/90 text-sm font-medium">
           {te("enterKey")}
         </p>
-        <p className="text-white/60 text-xs">
+        <p className="text-white/60 text-sm">
           {te("keyModalSubtitle")}
         </p>
         <input
@@ -69,7 +69,7 @@ export function ExportKeyModal({
           onChange={(e) => setVal(e.target.value)}
           placeholder="ak_live_…"
           type="password"
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white/90"
+          className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white/90"
         />
         <button
           disabled={!val.trim()}
@@ -77,13 +77,13 @@ export function ExportKeyModal({
             setStoredKey(val.trim());
             onSaved(val.trim());
           }}
-          className="w-full py-2 rounded-lg bg-white/10 hover:bg-white/15 disabled:opacity-40 text-white/90 text-xs"
+          className="w-full py-2 rounded-lg bg-white/10 hover:bg-white/15 disabled:opacity-40 text-white/90 text-sm"
         >
           {te("saveAndDownload")}
         </button>
         <button
           onClick={onRequestKey}
-          className="w-full text-cyan-400 hover:text-cyan-300 text-xs"
+          className="w-full text-cyan-400 hover:text-cyan-300 text-sm"
         >
           {te("requestKey")}
         </button>

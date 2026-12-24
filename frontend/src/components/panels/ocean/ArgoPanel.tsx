@@ -44,7 +44,7 @@ export function ArgoPanel({ properties }: { properties: Record<string, unknown> 
   const anomalyValue = (text: string, expected: string | null) => (
     <span>
       <span className="text-red-400 font-medium">{text}</span>
-      {expected && <span className="text-white/60 text-xs ml-1">expected {expected}</span>}
+      {expected && <span className="text-white/60 text-sm ml-1">expected {expected}</span>}
     </span>
   );
 
@@ -100,7 +100,7 @@ export function ArgoPanel({ properties }: { properties: Record<string, unknown> 
         <button
           onClick={handleTrace}
           disabled={tracing}
-          className="w-full py-2 text-[14px] rounded-lg bg-white/[0.06] border border-white/15 text-white/85 hover:bg-white/10 hover:text-white/95 transition-colors disabled:opacity-40"
+          className="w-full py-2 text-[15px] rounded-lg bg-white/[0.06] border border-white/15 text-white/85 hover:bg-white/10 hover:text-white/95 transition-colors disabled:opacity-40"
         >
           {tracing ? t("argo.tracingPlumesButton") : t("argo.trackPlumesButton")}
         </button>
@@ -125,7 +125,7 @@ export function ArgoPanel({ properties }: { properties: Record<string, unknown> 
                 useMapStore.getState().updateReportJob(pid, "failed", msg);
               });
             }}
-            className="w-full mt-2 text-center py-1.5 px-3 text-[14px] rounded-lg bg-white/[0.06] border border-white/15 text-white/85 hover:bg-white/10 hover:text-white/95 transition-colors"
+            className="w-full mt-2 text-center py-1.5 px-3 text-[15px] rounded-lg bg-white/[0.06] border border-white/15 text-white/85 hover:bg-white/10 hover:text-white/95 transition-colors"
           >
             {t("argo.generateReportButton")}
           </button>
@@ -136,7 +136,7 @@ export function ArgoPanel({ properties }: { properties: Record<string, unknown> 
         <p className={T.sectionH}>{t("argo.aboutSectionTitle")}</p>
         <BodyText>{t("argo.aboutBody")}</BodyText>
       </div>
-      <p className="text-white/60 text-xs mt-2">
+      <p className="text-white/60 text-sm mt-2">
         These data were collected and made freely available by the International Argo Program and the national programs that contribute to it.
         (https://argo.ucsd.edu, https://www.ocean-ops.org). The Argo Program is part of the Global Ocean Observing System.
         Argo (2000). Argo float data and metadata from Global Data Assembly Centre (Argo GDAC). SEANOE.

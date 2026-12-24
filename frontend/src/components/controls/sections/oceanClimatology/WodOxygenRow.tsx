@@ -36,7 +36,7 @@ export function WodOxygenRow({ expandedFilter, toggleExpand, toggle, flyToLayer 
                 filterContent={
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">Decade</span>
+                      <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">Decade</span>
                       {wodDecadeFilters.size > 0 && (
                         <FilterResetLink
                           show
@@ -53,7 +53,7 @@ export function WodOxygenRow({ expandedFilter, toggleExpand, toggle, flyToLayer 
                           <button
                             key={decade}
                             onClick={() => toggleWodDecadeFilter(decade)}
-                            className={`px-2 py-0.5 rounded text-[11px] font-mono border transition-colors ${
+                            className={`px-2 py-0.5 rounded text-[13px] font-mono border transition-colors ${
                               active
                                 ? "border-transparent text-white"
                                 : "border-white/20 text-white/65 bg-white/5"
@@ -67,7 +67,7 @@ export function WodOxygenRow({ expandedFilter, toggleExpand, toggle, flyToLayer 
                     </div>
                     <div className="flex flex-wrap gap-x-2 gap-y-0.5 mt-1">
                       {WOD_DECADES.map((d) => (
-                        <span key={d} className="flex items-center gap-1 text-[10px] font-mono text-white/70">
+                        <span key={d} className="flex items-center gap-1 text-[12px] font-mono text-white/70">
                           <span className="inline-block w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: wodDecadeHex(d) }} />
                           {d}s
                         </span>

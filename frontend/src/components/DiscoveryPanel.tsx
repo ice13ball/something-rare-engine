@@ -178,17 +178,17 @@ export function DiscoveryPanel({ onFlyTo }: DiscoveryPanelProps) {
             </button>
           </div>
           <div className="px-4 py-3">
-            <p className="text-white/85 text-[15px] leading-relaxed">{pt(activeMeta.i18nKey, "story")}</p>
+            <p className="text-white/85 text-[16px] leading-relaxed">{pt(activeMeta.i18nKey, "story")}</p>
           </div>
           {(() => {
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const steps = ((t as any)(`discovery.presets.${activeMeta.i18nKey}.nextSteps`, { returnObjects: true }) as string[] | undefined) ?? [];
             return steps.length > 0 ? (
               <div className="px-4 pb-3 border-t border-white/5 pt-2.5">
-                <p className="text-white/75 text-[13px] uppercase tracking-wider mb-2">{t("discovery.tryNextLabel")}</p>
+                <p className="text-white/75 text-[14px] uppercase tracking-wider mb-2">{t("discovery.tryNextLabel")}</p>
                 <ul className="space-y-1.5">
                   {steps.map((step, i) => (
-                    <li key={i} className="text-white/85 text-[14px] leading-snug flex gap-1.5">
+                    <li key={i} className="text-white/85 text-[15px] leading-snug flex gap-1.5">
                       <span className="text-white/75 shrink-0">›</span>
                       <span>{step}</span>
                     </li>
@@ -204,7 +204,7 @@ export function DiscoveryPanel({ onFlyTo }: DiscoveryPanelProps) {
       {open && (
         <div className="fixed top-16 right-4 sm:absolute sm:top-auto sm:bottom-24 sm:right-4 z-overlay w-[calc(100vw-2rem)] sm:w-[21rem] bg-surface-primary border border-white/15 rounded-xl shadow-2xl backdrop-blur-sm overflow-hidden pointer-events-auto animate-fade-in">
           <div className="px-3.5 py-2 border-b border-white/10 flex items-center justify-between">
-            <span className="text-white/80 text-[12px] font-mono uppercase tracking-widest">{t("discovery.headerLabel")}</span>
+            <span className="text-white/80 text-[14px] font-mono uppercase tracking-widest">{t("discovery.headerLabel")}</span>
             <button
               onClick={() => setOpen(false)}
               aria-label={t("discovery.ariaCloseMenu")}
@@ -225,9 +225,9 @@ export function DiscoveryPanel({ onFlyTo }: DiscoveryPanelProps) {
               >
                 <span className="text-base shrink-0 mt-px">{meta.icon}</span>
                 <div className="min-w-0">
-                  <p className="text-white/95 text-[14px] font-semibold leading-tight group-hover:text-white transition-colors flex items-center gap-1.5">
+                  <p className="text-white/95 text-[15px] font-semibold leading-tight group-hover:text-white transition-colors flex items-center gap-1.5">
                     <span className="truncate">{pt(meta.i18nKey, "title")}</span>
-                    <span className={`shrink-0 text-[9px] font-mono uppercase tracking-wider px-1 py-px rounded-sm ${
+                    <span className={`shrink-0 text-[12px] font-mono uppercase tracking-wider px-1 py-px rounded-sm ${
                       meta.mode === "ocean"
                         ? "text-cyan-400/70 bg-cyan-500/10"
                         : "text-emerald-400/70 bg-emerald-500/10"
@@ -235,7 +235,7 @@ export function DiscoveryPanel({ onFlyTo }: DiscoveryPanelProps) {
                       {meta.mode === "ocean" ? t("discovery.modeOcean") : t("discovery.modeLand")}
                     </span>
                   </p>
-                  <p className="text-white/75 text-[12.5px] leading-snug mt-0.5 line-clamp-2">
+                  <p className="text-white/75 text-[14px] leading-snug mt-0.5 line-clamp-2">
                     {pt(meta.i18nKey, "finding")}
                   </p>
                 </div>
@@ -248,7 +248,7 @@ export function DiscoveryPanel({ onFlyTo }: DiscoveryPanelProps) {
       {/* ── Toggle Button ───────────────────────────────────────────── */}
       <button
         onClick={() => { setOpen(!open); if (activeMeta) setActiveMeta(null); }}
-        className={`fixed top-4 right-4 sm:absolute sm:top-auto sm:bottom-10 sm:right-4 z-panel flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+        className={`fixed top-4 right-4 sm:absolute sm:top-auto sm:bottom-10 sm:right-4 z-panel flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
           open
             ? "bg-amber-500/20 border border-amber-500/40 text-amber-300"
             : "bg-surface-dim border border-amber-500/25 text-amber-300/70 hover:text-amber-200 hover:border-amber-500/40"

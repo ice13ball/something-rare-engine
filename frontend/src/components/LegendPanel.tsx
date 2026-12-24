@@ -392,8 +392,8 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-2 border-b border-white/[0.06] flex-shrink-0">
           <div>
-            <p className="text-white/90 text-[13px] font-mono uppercase tracking-[0.12em]">{t("dataReference.title")}</p>
-            <p className="text-white/70 text-[13px] font-mono mt-0.5 hidden sm:block">{t("dataReference.subtitle")}</p>
+            <p className="text-white/90 text-[14px] font-mono uppercase tracking-[0.12em]">{t("dataReference.title")}</p>
+            <p className="text-white/70 text-[14px] font-mono mt-0.5 hidden sm:block">{t("dataReference.subtitle")}</p>
           </div>
           <button
             onClick={onClose}
@@ -408,7 +408,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
             <button
               key={id}
               onClick={() => { setActive(id); analytics.openLegendTab(id); }}
-              className={`px-3 py-1.5 sm:py-1.5 min-h-[44px] sm:min-h-0 text-xs sm:text-[11px] font-mono uppercase tracking-[0.12em] whitespace-nowrap transition-colors border-b-2 ${
+              className={`px-3 py-1.5 sm:py-1.5 min-h-[44px] sm:min-h-0 text-sm sm:text-[13px] font-mono uppercase tracking-[0.12em] whitespace-nowrap transition-colors border-b-2 ${
                 active === id
                   ? "text-white/90 border-white/45 -mb-[2px]"
                   : "text-white/60 hover:text-white/75 border-transparent"
@@ -437,11 +437,11 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                 <div key={s.id} id={`legend-layer-${s.id}`} className="px-4 py-2.5">
                   <div className="flex items-center gap-2 mb-2">
                     <LayerSymbol doc={s} />
-                    <span className="text-white/95 text-[15px] font-mono uppercase tracking-wide">{lt("label")}</span>
+                    <span className="text-white/95 text-[16px] font-mono uppercase tracking-wide">{lt("label")}</span>
                   </div>
-                  <p className="text-white/85 text-[15px] leading-[1.6] mb-2">{lt("description")}</p>
-                  <p className="text-white/80 text-[15px] leading-[1.6] mb-2">
-                    <span className="text-white/75 font-mono text-[13px] uppercase tracking-wider">{t("dataReference.readingPrefix")} → </span>{lt("reading")}
+                  <p className="text-white/85 text-[16px] leading-[1.6] mb-2">{lt("description")}</p>
+                  <p className="text-white/80 text-[16px] leading-[1.6] mb-2">
+                    <span className="text-white/75 font-mono text-[14px] uppercase tracking-wider">{t("dataReference.readingPrefix")} → </span>{lt("reading")}
                   </p>
                   {/* What it is → how to read it → WHEN it is from. Absent for a layer
                       whose frame has not been established at the source yet; absent is
@@ -451,13 +451,13 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                     <PangaeaVersionNote layerId={s.layerId} />
                   )}
                   {lt("selectionCriteria") !== `layers.${s.id}.selectionCriteria` && lt("selectionCriteria") ? (
-                    <p className="text-white/80 text-[15px] leading-[1.6] mb-2">
-                      <span className="text-white/75 font-mono text-[13px] uppercase tracking-wider">What's included → </span>{lt("selectionCriteria")}
+                    <p className="text-white/80 text-[16px] leading-[1.6] mb-2">
+                      <span className="text-white/75 font-mono text-[14px] uppercase tracking-wider">What's included → </span>{lt("selectionCriteria")}
                     </p>
                   ) : null}
                   {lt("limitations") !== `layers.${s.id}.limitations` && lt("limitations") ? (
-                    <p className="text-white/80 text-[15px] leading-[1.6] mb-2">
-                      <span className="text-white/75 font-mono text-[13px] uppercase tracking-wider">Limitations → </span>{lt("limitations")}
+                    <p className="text-white/80 text-[16px] leading-[1.6] mb-2">
+                      <span className="text-white/75 font-mono text-[14px] uppercase tracking-wider">Limitations → </span>{lt("limitations")}
                     </p>
                   ) : null}
                   {s.colorRampHex && (
@@ -465,25 +465,25 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                       {s.colorRampHex.map((hex, i) => (
                         <div key={hex} className="flex items-center gap-1.5">
                           <span className="inline-block w-3 h-3 rounded-sm shrink-0" style={{ backgroundColor: hex }} />
-                          <span className="text-white/80 text-[14px]">{lt(`colorRamp.${i}.label`)}</span>
+                          <span className="text-white/80 text-[15px]">{lt(`colorRamp.${i}.label`)}</span>
                         </div>
                       ))}
                     </div>
                   )}
-                  <p className="text-white/75 text-[13px] font-mono leading-relaxed whitespace-pre-line">{lt("source")}</p>
+                  <p className="text-white/75 text-[14px] font-mono leading-relaxed whitespace-pre-line">{lt("source")}</p>
                   {lt("method") !== `layers.${s.id}.method` && lt("method") ? (
                     <div className="mt-3">
-                      <p className="text-white/60 text-[11px] uppercase tracking-wide mb-1">{t("layers.methodHeading", { defaultValue: "Methodology" })}</p>
-                      <p className="text-white/75 text-[13px] leading-relaxed whitespace-pre-line">{lt("method")}</p>
+                      <p className="text-white/60 text-[13px] uppercase tracking-wide mb-1">{t("layers.methodHeading", { defaultValue: "Methodology" })}</p>
+                      <p className="text-white/75 text-[14px] leading-relaxed whitespace-pre-line">{lt("method")}</p>
                     </div>
                   ) : null}
                   {Array.isArray(ltRaw("dataSources")) && (ltRaw("dataSources") as { name: string; url: string }[]).length > 0 && (
                     <div className="mt-3">
-                      <p className="text-white/60 text-[11px] uppercase tracking-wide mb-1">{t("layers.dataSourcesHeading", { defaultValue: "Data sources" })}</p>
+                      <p className="text-white/60 text-[13px] uppercase tracking-wide mb-1">{t("layers.dataSourcesHeading", { defaultValue: "Data sources" })}</p>
                       <ul className="space-y-0.5">
                         {(ltRaw("dataSources") as { name: string; url: string }[]).map((ds) => (
                           <li key={ds.url}>
-                            <a href={ds.url} target="_blank" rel="noopener noreferrer" className="text-cyan-300/80 hover:text-cyan-200 text-[12px] underline decoration-dotted">
+                            <a href={ds.url} target="_blank" rel="noopener noreferrer" className="text-cyan-300/80 hover:text-cyan-200 text-[14px] underline decoration-dotted">
                               {ds.name} <span aria-hidden="true">↗</span>
                             </a>
                           </li>
@@ -492,13 +492,13 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                     </div>
                   )}
                   {lt("colorStandard") !== `layers.${s.id}.colorStandard` && lt("colorStandard") ? (
-                    <p className="text-white/75 text-[13px] mt-1 leading-relaxed">
+                    <p className="text-white/75 text-[14px] mt-1 leading-relaxed">
                       <span className="text-white/75 font-mono uppercase tracking-wider">{t("dataReference.colorStandardPrefix")} → </span>
                       {lt("colorStandard")}
                     </p>
                   ) : null}
                   {s.syncKey && syncDates[s.syncKey] && (
-                    <p className="text-white/70 text-[13px] mt-1 font-mono">
+                    <p className="text-white/70 text-[14px] mt-1 font-mono">
                       {t("dataReference.syncedPrefix")} {syncDates[s.syncKey]}
                     </p>
                   )}
@@ -511,12 +511,12 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
           {active === "inventory" && (
             <div className="px-4 py-3">
               {inventoryError && (
-                <p className="text-rose-300/80 text-[14px] leading-relaxed">
+                <p className="text-rose-300/80 text-[15px] leading-relaxed">
                   Inventory unavailable. The backend may be restarting — try again in a minute.
                 </p>
               )}
               {!inventoryError && !inventory && (
-                <p className="text-white/75 text-[15px]">Loading…</p>
+                <p className="text-white/75 text-[16px]">Loading…</p>
               )}
               {inventory && (
                 <>
@@ -525,7 +525,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                       {formatCount(inventory.total_objects)} objects
                       <span className="text-white/75"> across {inventory.total_layers} layers</span>
                     </p>
-                    <p className="text-white/75 text-[14px] mt-1 leading-relaxed">
+                    <p className="text-white/75 text-[15px] mt-1 leading-relaxed">
                       Live counts of every record we store and render on the map.
                       Sourced from {inventory.total_layers} scientific and regulatory datasets.
                       Counts refresh every 10 minutes.
@@ -534,12 +534,12 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                   <div className="space-y-4">
                     {inventory.groups.map(group => (
                       <section key={group.id}>
-                        <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.14em] mb-1.5">
+                        <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.14em] mb-1.5">
                           {group.label}
                         </h3>
-                        <table className="w-full text-[14px] border-collapse">
+                        <table className="w-full text-[15px] border-collapse">
                           <thead>
-                            <tr className="text-white/75 text-[13px] uppercase tracking-wider">
+                            <tr className="text-white/75 text-[14px] uppercase tracking-wider">
                               <th className="text-left font-mono font-normal py-1 pr-2">Layer</th>
                               <th className="text-right font-mono font-normal py-1 px-2 w-20">Records</th>
                               <th className="text-left font-mono font-normal py-1 px-2">Source</th>
@@ -563,7 +563,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                                     {item.source_org}
                                   </a>
                                 </td>
-                                <td className="text-white/70 font-mono text-right text-[13px] py-1.5 pl-2 tabular-nums align-top">
+                                <td className="text-white/70 font-mono text-right text-[14px] py-1.5 pl-2 tabular-nums align-top">
                                   {formatSyncDate(item.last_synced_at)}
                                 </td>
                               </tr>
@@ -573,7 +573,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                       </section>
                     ))}
                   </div>
-                  <p className="text-white/70 text-[13px] mt-4 pt-3 border-t border-white/[0.04] leading-relaxed">
+                  <p className="text-white/70 text-[14px] mt-4 pt-3 border-t border-white/[0.04] leading-relaxed">
                     Generated {formatSyncDate(inventory.generated_at)}. Counts are exact (live <code className="text-white/75">count(*)</code> against PostgreSQL); sync dates are when the source last refreshed our copy. "—" means the layer is live or doesn't track per-source sync timestamps.
                   </p>
                 </>
@@ -582,9 +582,9 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
           )}
 
           {active === "howto" && (
-            <div className="px-4 py-3 space-y-4 text-[15px] text-white/80 leading-[1.6]">
+            <div className="px-4 py-3 space-y-4 text-[16px] text-white/80 leading-[1.6]">
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("howto.navigationTitle")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("howto.navigationTitle")}</h3>
                 <ul className="space-y-1.5">
                   <li><span className="text-white/90">Drag</span> — {t("howto.nav_drag")}</li>
                   <li><span className="text-white/90">Scroll / pinch</span> — {t("howto.nav_scroll")}</li>
@@ -596,7 +596,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                 </ul>
               </section>
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("howto.sidebarTitle")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("howto.sidebarTitle")}</h3>
                 <ul className="space-y-1.5">
                   <li><span className="text-white/90">Layer toggles</span> — {t("howto.sidebar_toggles")}</li>
                   <li><span className="text-white/90">Locate button (⊙)</span> — {t("howto.sidebar_locate")}</li>
@@ -610,17 +610,17 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                 </ul>
               </section>
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("howto.iucnTitle")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("howto.iucnTitle")}</h3>
                 <ul className="space-y-1.5">
                   <li><span className="inline-block w-2 h-2 rounded-full bg-red-500 mr-1.5 align-middle" /><span className="text-white/90">Red</span> — {t("howto.iucn_red")}</li>
                   <li><span className="inline-block w-2 h-2 rounded-full bg-orange-500 mr-1.5 align-middle" /><span className="text-white/90">Orange</span> — {t("howto.iucn_orange")}</li>
                   <li><span className="inline-block w-2 h-2 rounded-full bg-green-500 mr-1.5 align-middle" /><span className="text-white/90">Green</span> — {t("howto.iucn_green")}</li>
                   <li><span className="inline-block w-2 h-2 rounded-full bg-yellow-400 mr-1.5 align-middle" /><span className="text-white/90">Yellow-orange</span> — {t("howto.iucn_yellow")}</li>
-                  <li className="text-white/75 text-[15px] pt-1">{t("howto.iucn_note")}</li>
+                  <li className="text-white/75 text-[16px] pt-1">{t("howto.iucn_note")}</li>
                 </ul>
               </section>
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("howto.riskTitle")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("howto.riskTitle")}</h3>
                 <ul className="space-y-1.5">
                   <li><span className="text-red-400 font-medium">High Risk</span> — {t("howto.risk_high")}</li>
                   <li><span className="text-orange-400 font-medium">Active Conflict</span> — {t("howto.risk_conflict")}</li>
@@ -629,7 +629,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                 </ul>
               </section>
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("howto.noiseTitle")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("howto.noiseTitle")}</h3>
                 <p className="mb-1.5">{t("howto.noise_intro")}</p>
                 <ul className="space-y-1.5 mb-1.5">
                   <li><span className="text-red-400 font-medium">Critical (≥0.8)</span> — {t("howto.noise_critical")}</li>
@@ -648,7 +648,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                 <p>{t("howto.chess_vents")}</p>
               </section>
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("howto.argoTitle")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("howto.argoTitle")}</h3>
                 <p className="mb-1.5">{t("howto.argo_intro")}</p>
                 <ul className="space-y-1">
                   <li><span className="text-orange-400 font-medium">Low oxygen</span> — {t("howto.argo_oxygen")}</li>
@@ -659,13 +659,13 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                 <p className="mt-1.5 text-white/75">{t("howto.argo_logic")}</p>
               </section>
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("howto.driftTitle")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("howto.driftTitle")}</h3>
                 <p className="mb-2">{t("howto.drift_trail")}</p>
                 <p className="mb-2">{t("howto.drift_track")}</p>
                 <p>{t("howto.drift_clickable")}</p>
               </section>
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5 mt-3">{t("howto.landTitle")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5 mt-3">{t("howto.landTitle")}</h3>
                 <p className="mb-2">{t("howto.land_intro")}</p>
                 <ul className="space-y-1.5">
                   <li><span className="text-white/90">Mining Footprints</span> — {t("howto.land_footprints")}</li>
@@ -679,8 +679,8 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
           )}
 
           {active === "alarms" && (
-            <div className="px-4 py-3 space-y-4 text-[15px] text-white/80 leading-[1.6]">
-              <p className="text-white/75 text-[14px] font-mono">
+            <div className="px-4 py-3 space-y-4 text-[16px] text-white/80 leading-[1.6]">
+              <p className="text-white/75 text-[15px] font-mono">
                 {t("alarms.intro")}
               </p>
 
@@ -688,10 +688,10 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
               <section>
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: "#f97316" }} />
-                  <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em]">{t("alarms.lowOxygen.title")}</h3>
+                  <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em]">{t("alarms.lowOxygen.title")}</h3>
                 </div>
                 <p className="mb-1.5">{t("alarms.lowOxygen.description")}</p>
-                <table className="w-full text-[14px] font-mono border-collapse">
+                <table className="w-full text-[15px] font-mono border-collapse">
                   <thead>
                     <tr className="text-white/75 border-b border-white/[0.06]">
                       <th className="text-left pb-1 font-normal">{t("alarms.lowOxygen.tableHeaders.depth")}</th>
@@ -715,10 +715,10 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
               <section>
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: "#7c9bb5" }} />
-                  <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em]">{t("alarms.lowPh.title")}</h3>
+                  <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em]">{t("alarms.lowPh.title")}</h3>
                 </div>
                 <p className="mb-1.5">{t("alarms.lowPh.description")}</p>
-                <table className="w-full text-[14px] font-mono border-collapse">
+                <table className="w-full text-[15px] font-mono border-collapse">
                   <thead>
                     <tr className="text-white/75 border-b border-white/[0.06]">
                       <th className="text-left pb-1 font-normal">{t("alarms.lowPh.tableHeaders.depth")}</th>
@@ -739,7 +739,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
               </section>
 
               <section className="border-t border-white/[0.06] pt-2.5">
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("alarms.usage.title")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("alarms.usage.title")}</h3>
                 <ol className="space-y-1 list-decimal list-inside">
                   <li><Trans i18nKey="alarms.usage.step1" t={t} components={{ 1: <span className="text-white/90" /> }} /></li>
                   <li><Trans i18nKey="alarms.usage.step2" t={t} components={{ 1: <span className="text-white/90" /> }} /></li>
@@ -754,9 +754,9 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
           )}
 
           {active === "dates" && (
-            <div className="px-4 py-3 space-y-4 text-[15px] text-white/80 leading-[1.6]">
+            <div className="px-4 py-3 space-y-4 text-[16px] text-white/80 leading-[1.6]">
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("dates.whatMeansTitle")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("dates.whatMeansTitle")}</h3>
                 <ul className="space-y-2">
                   <li>
                     <span className="text-white/90 font-medium">{t("dates.mining_expiry_title")}</span>
@@ -821,7 +821,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                 </ul>
               </section>
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("dates.landDatesTitle")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("dates.landDatesTitle")}</h3>
                 <ul className="space-y-2">
                   <li>
                     <span className="text-white/90 font-medium">{t("dates.landMining_title")}</span>
@@ -846,7 +846,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                 </ul>
               </section>
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("dates.freshnessTitle")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("dates.freshnessTitle")}</h3>
                 <ul className="space-y-1.5">
                   <li><span className="text-white/90">Argo Floats</span> — {t("dates.fresh_argo")}{syncDates["argo_profiles"] && <span className="text-white/75 font-mono ml-1">({syncDates["argo_profiles"]})</span>}</li>
                   <li><span className="text-white/90">OBIS Species (Deep)</span> — {t("dates.fresh_obis")}{syncDates["biodiversity_hotspots"] && <span className="text-white/75 font-mono ml-1">({syncDates["biodiversity_hotspots"]})</span>}</li>
@@ -913,7 +913,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                   <li><span className="text-white/90">Port Locations</span> — {t("dates.fresh_ports")}{syncDates["port_locations"] && <span className="text-white/75 font-mono ml-1">({syncDates["port_locations"]})</span>}</li>
                   <li>
                     <span className="text-white/90">Offshore Activities</span> — {t("dates.fresh_offshore")}{syncDates["offshore_activities"] && <span className="text-white/75 font-mono ml-1">({syncDates["offshore_activities"]})</span>}
-                    <ul className="mt-1 ml-3 space-y-0.5 text-white/75 text-[13px] font-mono">
+                    <ul className="mt-1 ml-3 space-y-0.5 text-white/75 text-[14px] font-mono">
                       <li>{t("dates.fresh_offshore_emodnet")}</li>
                       <li>{t("dates.fresh_offshore_boem")}</li>
                       <li>{t("dates.fresh_offshore_noaa")}</li>
@@ -940,7 +940,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                     {syncDates["acoustic-stations"] && (
                       <span className="text-white/75 font-mono ml-1">({syncDates["acoustic-stations"]})</span>
                     )}
-                    <ul className="mt-1 ml-3 space-y-0.5 text-white/75 text-[13px] font-mono">
+                    <ul className="mt-1 ml-3 space-y-0.5 text-white/75 text-[14px] font-mono">
                       <li>OOI — <span className="text-cyan-400">raw.githubusercontent.com/oceanobservatories/asset-management</span></li>
                       <li>IMOS ANMN — <span className="text-cyan-400">geoserver-123.aodn.org.au</span> (typename: <code>imos:anmn_acoustics_map</code>)</li>
                       <li>MBARI MARS — <span className="text-cyan-400">docs.mbari.org/pacific-sound</span></li>
@@ -987,9 +987,9 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
           )}
 
           {active === "verify" && (
-            <div className="px-4 py-3 space-y-4 text-[15px] text-white/80 leading-[1.6]">
+            <div className="px-4 py-3 space-y-4 text-[16px] text-white/80 leading-[1.6]">
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("verify.primaryTitle")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("verify.primaryTitle")}</h3>
                 <ul className="space-y-2">
                   <li>
                     <span className="text-white/90 font-medium">{t("verify.isa_title")}</span>
@@ -1010,7 +1010,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                   <li>
                     <span className="text-white/90 font-medium">{t("verify.density_title")}</span>
                     <p className="mt-0.5">{t("verify.density_intro")}</p>
-                    <ul className="mt-1 ml-3 space-y-0.5 text-white/75 text-[13px] font-mono">
+                    <ul className="mt-1 ml-3 space-y-0.5 text-white/75 text-[14px] font-mono">
                       <li>{t("verify.sources.argoFloats")} → <span className="text-cyan-400">argovis.colorado.edu</span></li>
                       <li>{t("verify.sources.chemosynthenticSites")} → <span className="text-cyan-400">gbif.org/dataset/dc5abc9f-84d5-4046-a3ef-9ab24ae53756</span></li>
                       <li>{t("verify.sources.oceansitesMoorings")} → <span className="text-cyan-400">ocean-ops.org</span></li>
@@ -1043,7 +1043,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                   <li>
                     <span className="text-white/90 font-medium">{t("verify.contractorStations_title")}</span>
                     <p className="mt-0.5">{t("verify.contractorStations_intro")}</p>
-                    <ul className="mt-1 ml-3 space-y-0.5 text-white/75 text-[13px] font-mono">
+                    <ul className="mt-1 ml-3 space-y-0.5 text-white/75 text-[14px] font-mono">
                       <li>{t("verify.sources.cs_allArchives")} → <span className="text-cyan-400">datasets.obis.org/hosted/isa/index.html</span></li>
                       <li>{t("verify.sources.cs_perArchive")} → <span className="text-cyan-400">datasets.obis.org/hosted/isa/&lt;slug&gt;/index.html</span> (slug shown in panel)</li>
                       <li>{t("verify.sources.cs_sourceZip")} → <span className="text-cyan-400">datasets.obis.org/hosted/isa/&lt;slug&gt;/&lt;slug&gt;.zip</span> — open occurrence.txt and grep your eventID</li>
@@ -1244,7 +1244,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                   <li>
                     <span className="text-white/90 font-medium">{t("verify.offshore_title")}</span>
                     <p className="mt-0.5">{t("verify.offshore_intro")}</p>
-                    <ul className="mt-1 ml-3 space-y-0.5 text-white/75 text-[13px] font-mono">
+                    <ul className="mt-1 ml-3 space-y-0.5 text-white/75 text-[14px] font-mono">
                       <li>EU EEZs → <span className="text-cyan-400">emodnet-humanactivities.eu/view-data.php</span></li>
                       <li>USA OCS (oil/gas) → <span className="text-cyan-400">data.bsee.gov/Leasing/Leases/Default.aspx</span> (search by lease number)</li>
                       <li>USA offshore wind → <span className="text-cyan-400">boem.gov/renewable-energy/lease-and-grant-information</span></li>
@@ -1280,7 +1280,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                   <li>
                     <span className="text-white/90 font-medium">Hydrophone Stations</span>
                     <p className="mt-0.5">Cross-check station metadata at the publishing network's portal — copy the Station ID shown in the popup:</p>
-                    <ul className="mt-1 ml-3 space-y-0.5 text-white/75 text-[13px] font-mono">
+                    <ul className="mt-1 ml-3 space-y-0.5 text-white/75 text-[14px] font-mono">
                       <li>OOI → <span className="text-cyan-400">ooinet.oceanobservatories.org/data_access/</span></li>
                       <li>IMOS → <span className="text-cyan-400">portal.aodn.org.au</span></li>
                       <li>MBARI MARS → <span className="text-cyan-400">docs.mbari.org/pacific-sound/</span></li>
@@ -1303,21 +1303,21 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                 </ul>
               </section>
               <section className="mt-3 rounded-md bg-white/5 border border-white/10 p-3">
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">EMODnet acknowledgement</h3>
-                <p className="text-white/75 text-[13px] leading-relaxed mb-2">
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">EMODnet acknowledgement</h3>
+                <p className="text-white/75 text-[14px] leading-relaxed mb-2">
                   Several marine layers (Submarine Cables, EU EEZs &amp; maritime boundaries, offshore-activity zones, and the underwater-noise field) are served via the European Marine Observation and Data Network (EMODnet), the EU&apos;s in-situ marine data service. EMODnet is a data assembler that harmonises datasets from national and institutional originators — those originators are named per layer in the sources above and in each layer&apos;s Reference entry.
                 </p>
-                <p className="text-white/75 text-[13px] leading-relaxed mb-1">For aggregated data:</p>
-                <p className="text-white/70 text-[13px] leading-relaxed italic mb-2">
+                <p className="text-white/75 text-[14px] leading-relaxed mb-1">For aggregated data:</p>
+                <p className="text-white/70 text-[14px] leading-relaxed italic mb-2">
                   &ldquo;This data was downloaded from the EMODnet Portal (<span className="text-cyan-400 font-mono">emodnet.ec.europa.eu/en</span>). The data originator(s) is/are the providers listed per layer above and in the source metadata.&rdquo;
                 </p>
-                <p className="text-white/75 text-[13px] leading-relaxed mb-1">For data products created by EMODnet (e.g. the impulsive-noise / INER field):</p>
-                <p className="text-white/70 text-[13px] leading-relaxed italic">
+                <p className="text-white/75 text-[14px] leading-relaxed mb-1">For data products created by EMODnet (e.g. the impulsive-noise / INER field):</p>
+                <p className="text-white/70 text-[14px] leading-relaxed italic">
                   &ldquo;This data product was created by EMODnet (<span className="text-cyan-400 font-mono">emodnet.ec.europa.eu/en</span>), and is owned by the EU and licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.&rdquo;
                 </p>
               </section>
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("verify.landTitle")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("verify.landTitle")}</h3>
                 <ul className="space-y-2">
                   <li>
                     <span className="text-white/90 font-medium">{t("verify.landMining_title")}</span>
@@ -1370,8 +1370,8 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                 </ul>
               </section>
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("verify.limitationsTitle")}</h3>
-                <p className="text-white/70 text-[15px] font-medium mb-2 mt-3">{t("verify.limOceanTitle")}</p>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("verify.limitationsTitle")}</h3>
+                <p className="text-white/70 text-[16px] font-medium mb-2 mt-3">{t("verify.limOceanTitle")}</p>
                 <ul className="space-y-1.5">
                   <li>{t("verify.lim_obis")}</li>
                   <li>{t("verify.lim_vents")}</li>
@@ -1383,7 +1383,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                   <li>{t("verify.lim_noise")}</li>
                   <li>{t("verify.lim_chess")}</li>
                 </ul>
-                <p className="text-white/70 text-[15px] font-medium mb-2 mt-3">{t("verify.limLandTitle")}</p>
+                <p className="text-white/70 text-[16px] font-medium mb-2 mt-3">{t("verify.limLandTitle")}</p>
                 <ul className="space-y-1.5">
                   <li>{t("verify.lim_miningFootprints")}</li>
                   <li>{t("verify.lim_tailings")}</li>
@@ -1395,7 +1395,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
                 </ul>
               </section>
               <section>
-                <h3 className="text-white/85 text-[13px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("verify.reportTitle")}</h3>
+                <h3 className="text-white/85 text-[14px] font-mono uppercase tracking-[0.15em] mb-1.5">{t("verify.reportTitle")}</h3>
                 <p>{t("verify.reportText")}</p>
               </section>
             </div>
@@ -1404,7 +1404,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
 
         {/* Footer */}
         <div className="px-4 py-2 border-t border-white/10 flex-shrink-0">
-          <p className="text-white/70 text-[13px] font-mono text-center">
+          <p className="text-white/70 text-[14px] font-mono text-center">
             ISA · OBIS · ChEssBase · Argo · InterRidge · MarineRegions · UNESCO · OceanOPS · ONC · IIASA · BirdLife · UNEP-WCMC · NASA FIRMS · OpenAQ · Global Dam Watch · JRC
           </p>
         </div>

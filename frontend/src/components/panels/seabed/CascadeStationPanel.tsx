@@ -26,10 +26,10 @@ export function CascadeStationPanel({ feature }: { feature: any }) {
           </tbody>
         </table>
       </Section>
-      <div className="text-xs text-white/50 mt-2">
+      <div className="text-sm text-white/50 mt-2">
         {p.expedition ? `${p.expedition}, ` : ""}{p.year ?? ""}{p.water_depth_m != null ? ` — ${p.water_depth_m} mbsl` : ""}
       </div>
-      <div className="text-xs text-white/40 mt-2">
+      <div className="text-sm text-white/40 mt-2">
         CASCADE v2 · Martens et al. 2021, ESSD 13:2561 · CC-BY 4.0 ·{" "}
         <a className="text-cyan-400" href="https://doi.org/10.17043/cascade-2" target="_blank" rel="noreferrer">DOI</a>
       </div>

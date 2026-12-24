@@ -315,19 +315,19 @@ function BathymetryClickPopup({
         className="absolute top-1 right-1.5 text-white/65 hover:text-white text-base leading-none w-5 h-5"
         aria-label="Close"
       >×</button>
-      <div className="text-[11px] uppercase tracking-wider text-white/65 mb-1">Seafloor depth</div>
+      <div className="text-[13px] uppercase tracking-wider text-white/65 mb-1">Seafloor depth</div>
       <div className="font-mono text-base">
         {meters != null ? (
-          <><span>{meters.toLocaleString()}</span> <span className="text-white/70 text-xs">m below sea level</span></>
+          <><span>{meters.toLocaleString()}</span> <span className="text-white/70 text-sm">m below sea level</span></>
         ) : depth === "land" ? (
-          <span className="text-white/70 text-xs">Land — no seafloor</span>
+          <span className="text-white/70 text-sm">Land — no seafloor</span>
         ) : depth === "unavailable" ? (
-          <span className="text-white/70 text-xs">Depth unavailable</span>
+          <span className="text-white/70 text-sm">Depth unavailable</span>
         ) : (
-          <span className="text-white/65 text-xs">Looking up…</span>
+          <span className="text-white/65 text-sm">Looking up…</span>
         )}
       </div>
-      <div className="mt-1.5 text-[11px] text-white/65 font-mono">
+      <div className="mt-1.5 text-[13px] text-white/65 font-mono">
         {fmtCoord(pin.lat)}, {fmtCoord(pin.lon)}
       </div>
     </div>
@@ -6031,13 +6031,13 @@ export function Map3D() {
         <div className="absolute inset-0 z-overlay flex items-center justify-center bg-surface-overlay pointer-events-none">
           <div className="flex flex-col items-center gap-3">
             <div className="w-6 h-6 border-2 border-white/20 border-t-white/80 rounded-full animate-spin" />
-            <p className="text-white/65 text-xs">{t("map.loadingOceanData")}</p>
+            <p className="text-white/65 text-sm">{t("map.loadingOceanData")}</p>
           </div>
         </div>
       )}
 
       {isTracing && (
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-panel bg-surface-overlay border border-white/20 text-white/85 text-xs px-4 py-2 rounded-lg pointer-events-none">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-panel bg-surface-overlay border border-white/20 text-white/85 text-sm px-4 py-2 rounded-lg pointer-events-none">
           {t("map.tracingPlume")}
         </div>
       )}
@@ -6361,7 +6361,7 @@ export function Map3D() {
       <button
         data-tutorial="legend-btn"
         onClick={() => setLegendOpen(v => !v)}
-        className="fixed sm:absolute top-4 left-16 sm:left-auto sm:right-4 z-panel bg-[rgba(10,14,20,0.92)] border border-white/[0.12] text-white/80 hover:text-white text-xs font-mono uppercase tracking-wider px-3 py-2 min-h-[44px] rounded transition-colors"
+        className="fixed sm:absolute top-4 left-16 sm:left-auto sm:right-4 z-panel bg-[rgba(10,14,20,0.92)] border border-white/[0.12] text-white/80 hover:text-white text-sm font-mono uppercase tracking-wider px-3 py-2 min-h-[44px] rounded transition-colors"
         title={t("tooltips.dataReference")}
       >
         {t("map.referenceButton")}
@@ -6386,15 +6386,15 @@ export function Map3D() {
           <div className="absolute bottom-40 right-4 z-panel flex flex-col gap-2 pointer-events-auto">
             {active.map(l => (
               <div key={l.id} className="bg-surface-overlay border border-white/10 rounded-lg px-3 py-2.5 min-w-[160px] backdrop-blur-sm">
-                <div className="text-white/95 text-xs font-medium mb-1">{l.label}</div>
+                <div className="text-white/95 text-sm font-medium mb-1">{l.label}</div>
                 <div
                   className="h-2.5 rounded-sm mb-1.5"
                   style={{ background: `linear-gradient(to right, ${l.stops.map(s => s[0]).join(", ")})` }}
                 />
-                <div className="flex justify-between text-[9px] text-white/70">
+                <div className="flex justify-between text-[12px] text-white/70">
                   {l.stops.map((s, i) => <span key={i}>{s[1]}</span>)}
                 </div>
-                <div className="text-[8px] text-white/60 mt-1">{l.source}</div>
+                <div className="text-[12px] text-white/60 mt-1">{l.source}</div>
               </div>
             ))}
           </div>

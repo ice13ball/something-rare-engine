@@ -156,7 +156,7 @@ export function ImpactReportV2() {
       </header>
 
       <section className="max-w-3xl mx-auto p-8 border-b border-white/10">
-        <h2 className="text-xs uppercase tracking-wider text-white/70">Summary</h2>
+        <h2 className="text-sm uppercase tracking-wider text-white/70">Summary</h2>
         <ul className="mt-3 space-y-1 text-white/90">
           <li>
             <span className="font-mono">{data.summary.measurements_below_baseline_p5}</span>{" "}
@@ -174,7 +174,7 @@ export function ImpactReportV2() {
       </section>
 
       <section className="max-w-3xl mx-auto p-8 border-b border-white/10">
-        <h2 className="text-xs uppercase tracking-wider text-white/70">
+        <h2 className="text-sm uppercase tracking-wider text-white/70">
           Concessions (nearest first)
         </h2>
         <div className="mt-4 space-y-4">
@@ -188,7 +188,7 @@ export function ImpactReportV2() {
       </section>
 
       <section className="max-w-3xl mx-auto p-8">
-        <h2 className="text-xs uppercase tracking-wider text-white/70">
+        <h2 className="text-sm uppercase tracking-wider text-white/70">
           Measurements (chronological)
         </h2>
         <ul className="mt-4 space-y-3">
@@ -197,13 +197,13 @@ export function ImpactReportV2() {
           )}
           {data.measurements.map(m => (
             <li key={m.id} className="border-l-2 border-white/10 pl-3">
-              <div className="text-white/80 text-xs">
+              <div className="text-white/80 text-sm">
                 {new Date(m.observed_at).toISOString().replace("T", " ").slice(0, 16)} UTC · {m.type}
               </div>
               <div className="font-mono">
                 value {m.value} {m.unit} · baseline_p5 {m.baseline_p5} (Δ {m.delta_from_baseline})
               </div>
-              <div className="text-white/80 text-xs">
+              <div className="text-white/80 text-sm">
                 {m.depth_m != null && <>{m.depth_m} m depth · </>}
                 {m.attributed_to.length > 0 ? (
                   <>attributed to{" "}
@@ -220,7 +220,7 @@ export function ImpactReportV2() {
         </ul>
       </section>
 
-      <footer className="max-w-3xl mx-auto p-8 text-xs text-white/65">
+      <footer className="max-w-3xl mx-auto p-8 text-sm text-white/65">
         Generated {new Date(data.generated_at).toISOString().slice(0, 19).replace("T", " ")} UTC ·
         schema {data.schema_version}
       </footer>

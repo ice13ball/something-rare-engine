@@ -167,7 +167,7 @@ export function TutorialCoach() {
               />
             ))}
           </div>
-          <span className="text-white/60 text-[9px] font-mono tracking-widest tabular-nums">
+          <span className="text-white/60 text-[12px] font-mono tracking-widest tabular-nums">
             {String(step + 1).padStart(2, "0")}/{String(STEP_KEYS.length).padStart(2, "0")}
           </span>
         </div>
@@ -175,20 +175,20 @@ export function TutorialCoach() {
         {/* Text */}
         <div className="flex-1 min-w-0">
           <p className="text-white text-sm font-medium">{t(`coach.${currentKey}.title`)}</p>
-          <p className="text-white/65 text-xs leading-snug hidden sm:block">{t(`coach.${currentKey}.body`)}</p>
+          <p className="text-white/65 text-sm leading-snug hidden sm:block">{t(`coach.${currentKey}.body`)}</p>
         </div>
 
         {/* Actions */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={advance}
-            className="bg-white/10 hover:bg-white/15 border border-white/20 text-white/90 text-xs px-3 py-1.5 rounded-md transition-colors"
+            className="bg-white/10 hover:bg-white/15 border border-white/20 text-white/90 text-sm px-3 py-1.5 rounded-md transition-colors"
           >
             {isLast ? t("coach.done") : t("coach.next")}
           </button>
           <button
             onClick={dismiss}
-            className="text-white/70 hover:text-white/85 text-xs transition-colors"
+            className="text-white/70 hover:text-white/85 text-sm transition-colors"
           >
             {t("coach.skip")}
           </button>

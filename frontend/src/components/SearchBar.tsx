@@ -842,9 +842,9 @@ export function SearchBar({ dataRef, dataVersion }: SearchBarProps) {
             onFocus={() => setOpen(true)}
             onKeyDown={onKeyDown}
             placeholder={t("search.placeholder")}
-            className="w-full bg-[rgba(10,14,20,0.95)] border border-white/[0.12] rounded pl-9 pr-16 py-2 text-[13px] font-medium text-white/90 placeholder:text-white/60 focus:outline-none focus:border-white/25 focus-visible:ring-1 focus-visible:ring-white/20 transition-colors"
+            className="w-full bg-[rgba(10,14,20,0.95)] border border-white/[0.12] rounded pl-9 pr-16 py-2 text-[14px] font-medium text-white/90 placeholder:text-white/60 focus:outline-none focus:border-white/25 focus-visible:ring-1 focus-visible:ring-white/20 transition-colors"
           />
-          <kbd className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono text-white/50 bg-white/[0.04] border border-white/[0.06] rounded px-1.5 py-0.5 pointer-events-none hidden sm:block">
+          <kbd className="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-mono text-white/50 bg-white/[0.04] border border-white/[0.06] rounded px-1.5 py-0.5 pointer-events-none hidden sm:block">
             {navigator.platform.includes("Mac") ? "⌘K" : "Ctrl K"}
           </kbd>
         </div>
@@ -854,7 +854,7 @@ export function SearchBar({ dataRef, dataVersion }: SearchBarProps) {
         <div className="mt-1 bg-[rgba(10,14,20,0.97)] border border-white/[0.08] rounded overflow-hidden max-h-80 overflow-y-auto">
           {grouped.map(group => (
             <div key={group.label}>
-              <div className="px-3 py-1 text-[10px] font-mono text-white/60 uppercase tracking-[0.12em] bg-white/[0.03]">
+              <div className="px-3 py-1 text-[12px] font-mono text-white/60 uppercase tracking-[0.12em] bg-white/[0.03]">
                 {group.label}
               </div>
               {group.items.map(r => (
@@ -871,9 +871,9 @@ export function SearchBar({ dataRef, dataVersion }: SearchBarProps) {
                     style={{ backgroundColor: r.color }}
                   />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[13px] font-medium text-white/90 truncate">{r.primary}</span>
+                    <span className="block text-[14px] font-medium text-white/90 truncate">{r.primary}</span>
                     {r.secondary && (
-                      <span className="block text-xs font-mono text-white/60 truncate">{r.secondary}</span>
+                      <span className="block text-sm font-mono text-white/60 truncate">{r.secondary}</span>
                     )}
                   </span>
                 </button>
@@ -885,7 +885,7 @@ export function SearchBar({ dataRef, dataVersion }: SearchBarProps) {
 
       {/* No results */}
       {showResults && results.length === 0 && (
-        <div className="mt-1 bg-[rgba(10,14,20,0.97)] border border-white/[0.08] rounded px-3 py-2.5 text-xs font-mono text-white/60 text-center">
+        <div className="mt-1 bg-[rgba(10,14,20,0.97)] border border-white/[0.08] rounded px-3 py-2.5 text-sm font-mono text-white/60 text-center">
           {t("search.noResults", { query: debouncedQuery })}
         </div>
       )}

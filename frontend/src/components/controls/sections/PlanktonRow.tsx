@@ -16,10 +16,10 @@ interface Props {
   flyToLayer: ((id: LayerId) => void) | null;
 }
 
-const CHIP = "px-2 py-0.5 rounded text-[11px] font-mono border transition-colors";
+const CHIP = "px-2 py-0.5 rounded text-[13px] font-mono border transition-colors";
 const ON = "border-transparent text-white bg-white/20";
 const OFF = "border-white/20 text-white/65 bg-white/5";
-const HEADING = "text-[11px] font-mono text-white/70 uppercase tracking-wide";
+const HEADING = "text-[13px] font-mono text-white/70 uppercase tracking-wide";
 
 /** Plankton (OBIS): the four server-side filters. An empty set = every value (all chips lit); the group
  *  chips double as the colour legend. */
@@ -93,11 +93,11 @@ export function PlanktonRow({ expandedFilter, toggleExpand, toggle, flyToLayer }
               );
             })}
           </div>
-          <label className="flex items-center gap-2 py-0.5 cursor-pointer text-[11px] text-white/80">
+          <label className="flex items-center gap-2 py-0.5 cursor-pointer text-[13px] text-white/80">
             <input type="checkbox" checked={planktonShowEdna} onChange={() => togglePlanktonShowEdna()} className="w-3 h-3" />
             {t("filters.plankton.showEdna")}
           </label>
-          <p className="text-[10px] text-white/60">{t("filters.plankton.ednaNote")}</p>
+          <p className="text-[12px] text-white/60">{t("filters.plankton.ednaNote")}</p>
         </div>
       }
     />

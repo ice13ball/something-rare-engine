@@ -19,9 +19,9 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="fixed inset-0 bg-page-bg flex items-center justify-center p-8">
           <div className="max-w-lg text-center space-y-4">
-            <p className="text-white/70 text-xs font-mono uppercase tracking-widest">Failed to load</p>
+            <p className="text-white/70 text-sm font-mono uppercase tracking-widest">Failed to load</p>
             <p className="text-white text-sm font-mono break-all">{this.state.error.message}</p>
-            <p className="text-white/60 text-xs">
+            <p className="text-white/60 text-sm">
               Please share this error — it helps diagnose browser compatibility issues.
             </p>
           </div>

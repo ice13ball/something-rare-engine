@@ -33,7 +33,7 @@ export function CookieBanner({ forceOpen, onClose }: { forceOpen?: boolean; onCl
   return (
     <div className="fixed bottom-0 left-0 right-0 z-[46] p-3 flex justify-center pointer-events-none">
       <div role="dialog" aria-label={t("cookie.label")} className="pointer-events-auto bg-surface-primary border border-white/15 rounded-xl px-4 py-3 max-w-2xl w-full shadow-2xl flex flex-col sm:flex-row items-start sm:items-center gap-3">
-        <p className="text-white/80 text-xs leading-relaxed flex-1">
+        <p className="text-white/80 text-sm leading-relaxed flex-1">
           {t("cookie.text")}{" "}
           <Link to="/privacy" className="text-white/85 hover:text-white underline">
             {t("cookie.privacy")}
@@ -42,13 +42,13 @@ export function CookieBanner({ forceOpen, onClose }: { forceOpen?: boolean; onCl
         <div className="flex gap-2 flex-shrink-0">
           <button
             onClick={() => handle(false)}
-            className="px-3 py-1.5 text-xs text-white/70 hover:text-white border border-white/15 hover:border-white/30 rounded-lg transition-colors"
+            className="px-3 py-1.5 text-sm text-white/70 hover:text-white border border-white/15 hover:border-white/30 rounded-lg transition-colors"
           >
             {t("cookie.decline")}
           </button>
           <button
             onClick={() => handle(true)}
-            className="px-3 py-1.5 text-xs bg-white/90 hover:bg-white text-black font-medium rounded-lg transition-colors"
+            className="px-3 py-1.5 text-sm bg-white/90 hover:bg-white text-black font-medium rounded-lg transition-colors"
           >
             {t("cookie.accept")}
           </button>

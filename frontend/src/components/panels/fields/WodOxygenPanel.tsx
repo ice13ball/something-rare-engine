@@ -117,8 +117,8 @@ export function WodOxygenPanel({ id }: { id: number | string }) {
     return () => { aborted = true; ctrl.abort(); };
   }, [id]);
 
-  if (loading) return <p className="text-white/60 text-xs animate-pulse">Loading…</p>;
-  if (!data)   return <p className="text-white/60 text-xs">No data found.</p>;
+  if (loading) return <p className="text-white/60 text-sm animate-pulse">Loading…</p>;
+  if (!data)   return <p className="text-white/60 text-sm">No data found.</p>;
 
   const units = data.o2_units ?? "µmol/kg";
   const profile = data.o2_profile ?? [];
@@ -148,7 +148,7 @@ export function WodOxygenPanel({ id }: { id: number | string }) {
       {profile.length > 0 && (
         <Section title={`Measured levels (${profile.length})`}>
           <div className="max-h-44 overflow-y-auto rounded border border-white/10">
-            <table className="w-full text-[11px] font-mono">
+            <table className="w-full text-[13px] font-mono">
               <thead className="sticky top-0 bg-black/70 text-white/70">
                 <tr>
                   <th className="text-left px-2 py-1 font-normal">Depth (m)</th>
@@ -203,7 +203,7 @@ export function WodOxygenPanel({ id }: { id: number | string }) {
       </Section>
 
       {/* Source link */}
-      <p className="text-[11px] text-white/65 mt-2">
+      <p className="text-[13px] text-white/65 mt-2">
         Source:{" "}
         <a
           href="https://www.ncei.noaa.gov/products/world-ocean-database"

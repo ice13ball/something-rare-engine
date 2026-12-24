@@ -50,7 +50,7 @@ export function HexSampleSummary(p: {
         <span className="text-white/70">{t("sampleDate.ofTotal", { total: total.toLocaleString() })}</span>{" "}
         <span className="text-white/70">{noun} in this grid cell</span>
       </div>
-      <div className="text-white/60 text-xs">
+      <div className="text-white/60 text-sm">
         {t("sampleDate.decadesShown")}: {labels.join(", ")}
       </div>
     </div>

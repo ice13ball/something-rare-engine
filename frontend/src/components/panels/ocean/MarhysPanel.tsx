@@ -183,7 +183,7 @@ export function MarhysPanel({ properties }: { properties: Record<string, unknown
           {extra.length > 6 && (
             <button
               onClick={() => setShowAll(v => !v)}
-              className="mt-1 text-[11px] font-mono text-cyan-300/80 hover:text-cyan-200 transition-colors"
+              className="mt-1 text-[13px] font-mono text-cyan-300/80 hover:text-cyan-200 transition-colors"
             >
               {showAll
                 ? t("common:showLess", "Show less")

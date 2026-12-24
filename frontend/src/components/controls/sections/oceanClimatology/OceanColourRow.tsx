@@ -51,13 +51,13 @@ export function OceanColourRow({ expandedFilter, setExpandedFilter, toggleExpand
       filterContent={
         meta && meta.months.length > 0 ? (
           <div className="flex flex-col gap-2">
-            <span className="text-[11px] text-sky-300 leading-snug">{t("oceanColour.satelliteNote")}</span>
+            <span className="text-[13px] text-sky-300 leading-snug">{t("oceanColour.satelliteNote")}</span>
             <div className="flex flex-col gap-1">
-              <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.variable")}</span>
+              <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.variable")}</span>
               <select
                 value={varKey ?? ""}
                 onChange={(e) => setOceanColourVariable(e.target.value)}
-                className="w-full bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
+                className="w-full bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
               >
                 {meta.variables.map((v) => (
                   <option key={v.key} value={v.key}>{varLabel(v)} ({v.unit})</option>
@@ -65,13 +65,13 @@ export function OceanColourRow({ expandedFilter, setExpandedFilter, toggleExpand
               </select>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.month")}</span>
+              <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.month")}</span>
               <select
                 value={month ?? ""}
                 // The newest month is stored as null ("latest"), so a link keeps following
                 // the product instead of freezing on the month that was newest when it was made.
                 onChange={(e) => setOceanColourMonth(e.target.value === meta.latest ? null : e.target.value)}
-                className="w-full bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
+                className="w-full bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
               >
                 {[...meta.months].reverse().map((m) => (
                   <option key={m} value={m}>{monthLabel(m)}</option>
@@ -80,11 +80,11 @@ export function OceanColourRow({ expandedFilter, setExpandedFilter, toggleExpand
             </div>
             {current && <ColourScale v={current} />}
             {current?.key === "pp" && (
-              <span className="text-[10px] text-white/55 leading-snug">{t("oceanColour.ppHint")}</span>
+              <span className="text-[12px] text-white/55 leading-snug">{t("oceanColour.ppHint")}</span>
             )}
-            <span className="text-[10px] text-white/55 leading-snug">{t("oceanColour.gapHint")}</span>
-            <span className="text-[10px] text-white/55 leading-snug">{t("oceanColour.clickHint")}</span>
-            <span className="text-[10px] text-white/45 leading-snug">{meta.attribution}</span>
+            <span className="text-[12px] text-white/55 leading-snug">{t("oceanColour.gapHint")}</span>
+            <span className="text-[12px] text-white/55 leading-snug">{t("oceanColour.clickHint")}</span>
+            <span className="text-[12px] text-white/45 leading-snug">{meta.attribution}</span>
           </div>
         ) : null
       }

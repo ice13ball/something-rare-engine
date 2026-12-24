@@ -19,7 +19,7 @@ export function InfoHint({ text }: { text: string }) {
   return (
     <span
       title={text}
-      className="ml-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-white/25 text-white/70 text-[9px] leading-none cursor-help align-middle"
+      className="ml-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-white/25 text-white/70 text-[12px] leading-none cursor-help align-middle"
     >
       i
     </span>
@@ -105,7 +105,7 @@ export function ExternalLink({ href, label }: { href: string; label: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1 text-white/70 hover:text-white/90 text-xs transition-colors"
+      className="inline-flex items-center gap-1 text-white/70 hover:text-white/90 text-sm transition-colors"
     >
       <svg aria-hidden="true" className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />

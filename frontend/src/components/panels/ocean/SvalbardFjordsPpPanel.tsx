@@ -117,7 +117,7 @@ export function SvalbardFjordsPpPanel({ properties }: { properties: Record<strin
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-white/10 text-[11px] text-white/60 leading-tight align-bottom">
+                <tr className="border-b border-white/10 text-[13px] text-white/60 leading-tight align-bottom">
                   <th className={TH}>{t("svalbardFjordsPp.colDepth")}<br />m</th>
                   <th className={TH}>{t("svalbardFjordsPp.colTemperature")}<br />°C</th>
                   <th className={TH}>{t("svalbardFjordsPp.colSalinity")}</th>
@@ -126,7 +126,7 @@ export function SvalbardFjordsPpPanel({ properties }: { properties: Record<strin
                   <th className={TH}>{t("svalbardFjordsPp.colWaterMass")}</th>
                 </tr>
               </thead>
-              <tbody className="text-[13px] text-white/90 tabular-nums">
+              <tbody className="text-[14px] text-white/90 tabular-nums">
                 {exp.samples.map((s, i) => (
                   <tr key={i} className="border-b border-white/5 last:border-0">
                     <td className={TD}>{fmt(s.depth_m)}</td>

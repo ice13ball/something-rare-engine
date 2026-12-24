@@ -76,8 +76,8 @@ export function VentPanel({ id }: { id: number }) {
       .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading) return <p className="text-white/60 text-xs animate-pulse">Loading…</p>;
-  if (!data) return <p className="text-white/60 text-xs">No data found.</p>;
+  if (loading) return <p className="text-white/60 text-sm animate-pulse">Loading…</p>;
+  if (!data) return <p className="text-white/60 text-sm">No data found.</p>;
 
   const isActive = isActiveVentStatus(data.status);
   const isConfirmed = isConfirmedVentStatus(data.status);
@@ -107,7 +107,7 @@ export function VentPanel({ id }: { id: number }) {
         />
       )}
       {data.region && (
-        <p className="text-[13px] text-white/60 mb-4">
+        <p className="text-[14px] text-white/60 mb-4">
           {data.region}{data.ocean ? ` · ${data.ocean} Ocean` : ""}
         </p>
       )}
@@ -140,13 +140,13 @@ export function VentPanel({ id }: { id: number }) {
 
       {data.description_notes && (
         <Section title={t("vent.descriptionNotesSectionTitle")}>
-          <p className="text-[13px] text-white/70 leading-relaxed">{data.description_notes}</p>
+          <p className="text-[14px] text-white/70 leading-relaxed">{data.description_notes}</p>
         </Section>
       )}
 
       {data.biology_notes && (
         <Section title={t("vent.biologySectionTitle")}>
-          <p className="text-[13px] text-white/70 leading-relaxed">{data.biology_notes}</p>
+          <p className="text-[14px] text-white/70 leading-relaxed">{data.biology_notes}</p>
         </Section>
       )}
 
@@ -154,15 +154,15 @@ export function VentPanel({ id }: { id: number }) {
         <div className="mb-4">
           <button
             onClick={() => setChessExpanded(e => !e)}
-            className="flex items-center gap-1.5 text-teal-400 hover:text-teal-300 text-[14px] transition-colors"
+            className="flex items-center gap-1.5 text-teal-400 hover:text-teal-300 text-[15px] transition-colors"
           >
             <span>{data.chess_count} ChEssBase species</span>
-            <span className="text-xs">{chessExpanded ? "▲" : "▼"}</span>
+            <span className="text-sm">{chessExpanded ? "▲" : "▼"}</span>
           </button>
           {chessExpanded && (
             <ul className="mt-1 space-y-1 max-h-40 overflow-y-auto pr-1">
               {data.chess_species.map((s, i) => (
-                <li key={i} className="text-[13px] text-white/80">
+                <li key={i} className="text-[14px] text-white/80">
                   <span className="italic">{s.species || "—"}</span>
                   {s.phylum ? <span className="text-white/60 ml-1">({s.phylum})</span> : null}
                   {s.depth_m != null ? <span className="text-white/60 ml-1">· {s.depth_m} m</span> : null}
@@ -177,21 +177,21 @@ export function VentPanel({ id }: { id: number }) {
         <Section title={t("vent.referencesSectionTitle")}>
           {data.discovery_references && (
             <div className="mb-2">
-              <p className="text-white/50 text-[11px] uppercase tracking-wide mb-0.5">{t("vent.discoveryReferenceLabel")}</p>
-              <p className="text-[13px] text-white/75 leading-relaxed">{data.discovery_references}</p>
+              <p className="text-white/50 text-[13px] uppercase tracking-wide mb-0.5">{t("vent.discoveryReferenceLabel")}</p>
+              <p className="text-[14px] text-white/75 leading-relaxed">{data.discovery_references}</p>
             </div>
           )}
           {data.other_references && (
             <div>
-              <p className="text-white/50 text-[11px] uppercase tracking-wide mb-0.5">{t("vent.otherReferencesLabel")}</p>
-              <p className="text-[13px] text-white/75 leading-relaxed">{data.other_references}</p>
+              <p className="text-white/50 text-[13px] uppercase tracking-wide mb-0.5">{t("vent.otherReferencesLabel")}</p>
+              <p className="text-[14px] text-white/75 leading-relaxed">{data.other_references}</p>
             </div>
           )}
         </Section>
       )}
 
       <Section title={t("vent.sourceSectionTitle")}>
-        <p className="text-[13px] text-white/60">InterRidge Vents Database v3.4 (Beaulieu & Szafrański 2020)</p>
+        <p className="text-[14px] text-white/60">InterRidge Vents Database v3.4 (Beaulieu & Szafrański 2020)</p>
         {/* Don't use data.source_url — backend stores the raw CSV download URL
             (vent_fields_all_*.csv), which forces a file download instead of
             opening a page. The dataset DOI resolves to a clean HTML landing
@@ -201,7 +201,7 @@ export function VentPanel({ id }: { id: number }) {
           href="https://doi.org/10.1594/PANGAEA.917894"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-cyan-400 hover:text-cyan-300 text-[13px] transition-colors"
+          className="text-cyan-400 hover:text-cyan-300 text-[14px] transition-colors"
           title={t("vent.pangaeaLinkTitle")}
         >
           PANGAEA ↗
@@ -212,7 +212,7 @@ export function VentPanel({ id }: { id: number }) {
         <a
           href={`/vent-report/${id}`}
 
-          className="block w-full text-center py-2 text-[14px] rounded-lg bg-orange-500/10 border border-orange-500/30 text-orange-400 hover:bg-orange-500/20 transition-colors"
+          className="block w-full text-center py-2 text-[15px] rounded-lg bg-orange-500/10 border border-orange-500/30 text-orange-400 hover:bg-orange-500/20 transition-colors"
         >
           {t("vent.generateReportButton")}
         </a>

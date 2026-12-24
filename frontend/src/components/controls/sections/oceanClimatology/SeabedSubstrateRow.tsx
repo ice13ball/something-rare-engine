@@ -37,13 +37,13 @@ export function SeabedSubstrateRow({ expandedFilter, setExpandedFilter, toggleEx
                 onExpandToggle={() => toggleExpand("seabed-substrate")}
                 filterContent={
                   <div className="flex flex-col gap-2">
-                    <span className="text-[11px] uppercase tracking-wide text-white/50">
+                    <span className="text-[13px] uppercase tracking-wide text-white/50">
                       {t("controls.fieldLayer.display")}
                     </span>
                     <div className="flex gap-1">
                       {(["field", "hexes"] as const).map((m) => (
                         <button key={m} onClick={() => setSeabedDisplayMode(m)}
-                          className={`px-2 py-1 rounded text-xs border ${seabedDisplayMode === m
+                          className={`px-2 py-1 rounded text-sm border ${seabedDisplayMode === m
                             ? "bg-cyan-400/20 border-cyan-400/50 text-cyan-300"
                             : "bg-white/5 border-white/10 text-white/60"}`}>
                           {m === "field" ? t("controls.fieldLayer.field") : t("controls.fieldLayer.hexagons")}

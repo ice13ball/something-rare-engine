@@ -43,7 +43,7 @@ function Cell({ v, qc0Title }: { v?: BgcValue; qc0Title: string }) {
     <span className="whitespace-nowrap">
       {fmt(v.value)}
       {v.qc === 0
-        ? <span title={qc0Title} className="ml-1 px-1 py-0.5 text-[10px] rounded bg-white/10 text-white/60 font-mono">QC 0</span>
+        ? <span title={qc0Title} className="ml-1 px-1 py-0.5 text-[12px] rounded bg-white/10 text-white/60 font-mono">QC 0</span>
         : <QcChip qc={v.qc} />}
     </span>
   );
@@ -89,14 +89,14 @@ export function ArgoBgcSection({ profileId }: { profileId: unknown }) {
   return (
     <Section title={t("argo.bgc.sectionTitle")}>
       <HintText className="mb-1">{t("argo.bgc.levelsNote")}</HintText>
-      <div className="grid grid-cols-[1fr_auto_auto] gap-x-3 text-[13px]">
+      <div className="grid grid-cols-[1fr_auto_auto] gap-x-3 text-[14px]">
         <span />
-        <span className="text-white/50 text-[11px] text-right">{t("argo.bgc.surfaceHeader")}</span>
-        <span className="text-white/50 text-[11px] text-right">{t("argo.bgc.deepHeader")}</span>
+        <span className="text-white/50 text-[13px] text-right">{t("argo.bgc.surfaceHeader")}</span>
+        <span className="text-white/50 text-[13px] text-right">{t("argo.bgc.deepHeader")}</span>
         {rows.map(r => (
           <div key={r.param} className="contents">
             <span className="py-1 border-b border-white/5 text-white/70">
-              {label(r.param)} <span className="text-white/40 text-[11px]">{r.unit}</span>
+              {label(r.param)} <span className="text-white/40 text-[13px]">{r.unit}</span>
             </span>
             <span className="py-1 border-b border-white/5 text-right font-mono text-white/90"><Cell v={r.surface} qc0Title={t("argo.bgc.qc0Title")} /></span>
             <span className="py-1 border-b border-white/5 text-right font-mono text-white/90"><Cell v={r.deep} qc0Title={t("argo.bgc.qc0Title")} /></span>

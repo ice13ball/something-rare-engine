@@ -66,21 +66,21 @@ const DESCRIPTIONS: Record<LegalTab, string> = {
 function DocRenderer({ doc, updatedLabel, links }: { doc: LegalDoc; updatedLabel: string; links: boolean }) {
   return (
     <div className="space-y-1">
-      <p className="text-white/60 text-xs mb-4">{updatedLabel}: {doc.updated}</p>
+      <p className="text-white/70 text-base mb-4">{updatedLabel}: {doc.updated}</p>
       {doc.sections.map((section, i) => {
         const id = section.id ?? slugify(section.heading);
         return (
           <div key={i} className="mb-4">
-            <h3 id={id} className="text-white/90 text-xs font-semibold uppercase tracking-wider mb-1.5 scroll-mt-12">
+            <h3 id={id} className="text-white text-xl font-semibold mt-8 mb-2 scroll-mt-12">
               {section.heading}
             </h3>
             {section.paragraphs.map((p, j) => {
               if (typeof p === "string") {
-                return <p key={j} className="text-white/75 text-xs leading-relaxed mb-2"><Linkified text={p} links={links} /></p>;
+                return <p key={j} className="text-white/85 text-base leading-relaxed mb-2"><Linkified text={p} links={links} /></p>;
               }
               if ("code" in p) {
                 return (
-                  <pre key={j} className="text-white/75 text-[11px] leading-relaxed mb-2 p-3 bg-white/5 border border-white/10 rounded overflow-x-auto font-mono whitespace-pre">
+                  <pre key={j} className="text-white/85 text-sm leading-relaxed mb-2 p-3 bg-white/5 border border-white/10 rounded overflow-x-auto font-mono whitespace-pre">
                     {p.code}
                   </pre>
                 );
@@ -88,7 +88,7 @@ function DocRenderer({ doc, updatedLabel, links }: { doc: LegalDoc; updatedLabel
               return (
                 <ul key={j} className="mb-2 space-y-1 ml-3">
                   {p.list.map((item, k) => (
-                    <li key={k} className="text-white/75 text-xs leading-relaxed flex gap-2">
+                    <li key={k} className="text-white/85 text-base leading-relaxed flex gap-2">
                       <span className="text-white/60 flex-shrink-0">—</span>
                       <span><Linkified text={item} links={links} /></span>
                     </li>
@@ -145,8 +145,8 @@ export function LegalPage() {
       <meta name="twitter:description" content={description} />
     </Helmet>
     <div className="min-h-screen bg-[#0a0e14] flex flex-col items-center px-4 py-12">
-      <div className="w-full max-w-2xl">
-        <div className="flex items-center justify-between mb-8 text-xs">
+      <div className="w-full max-w-3xl">
+        <div className="flex items-center justify-between mb-8 text-base">
           <button
             onClick={() => navigate("/")}
             className="text-white/60 hover:text-white/85 flex items-center gap-1 transition-colors"
@@ -158,10 +158,10 @@ export function LegalPage() {
             {chrome.tools} →
           </a>
         </div>
-        <h1 className="text-white text-sm font-semibold mb-6">{pageName}</h1>
+        <h1 className="text-white text-3xl font-semibold mb-6">{pageName}</h1>
         <DocRenderer doc={doc} updatedLabel={isPrivacy ? chrome.updated : CHROME.en.updated} links={isPrivacy} />
         {legalTab === "about" && (
-          <p className="text-white/75 text-xs leading-relaxed mt-4">
+          <p className="text-white/85 text-base leading-relaxed mt-4">
             {EMODNET_ABOUT[lang].before}
             <a href={EMODNET_USE_CASE_URL} target="_blank" rel="noopener" className="text-[#22d3ee] hover:underline">
               {EMODNET_ABOUT[lang].link}

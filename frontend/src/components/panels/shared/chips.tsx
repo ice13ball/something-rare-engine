@@ -11,7 +11,7 @@ export function QcChip({ qc }: { qc: unknown }) {
   const n = Number(qc);
   if (n !== 3 && n !== 4) return null;
   return (
-    <span className="ml-1 px-1 py-0.5 text-[10px] rounded bg-amber-500/20 text-amber-300 font-mono">
+    <span className="ml-1 px-1 py-0.5 text-[12px] rounded bg-amber-500/20 text-amber-300 font-mono">
       QC {n}
     </span>
   );
@@ -21,7 +21,7 @@ export function QcChip({ qc }: { qc: unknown }) {
 // a sensor fault our own plausibility check caught (Argo often ships no QC flag).
 export function SensorFaultChip({ label }: { label: string }) {
   return (
-    <span className="ml-1 px-1 py-0.5 text-[10px] rounded bg-red-500/20 text-red-300 font-mono">
+    <span className="ml-1 px-1 py-0.5 text-[12px] rounded bg-red-500/20 text-red-300 font-mono">
       {label}
     </span>
   );
@@ -84,22 +84,22 @@ export function BathymetryConfidenceBlock({ featureType, fid }: { featureType: s
     return () => { live = false; };
   }, [featureType, fid]);
   if (state === "none") return null;
-  if (state === "loading") return <p className="text-xs text-white/40 animate-pulse mt-3">{t("bathyConfidence.loading")}</p>;
+  if (state === "loading") return <p className="text-sm text-white/40 animate-pulse mt-3">{t("bathyConfidence.loading")}</p>;
   const chipColor = d.mapped_confidence === "high" ? "#34d399" : d.mapped_confidence === "low" ? "#f87171" : "#fbbf24";
   return (
     <div className="mt-3 border-t border-white/10 pt-3 flex flex-col gap-1.5">
       <div className="flex items-center gap-2">
-        <span className="text-[11px] uppercase tracking-wide text-white/50">{t("bathyConfidence.title")}</span>
-        <span className="text-xs px-1.5 py-0.5 rounded" style={{ background: chipColor + "22", color: chipColor }}>
+        <span className="text-[13px] uppercase tracking-wide text-white/50">{t("bathyConfidence.title")}</span>
+        <span className="text-sm px-1.5 py-0.5 rounded" style={{ background: chipColor + "22", color: chipColor }}>
           {t(`bathyConfidence.rating.${d.mapped_confidence}` as any)}
         </span>
       </div>
-      <p className="text-xs text-white/70">{t("bathyConfidence.measured")}: {d.pct_measured?.toFixed(0)}% · {t("bathyConfidence.multibeam")}: {d.pct_multibeam?.toFixed(0)}%</p>
-      <p className="text-xs text-white/70">{t("bathyConfidence.predicted")}: {d.pct_indirect?.toFixed(0)}%</p>
-      {d.depth_median_m != null && <p className="text-xs text-white/70">{t("bathyConfidence.depth")}: {Math.round(d.depth_min_m)}–{Math.round(d.depth_max_m)} m (med {Math.round(d.depth_median_m)})</p>}
-      {d.slope_median_deg != null && <p className="text-xs text-white/70">{t("bathyConfidence.slope")}: {d.slope_median_deg?.toFixed(1)}°</p>}
-      {gmrt?.meters_per_node != null && <p className="text-xs text-white/70">{t("bathyConfidence.gmrt")}: {Math.round(gmrt.meters_per_node)} m/node</p>}
-      <p className="text-[11px] text-white/40">{t("bathyConfidence.caveat")}</p>
+      <p className="text-sm text-white/70">{t("bathyConfidence.measured")}: {d.pct_measured?.toFixed(0)}% · {t("bathyConfidence.multibeam")}: {d.pct_multibeam?.toFixed(0)}%</p>
+      <p className="text-sm text-white/70">{t("bathyConfidence.predicted")}: {d.pct_indirect?.toFixed(0)}%</p>
+      {d.depth_median_m != null && <p className="text-sm text-white/70">{t("bathyConfidence.depth")}: {Math.round(d.depth_min_m)}–{Math.round(d.depth_max_m)} m (med {Math.round(d.depth_median_m)})</p>}
+      {d.slope_median_deg != null && <p className="text-sm text-white/70">{t("bathyConfidence.slope")}: {d.slope_median_deg?.toFixed(1)}°</p>}
+      {gmrt?.meters_per_node != null && <p className="text-sm text-white/70">{t("bathyConfidence.gmrt")}: {Math.round(gmrt.meters_per_node)} m/node</p>}
+      <p className="text-[13px] text-white/40">{t("bathyConfidence.caveat")}</p>
     </div>
   );
 }

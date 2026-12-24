@@ -42,7 +42,7 @@ function SiosTimeSeriesChart({ series, title, units }: {
 
   return (
     <div>
-      {title && <p className="text-[11px] text-white/65 mb-1 truncate">{title}</p>}
+      {title && <p className="text-[13px] text-white/65 mb-1 truncate">{title}</p>}
       <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet"
         className="block bg-black/40 rounded-md mb-2 border border-white/10">
         <line x1={PAD_L} y1={PAD_T} x2={PAD_L} y2={PAD_T + drawH} stroke="white" strokeOpacity={0.18} strokeWidth={0.8} />
@@ -135,7 +135,7 @@ export function SiosPanel({ properties: p }: { properties: Record<string, unknow
           <div className="py-1.5 border-b border-white/5">
             <span className={T.rowLabel}>{t("siosSvalbard.platformLabel")}</span>{" "}
             {platformUrl ? (
-              <a href={platformUrl} target="_blank" rel="noreferrer" className="text-cyan-400 text-xs underline break-all">
+              <a href={platformUrl} target="_blank" rel="noreferrer" className="text-cyan-400 text-sm underline break-all">
                 {platformLong}
               </a>
             ) : (
@@ -162,7 +162,7 @@ export function SiosPanel({ properties: p }: { properties: Record<string, unknow
         <Section title={t("siosSvalbard.variablesSectionTitle")}>
           <div className="flex flex-wrap gap-1 mt-1">
             {keywords.map((kw) => (
-              <span key={kw} className="text-[11px] bg-white/10 rounded px-1.5 py-0.5 text-white/80">
+              <span key={kw} className="text-[13px] bg-white/10 rounded px-1.5 py-0.5 text-white/80">
                 {kw}
               </span>
             ))}
@@ -172,7 +172,7 @@ export function SiosPanel({ properties: p }: { properties: Record<string, unknow
 
       {abstract && (
         <Section title={t("siosSvalbard.abstractSectionTitle")}>
-          <p className="text-white/70 text-xs leading-relaxed line-clamp-5">{abstract}</p>
+          <p className="text-white/70 text-sm leading-relaxed line-clamp-5">{abstract}</p>
         </Section>
       )}
 
@@ -198,22 +198,22 @@ export function SiosPanel({ properties: p }: { properties: Record<string, unknow
       {hasLinks && (
         <Section title={t("siosSvalbard.accessSectionTitle")}>
           {urlLanding && (
-            <a href={urlLanding} target="_blank" rel="noreferrer" className="block text-cyan-400 text-xs underline mb-1">
+            <a href={urlLanding} target="_blank" rel="noreferrer" className="block text-cyan-400 text-sm underline mb-1">
               {t("siosSvalbard.landingLink")}
             </a>
           )}
           {urlOpendap && (
-            <a href={`${urlOpendap}.html`} target="_blank" rel="noreferrer" className="block text-cyan-400 text-xs underline mb-1">
+            <a href={`${urlOpendap}.html`} target="_blank" rel="noreferrer" className="block text-cyan-400 text-sm underline mb-1">
               {t("siosSvalbard.opendapLink")}
             </a>
           )}
           {urlHttp && (
-            <a href={urlHttp} target="_blank" rel="noreferrer" className="block text-cyan-400 text-xs underline mb-1">
+            <a href={urlHttp} target="_blank" rel="noreferrer" className="block text-cyan-400 text-sm underline mb-1">
               {t("siosSvalbard.httpLink")}
             </a>
           )}
           {urlWms && (
-            <a href={urlWms} target="_blank" rel="noreferrer" className="block text-cyan-400 text-xs underline mb-1">
+            <a href={urlWms} target="_blank" rel="noreferrer" className="block text-cyan-400 text-sm underline mb-1">
               {t("siosSvalbard.wmsLink")}
             </a>
           )}
@@ -223,16 +223,16 @@ export function SiosPanel({ properties: p }: { properties: Record<string, unknow
       {license && (
         <Section title={t("siosSvalbard.licenseLabel")}>
           {licenseUrl ? (
-            <a href={licenseUrl} target="_blank" rel="noreferrer" className="text-cyan-400 text-xs underline">
+            <a href={licenseUrl} target="_blank" rel="noreferrer" className="text-cyan-400 text-sm underline">
               {license}
             </a>
           ) : (
-            <span className="text-white/70 text-xs">{license}</span>
+            <span className="text-white/70 text-sm">{license}</span>
           )}
         </Section>
       )}
 
-      <p className="text-white/50 text-[11px] mt-3">
+      <p className="text-white/50 text-[13px] mt-3">
         {t("siosSvalbard.provenanceLine")}
       </p>
     </>

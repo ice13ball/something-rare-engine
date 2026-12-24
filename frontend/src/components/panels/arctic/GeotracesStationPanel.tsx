@@ -146,8 +146,8 @@ export function GeotracesStationPanel({ id }: { id: number | string }) {
     return () => { aborted = true; ctrl.abort(); };
   }, [id]);
 
-  if (loading) return <p className="text-white/60 text-xs animate-pulse">Loading…</p>;
-  if (!data)   return <p className="text-white/60 text-xs">No data found.</p>;
+  if (loading) return <p className="text-white/60 text-sm animate-pulse">Loading…</p>;
+  if (!data)   return <p className="text-white/60 text-sm">No data found.</p>;
 
   const { station, units, samples } = data;
   const dateStr = station.sample_time ? String(station.sample_time).slice(0, 10) : null;
@@ -162,7 +162,7 @@ export function GeotracesStationPanel({ id }: { id: number | string }) {
     if (flag == null || flag === 1 || flag === 2) return null;
     const label = flag === 6 ? "below detection" : `QC ${flag}`;
     return (
-      <span className="ml-1 rounded px-1 py-0 text-[9px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+      <span className="ml-1 rounded px-1 py-0 text-[12px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
         {label}
       </span>
     );
@@ -192,7 +192,7 @@ export function GeotracesStationPanel({ id }: { id: number | string }) {
       {samples.length > 0 && (
         <Section title={`Samples (${samples.length})`}>
           <div className="max-h-44 overflow-y-auto rounded border border-white/10">
-            <table className="w-full text-[11px] font-mono">
+            <table className="w-full text-[13px] font-mono">
               <thead className="sticky top-0 bg-black/80">
                 <tr>
                   <th className="px-2 py-0.5 text-left text-white/50 font-normal">Depth (m)</th>
@@ -240,20 +240,20 @@ export function GeotracesStationPanel({ id }: { id: number | string }) {
 
         return (
           <details className="mb-4">
-            <summary className="text-white/70 text-xs font-semibold cursor-pointer select-none uppercase tracking-wide">
+            <summary className="text-white/70 text-sm font-semibold cursor-pointer select-none uppercase tracking-wide">
               All measured parameters ({rows.length})
             </summary>
             {data.truncated && (
-              <p className="text-amber-300 text-[11px] mt-2 mb-1">
+              <p className="text-amber-300 text-[13px] mt-2 mb-1">
                 Showing a truncated subset — not the full parameter list for this station.
               </p>
             )}
             <div className="mt-2 space-y-3">
               {[...byFamily.entries()].map(([family, famRows]) => (
                 <div key={family}>
-                  <p className="text-white/50 text-[10px] uppercase tracking-wide mb-1">{family}</p>
+                  <p className="text-white/50 text-[12px] uppercase tracking-wide mb-1">{family}</p>
                   <div className="max-h-40 overflow-y-auto rounded border border-white/10">
-                    <table className="w-full text-[11px] font-mono">
+                    <table className="w-full text-[13px] font-mono">
                       <thead className="sticky top-0 bg-black/80">
                         <tr>
                           <th className="px-2 py-0.5 text-left text-white/50 font-normal">Depth (m)</th>
@@ -301,7 +301,7 @@ export function GeotracesStationPanel({ id }: { id: number | string }) {
         )}
       </Section>
 
-      <p className="text-[11px] text-white/65 mt-2">
+      <p className="text-[13px] text-white/65 mt-2">
         Data:{" "}
         <a href="https://doi.org/10.5285/42c92148-8d03-8be6-e063-7086abc09f0c" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:underline">
           GEOTRACES IDP2025 ↗

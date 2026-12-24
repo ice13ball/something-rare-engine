@@ -174,7 +174,7 @@ export function HydrophoneStationPanel({ properties: p }: { properties: Record<s
           <HintText>{(t("hydrophone.loading" as any) as string) || "Loading…"}</HintText>
         )}
         {error && (
-          <p className="text-amber-300 text-[14px]">
+          <p className="text-amber-300 text-[15px]">
             {(t("hydrophone.fetchError" as any) as string) || "Could not load soundscape data."}
           </p>
         )}
@@ -205,7 +205,7 @@ export function HydrophoneStationPanel({ properties: p }: { properties: Record<s
             {latest?.l95_db       != null && <Row label="L95"    value={`${latest.l95_db.toFixed(1)} dB`} />}
           </>
         )}
-        <p className="text-white/65 text-[12px] mt-2 leading-relaxed">
+        <p className="text-white/65 text-[14px] mt-2 leading-relaxed">
           {(t("hydrophone.dataNoteBody" as any) as string) ||
             "Phase 1 surfaces station registry only. SPL products will populate once published by the operator."}
         </p>

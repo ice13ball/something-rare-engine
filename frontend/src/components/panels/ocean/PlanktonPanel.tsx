@@ -67,14 +67,14 @@ export function PlanktonPanel({ siteKey }: { siteKey: string }) {
     return () => ctrl.abort();
   }, [siteKey, query, attempt]);
 
-  if (state === "loading") return <p className="text-white/60 text-xs animate-pulse">{t("planktonSite.loading")}</p>;
+  if (state === "loading") return <p className="text-white/60 text-sm animate-pulse">{t("planktonSite.loading")}</p>;
   if (state === "missing") return <p className="text-white/70 text-sm" role="status">{t("planktonSite.missing")}</p>;
   if (state === "error" || !data) {
     return (
       <div role="alert">
         <p className="text-amber-300/90 text-sm mb-2">{t("planktonSite.error")}</p>
         <button type="button" onClick={() => setAttempt((n) => n + 1)}
-          className="text-xs text-cyan-300 border border-cyan-500/40 rounded px-2 py-1 hover:bg-cyan-500/10">
+          className="text-sm text-cyan-300 border border-cyan-500/40 rounded px-2 py-1 hover:bg-cyan-500/10">
           {t("planktonSite.retry")}
         </button>
       </div>
@@ -90,7 +90,7 @@ export function PlanktonPanel({ siteKey }: { siteKey: string }) {
   return (
     <div data-testid="plankton-panel">
       <PanelHeader>{t("planktonSite.title")}</PanelHeader>
-      <p className="text-white/70 text-xs font-mono mb-2">{`${Number(data.lat).toFixed(4)}, ${Number(data.lon).toFixed(4)}`}</p>
+      <p className="text-white/70 text-sm font-mono mb-2">{`${Number(data.lat).toFixed(4)}, ${Number(data.lon).toFixed(4)}`}</p>
       {data.total === 0 ? (
         <p className="text-white/70 text-sm" role="status">{t("planktonSite.noMatch")}</p>
       ) : (
@@ -107,7 +107,7 @@ export function PlanktonPanel({ siteKey }: { siteKey: string }) {
               })} />
           )}
           <Section title={t("planktonSite.groups")}>
-            <ul className="text-xs text-white/85">
+            <ul className="text-sm text-white/85">
               {data.groups.map((g) => (
                 <li key={g.taxon_group} className="flex items-center gap-2">
                   <span className="inline-block w-2 h-2 rounded-full"
@@ -118,20 +118,20 @@ export function PlanktonPanel({ siteKey }: { siteKey: string }) {
             </ul>
           </Section>
           <Section title={t("planktonSite.topSpecies")}>
-            <ol className="text-xs text-white/85 list-decimal ml-4">
+            <ol className="text-sm text-white/85 list-decimal ml-4">
               {data.top_species.map((sp) => (
                 <li key={`${sp.taxon_group}:${sp.scientific_name}`}><i>{sp.scientific_name}</i> — {fmt(sp.n)}</li>
               ))}
             </ol>
           </Section>
           <Section title={t("planktonSite.licences")}>
-            <p className="text-xs text-white/85">
+            <p className="text-sm text-white/85">
               {data.licences.map((l) => `${l.licence.toUpperCase()} ${fmt(l.n)}`).join(" · ")}
             </p>
-            {hasNc && <p className="text-[11px] text-amber-300/90 mt-1">{t("planktonSite.ncNote")}</p>}
+            {hasNc && <p className="text-[13px] text-amber-300/90 mt-1">{t("planktonSite.ncNote")}</p>}
           </Section>
           <Section title={t("planktonSite.datasets", { n: data.datasets_total })}>
-            <ul className="text-xs text-white/85 space-y-1.5">
+            <ul className="text-sm text-white/85 space-y-1.5">
               {data.datasets.map((d) => (
                 <li key={d.dataset_id}>
                   {safeObis(d.obis_url) ? (
@@ -140,7 +140,7 @@ export function PlanktonPanel({ siteKey }: { siteKey: string }) {
                     </a>
                   ) : (<span>{d.title ?? d.dataset_id}</span>)}{" "}
                   <span className="text-white/60">({d.licence.toUpperCase()}, {fmt(d.n)})</span>
-                  {d.citation && <p className="text-white/60 text-[11px]">{d.citation}</p>}
+                  {d.citation && <p className="text-white/60 text-[13px]">{d.citation}</p>}
                 </li>
               ))}
             </ul>

@@ -45,8 +45,8 @@ export function WoaPointPanel({ props: p }: { props: Record<string, unknown> }) 
     return () => { aborted = true; ctrl.abort(); };
   }, [lat, lon, depth]);
 
-  if (loading) return <p className="text-white/60 text-xs animate-pulse">Loading…</p>;
-  if (!data)   return <p className="text-white/60 text-xs">No data found.</p>;
+  if (loading) return <p className="text-white/60 text-sm animate-pulse">Loading…</p>;
+  if (!data)   return <p className="text-white/60 text-sm">No data found.</p>;
 
   const allNull = data.variables.every(v => v.value == null);
 
@@ -58,11 +58,11 @@ export function WoaPointPanel({ props: p }: { props: Record<string, unknown> }) 
       </p>
 
       {allNull ? (
-        <p className="text-white/65 text-xs">No data here (land or unsampled).</p>
+        <p className="text-white/65 text-sm">No data here (land or unsampled).</p>
       ) : (
         <Section title="Variables">
           <div className="overflow-x-auto rounded border border-white/10">
-            <table className="w-full text-[11px] font-mono">
+            <table className="w-full text-[13px] font-mono">
               <thead className="sticky top-0 bg-black/70 text-white/70">
                 <tr>
                   <th className="text-left px-2 py-1 font-normal">Variable</th>
@@ -85,16 +85,16 @@ export function WoaPointPanel({ props: p }: { props: Record<string, unknown> }) 
               </tbody>
             </table>
           </div>
-          <p className="text-[11px] text-white/60 mt-1">
+          <p className="text-[13px] text-white/60 mt-1">
             Nearest 1° WOA cell — climatological average, not a point measurement. Baselines vary by variable.
           </p>
           {data.variables.some(v => v.key === "nstar" && v.value != null) && (
-            <p className="text-[11px] text-white/60 mt-1">{t("woaPoint.nstarHint")}</p>
+            <p className="text-[13px] text-white/60 mt-1">{t("woaPoint.nstarHint")}</p>
           )}
         </Section>
       )}
 
-      <p className="text-[11px] text-white/65 mt-2">
+      <p className="text-[13px] text-white/65 mt-2">
         Source:{" "}
         <a
           href="https://www.ncei.noaa.gov/products/world-ocean-atlas"

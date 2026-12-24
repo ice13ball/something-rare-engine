@@ -14,20 +14,20 @@ export function GraphicsSwitch() {
   const setGraphicsMode = useMapStore((s) => s.setGraphicsMode);
   return (
     <div className="flex flex-col gap-1 pb-1">
-      <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.display")}</span>
+      <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.display")}</span>
       <div className="flex gap-1">
         {MODES.map((m) => (
           <button
             key={m}
             aria-pressed={graphicsMode === m}
             onClick={() => setGraphicsMode(m)}
-            className={`flex-1 text-[12px] font-mono rounded px-2 py-1 border transition-colors ${graphicsMode === m ? "bg-cyan-400/20 border-cyan-400/50 text-cyan-300" : "bg-white/5 border-white/10 text-white/80 hover:bg-white/10"}`}
+            className={`flex-1 text-[14px] font-mono rounded px-2 py-1 border transition-colors ${graphicsMode === m ? "bg-cyan-400/20 border-cyan-400/50 text-cyan-300" : "bg-white/5 border-white/10 text-white/80 hover:bg-white/10"}`}
           >
             {t(`controls.graphics.${m}`)}
           </button>
         ))}
       </div>
-      <span className="text-[10px] text-white/55 leading-snug">{t("controls.graphics.hint")}</span>
+      <span className="text-[12px] text-white/55 leading-snug">{t("controls.graphics.hint")}</span>
     </div>
   );
 }

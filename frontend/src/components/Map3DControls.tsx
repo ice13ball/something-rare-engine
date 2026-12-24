@@ -258,7 +258,7 @@ export function Map3DControls({
     return (
       <button
         onClick={() => setOpen(true)}
-        className={`z-panel bg-[rgba(10,14,20,0.92)] border border-white/[0.08] text-white/70 hover:text-white text-xs font-mono uppercase tracking-wider px-3 py-2 min-h-[44px] rounded transition-colors ${
+        className={`z-panel bg-[rgba(10,14,20,0.92)] border border-white/[0.08] text-white/70 hover:text-white text-sm font-mono uppercase tracking-wider px-3 py-2 min-h-[44px] rounded transition-colors ${
           mobile
             ? "fixed bottom-4 right-1/2 mr-1.5"
             : "absolute top-4 left-4"
@@ -275,7 +275,7 @@ export function Map3DControls({
       className={`z-panel bg-[rgba(10,14,20,0.95)] border border-white/[0.08] rounded flex flex-col overflow-hidden ${
         mobile
           ? "fixed bottom-0 left-0 right-0 max-h-[60dvh] rounded-t-lg border-b-0 animate-slide-up"
-          : "absolute top-4 left-4 w-72 max-h-[calc(100vh-7rem)]"
+          : "absolute top-4 left-4 w-[22rem] max-h-[calc(100vh-7rem)]"
       }`}
       style={mobile ? { paddingBottom: "env(safe-area-inset-bottom)" } : undefined}
     >
@@ -286,15 +286,15 @@ export function Map3DControls({
         </div>
       )}
       {/* Header */}
-      <div className="flex items-center justify-between px-3 py-1.5 border-b border-white/[0.06] shrink-0">
-        <div className="flex items-center gap-2">
-          <span data-tutorial="layers-panel" className="text-white/75 text-[10px] font-mono uppercase tracking-widest">{t("controls.layersHeading")}</span>
+      <div className="flex items-center justify-between gap-2 px-3 py-1.5 border-b border-white/[0.06] shrink-0">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span data-tutorial="layers-panel" className="text-white/75 text-[12px] font-mono uppercase tracking-wide">{t("controls.layersHeading")}</span>
           {/* Action chips — bordered so they read as buttons, not as part of
               the heading ("LAYERS LAYERS OFF" ran together as one phrase). */}
           <button
             onClick={() => setViewsOpen(true)}
             title={t("controls.header.views")}
-            className="text-white/60 hover:text-cyan-300 text-[9px] font-mono uppercase tracking-widest transition-colors border border-white/10 hover:border-cyan-400/40 rounded px-1.5 py-0.5"
+            className="text-white/60 hover:text-cyan-300 text-[12px] font-mono uppercase tracking-wide transition-colors border border-white/10 hover:border-cyan-400/40 rounded px-1.5 py-0.5"
           >
             {t("controls.header.views")}
           </button>
@@ -303,7 +303,7 @@ export function Map3DControls({
               onClick={handleResetFilters}
               title={t("common:tooltips.resetAllFilters")}
               aria-label={t("common:tooltips.resetAllFilters")}
-              className="text-white/60 hover:text-red-400 text-[9px] font-mono uppercase tracking-widest transition-colors border border-white/10 hover:border-red-400/40 rounded px-1.5 py-0.5"
+              className="text-white/60 hover:text-red-400 text-[12px] font-mono uppercase tracking-wide transition-colors border border-white/10 hover:border-red-400/40 rounded px-1.5 py-0.5"
             >
               {t("common:actions.reset")}
             </button>
@@ -313,7 +313,7 @@ export function Map3DControls({
               onClick={disableAllLayers}
               title={t("common:tooltips.turnOffAllLayers")}
               aria-label={t("common:tooltips.turnOffAllLayers")}
-              className="text-white/60 hover:text-red-400 text-[9px] font-mono uppercase tracking-widest transition-colors border border-white/10 hover:border-red-400/40 rounded px-1.5 py-0.5"
+              className="text-white/60 hover:text-red-400 text-[12px] font-mono uppercase tracking-wide transition-colors border border-white/10 hover:border-red-400/40 rounded px-1.5 py-0.5"
             >
               {t("controls.header.layersOff")}
             </button>
@@ -323,13 +323,13 @@ export function Map3DControls({
               onClick={() => { clearPlumeTraces(); clearPlumeHistory(); }}
               title={t("common:tooltips.hideAllPlumes")}
               aria-label={t("common:tooltips.hideAllPlumes")}
-              className="text-white/60 hover:text-red-400 text-[9px] font-mono uppercase tracking-widest transition-colors border border-white/10 hover:border-red-400/40 rounded px-1.5 py-0.5"
+              className="text-white/60 hover:text-red-400 text-[12px] font-mono uppercase tracking-wide transition-colors border border-white/10 hover:border-red-400/40 rounded px-1.5 py-0.5"
             >
               {t("controls.header.plumesOff")}
             </button>
           )}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 shrink-0">
           <LanguageSwitcher />
           <button onClick={() => setOpen(false)} aria-label={t("common:tooltips.closeLayersPanel")} className="text-white/65 hover:text-white text-sm leading-none transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2">×</button>
         </div>
@@ -349,22 +349,22 @@ export function Map3DControls({
           return (
             <div className="mb-1 rounded bg-white/[0.03] border border-white/[0.06] px-2 py-1.5">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-white/65">
+                <span className="text-[12px] font-mono uppercase tracking-widest text-white/65">
                   {t("plumes.activeDriftHeading")} ({byFloat.size})
                 </span>
                 <button
                   onClick={clearPlumeTraces}
-                  className="text-[10px] font-mono uppercase tracking-widest text-white/60 hover:text-red-400 transition-colors"
+                  className="text-[12px] font-mono uppercase tracking-widest text-white/60 hover:text-red-400 transition-colors"
                 >
                   {t("plumes.clearAll")}
                 </button>
               </div>
               <ul className="space-y-0.5">
                 {[...byFloat.entries()].map(([floatId, count]) => (
-                  <li key={floatId} className="flex items-center gap-2 text-xs text-white/85">
+                  <li key={floatId} className="flex items-center gap-2 text-sm text-white/85">
                     <span className="w-2 h-2 rounded-sm shrink-0" style={{ backgroundColor: "rgb(214,164,64)" }} />
                     <span className="font-mono flex-1 truncate">{floatId}</span>
-                    <span className="text-white/60 font-mono text-[10px]">{t("plumes.segments", { n: count })}</span>
+                    <span className="text-white/60 font-mono text-[12px]">{t("plumes.segments", { n: count })}</span>
                     <button
                       onClick={() => removePlumeTracesByPlatform(floatId)}
                       title={t("plumes.removeOne", { id: floatId })}
@@ -435,11 +435,11 @@ export function Map3DControls({
       {/* Undo toast for filter reset */}
       {undoSnapshot && (
         <div className="absolute bottom-3 left-3 right-3 z-overlay flex items-center justify-between bg-[rgba(10,14,20,0.95)] border border-white/[0.08] rounded px-3 py-1.5 animate-fade-in">
-          <span className="text-white/70 text-xs font-mono">{t("controls.header.filtersReset")}</span>
+          <span className="text-white/70 text-sm font-mono">{t("controls.header.filtersReset")}</span>
           <button
             onClick={handleUndo}
             aria-label={t("common:tooltips.undoFilterReset")}
-            className="text-white/80 hover:text-white/95 text-xs font-mono uppercase tracking-wider transition-colors"
+            className="text-white/80 hover:text-white/95 text-sm font-mono uppercase tracking-wider transition-colors"
           >
             {t("common:actions.undo")}
           </button>

@@ -83,13 +83,13 @@ export function CoralExposurePanel({ props: p }: { props: Record<string, unknown
       </p>
 
       {pointLoading ? (
-        <p className="text-white/60 text-xs animate-pulse">Loading…</p>
+        <p className="text-white/60 text-sm animate-pulse">Loading…</p>
       ) : !point || !point.found ? (
-        <p className="text-white/60 text-xs">No data at this location.</p>
+        <p className="text-white/60 text-sm">No data at this location.</p>
       ) : (
         <Section title="This cell">
           <div className="overflow-x-auto rounded border border-white/10">
-            <table className="w-full text-[11px] font-mono">
+            <table className="w-full text-[13px] font-mono">
               <tbody>
                 <tr className="odd:bg-white/[0.025]">
                   <td className="px-2 py-0.5 text-white/85">State</td>
@@ -138,13 +138,13 @@ export function CoralExposurePanel({ props: p }: { props: Record<string, unknown
 
       <Section title="Regional summary (suitability-weighted)">
         {summaryLoading ? (
-          <p className="text-white/60 text-xs animate-pulse">Loading…</p>
+          <p className="text-white/60 text-sm animate-pulse">Loading…</p>
         ) : !summary ? (
-          <p className="text-white/60 text-xs">Summary unavailable.</p>
+          <p className="text-white/60 text-sm">Summary unavailable.</p>
         ) : (
           <>
             <div className="overflow-x-auto rounded border border-white/10 mb-2">
-              <table className="w-full text-[11px] font-mono">
+              <table className="w-full text-[13px] font-mono">
                 <tbody>
                   <tr className="odd:bg-white/[0.025]">
                     <td className="px-2 py-0.5 text-white/85">Exposed (any corrosive)</td>
@@ -161,9 +161,9 @@ export function CoralExposurePanel({ props: p }: { props: Record<string, unknown
                 </tbody>
               </table>
             </div>
-            <p className="text-[11px] text-white/60 mb-1">Threshold sensitivity (suitability cutoff):</p>
+            <p className="text-[13px] text-white/60 mb-1">Threshold sensitivity (suitability cutoff):</p>
             <div className="overflow-x-auto rounded border border-white/10">
-              <table className="w-full text-[11px] font-mono">
+              <table className="w-full text-[13px] font-mono">
                 <thead className="sticky top-0 bg-black/70 text-white/70">
                   <tr>
                     <th className="text-left px-2 py-1 font-normal">Cutoff</th>
@@ -190,12 +190,12 @@ export function CoralExposurePanel({ props: p }: { props: Record<string, unknown
 
       {(point?.citation ?? summary?.citation) && (
         <div className="mt-3 rounded border border-orange-500/30 bg-orange-500/10 px-2 py-1.5">
-          <p className="text-[10px] font-semibold text-orange-300 mb-0.5">Citation required</p>
-          <p className="text-[11px] text-white/75 leading-relaxed break-words">{point?.citation ?? summary?.citation}</p>
+          <p className="text-[12px] font-semibold text-orange-300 mb-0.5">Citation required</p>
+          <p className="text-[13px] text-white/75 leading-relaxed break-words">{point?.citation ?? summary?.citation}</p>
         </div>
       )}
 
-      <p className="text-[11px] text-white/65 mt-2">
+      <p className="text-[13px] text-white/65 mt-2">
         Source:{" "}
         <a
           href="https://www.glodap.info"

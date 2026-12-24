@@ -37,7 +37,7 @@ export function PermafrostThawRow({ expandedFilter, toggleExpand, toggle, flyToL
                 onExpandToggle={() => toggleExpand("permafrost-thaw")}
                 filterContent={
                   <>
-                    <div className="text-white/65 text-[13px] mb-0.5 flex items-center justify-between">
+                    <div className="text-white/65 text-[14px] mb-0.5 flex items-center justify-between">
                       <span>{t("controls.source", "Source")}</span>
                       <FilterResetLink show={permafrostSourceFilters.size > 0}
                         onReset={() => permafrostSourceFilters.forEach(togglePermafrostSourceFilter)} />
@@ -47,12 +47,12 @@ export function PermafrostThawRow({ expandedFilter, toggleExpand, toggle, flyToL
                       return (
                         <button key={key} onClick={() => togglePermafrostSourceFilter(key)}
                           aria-label={`Toggle ${label}`} aria-pressed={!disabled}
-                          className={`flex items-center gap-1.5 w-full text-left text-[13px] py-0.5 transition-opacity ${disabled ? "opacity-60" : "opacity-100"}`}>
+                          className={`flex items-center gap-1.5 w-full text-left text-[14px] py-0.5 transition-opacity ${disabled ? "opacity-60" : "opacity-100"}`}>
                           <span className={disabled ? "text-white/70" : "text-white"}>{label}</span>
                         </button>
                       );
                     })}
-                    <div className="text-white/65 text-[13px] mt-2 mb-0.5 flex items-center justify-between">
+                    <div className="text-white/65 text-[14px] mt-2 mb-0.5 flex items-center justify-between">
                       <span>{t("controls.thawType", "Thaw type")}</span>
                       <FilterResetLink
                         show={thawTypeFilters.size > 0}
@@ -64,12 +64,12 @@ export function PermafrostThawRow({ expandedFilter, toggleExpand, toggle, flyToL
                       return (
                         <button key={key} onClick={() => toggleThawTypeFilter(key)}
                           aria-label={`Toggle ${label}`} aria-pressed={!disabled}
-                          className={`flex items-center gap-1.5 w-full text-left text-[13px] py-0.5 transition-opacity ${disabled ? "opacity-60" : "opacity-100"}`}>
+                          className={`flex items-center gap-1.5 w-full text-left text-[14px] py-0.5 transition-opacity ${disabled ? "opacity-60" : "opacity-100"}`}>
                           <span className={disabled ? "text-white/70" : "text-white"}>{label}</span>
                         </button>
                       );
                     })}
-                    <div className="text-white/65 text-[13px] mt-2 mb-0.5 flex items-center justify-between">
+                    <div className="text-white/65 text-[14px] mt-2 mb-0.5 flex items-center justify-between">
                       <span>{t("controls.featureCategory", "Feature category")}</span>
                       <FilterResetLink
                         show={thawCategoryFilters.size > 0}
@@ -81,7 +81,7 @@ export function PermafrostThawRow({ expandedFilter, toggleExpand, toggle, flyToL
                       return (
                         <button key={key} onClick={() => toggleThawCategoryFilter(key)}
                           aria-label={`Toggle ${label}`} aria-pressed={!disabled}
-                          className={`flex items-center gap-1.5 w-full text-left text-[13px] py-0.5 transition-opacity ${disabled ? "opacity-60" : "opacity-100"}`}>
+                          className={`flex items-center gap-1.5 w-full text-left text-[14px] py-0.5 transition-opacity ${disabled ? "opacity-60" : "opacity-100"}`}>
                           <span className="w-2 h-2 rounded-full flex-shrink-0 border"
                             style={{ backgroundColor: disabled ? "transparent" : hex, borderColor: hex }} />
                           <span className={disabled ? "text-white/70" : "text-white"}>{label}</span>

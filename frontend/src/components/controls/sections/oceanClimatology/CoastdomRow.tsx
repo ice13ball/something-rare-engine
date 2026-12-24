@@ -15,7 +15,7 @@ interface Props {
 }
 
 const SELECT_CLS =
-  "bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40";
+  "bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40";
 
 export function CoastdomRow({ expandedFilter, toggleExpand, toggle, flyToLayer }: Props) {
   const activeLayers = useMapStore((s) => s.activeLayers);
@@ -53,7 +53,7 @@ export function CoastdomRow({ expandedFilter, toggleExpand, toggle, flyToLayer }
       filterContent={
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">
+            <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">
               {t("layers.coastdom.yearFilter.title" as any)}
             </span>
             <FilterResetLink
@@ -83,12 +83,12 @@ export function CoastdomRow({ expandedFilter, toggleExpand, toggle, flyToLayer }
                   {years.map((y) => <option key={y} value={y}>{y}</option>)}
                 </select>
               </div>
-              <p className="text-[11px] text-white/60 leading-snug">
+              <p className="text-[13px] text-white/60 leading-snug">
                 {t("layers.coastdom.yearFilter.undatedNote" as any)}
               </p>
             </>
           ) : (
-            <p className="text-[11px] text-white/60 leading-snug">
+            <p className="text-[13px] text-white/60 leading-snug">
               {t("layers.coastdom.yearFilter.unavailable" as any)}
             </p>
           )}

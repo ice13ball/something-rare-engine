@@ -157,8 +157,8 @@ function SeriesRow({ s, variable }: { s: HistorySeries; variable: string }) {
     <div className="py-1.5 border-b border-white/5 last:border-0" data-testid="oceansites-series">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          {s.depth_m != null && <p className="text-white/90 text-[14px] font-mono">{s.depth_m} m</p>}
-          <p className="text-white/65 text-[13px]">{day(first)} – {day(last)}</p>
+          {s.depth_m != null && <p className="text-white/90 text-[15px] font-mono">{s.depth_m} m</p>}
+          <p className="text-white/65 text-[14px]">{day(first)} – {day(last)}</p>
         </div>
         {pts.length > 0 && (
           <Sparkline
@@ -170,14 +170,14 @@ function SeriesRow({ s, variable }: { s: HistorySeries; variable: string }) {
         )}
       </div>
       {vals.length > 0 && (
-        <p className="text-white/70 text-[13px] font-mono">
+        <p className="text-white/70 text-[14px] font-mono">
           {t("oceansites.historyRange", { min: fmt(Math.min(...vals)), max: fmt(Math.max(...vals)) })}
         </p>
       )}
-      <p className="text-white/60 text-[13px]">
+      <p className="text-white/60 text-[14px]">
         {t("oceansites.historyPlotted", { plotted: pts.length, total: s.n_total_measurements })}
       </p>
-      {flags.map(f => <p key={f} className="text-orange-300/80 text-[13px]">{f}</p>)}
+      {flags.map(f => <p key={f} className="text-orange-300/80 text-[14px]">{f}</p>)}
     </div>
   );
 }
@@ -255,13 +255,13 @@ export function OceansitesHistory({ properties: p }: { properties: Record<string
       )}
 
       {state.kind === "loading" && (
-        <p className="text-white/65 text-[13px] italic mt-1">{t("oceansites.historyLoading")}</p>
+        <p className="text-white/65 text-[14px] italic mt-1">{t("oceansites.historyLoading")}</p>
       )}
       {state.kind === "error" && (
-        <p className="text-orange-300 text-[13px] mt-1" role="alert">{t("oceansites.historyError")}</p>
+        <p className="text-orange-300 text-[14px] mt-1" role="alert">{t("oceansites.historyError")}</p>
       )}
       {data && data.series.length === 0 && (
-        <p className="text-white/65 text-[13px] italic mt-1">{t("oceansites.historyEmpty")}</p>
+        <p className="text-white/65 text-[14px] italic mt-1">{t("oceansites.historyEmpty")}</p>
       )}
 
       {data && data.series.length > 0 && (
@@ -272,8 +272,8 @@ export function OceansitesHistory({ properties: p }: { properties: Record<string
             const distinct = new Set(g.series.map(s => s.depth_m).filter(d => d != null)).size;  // depths_available lists numeric depths only
             return (
               <div key={g.key} className="mt-3" data-testid="oceansites-variable">
-                <p className="text-white/90 text-[14px] font-sans">{g.label}</p>
-                <p className="text-white/65 text-[13px]">
+                <p className="text-white/90 text-[15px] font-sans">{g.label}</p>
+                <p className="text-white/65 text-[14px]">
                   {g.units ? t("oceansites.historyUnits", { units: g.units }) : t("oceansites.historyNoUnits")}
                   {available > distinct && <> · {t("oceansites.historyDepthsShown", { shown: distinct, total: available })}</>}
                 </p>
@@ -287,14 +287,14 @@ export function OceansitesHistory({ properties: p }: { properties: Record<string
             <button
               type="button"
               onClick={() => setShowAll(v => !v)}
-              className="mt-3 text-cyan-300 hover:text-cyan-200 text-[13px] underline underline-offset-2"
+              className="mt-3 text-cyan-300 hover:text-cyan-200 text-[14px] underline underline-offset-2"
             >
               {showAll ? t("oceansites.historyShowFewer") : t("oceansites.historyShowAll", { count: groups.length })}
             </button>
           )}
           <div className="mt-3 pt-2 border-t border-white/5">
-            <p className="text-white/65 text-[13px] uppercase tracking-widest mb-1">{t("oceansites.historyCitationTitle")}</p>
-            {citations.map(c => <p key={c} className="text-white/70 text-[13px] leading-relaxed mb-1">{c}</p>)}
+            <p className="text-white/65 text-[14px] uppercase tracking-widest mb-1">{t("oceansites.historyCitationTitle")}</p>
+            {citations.map(c => <p key={c} className="text-white/70 text-[14px] leading-relaxed mb-1">{c}</p>)}
           </div>
         </>
       )}

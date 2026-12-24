@@ -85,7 +85,7 @@ export function FeedbackModal({ onClose, initialKind = "suggestion" }: { onClose
       <div className="relative bg-[#0d1117] border border-white/10 rounded-xl shadow-2xl w-full max-w-lg flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3 border-b border-white/10 flex-shrink-0">
-          <span className="text-white/90 text-xs font-semibold uppercase tracking-wider">
+          <span className="text-white/90 text-sm font-semibold uppercase tracking-wider">
             Tell me what you think
           </span>
           <button
@@ -101,19 +101,19 @@ export function FeedbackModal({ onClose, initialKind = "suggestion" }: { onClose
             <div className="text-center py-6 space-y-3">
               <p className="text-2xl">🙏</p>
               <p className="text-white/90 text-sm font-medium">Thanks — got it.</p>
-              <p className="text-white/70 text-xs leading-relaxed">
+              <p className="text-white/70 text-sm leading-relaxed">
                 I read every one. If you left an email, I'll get back to you.
               </p>
               <button
                 onClick={onClose}
-                className="mt-2 px-4 py-1.5 rounded bg-white/10 hover:bg-white/15 text-white/85 text-xs transition-colors"
+                className="mt-2 px-4 py-1.5 rounded bg-white/10 hover:bg-white/15 text-white/85 text-sm transition-colors"
               >
                 Close
               </button>
             </div>
           ) : (
             <>
-              <p className="text-white/70 text-xs leading-relaxed">
+              <p className="text-white/70 text-sm leading-relaxed">
                 This is a one-person project. Whether something's broken, something works
                 really well, or you have an idea I haven't thought of — I genuinely want to hear it.
               </p>
@@ -124,7 +124,7 @@ export function FeedbackModal({ onClose, initialKind = "suggestion" }: { onClose
                   <button
                     key={k.id}
                     onClick={() => setKind(k.id)}
-                    className={`flex-1 flex flex-col items-center gap-1 py-2 px-1 rounded-lg border text-xs transition-colors ${
+                    className={`flex-1 flex flex-col items-center gap-1 py-2 px-1 rounded-lg border text-sm transition-colors ${
                       kind === k.id
                         ? "border-white/30 bg-white/8 text-white/90"
                         : "border-white/10 text-white/60 hover:border-white/20 hover:text-white/75"
@@ -146,12 +146,12 @@ export function FeedbackModal({ onClose, initialKind = "suggestion" }: { onClose
                 placeholder={kind === "api_key"
                   ? "Tell me a bit about your use case (institution, what data, roughly how often) and I'll set you up with a key."
                   : "What happened, what you expected, or what you'd like to see…"}
-                className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white/90 placeholder-white/20 resize-none focus:outline-none focus:border-white/25 transition-colors"
+                className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white/90 placeholder-white/20 resize-none focus:outline-none focus:border-white/25 transition-colors"
               />
 
               {/* Contact */}
               <div>
-                <label className="text-white/60 text-[10px] font-mono uppercase tracking-wider block mb-1">
+                <label className="text-white/60 text-[12px] font-mono uppercase tracking-wider block mb-1">
                   Email — optional, only if you want a reply
                 </label>
                 <input
@@ -160,7 +160,7 @@ export function FeedbackModal({ onClose, initialKind = "suggestion" }: { onClose
                   onChange={e => setContact(e.target.value)}
                   maxLength={200}
                   placeholder="you@example.com or leave blank"
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white/90 placeholder-white/20 focus:outline-none focus:border-white/25 transition-colors"
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white/90 placeholder-white/20 focus:outline-none focus:border-white/25 transition-colors"
                 />
               </div>
 
@@ -176,7 +176,7 @@ export function FeedbackModal({ onClose, initialKind = "suggestion" }: { onClose
               />
 
               {state === "error" && (
-                <p className="text-red-400/70 text-xs">
+                <p className="text-red-400/70 text-sm">
                   {errorMessage
                     ? `Couldn't send: ${errorMessage} — please adjust and try again.`
                     : "Something went wrong — please try again."}
@@ -186,7 +186,7 @@ export function FeedbackModal({ onClose, initialKind = "suggestion" }: { onClose
               <button
                 onClick={submit}
                 disabled={state === "sending" || !message.trim()}
-                className="w-full py-2 rounded-lg bg-white/10 hover:bg-white/15 disabled:opacity-40 disabled:cursor-not-allowed text-white/90 text-xs font-medium transition-colors"
+                className="w-full py-2 rounded-lg bg-white/10 hover:bg-white/15 disabled:opacity-40 disabled:cursor-not-allowed text-white/90 text-sm font-medium transition-colors"
               >
                 {state === "sending" ? "Sending…" : "Send"}
               </button>

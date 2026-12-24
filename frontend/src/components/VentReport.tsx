@@ -111,41 +111,41 @@ export function VentReport() {
       {!data.region && <div className="mb-8" />}
 
       <section className="mb-8 p-4 bg-white/5 rounded-xl border border-white/10">
-        <h2 className="text-xs uppercase tracking-widest text-white/65 mb-3">Physical</h2>
+        <h2 className="text-sm uppercase tracking-widest text-white/65 mb-3">Physical</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
           <div>
-            <p className="text-white/65 text-xs mb-0.5">Depth</p>
+            <p className="text-white/65 text-sm mb-0.5">Depth</p>
             <p>{data.min_depth_m != null && data.depth_m != null && data.min_depth_m !== data.depth_m
               ? `${data.min_depth_m.toFixed(0)}–${data.depth_m.toFixed(0)} m`
               : data.depth_m != null ? `${data.depth_m.toFixed(0)} m` : "—"}</p>
           </div>
           <div>
-            <p className="text-white/65 text-xs mb-0.5">Max Temperature</p>
+            <p className="text-white/65 text-sm mb-0.5">Max Temperature</p>
             <p>{data.max_temp_c != null
               ? `${data.max_temp_c.toFixed(0)} °C${data.temp_category ? ` (${data.temp_category})` : ""}`
               : data.temp_category ?? "—"}</p>
           </div>
           <div>
-            <p className="text-white/65 text-xs mb-0.5">Tectonic Setting</p>
+            <p className="text-white/65 text-sm mb-0.5">Tectonic Setting</p>
             <p>{data.tectonic_setting ?? "—"}</p>
           </div>
           <div>
-            <p className="text-white/65 text-xs mb-0.5">Latitude</p>
+            <p className="text-white/65 text-sm mb-0.5">Latitude</p>
             <p>{data.latitude.toFixed(5)}°</p>
           </div>
           <div>
-            <p className="text-white/65 text-xs mb-0.5">Longitude</p>
+            <p className="text-white/65 text-sm mb-0.5">Longitude</p>
             <p>{data.longitude.toFixed(5)}°</p>
           </div>
           {data.discovery_year && (
             <div>
-              <p className="text-white/65 text-xs mb-0.5">Discovered</p>
+              <p className="text-white/65 text-sm mb-0.5">Discovered</p>
               <p className="text-sm">{data.discovery_year}</p>
             </div>
           )}
           {data.full_spreading_rate_mm_a != null && (
             <div>
-              <p className="text-white/65 text-xs mb-0.5">Full Spreading Rate</p>
+              <p className="text-white/65 text-sm mb-0.5">Full Spreading Rate</p>
               <p className="text-sm">{data.full_spreading_rate_mm_a} mm/a</p>
             </div>
           )}
@@ -154,16 +154,16 @@ export function VentReport() {
 
       {(data.discovery_references || data.other_references) && (
         <section className="mb-8 p-4 bg-white/5 rounded-xl border border-white/10">
-          <h2 className="text-xs uppercase tracking-widest text-white/65 mb-3">References</h2>
+          <h2 className="text-sm uppercase tracking-widest text-white/65 mb-3">References</h2>
           {data.discovery_references && (
             <div className="mb-3">
-              <p className="text-white/65 text-xs mb-0.5">Discovery reference</p>
+              <p className="text-white/65 text-sm mb-0.5">Discovery reference</p>
               <p className="text-sm text-white/85 leading-relaxed">{data.discovery_references}</p>
             </div>
           )}
           {data.other_references && (
             <div>
-              <p className="text-white/65 text-xs mb-0.5">Other references</p>
+              <p className="text-white/65 text-sm mb-0.5">Other references</p>
               <p className="text-sm text-white/85 leading-relaxed">{data.other_references}</p>
             </div>
           )}
@@ -172,20 +172,20 @@ export function VentReport() {
 
       {data.description_notes && (
         <section className="mb-8 p-4 bg-white/5 rounded-xl border border-white/10">
-          <h2 className="text-xs uppercase tracking-widest text-white/65 mb-3">Field Description (source notes)</h2>
+          <h2 className="text-sm uppercase tracking-widest text-white/65 mb-3">Field Description (source notes)</h2>
           <p className="text-sm text-white/80 leading-relaxed">{data.description_notes}</p>
         </section>
       )}
 
       {data.biology_notes && (
         <section className="mb-8 p-4 bg-white/5 rounded-xl border border-white/10">
-          <h2 className="text-xs uppercase tracking-widest text-white/65 mb-3">Biology Notes</h2>
+          <h2 className="text-sm uppercase tracking-widest text-white/65 mb-3">Biology Notes</h2>
           <p className="text-sm text-white/80 leading-relaxed">{data.biology_notes}</p>
         </section>
       )}
 
       <section className="mb-8">
-        <h2 className="text-xs uppercase tracking-widest text-white/65 mb-3">
+        <h2 className="text-sm uppercase tracking-widest text-white/65 mb-3">
           ChEssBase Species ({data.chess_count})
         </h2>
         {data.chess_species.length === 0 ? (
@@ -194,7 +194,7 @@ export function VentReport() {
           <div className="overflow-x-auto rounded-xl border border-white/10">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-white/65 text-left border-b border-white/10 text-xs uppercase tracking-widest">
+                <tr className="text-white/65 text-left border-b border-white/10 text-sm uppercase tracking-widest">
                   <th className="px-4 py-2">Species</th>
                   <th className="px-4 py-2">Phylum</th>
                   <th className="px-4 py-2">Depth</th>
@@ -219,7 +219,7 @@ export function VentReport() {
       </section>
 
       <section className="mb-8">
-        <h2 className="text-xs uppercase tracking-widest text-white/65 mb-3">
+        <h2 className="text-sm uppercase tracking-widest text-white/65 mb-3">
           Nearby Mining Claims (within 100 km)
         </h2>
         {data.nearby_claims.length === 0 ? (
@@ -230,9 +230,9 @@ export function VentReport() {
               <div key={i} className="flex items-center justify-between p-3 bg-white/5 rounded-xl border border-white/10 text-sm">
                 <div>
                   <p className="font-medium">{c.contractor_name}</p>
-                  <p className="text-white/65 text-xs">{c.resource_type} · {c.isa_id}</p>
+                  <p className="text-white/65 text-sm">{c.resource_type} · {c.isa_id}</p>
                 </div>
-                <p className="text-white/80 text-xs flex-shrink-0 ml-4">{c.distance_km} km</p>
+                <p className="text-white/80 text-sm flex-shrink-0 ml-4">{c.distance_km} km</p>
               </div>
             ))}
           </div>
@@ -241,7 +241,7 @@ export function VentReport() {
 
       {data.source_url && (
         <section>
-          <h2 className="text-xs uppercase tracking-widest text-white/65 mb-3">Source</h2>
+          <h2 className="text-sm uppercase tracking-widest text-white/65 mb-3">Source</h2>
           <a
             href={data.source_url}
             target="_blank"

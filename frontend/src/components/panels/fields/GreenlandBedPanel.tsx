@@ -38,16 +38,16 @@ export function GreenlandBedPanel({ props: p }: { props: Record<string, unknown>
       <Badge label={t("greenlandBed.badge")} color="text-sky-300 border-sky-500/40" />
       <p className="text-sm text-white/80 mb-3">{lat.toFixed(3)}°, {lon.toFixed(3)}°</p>
       <a href={greenlandBedMethodHref(i18n.resolvedLanguage)} target="_blank" rel="noopener"
-        className="inline-block text-[13px] mb-3 text-sky-400 hover:underline">
+        className="inline-block text-[14px] mb-3 text-sky-400 hover:underline">
         {t("greenlandBed.howMade")} <span aria-hidden="true">↗</span>
       </a>
 
-      {state === "loading" && <p className="text-white/60 text-xs animate-pulse">{t("greenlandBed.loading")}</p>}
-      {state === "failed" && <p className="text-white/80 text-xs">{t("greenlandBed.failed")}</p>}
-      {typeof state === "object" && !cell && <p className="text-white/80 text-xs">{t("greenlandBed.notCovered")}</p>}
+      {state === "loading" && <p className="text-white/60 text-sm animate-pulse">{t("greenlandBed.loading")}</p>}
+      {state === "failed" && <p className="text-white/80 text-sm">{t("greenlandBed.failed")}</p>}
+      {typeof state === "object" && !cell && <p className="text-white/80 text-sm">{t("greenlandBed.notCovered")}</p>}
       {cell && (
         <Section title={t("greenlandBed.cell")}>
-          <table className="w-full text-[12px] rounded border border-white/10">
+          <table className="w-full text-[14px] rounded border border-white/10">
             <tbody>
               {rows.map(([label, value]) => (
                 <tr key={label} className="odd:bg-white/[0.025]">
@@ -57,13 +57,13 @@ export function GreenlandBedPanel({ props: p }: { props: Record<string, unknown>
               ))}
             </tbody>
           </table>
-          <p className="text-[11px] text-white/65 mt-1">{t("greenlandBed.accuracy")}</p>
+          <p className="text-[13px] text-white/65 mt-1">{t("greenlandBed.accuracy")}</p>
         </Section>
       )}
 
       {meta && (
         <Section title={t("greenlandBed.sources")}>
-          <ul className="text-[11px] text-white/75 space-y-1">
+          <ul className="text-[13px] text-white/75 space-y-1">
             {meta.sources.map((s) => (
               <li key={s.url}>
                 {s.role}:{" "}
@@ -73,7 +73,7 @@ export function GreenlandBedPanel({ props: p }: { props: Record<string, unknown>
               </li>
             ))}
           </ul>
-          <p className="text-[11px] text-white/65 mt-2">{meta.acknowledgement}</p>
+          <p className="text-[13px] text-white/65 mt-2">{meta.acknowledgement}</p>
         </Section>
       )}
     </>

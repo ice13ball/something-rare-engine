@@ -67,7 +67,7 @@ export function SampleDate(p: SampleDateProps) {
       {p.campaignName && precision === "campaign" && (
         <span className="text-white/60 ml-1">({p.campaignName})</span>
       )}
-      {p.comment && <span className="block text-white/60 text-[11px] mt-0.5">{p.comment}</span>}
+      {p.comment && <span className="block text-white/60 text-[13px] mt-0.5">{p.comment}</span>}
     </span>
   );
 }

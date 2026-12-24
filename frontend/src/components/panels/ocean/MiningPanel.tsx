@@ -65,8 +65,8 @@ export function MiningPanel({ id }: { id: string }) {
       .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading) return <p className="text-white/60 text-xs animate-pulse">Loading…</p>;
-  if (!data) return <p className="text-white/60 text-xs">No data found.</p>;
+  if (loading) return <p className="text-white/60 text-sm animate-pulse">Loading…</p>;
+  if (!data) return <p className="text-white/60 text-sm">No data found.</p>;
 
   const RESOURCE_COLOR: Record<string, string> = {
     "Polymetallic Manganese Nodules":    "text-cyan-400",
@@ -118,7 +118,7 @@ export function MiningPanel({ id }: { id: string }) {
             try { await fetchPlumeHistory(data.contractor_name); }
             finally { setTracingHistory(false); }
           }}
-          className="w-full text-left text-[13px] py-1.5 px-2 mb-2 rounded border border-orange-400/30 bg-orange-400/10 hover:bg-orange-400/20 disabled:opacity-50 disabled:cursor-not-allowed text-orange-200 transition-colors"
+          className="w-full text-left text-[14px] py-1.5 px-2 mb-2 rounded border border-orange-400/30 bg-orange-400/10 hover:bg-orange-400/20 disabled:opacity-50 disabled:cursor-not-allowed text-orange-200 transition-colors"
         >
           {historyCount > 0
             ? t("concession.plumeHistoryLoaded", { count: historyCount })
@@ -156,7 +156,7 @@ export function MiningPanel({ id }: { id: string }) {
           with nothing inside is misleading. */}
       {species.length > 0 && (
         <div className="mb-4 border-t border-orange-500/20 pt-3">
-          <p className="text-orange-300 text-[14px] font-medium mb-1">
+          <p className="text-orange-300 text-[15px] font-medium mb-1">
             {t("concession.biodiversitySpeciesCount", { count: species.length })}
           </p>
           {data.resource_type && (
@@ -173,10 +173,10 @@ export function MiningPanel({ id }: { id: string }) {
           {speciesExpanded && (
             <ul className="space-y-2 max-h-36 overflow-y-auto custom-scrollbar">
               {species.map((s: any) => (
-                <li key={s.scientific_name} className="text-[14px]">
+                <li key={s.scientific_name} className="text-[15px]">
                   <span className="text-white italic">{s.scientific_name}</span>
                   {s.vernacular_name && <span className="text-white/60 ml-1">({s.vernacular_name})</span>}
-                  {s.phylum && <div className="text-white/60 text-[13px]">{[s.phylum, s.class_name].filter(Boolean).join(" › ")}</div>}
+                  {s.phylum && <div className="text-white/60 text-[14px]">{[s.phylum, s.class_name].filter(Boolean).join(" › ")}</div>}
                 </li>
               ))}
             </ul>
@@ -187,7 +187,7 @@ export function MiningPanel({ id }: { id: string }) {
       {/* Vent conflicts */}
       {conflicts.length > 0 && (
         <div className="mb-4 border-t border-red-500/20 pt-3">
-          <p className="text-red-300 text-[14px] font-medium mb-1">
+          <p className="text-red-300 text-[15px] font-medium mb-1">
             {t("concession.ventConflictsCount", { count: conflicts.length })}
           </p>
           <BodyText className="mb-2">{t("concession.ventConflictsBody")}</BodyText>
@@ -195,7 +195,7 @@ export function MiningPanel({ id }: { id: string }) {
             {conflicts.map((v, i) => {
               const coords = getVentCoords(v.vent_name);
               return (
-                <li key={i} className="text-[14px] flex items-start gap-1.5">
+                <li key={i} className="text-[15px] flex items-start gap-1.5">
                   <span className={`mt-0.5 flex-shrink-0 w-1.5 h-1.5 rounded-full ${isActiveVentStatus(v.vent_status) ? "bg-red-400" : "bg-white/30"}`} />
                   <span>
                     {flyTo && coords ? (
@@ -218,7 +218,7 @@ export function MiningPanel({ id }: { id: string }) {
       {/* Argo floats */}
       {argoFloats.length > 0 && (
         <div className="mb-4 border-t border-pink-500/20 pt-3">
-          <p className="text-pink-300 text-[14px] font-medium mb-1">
+          <p className="text-pink-300 text-[15px] font-medium mb-1">
             {t("concession.argoFloatsCount", { count: argoFloats.length })}
           </p>
           <BodyText className="mb-2">{t("concession.argoFloatsBody")}</BodyText>
@@ -237,7 +237,7 @@ export function MiningPanel({ id }: { id: string }) {
                 const temp = p.surface_temp_c != null ? `${Number(p.surface_temp_c).toFixed(1)}°C` : null;
                 const coords = f.geometry?.coordinates as [number, number] | undefined;
                 return (
-                  <li key={p.profile_id || i} className="text-[14px] text-white/85">
+                  <li key={p.profile_id || i} className="text-[15px] text-white/85">
                     {flyTo && coords ? (
                       <button onClick={() => flyTo(coords[0], coords[1])} className="text-pink-300/80 font-mono hover:text-pink-200 underline decoration-dotted">
                         {p.platform_id}
@@ -258,7 +258,7 @@ export function MiningPanel({ id }: { id: string }) {
       {/* ONC observatories nearby */}
       {oncStations.length > 0 && (
         <div className="mb-4 border-t border-teal-500/20 pt-3">
-          <p className="text-teal-300 text-[14px] font-medium mb-1">
+          <p className="text-teal-300 text-[15px] font-medium mb-1">
             {t("concession.oncStationsCount", { count: oncStations.length })}
           </p>
           <BodyText className="mb-2">{t("concession.oncStationsBody")}</BodyText>
@@ -274,7 +274,7 @@ export function MiningPanel({ id }: { id: string }) {
                 const p = f.properties;
                 const coords = f.geometry?.coordinates as [number, number] | undefined;
                 return (
-                  <li key={p.location_code ?? i} className="text-[14px] flex items-center gap-1.5">
+                  <li key={p.location_code ?? i} className="text-[15px] flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-teal-400 flex-shrink-0" />
                     {flyTo && coords ? (
                       <button onClick={() => flyTo(coords[0], coords[1])} className="text-white/90 hover:text-white underline decoration-dotted">
@@ -289,14 +289,14 @@ export function MiningPanel({ id }: { id: string }) {
               })}
             </ul>
           )}
-          <p className="text-white/55 text-[13px] mt-1.5">Source: ONC Oceans 3.0 — CC BY 4.0</p>
+          <p className="text-white/55 text-[14px] mt-1.5">Source: ONC Oceans 3.0 — CC BY 4.0</p>
         </div>
       )}
 
       {/* OceanSITES moorings nearby */}
       {oceansitesMoorings.length > 0 && (
         <div className="mb-4 border-t border-cyan-500/20 pt-3">
-          <p className="text-cyan-300 text-[14px] font-medium mb-1">
+          <p className="text-cyan-300 text-[15px] font-medium mb-1">
             {t("concession.oceansitesMooringsCount", { count: oceansitesMoorings.length })}
           </p>
           <BodyText className="mb-2">{t("concession.oceansitesMooringsBody")}</BodyText>
@@ -312,7 +312,7 @@ export function MiningPanel({ id }: { id: string }) {
                 const p = f.properties;
                 const coords = f.geometry?.coordinates as [number, number] | undefined;
                 return (
-                  <li key={p.ref ?? i} className="text-[14px] flex items-center gap-1.5">
+                  <li key={p.ref ?? i} className="text-[15px] flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0" />
                     {flyTo && coords ? (
                       <button onClick={() => flyTo(coords[0], coords[1])} className="text-white/90 hover:text-white underline decoration-dotted">
@@ -321,20 +321,20 @@ export function MiningPanel({ id }: { id: string }) {
                     ) : (
                       <span className="text-white/90">{p.name || p.ref}</span>
                     )}
-                    {p.network && <span className="text-white/60 ml-1 text-[13px]">{p.network}</span>}
+                    {p.network && <span className="text-white/60 ml-1 text-[14px]">{p.network}</span>}
                   </li>
                 );
               })}
             </ul>
           )}
-          <p className="text-white/55 text-[13px] mt-1.5">Source: OceanSITES via OceanOPS (© OceanOPS, non-commercial use with attribution) / NDBC</p>
+          <p className="text-white/55 text-[14px] mt-1.5">Source: OceanSITES via OceanOPS (© OceanOPS, non-commercial use with attribution) / NDBC</p>
         </div>
       )}
 
       {/* Noise risk cells nearby */}
       {noiseCells.length > 0 && (
         <div className="mb-4 border-t border-orange-500/20 pt-3">
-          <p className="text-white/85 text-[14px] font-medium mb-1">
+          <p className="text-white/85 text-[15px] font-medium mb-1">
             {t("concession.noiseCellsCount", { count: noiseCells.length })}
           </p>
           <BodyText className="mb-2">{t("concession.noiseCellsBody")}</BodyText>
@@ -354,19 +354,19 @@ export function MiningPanel({ id }: { id: string }) {
                   minimal: "text-white/60", data_gap: "text-slate-400",
                 };
                 return (
-                  <li key={p.cell_key ?? i} className="text-[14px] flex items-center gap-1.5">
+                  <li key={p.cell_key ?? i} className="text-[15px] flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
                     <span className={`font-medium ${LEVEL_COLOR[p.risk_level] ?? "text-white/70"}`}>
                       {(p.risk_level ?? "unknown").toUpperCase().replace("_", " ")}
                     </span>
-                    <span className="text-white/65 text-[13px]">index {Number(p.risk_index ?? 0).toFixed(2)}</span>
-                    {p.max_species && <span className="text-white/60 text-[13px] truncate">{p.max_species}</span>}
+                    <span className="text-white/65 text-[14px]">index {Number(p.risk_index ?? 0).toFixed(2)}</span>
+                    {p.max_species && <span className="text-white/60 text-[14px] truncate">{p.max_species}</span>}
                   </li>
                 );
               })}
             </ul>
           )}
-          <p className="text-white/55 text-[13px] mt-1.5">Source: ICES Registry · EMODnet Physics · OBIS-SEAMAP</p>
+          <p className="text-white/55 text-[14px] mt-1.5">Source: ICES Registry · EMODnet Physics · OBIS-SEAMAP</p>
         </div>
       )}
 
@@ -381,7 +381,7 @@ export function MiningPanel({ id }: { id: string }) {
           />
           <button
             onClick={() => setChessExpanded((e: boolean) => !e)}
-            className="text-white/65 hover:text-white/85 text-[14px] mt-1 transition-colors"
+            className="text-white/65 hover:text-white/85 text-[15px] mt-1 transition-colors"
           >
             {chessSites.length} site{chessSites.length !== 1 ? "s" : ""} within 10 km {chessExpanded ? "▲" : "▼"}
           </button>
@@ -390,7 +390,7 @@ export function MiningPanel({ id }: { id: string }) {
               {chessSites.map((s: any, i: number) => {
                 const props = s.properties ?? {};
                 return (
-                  <li key={i} className="text-[13px] text-white/80">
+                  <li key={i} className="text-[14px] text-white/80">
                     <span>{props.locality ?? "Unknown site"}</span>
                   </li>
                 );
@@ -425,7 +425,7 @@ export function MiningPanel({ id }: { id: string }) {
               useMapStore.getState().updateReportJob(data.isa_id, "failed", msg);
             });
           }}
-          className="w-full mt-2 text-center py-1.5 px-3 text-[14px] rounded-lg bg-white/[0.06] border border-white/15 text-white/85 hover:bg-white/10 hover:text-white/95 transition-colors"
+          className="w-full mt-2 text-center py-1.5 px-3 text-[15px] rounded-lg bg-white/[0.06] border border-white/15 text-white/85 hover:bg-white/10 hover:text-white/95 transition-colors"
         >
           {t("concession.generateReportButton")}
         </button>

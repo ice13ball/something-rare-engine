@@ -20,7 +20,7 @@ interface Props {
 }
 
 const SELECT_CLS =
-  "bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40";
+  "bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40";
 
 export function WoaClimatologyRow({ expandedFilter, setExpandedFilter, toggleExpand, toggle, woaMeta, wodYearBounds, wodLoading = false }: Props) {
   const {
@@ -68,7 +68,7 @@ export function WoaClimatologyRow({ expandedFilter, setExpandedFilter, toggleExp
                   woaMeta ? (
                     <div className="flex flex-col gap-2">
                       <div className="flex flex-col gap-1">
-                        <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.display")}</span>
+                        <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.display")}</span>
                         <div className="flex gap-1">
                           {(pointsAvailable ? ["field", "hexes", "points"] as const : ["field", "hexes"] as const).map((m) => (
                             <button
@@ -76,20 +76,20 @@ export function WoaClimatologyRow({ expandedFilter, setExpandedFilter, toggleExp
                               aria-pressed={woaDisplayMode === m}
                               aria-describedby={m === "points" ? "wod-product-note" : undefined}
                               onClick={() => setWoaDisplayMode(m)}
-                              className={`flex-1 text-[12px] font-mono rounded px-2 py-1 border transition-colors ${woaDisplayMode === m ? "bg-cyan-400/20 border-cyan-400/50 text-cyan-300" : "bg-white/5 border-white/10 text-white/80 hover:bg-white/10"}`}
+                              className={`flex-1 text-[14px] font-mono rounded px-2 py-1 border transition-colors ${woaDisplayMode === m ? "bg-cyan-400/20 border-cyan-400/50 text-cyan-300" : "bg-white/5 border-white/10 text-white/80 hover:bg-white/10"}`}
                             >
                               {m === "field" ? t("controls.fieldLayer.field") : m === "hexes" ? t("controls.fieldLayer.hexagons") : t("controls.fieldLayer.measurements")}
                             </button>
                           ))}
                         </div>
-                        <span className="text-[10px] text-white/55 leading-snug">{t("controls.hexValueHint")}</span>
+                        <span className="text-[12px] text-white/55 leading-snug">{t("controls.hexValueHint")}</span>
                       </div>
                       <div className="flex flex-col gap-1">
-                        <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.variable")}</span>
+                        <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.variable")}</span>
                         <select
                           value={woaVariable}
                           onChange={(e) => setWoaVariable(e.target.value)}
-                          className="w-full bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
+                          className="w-full bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
                         >
                           {woaMeta.variables.map((v) => (
                             <option key={v.key} value={v.key}>
@@ -99,11 +99,11 @@ export function WoaClimatologyRow({ expandedFilter, setExpandedFilter, toggleExp
                         </select>
                       </div>
                       <div className="flex flex-col gap-1">
-                        <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.depth")}</span>
+                        <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.depth")}</span>
                         <select
                           value={woaDepth}
                           onChange={(e) => setWoaDepth(Number(e.target.value))}
-                          className="w-full bg-white/5 text-white/90 text-[12px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
+                          className="w-full bg-white/5 text-white/90 text-[14px] font-mono rounded px-2 py-1 border border-white/10 focus:outline-none focus:border-cyan-400/40"
                         >
                           {woaMeta.depths.map((d) => (
                             <option key={d} value={d}>
@@ -122,30 +122,30 @@ export function WoaClimatologyRow({ expandedFilter, setExpandedFilter, toggleExp
                         const fmt = (n: number) => (Math.abs(n) >= 100 || Number.isInteger(n) ? n.toFixed(0) : n.toFixed(1));
                         return (
                           <div className="flex flex-col gap-1 mt-1">
-                            <span className="text-[11px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.scale", { units: vm.units })}</span>
+                            <span className="text-[13px] font-mono text-white/70 uppercase tracking-wide">{t("controls.fieldLayer.scale", { units: vm.units })}</span>
                             <div className="h-3 w-full rounded-sm border border-white/10" style={{ background: `linear-gradient(to right, ${stops})` }} />
-                            <div className="flex justify-between text-[10px] font-mono text-white/75">
+                            <div className="flex justify-between text-[12px] font-mono text-white/75">
                               <span>{fmt(vm.vmin)}</span>
                               <span>{fmt(mid)}</span>
                               <span>{fmt(vm.vmax)}</span>
                             </div>
                             {vm.key === "nstar" && (
-                              <span className="text-[10px] text-white/55 leading-snug">{t("woaPoint.nstarHint")}</span>
+                              <span className="text-[12px] text-white/55 leading-snug">{t("woaPoint.nstarHint")}</span>
                             )}
                           </div>
                         );
                       })()}
                       {pointsAvailable && (
                         <div className="flex flex-col gap-1 border-t border-white/10 pt-2">
-                          <p id="wod-product-note" className="text-[11px] text-white/60 leading-snug">{t("layers.woaClimatology.points.productNote")}</p>
+                          <p id="wod-product-note" className="text-[13px] text-white/60 leading-snug">{t("layers.woaClimatology.points.productNote")}</p>
                           {pointsOn && (
                             <>
-                              <p className="text-[11px] text-white/60">{t("layers.woaClimatology.points.greyNote", { window: wodWindowLabel(woaDepth) })}</p>
+                              <p className="text-[13px] text-white/60">{t("layers.woaClimatology.points.greyNote", { window: wodWindowLabel(woaDepth) })}</p>
                               {!(WOD_PICK_VARS as readonly string[]).includes(woaVariable) && (
-                                <p className="text-[11px] text-white/60">{t("layers.woaClimatology.points.derivedNote")}</p>)}
+                                <p className="text-[13px] text-white/60">{t("layers.woaClimatology.points.derivedNote")}</p>)}
                               {woaVariable === "nstar" && (
-                                <p className="text-[11px] text-white/60">{t("layers.woaClimatology.points.nstarNote")}</p>)}
-                              {wodLoading && <p className="text-[11px] text-white/50">{t("layers.woaClimatology.points.loading")}</p>}
+                                <p className="text-[13px] text-white/60">{t("layers.woaClimatology.points.nstarNote")}</p>)}
+                              {wodLoading && <p className="text-[13px] text-white/50">{t("layers.woaClimatology.points.loading")}</p>}
                               {bounds && (
                                 <div className="flex items-center gap-2">
                                   <select

@@ -149,25 +149,25 @@ export function OceansitesPanel({ properties: p }: { properties: Record<string, 
               </WarningBanner>
             )}
             {lowered.length > 0 && (
-              <p className="text-xs text-white/60 mt-1">
+              <p className="text-sm text-white/60 mt-1">
                 {t("oceansites.qcLowered", { fields: lowered.join(", "), count: lowered.length })}
               </p>
             )}
             {fetchedAt && (
-              <p className="text-xs text-white/60 mt-1">
+              <p className="text-sm text-white/60 mt-1">
                 Cached {fetchedAt.slice(0, 10)}
               </p>
             )}
           </>
         ) : (
-          <p className="text-xs text-white/65 italic">{t(noObservationsKey(p.status, p.model))}</p>
+          <p className="text-sm text-white/65 italic">{t(noObservationsKey(p.status, p.model))}</p>
         )}
       </Section>
       {Number(p.history_files) > 0 && <OceansitesHistory properties={p} />}
       {/* history_files is 0 only after the matching ran and found nothing; a
           missing value means it was never computed, and then we say nothing. */}
       {p.history_files != null && Number(p.history_files) === 0 && (
-        <p className="text-xs text-white/60 italic mt-2">{t("oceansites.historyNone")}</p>
+        <p className="text-sm text-white/60 italic mt-2">{t("oceansites.historyNone")}</p>
       )}
       <BodyText>{t("oceansites.body")}</BodyText>
       <SourceAttribution link={sourceLinkFor("oceansites-platform", p)} />

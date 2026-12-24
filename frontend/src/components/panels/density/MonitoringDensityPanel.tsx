@@ -178,7 +178,7 @@ export function MonitoringDensityPanel({ properties: p }: { properties: Record<s
 
       <Section title={t("monitoringDensity.sourceBreakdownSectionTitle")}>
         {loadingBreakdown ? (
-          <p className="text-white/60 text-xs py-1">Loading…</p>
+          <p className="text-white/60 text-sm py-1">Loading…</p>
         ) : sources && sources.length > 0 ? (
           <div className="space-y-2 py-0.5">
             {sources.map(({ src, count, samples }) => {
@@ -193,7 +193,7 @@ export function MonitoringDensityPanel({ properties: p }: { properties: Record<s
                     onClick={() => hasSamples ? setExpandedSrc(isExpanded ? null : src) : undefined}
                     disabled={!hasSamples}
                   >
-                    <div className="flex justify-between text-xs mb-0.5">
+                    <div className="flex justify-between text-sm mb-0.5">
                       <span className="text-white/80 truncate group-hover:text-white/90 transition-colors">
                         {DENSITY_SOURCE_LABELS[src] ?? src}
                         {hasSamples && (
@@ -207,7 +207,7 @@ export function MonitoringDensityPanel({ properties: p }: { properties: Record<s
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="text-[10px] text-orange-300/70 hover:text-orange-200 underline underline-offset-2 decoration-orange-400/30"
+                            className="text-[12px] text-orange-300/70 hover:text-orange-200 underline underline-offset-2 decoration-orange-400/30"
                             title={t("monitoringDensity.portalLinkTitle")}
                           >
                             portal ↗
@@ -225,10 +225,10 @@ export function MonitoringDensityPanel({ properties: p }: { properties: Record<s
                       {src === "chess" ? (
                         <>
                           {chessLoading && (
-                            <li className="text-[11px] text-white/60">Loading species…</li>
+                            <li className="text-[13px] text-white/60">Loading species…</li>
                           )}
                           {!chessLoading && (chessSpecies ?? []).map((item, i) => (
-                            <li key={i} className="text-[11px] leading-tight">
+                            <li key={i} className="text-[13px] leading-tight">
                               <span className="text-white/85 italic">{item.species || item.id}</span>
                               {item.phylum && (
                                 <span className="text-white/60 ml-1.5">· {item.phylum}</span>
@@ -239,7 +239,7 @@ export function MonitoringDensityPanel({ properties: p }: { properties: Record<s
                             </li>
                           ))}
                           {!chessLoading && chessSpecies && chessSpecies.length < count && (
-                            <li className="text-[11px] text-white/55 pt-0.5">
+                            <li className="text-[13px] text-white/55 pt-0.5">
                               Showing {chessSpecies.length} of {count.toLocaleString()}
                             </li>
                           )}
@@ -247,12 +247,12 @@ export function MonitoringDensityPanel({ properties: p }: { properties: Record<s
                       ) : (
                         <>
                           {fetchingSrc === src && (
-                            <li className="text-[11px] text-white/60">Loading…</li>
+                            <li className="text-[13px] text-white/60">Loading…</li>
                           )}
                           {(allSamples[src] ?? samples).map((s, i) => {
                             const url = sampleLink(src, s.id);
                             return (
-                              <li key={i} className="text-[11px] leading-tight">
+                              <li key={i} className="text-[13px] leading-tight">
                                 {url ? (
                                   <a
                                     href={url}
@@ -288,7 +288,7 @@ export function MonitoringDensityPanel({ properties: p }: { properties: Record<s
                             );
                           })}
                           {!allSamples[src] && count > samples.length && !fetchingSrc && (
-                            <li className="text-[11px] text-white/55 pt-0.5">
+                            <li className="text-[13px] text-white/55 pt-0.5">
                               Showing {samples.length} of {count.toLocaleString()}
                             </li>
                           )}
@@ -301,7 +301,7 @@ export function MonitoringDensityPanel({ properties: p }: { properties: Record<s
             })}
           </div>
         ) : (
-          <p className="text-white/60 text-xs py-1">{t("monitoringDensity.noBreakdownText")}</p>
+          <p className="text-white/60 text-sm py-1">{t("monitoringDensity.noBreakdownText")}</p>
         )}
       </Section>
 

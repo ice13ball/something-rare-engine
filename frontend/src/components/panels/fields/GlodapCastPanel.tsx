@@ -176,14 +176,14 @@ export function GlodapCastPanel({ id }: { id: string }) {
     return () => ctrl.abort();
   }, [id, attempt]);
 
-  if (state === "loading") return <p className="text-white/60 text-xs animate-pulse">{t("glodapCast.loading")}</p>;
+  if (state === "loading") return <p className="text-white/60 text-sm animate-pulse">{t("glodapCast.loading")}</p>;
   if (state === "missing") return <p className="text-white/70 text-sm" role="status">{t("glodapCast.missing")}</p>;
   if (state === "error" || !data) {
     return (
       <div role="alert">
         <p className="text-amber-300/90 text-sm mb-2">{t("glodapCast.error")}</p>
         <button type="button" onClick={() => setAttempt((n) => n + 1)}
-          className="text-xs text-cyan-300 border border-cyan-500/40 rounded px-2 py-1 hover:bg-cyan-500/10">
+          className="text-sm text-cyan-300 border border-cyan-500/40 rounded px-2 py-1 hover:bg-cyan-500/10">
           {t("glodapCast.retry")}
         </button>
       </div>
@@ -213,9 +213,9 @@ export function GlodapCastPanel({ id }: { id: string }) {
   return (
     <div data-testid="glodap-cast-panel">
       <PanelHeader>{data.ship_name ? `${data.ship_name} · ${data.expocode}` : data.expocode}</PanelHeader>
-      <p className="text-white/65 text-xs mb-3">{t("glodapCast.productNote", { points: data.product, field: data.field_product })}</p>
+      <p className="text-white/65 text-sm mb-3">{t("glodapCast.productNote", { points: data.product, field: data.field_product })}</p>
 
-      <label className="flex items-center gap-2 text-xs text-white/80 mb-2">
+      <label className="flex items-center gap-2 text-sm text-white/80 mb-2">
         {t("glodapCast.variable")}
         <select value={col} onChange={(e) => setCol(e.target.value)}
           className="bg-black/40 border border-white/15 rounded px-1 py-0.5 text-white/90">
@@ -230,12 +230,12 @@ export function GlodapCastPanel({ id }: { id: string }) {
           <GlodapProfileChart samples={s.good} fieldPoints={fieldPoints} picked={lvl ? [lvl[1], lvl[0]] : null}
             units={v?.units ?? ""} label={colName} depthLabel={t("glodapCast.depthAxis")}
             ariaLabel={t("glodapCast.chartAria", { variable: colName })} />
-          <p className="text-white/60 text-[11px] mb-3">
+          <p className="text-white/60 text-[13px] mb-3">
             {t("glodapCast.legend")}{fieldPoints.length > 0 ? ` ${t("glodapCast.legendField")}` : ""}
           </p>
         </>
       ) : (
-        <p className="text-white/65 text-xs mb-3" data-testid="glodap-no-acceptable">{t("glodapCast.noAcceptable", { variable: colName })}</p>
+        <p className="text-white/65 text-sm mb-3" data-testid="glodap-no-acceptable">{t("glodapCast.noAcceptable", { variable: colName })}</p>
       )}
 
       <Section title={t("glodapCast.sectionValues")}>
@@ -262,7 +262,7 @@ export function GlodapCastPanel({ id }: { id: string }) {
       </Section>
 
       <Section title={t("glodapCast.sectionSource")}>
-        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs mb-2">
+        <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm mb-2">
           <a href={data.source_url} target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">
             {t("glodapCast.source")} <span aria-hidden="true">↗</span>
           </a>
@@ -275,7 +275,7 @@ export function GlodapCastPanel({ id }: { id: string }) {
               {t("glodapCast.cruisePage")} <span aria-hidden="true">↗</span>
             </a>)}
         </div>
-        {credits.map((c) => <p key={c} className="text-white/55 text-[11px] leading-snug mb-1">{c}</p>)}
+        {credits.map((c) => <p key={c} className="text-white/55 text-[13px] leading-snug mb-1">{c}</p>)}
       </Section>
     </div>
   );

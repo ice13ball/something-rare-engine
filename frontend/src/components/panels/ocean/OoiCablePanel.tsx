@@ -31,7 +31,7 @@ export function OoiCablePanel({ properties: p }: { properties: Record<string, un
         {p.commissioned != null && <Row label={t("ooiCable.onlineSinceLabel")} value={String(p.commissioned)} />}
       </Section>
       <SourceAttribution link={sourceLinkFor("ooi-cables", p)} />
-      <p className="text-white/60 text-[12px] leading-relaxed mt-1">
+      <p className="text-white/60 text-[14px] leading-relaxed mt-1">
         Route geometry is approximate (straight-line between Primary Nodes).
       </p>
     </>

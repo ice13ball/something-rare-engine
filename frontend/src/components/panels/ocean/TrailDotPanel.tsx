@@ -25,7 +25,7 @@ export function TrailDotPanel({ properties: p }: { properties: Record<string, un
   const anomalyValue = (text: string, expected: string | null) => (
     <span>
       <span className="text-red-400 font-medium">{text}</span>
-      {expected && <span className="text-white/60 text-xs ml-1">expected {expected}</span>}
+      {expected && <span className="text-white/60 text-sm ml-1">expected {expected}</span>}
     </span>
   );
 

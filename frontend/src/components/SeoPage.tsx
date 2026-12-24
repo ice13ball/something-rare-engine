@@ -77,8 +77,8 @@ export function SeoPage({ type }: { type: "concession" | "vent" | "seamount" }) 
             .map(([k, v]) => (
               v != null && (
                 <div key={k} className="flex justify-between py-1.5 border-b border-white/5 last:border-0">
-                  <span className="text-white/65 text-xs">{k.replace(/_/g, ' ')}</span>
-                  <span className="text-white/85 text-xs font-mono text-right">
+                  <span className="text-white/65 text-sm">{k.replace(/_/g, ' ')}</span>
+                  <span className="text-white/85 text-sm font-mono text-right">
                     {typeof v === 'boolean' ? (v ? 'Yes' : 'No') :
                      Array.isArray(v) ? v.join(', ') || '—' :
                      String(v)}
