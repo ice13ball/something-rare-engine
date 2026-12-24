@@ -98,6 +98,18 @@ export const RELIEF_REGION_TEXT: Record<string, RegionText> = {
     name: { en: "Mariana region, CCOM/JHC", pl: "Rejon Marianów, CCOM/JHC", de: "Marianen-Region, CCOM/JHC", fr: "Région des Mariannes, CCOM/JHC" },
     desc: { en: "Sea-floor relief of the Mariana region (100 m grid).", pl: "Rzeźba dna w rejonie Marianów (siatka 100 m).", de: "Meeresbodenrelief der Marianen-Region (100-m-Gitter).", fr: "Relief du fond marin de la région des Mariannes (grille de 100 m)." },
   },
+  "bas-amundsen-50m": {
+    name: { en: "Southern Amundsen Sea", pl: "Południowa część Morza Amundsena", de: "Südliche Amundsensee", fr: "Sud de la mer d’Amundsen" },
+    desc: { en: "Sea-floor relief of the southern Amundsen Sea, Antarctica (50 m grid).", pl: "Rzeźba dna południowej części Morza Amundsena, Antarktyka (siatka 50 m).", de: "Meeresbodenrelief der südlichen Amundsensee, Antarktis (50-m-Gitter).", fr: "Relief du fond marin du sud de la mer d’Amundsen, Antarctique (grille de 50 m)." },
+  },
+  "bas-south-shetland-100m": {
+    name: { en: "South Shetland Islands", pl: "Szetlandy Południowe", de: "Südliche Shetlandinseln", fr: "Îles Shetland du Sud" },
+    desc: { en: "Sea-floor relief around the South Shetland Islands, Antarctica (grid of about 100 m).", pl: "Rzeźba dna wokół Szetlandów Południowych, Antarktyka (siatka ok. 100 m).", de: "Meeresbodenrelief um die Südlichen Shetlandinseln, Antarktis (Gitter von etwa 100 m).", fr: "Relief du fond marin autour des îles Shetland du Sud, Antarctique (grille d’environ 100 m)." },
+  },
+  "bas-anvers-palmer-30m": {
+    name: { en: "Anvers-Hugo Trough and Palmer Deep", pl: "Rynna Anvers-Hugo i Palmer Deep", de: "Anvers-Hugo-Trog und Palmer Deep", fr: "Auge d’Anvers-Hugo et Palmer Deep" },
+    desc: { en: "Sea-floor relief of the Anvers-Hugo Trough and Palmer Deep, west of the Antarctic Peninsula (30 m grid).", pl: "Rzeźba dna rynny Anvers-Hugo i głębi Palmer Deep, na zachód od Półwyspu Antarktycznego (siatka 30 m).", de: "Meeresbodenrelief des Anvers-Hugo-Trogs und des Palmer Deep westlich der Antarktischen Halbinsel (30-m-Gitter).", fr: "Relief du fond marin de l’auge d’Anvers-Hugo et du Palmer Deep, à l’ouest de la péninsule Antarctique (grille de 30 m)." },
+  },
   "npi-s100-svalbard": {
     name: { en: "Rivers of Svalbard", pl: "Rzeki Svalbardu", de: "Flüsse Spitzbergens", fr: "Cours d’eau du Svalbard" },
     desc: { en: "Rivers of Svalbard in the Arctic rivers layer. Optional layer, switched off by default.", pl: "Rzeki Svalbardu w warstwie rzek Arktyki. Warstwa opcjonalna, domyślnie wyłączona.", de: "Flüsse Spitzbergens in der Ebene der arktischen Flüsse. Optionale Ebene, standardmäßig ausgeschaltet.", fr: "Cours d’eau du Svalbard dans la couche des fleuves de l’Arctique. Couche facultative, désactivée par défaut." },
