@@ -110,6 +110,38 @@ export const RELIEF_REGION_TEXT: Record<string, RegionText> = {
     name: { en: "Anvers-Hugo Trough and Palmer Deep", pl: "Rynna Anvers-Hugo i Palmer Deep", de: "Anvers-Hugo-Trog und Palmer Deep", fr: "Auge d’Anvers-Hugo et Palmer Deep" },
     desc: { en: "Sea-floor relief of the Anvers-Hugo Trough and Palmer Deep, west of the Antarctic Peninsula (30 m grid).", pl: "Rzeźba dna rynny Anvers-Hugo i głębi Palmer Deep, na zachód od Półwyspu Antarktycznego (siatka 30 m).", de: "Meeresbodenrelief des Anvers-Hugo-Trogs und des Palmer Deep westlich der Antarktischen Halbinsel (30-m-Gitter).", fr: "Relief du fond marin de l’auge d’Anvers-Hugo et du Palmer Deep, à l’ouest de la péninsule Antarctique (grille de 30 m)." },
   },
+  "ccom-gulf-of-alaska-100m": {
+    name: { en: "Gulf of Alaska, CCOM/JHC", pl: "Zatoka Alaska, CCOM/JHC", de: "Golf von Alaska, CCOM/JHC", fr: "Golfe d’Alaska, CCOM/JHC" },
+    desc: { en: "Sea-floor relief of the Gulf of Alaska (100 m grid).", pl: "Rzeźba dna Zatoki Alaska (siatka 100 m).", de: "Meeresbodenrelief des Golfs von Alaska (100-m-Gitter).", fr: "Relief du fond marin du golfe d’Alaska (grille de 100 m)." },
+  },
+  "ccom-atlantic-margin-100m": {
+    name: { en: "US Atlantic margin, CCOM/JHC", pl: "Atlantycki skłon USA, CCOM/JHC", de: "Atlantikrand der USA, CCOM/JHC", fr: "Marge atlantique des États-Unis, CCOM/JHC" },
+    desc: { en: "Sea-floor relief of the US Atlantic margin (100 m grid).", pl: "Rzeźba dna atlantyckiego skłonu USA (siatka 100 m).", de: "Meeresbodenrelief des Atlantikrands der USA (100-m-Gitter).", fr: "Relief du fond marin de la marge atlantique des États-Unis (grille de 100 m)." },
+  },
+  "gulf-of-aqaba-30m": {
+    name: { en: "Gulf of Aqaba", pl: "Zatoka Akaba", de: "Golf von Akaba", fr: "Golfe d’Aqaba" },
+    desc: { en: "Sea-floor relief of the Gulf of Aqaba, Red Sea (30 m grid).", pl: "Rzeźba dna Zatoki Akaba, Morze Czerwone (siatka 30 m).", de: "Meeresbodenrelief des Golfs von Akaba, Rotes Meer (30-m-Gitter).", fr: "Relief du fond marin du golfe d’Aqaba, mer Rouge (grille de 30 m)." },
+  },
+  "so297-taltal": {
+    name: { en: "Offshore Taltal, Chile", pl: "Okolice Taltal, Chile", de: "Vor Taltal, Chile", fr: "Au large de Taltal, Chili" },
+    desc: { en: "Sea-floor relief offshore Taltal, northern Chile (56 m grid).", pl: "Rzeźba dna u wybrzeży Taltal, północne Chile (siatka 56 m).", de: "Meeresbodenrelief vor Taltal, Nordchile (56-m-Gitter).", fr: "Relief du fond marin au large de Taltal, nord du Chili (grille de 56 m)." },
+  },
+  "mgds-chile-fkt241011": {
+    name: { en: "Canyons of the Chilean margin", pl: "Kaniony chilijskiego skłonu", de: "Canyons am chilenischen Kontinentalrand", fr: "Canyons de la marge chilienne" },
+    desc: { en: "Sea-floor relief of canyons and the slope off central Chile (8 grids of 10–50 m).", pl: "Rzeźba dna kanionów i skłonu u wybrzeży środkowego Chile (8 siatek 10–50 m).", de: "Meeresbodenrelief der Canyons und des Hangs vor Mittelchile (8 Gitter mit 10–50 m).", fr: "Relief du fond marin des canyons et de la pente au large du Chili central (8 grilles de 10 à 50 m)." },
+  },
+  "ga-perth-30m": {
+    name: { en: "Perth region, Australia", pl: "Rejon Perth, Australia", de: "Region Perth, Australien", fr: "Région de Perth, Australie" },
+    desc: { en: "Sea-floor relief off Perth, Western Australia (30 m grid).", pl: "Rzeźba dna u wybrzeży Perth, Australia Zachodnia (siatka 30 m).", de: "Meeresbodenrelief vor Perth, Westaustralien (30-m-Gitter).", fr: "Relief du fond marin au large de Perth, Australie-Occidentale (grille de 30 m)." },
+  },
+  "ga-australia-50m": {
+    name: { en: "Eastern Australia, 4 areas", pl: "Wschodnia Australia, 4 obszary", de: "Ostaustralien, 4 Gebiete", fr: "Est de l’Australie, 4 zones" },
+    desc: { en: "Sea-floor relief in four areas off eastern Australia: Bass Canyon, east Tasmania, the Great Barrier Reef slope off Cairns and Lord Howe Rise (50 m grid).", pl: "Rzeźba dna w czterech obszarach na wschód od Australii: kanion Bassa, wschodnia Tasmania, skłon Wielkiej Rafy Koralowej koło Cairns i grzbiet Lord Howe (siatka 50 m).", de: "Meeresbodenrelief in vier Gebieten vor Ostaustralien: Bass Canyon, Osttasmanien, der Hang des Great Barrier Reef vor Cairns und die Lord-Howe-Schwelle (50-m-Gitter).", fr: "Relief du fond marin dans quatre zones à l’est de l’Australie : canyon de Bass, est de la Tasmanie, pente de la Grande Barrière de corail au large de Cairns et ride de Lord Howe (grille de 50 m)." },
+  },
+  "ga-torres-strait-30m": {
+    name: { en: "Torres Strait", pl: "Cieśnina Torresa", de: "Torres-Straße", fr: "Détroit de Torres" },
+    desc: { en: "Sea-floor relief of the Torres Strait, between Australia and New Guinea (30 m grid).", pl: "Rzeźba dna Cieśniny Torresa, między Australią a Nową Gwineą (siatka 30 m).", de: "Meeresbodenrelief der Torres-Straße zwischen Australien und Neuguinea (30-m-Gitter).", fr: "Relief du fond marin du détroit de Torres, entre l’Australie et la Nouvelle-Guinée (grille de 30 m)." },
+  },
   "npi-s100-svalbard": {
     name: { en: "Rivers of Svalbard", pl: "Rzeki Svalbardu", de: "Flüsse Spitzbergens", fr: "Cours d’eau du Svalbard" },
     desc: { en: "Rivers of Svalbard in the Arctic rivers layer. Optional layer, switched off by default.", pl: "Rzeki Svalbardu w warstwie rzek Arktyki. Warstwa opcjonalna, domyślnie wyłączona.", de: "Flüsse Spitzbergens in der Ebene der arktischen Flüsse. Optionale Ebene, standardmäßig ausgeschaltet.", fr: "Cours d’eau du Svalbard dans la couche des fleuves de l’Arctique. Couche facultative, désactivée par défaut." },
