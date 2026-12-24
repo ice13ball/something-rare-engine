@@ -429,7 +429,8 @@
     "antarcticaBed": {
       "toggle": "Antarctica Bed (modelled)",
       "notice": "Modelled bed elevation beneath the grounded Antarctic Ice Sheet, 1 km grid. Experimental model output, not a measurement and not for navigation. Typical error of ice thickness is about 280 m away from radar lines, and more on the Siple Coast and in areas without measurements. Newer published maps exist and may be more accurate.",
-      "scaleHint": "Blue: bed below sea level. Green to brown: above. The map cannot show the area south of about 85°S."
+      "scaleHint": "Blue: bed below sea level. Green to brown: above. The map cannot show the area south of about 85°S.",
+      "noData": "Grey and white areas: no data. This is mostly ice shelf, ice that floats on the sea; the layer shows the bed only beneath ice resting on the ground."
     }
   },
   "filters": {

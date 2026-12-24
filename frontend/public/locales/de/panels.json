@@ -429,7 +429,8 @@
     "antarcticaBed": {
       "toggle": "Antarktis unter dem Eis",
       "notice": "Modellierte Höhe des Untergrunds unter dem aufliegenden Antarktischen Eisschild, 1-km-Gitter. Experimentelles Modellergebnis, keine Messung und nicht für die Navigation. Der typische Fehler der Eisdicke beträgt abseits von Radarlinien etwa 280 m, an der Siple-Küste und in Gebieten ohne Messungen mehr. Es gibt neuere veröffentlichte Karten, die genauer sein können.",
-      "scaleHint": "Blau: Untergrund unter dem Meeresspiegel. Grün bis braun: darüber. Das Gebiet südlich von etwa 85°S kann die Karte nicht zeigen."
+      "scaleHint": "Blau: Untergrund unter dem Meeresspiegel. Grün bis braun: darüber. Das Gebiet südlich von etwa 85°S kann die Karte nicht zeigen.",
+      "noData": "Graue und weiße Flächen: keine Daten. Das ist meist Schelfeis, das auf dem Meer schwimmt; die Ebene zeigt den Untergrund nur unter Eis, das auf dem Boden aufliegt."
     }
   },
   "filters": {
