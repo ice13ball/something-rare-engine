@@ -52,6 +52,9 @@ export function IceBedRow({ id, toggle, flyToLayer, expanded, setExpanded }: Pro
               </div>
               <span className="text-[12px] text-white/70 leading-snug">{text("scaleHint")}</span>
               {id === "antarctica-bed" && (
+                <span className="text-[12px] text-white/70 leading-snug">{t("layers.antarcticaBed.radarLines")}</span>
+              )}
+              {id === "antarctica-bed" && (
                 <div className="flex items-start gap-2 text-[12px] text-white/70 leading-snug">
                   {/* The basemap's ice shelf, visible where the layer has no data. */}
                   <span aria-hidden="true" className="mt-0.5 h-3 w-5 shrink-0 rounded-sm border border-white/10 bg-[#c0c6c9]" />
