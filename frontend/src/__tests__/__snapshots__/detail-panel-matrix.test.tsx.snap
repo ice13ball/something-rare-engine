@@ -691,7 +691,7 @@ exports[`DetailPanel dispatch matrix > renders antarctica-bed after data loads 1
           <p
             class="text-orange-400 text-[15px] font-sans"
           >
-            Modelled bed elevation beneath the grounded Antarctic Ice Sheet, 1 km grid. Experimental model output, not a measurement and not for navigation. Typical error of ice thickness is about 280 m away from radar lines, and more on the Siple Coast and in areas without measurements. Newer published maps exist and may be more accurate.
+            Modelled bed elevation beneath the grounded Antarctic Ice Sheet, 1 km grid. Experimental model output, not a measurement and not for navigation. Typical error of ice thickness is about 270 m away from radar lines, and more on the Siple Coast and in areas without measurements. Newer published maps exist and may be more accurate.
           </p>
         </div>
         <span
@@ -766,7 +766,7 @@ exports[`DetailPanel dispatch matrix > renders antarctica-bed without throwing a
           <p
             class="text-orange-400 text-[15px] font-sans"
           >
-            Modelled bed elevation beneath the grounded Antarctic Ice Sheet, 1 km grid. Experimental model output, not a measurement and not for navigation. Typical error of ice thickness is about 280 m away from radar lines, and more on the Siple Coast and in areas without measurements. Newer published maps exist and may be more accurate.
+            Modelled bed elevation beneath the grounded Antarctic Ice Sheet, 1 km grid. Experimental model output, not a measurement and not for navigation. Typical error of ice thickness is about 270 m away from radar lines, and more on the Siple Coast and in areas without measurements. Newer published maps exist and may be more accurate.
           </p>
         </div>
         <span

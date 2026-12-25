@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Based on Abyssal Claims — © 2026 Michal Mazurowski — https://something-rare.com
 
-import { useEffect, useState, useCallback, useRef, useMemo } from "react";
+import { lazy, Suspense, useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import DeckGL from "@deck.gl/react";
 import { MVTLayer, TileLayer } from "@deck.gl/geo-layers";
@@ -106,10 +106,13 @@ import { decodeCurrentArrows, _currentsFieldLRU, lruPut } from "./map3d/currents
 import {
   type DepthCacheVal, depthCache, depthCacheKey,
   loadDepthCacheFromLS, scheduleDepthCacheFlush, depthFailedUntil,
-  markDepthLookupFailed, depthLineFromCache,
+  markDepthLookupFailed,
 } from "./map3d/depthCache";
 import { fetchPipelineAtPoint } from "./map3d/pipelineLookup";
-import { MAP_VIEW, tooltipStyle } from "./map3d/viewState"; import { useBasemapStyle } from "./map3d/useBasemapStyle";
+import { MAP_VIEW } from "./map3d/viewState"; import { useBasemapStyle } from "./map3d/useBasemapStyle";
+import { deckTooltip } from "./map3d/deckTooltip";
+import { GlobeSwitch } from "./globe/GlobeSwitch";
+import { useGlobeMode, visibleLayers } from "./globe/globeMode";
 import { FieldBitmapLayer } from "./map3d/fieldBitmapLayer";
 import { useLayerFetcher } from "./map3d/useLayerFetcher";
 import { glodapPoints, glodapColor, carbonDrawing, glodapYearBounds, type GlodapCastsDoc, type GlodapPoint } from "../utils/glodapPoints";
@@ -219,6 +222,8 @@ const _urlShare = (() => {
   if (decoded.display) applyShareableDisplay(decoded.display);
   return decoded;
 })();
+
+const GlobeCanvas = lazy(() => import("./globe/GlobeCanvas"));
 
 const INITIAL_VIEW = {
   ...resolveInitialCamera(_urlFly, _urlShare?.camera ?? null, _saved?.viewState ?? null),
@@ -402,6 +407,7 @@ export function Map3D() {
   const oceansitesStatusFilters  = useMapStore(s => s.oceansitesStatusFilters);
   const cableSourceFilters = useMapStore(s => s.cableSourceFilters);
   const graphicsMode = useMapStore(s => s.graphicsMode);
+  const globeOn = useGlobeMode(s => s.on);
   const sharePanelFailures = useMapStore(s => s.sharePanelFailures);
   const clearSharePanelFailures = useMapStore(s => s.clearSharePanelFailures);
   const arcticRiverSourceFilters = useMapStore(s => s.arcticRiverSourceFilters);
@@ -6026,6 +6032,121 @@ export function Map3D() {
   })();
 
   // ── Render ───────────────────────────────────────────────────────────────
+  // Shared by the flat map and the globe; on the globe only the layers it draws answer.
+  const shownLayers = visibleLayers(activeLayers, globeOn);
+  const getTooltip = (info: any) => deckTooltip(info, shownLayers);
+  const onDeckClick = (info: PickingInfo) => {
+    bumpMapTap();
+    // Polygon draw: each click adds a vertex; rapid double-click closes ring.
+    if (useMapStore.getState().selectionMode === "polygon" && info.coordinate) {
+      const now = Date.now();
+      if (now - lastPolyClickRef.current < 350 && polyVertsRef.current.length >= 3) {
+        // Second click within 350 ms = double-click → close the polygon.
+        setAoiSelection({
+          mode: "polygon",
+          polygon: closePolygon(polyVertsRef.current),
+        });
+        setPolyVerts([]);
+        setSelectionMode(null);
+        lastPolyClickRef.current = 0;
+      } else {
+        setPolyVerts(v => [...v, info.coordinate as [number, number]]);
+        lastPolyClickRef.current = now;
+      }
+      return;
+    }
+    // Drawing mode active — suppress empty-click inspect paths too.
+    if (useMapStore.getState().selectionMode) return;
+    // Always clear any prior depth pin — keeps it ephemeral.
+    setBathymetryClickPin(null);
+    if (info.layer || info.object) return; // some pickable layer handled it
+    // Empty-map click always dismisses any open detail panel.
+    setSelectedFeature(null);
+    // Raster arctic-catchments is non-pickable; resolve its clicks HERE (only on empty
+    // clicks, so we never shadow hex/dot/claim picks). Over bare arctic land info.coordinate
+    // is still set; a /by-point miss (open ocean) just leaves the panel closed.
+    if (shownLayers.has("arctic-catchments") && info.coordinate) {
+      const [lng, lat] = info.coordinate;
+      fetch(`${API}/api/v1/map/arctic-catchments/by-point?lat=${lat}&lon=${lng}`)
+        .then(r => r.ok ? r.json() : null)
+        .then(row => { if (row) setSelectedFeature({ id: String(row.gid ?? `${lat},${lng}`), layer: "arctic-catchments", properties: row }); })
+        .catch(() => {});
+    }
+    if (shownLayers.has("offshore-pipelines") && info.coordinate) {
+      const [lng, lat] = info.coordinate;
+      fetchPipelineAtPoint(API, lat, lng, viewStateRef.current.zoom as number)
+        .then(hit => { if (hit) setSelectedFeature({ id: hit.id, layer: "offshore-pipelines", properties: hit.properties }); })
+        .catch(() => {});
+    }
+    if (shownLayers.has("seabed-substrate") && seabedDisplayMode === "field" && info.coordinate) {
+      const [lng, lat] = info.coordinate;
+      fetch(`${API}/api/v1/seabed/point?lat=${lat}&lon=${lng}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((row) => { if (row && row.class_code != null)
+          setSelectedFeature({ id: `seabed:${lat.toFixed(3)},${lng.toFixed(3)}`,
+                               layer: "seabed-substrate", properties: row }); })
+        .catch(() => {});
+    }
+    if (shownLayers.has("arctic-sediment-carbon") && cascadeDisplayMode === "field" && info.coordinate) {
+      const [lng, lat] = info.coordinate;
+      fetch(`${API}/api/v1/cascade/point?lat=${lat}&lon=${lng}&variable=${cascadeVariable}`)
+        .then(r => r.ok ? r.json() : null)
+        .then(row => { if (row && row.value != null)
+          setSelectedFeature({ id: `cascade:${lat.toFixed(3)},${lng.toFixed(3)}`,
+            layer: "arctic-sediment-carbon", properties: row }); })
+        .catch(() => {});
+    }
+    if (info.coordinate) pickIceBed(shownLayers, info.coordinate).then((hit) => { if (hit) setSelectedFeature(hit); });
+    // Cumulative Human Impact field is a non-pickable BitmapLayer; resolve field
+    // clicks here (empty branch) via /v1/chi/point, then open the CHI panel.
+    if (shownLayers.has("cumulative-human-impact") && chiDisplayMode === "field" && info.coordinate) {
+      const [lng, lat] = info.coordinate;
+      setSelectedFeature({
+        id: `cumulative-human-impact:${lat.toFixed(3)},${lng.toFixed(3)}`,
+        layer: "cumulative-human-impact",
+        properties: { _lat: lat, _lon: lng },
+      });
+    }
+    // Nutrients & productivity (model): a non-pickable BitmapLayer, so the field
+    // click resolves here. The id is `<lat>,<lon>` unrounded — byte-identical to
+    // the one a share link rebuilds (pointFromLink), so the two never stack.
+    if (shownLayers.has("ocean-nutrients-model") && info.coordinate) {
+      const lat = info.coordinate[1];
+      const lng = wrapLongitude(info.coordinate[0]);
+      setSelectedFeature({
+        id: `ocean-nutrients-model:${lat},${lng}`,
+        layer: "ocean-nutrients-model",
+        properties: { _lat: lat, _lon: lng },
+      });
+    }
+    // Ocean colour (satellite): same rule and the same id shape as the model layer.
+    if (shownLayers.has("ocean-colour-satellite") && info.coordinate) {
+      const lat = info.coordinate[1];
+      const lng = wrapLongitude(info.coordinate[0]);
+      setSelectedFeature({
+        id: `ocean-colour-satellite:${lat},${lng}`,
+        layer: "ocean-colour-satellite",
+        properties: { _lat: lat, _lon: lng },
+      });
+    }
+    // With bathymetry on, also show the ephemeral depth popup.
+    if (shownLayers.has("bathymetry") && info.coordinate && typeof info.x === "number") {
+      const [lon, lat] = info.coordinate;
+      void prefetchDepth(lat, lon, API);
+      setBathymetryClickPin({ lat, lon, x: info.x, y: info.y });
+    }
+  };
+  const zoomBy = (delta: number) => {
+    const globe = useGlobeMode.getState();
+    if (globe.on) { globe.zoomBy?.(delta); return; }
+    setViewState({
+      ...viewStateRef.current,
+      zoom: Math.max(2, Math.min((viewStateRef.current.zoom as number) + delta, 18)),
+      transitionDuration: 300,
+      transitionInterpolator: new FlyToInterpolator(),
+    });
+  };
+
   return (
     <>
       {loading && (
@@ -6067,6 +6188,12 @@ export function Map3D() {
         style={{ position: "absolute", inset: 0 }}
         onContextMenu={e => e.preventDefault()}
       >
+        {globeOn ? (
+          <Suspense fallback={null}>
+            <GlobeCanvas layers={layers} viewState={viewState} onViewStateChange={onViewStateChange}
+              basemapStyle={basemapStyle} onClick={onDeckClick} getTooltip={getTooltip} />
+          </Suspense>
+        ) : (<>
         <DeckGL
           views={MAP_VIEW}
           viewState={viewState as unknown as MapViewState}
@@ -6101,203 +6228,8 @@ export function Map3D() {
             }
             dragStart.current = null;
           }}
-          onClick={info => {
-            bumpMapTap();
-            // Polygon draw: each click adds a vertex; rapid double-click closes ring.
-            if (useMapStore.getState().selectionMode === "polygon" && info.coordinate) {
-              const now = Date.now();
-              if (now - lastPolyClickRef.current < 350 && polyVertsRef.current.length >= 3) {
-                // Second click within 350 ms = double-click → close the polygon.
-                setAoiSelection({
-                  mode: "polygon",
-                  polygon: closePolygon(polyVertsRef.current),
-                });
-                setPolyVerts([]);
-                setSelectionMode(null);
-                lastPolyClickRef.current = 0;
-              } else {
-                setPolyVerts(v => [...v, info.coordinate as [number, number]]);
-                lastPolyClickRef.current = now;
-              }
-              return;
-            }
-            // Drawing mode active — suppress empty-click inspect paths too.
-            if (useMapStore.getState().selectionMode) return;
-            // Always clear any prior depth pin — keeps it ephemeral.
-            setBathymetryClickPin(null);
-            if (info.layer || info.object) return; // some pickable layer handled it
-            // Empty-map click always dismisses any open detail panel.
-            setSelectedFeature(null);
-            // Raster arctic-catchments is non-pickable; resolve its clicks HERE (only on empty
-            // clicks, so we never shadow hex/dot/claim picks). Over bare arctic land info.coordinate
-            // is still set; a /by-point miss (open ocean) just leaves the panel closed.
-            if (activeLayers.has("arctic-catchments") && info.coordinate) {
-              const [lng, lat] = info.coordinate;
-              fetch(`${API}/api/v1/map/arctic-catchments/by-point?lat=${lat}&lon=${lng}`)
-                .then(r => r.ok ? r.json() : null)
-                .then(row => { if (row) setSelectedFeature({ id: String(row.gid ?? `${lat},${lng}`), layer: "arctic-catchments", properties: row }); })
-                .catch(() => {});
-            }
-            if (activeLayers.has("offshore-pipelines") && info.coordinate) {
-              const [lng, lat] = info.coordinate;
-              fetchPipelineAtPoint(API, lat, lng, viewStateRef.current.zoom as number)
-                .then(hit => { if (hit) setSelectedFeature({ id: hit.id, layer: "offshore-pipelines", properties: hit.properties }); })
-                .catch(() => {});
-            }
-            if (activeLayers.has("seabed-substrate") && seabedDisplayMode === "field" && info.coordinate) {
-              const [lng, lat] = info.coordinate;
-              fetch(`${API}/api/v1/seabed/point?lat=${lat}&lon=${lng}`)
-                .then((r) => (r.ok ? r.json() : null))
-                .then((row) => { if (row && row.class_code != null)
-                  setSelectedFeature({ id: `seabed:${lat.toFixed(3)},${lng.toFixed(3)}`,
-                                       layer: "seabed-substrate", properties: row }); })
-                .catch(() => {});
-            }
-            if (activeLayers.has("arctic-sediment-carbon") && cascadeDisplayMode === "field" && info.coordinate) {
-              const [lng, lat] = info.coordinate;
-              fetch(`${API}/api/v1/cascade/point?lat=${lat}&lon=${lng}&variable=${cascadeVariable}`)
-                .then(r => r.ok ? r.json() : null)
-                .then(row => { if (row && row.value != null)
-                  setSelectedFeature({ id: `cascade:${lat.toFixed(3)},${lng.toFixed(3)}`,
-                    layer: "arctic-sediment-carbon", properties: row }); })
-                .catch(() => {});
-            }
-            if (info.coordinate) pickIceBed(activeLayers, info.coordinate).then((hit) => { if (hit) setSelectedFeature(hit); });
-            // Cumulative Human Impact field is a non-pickable BitmapLayer; resolve field
-            // clicks here (empty branch) via /v1/chi/point, then open the CHI panel.
-            if (activeLayers.has("cumulative-human-impact") && chiDisplayMode === "field" && info.coordinate) {
-              const [lng, lat] = info.coordinate;
-              setSelectedFeature({
-                id: `cumulative-human-impact:${lat.toFixed(3)},${lng.toFixed(3)}`,
-                layer: "cumulative-human-impact",
-                properties: { _lat: lat, _lon: lng },
-              });
-            }
-            // Nutrients & productivity (model): a non-pickable BitmapLayer, so the field
-            // click resolves here. The id is `<lat>,<lon>` unrounded — byte-identical to
-            // the one a share link rebuilds (pointFromLink), so the two never stack.
-            if (activeLayers.has("ocean-nutrients-model") && info.coordinate) {
-              const lat = info.coordinate[1];
-              const lng = wrapLongitude(info.coordinate[0]);
-              setSelectedFeature({
-                id: `ocean-nutrients-model:${lat},${lng}`,
-                layer: "ocean-nutrients-model",
-                properties: { _lat: lat, _lon: lng },
-              });
-            }
-            // Ocean colour (satellite): same rule and the same id shape as the model layer.
-            if (activeLayers.has("ocean-colour-satellite") && info.coordinate) {
-              const lat = info.coordinate[1];
-              const lng = wrapLongitude(info.coordinate[0]);
-              setSelectedFeature({
-                id: `ocean-colour-satellite:${lat},${lng}`,
-                layer: "ocean-colour-satellite",
-                properties: { _lat: lat, _lon: lng },
-              });
-            }
-            // With bathymetry on, also show the ephemeral depth popup.
-            if (activeLayers.has("bathymetry") && info.coordinate && typeof info.x === "number") {
-              const [lon, lat] = info.coordinate;
-              void prefetchDepth(lat, lon, API);
-              setBathymetryClickPin({ lat, lon, x: info.x, y: info.y });
-            }
-          }}
-          getTooltip={(info: any) => {
-            const layerId = info?.layer?.id as string | undefined;
-            const p = info?.object?.properties;
-            const bathyOn = activeLayers.has("bathymetry");
-            // When bathymetry is on AND user hovers a feature, append the
-            // seafloor depth (from the prefetch cache) to whatever the
-            // feature-specific tooltip would otherwise show.
-            const depthLine = bathyOn && info?.coordinate
-              ? depthLineFromCache(info.coordinate[1], info.coordinate[0])
-              : null;
-            if (!layerId || !p) {
-              return null;
-            }
-
-            if (layerId === "deepdata-stations") {
-              const code = p.contractor_code ?? "Unparsed";
-              const proto = p.sampling_protocol;
-              const loc = p.location_id;
-              const dMin = p.depth_m_min, dMax = p.depth_m_max;
-              const depth = (dMin != null && dMax != null && dMin !== dMax)
-                ? `${Math.round(dMin)}–${Math.round(dMax)} m`
-                : (dMin != null ? `${Math.round(dMin)} m` : null);
-              const occ = p.occurrence_count;
-              const sp  = p.species_count;
-              const lines = [
-                `<b>${code}</b>${proto ? ` · ${proto}` : ""}`,
-                loc ? `<span style="color:#94a3b8">${loc}</span>` : null,
-                depth,
-                [
-                  occ != null ? `${occ.toLocaleString()} occurrences` : null,
-                  sp  != null ? `${sp} species` : null,
-                ].filter(Boolean).join(" · ") || null,
-                depthLine,
-              ].filter(Boolean);
-              return { html: lines.join("<br/>"), style: tooltipStyle };
-            }
-
-            if (layerId === "arctic-rivers") {
-              const nm = p.river_name ?? p.site_label ?? p.station_id;
-              const srcLabel = p.source === "arcticgro"
-                ? "ArcticGRO"
-                : p.source === "pangaea_caa" ? "PANGAEA (Canadian Arctic)" : null;
-              const lines = [
-                nm ? `<b>${String(nm)}</b>` : null,
-                srcLabel ? `<span style="color:#94a3b8">${srcLabel}</span>` : null,
-                depthLine,
-              ].filter(Boolean);
-              return lines.length ? { html: lines.join("<br/>"), style: tooltipStyle } : null;
-            }
-
-            if (layerId === "ais-live") {
-              const name     = p.name ?? (p.mmsi ? `MMSI ${p.mmsi}` : "Unknown vessel");
-              const cls      = classifyShipType(p.ship_type);
-              const speed    = p.sog_knots != null ? `${Number(p.sog_knots).toFixed(1)} kn` : null;
-              const lenStr   = p.length_m ? `${p.length_m} m` : null;
-              const flag     = p.flag ?? null;
-              const dest     = p.destination ?? null;
-              const lines = [
-                `<b>${name}</b>`,
-                [cls, flag, lenStr].filter(Boolean).join(" · "),
-                speed ? `Speed: ${speed}` : null,
-                dest ? `→ ${dest}` : null,
-              ].filter(Boolean);
-              return { html: lines.join("<br/>"), style: tooltipStyle };
-            }
-
-            if (layerId === "vessel-events") {
-              const cls   = String(p.classification ?? "ambiguous");
-              const label = cls === "dark" ? "Dark vessel (SAR, no AIS)"
-                          : p.vessel_name ?? (p.matched_mmsi ? `MMSI ${p.matched_mmsi}` : "Vessel event");
-              const inside = p.inside_polygon_name ?? p.inside_polygon_type;
-              const lines = [
-                `<b>${label}</b>`,
-                `Class: ${cls}`,
-                inside ? `Inside: ${inside}` : null,
-              ].filter(Boolean);
-              return { html: lines.join("<br/>"), style: tooltipStyle };
-            }
-
-            // Generic fallback: show the hovered feature's name (plus the GEBCO
-            // seafloor depth when bathymetry is on). Previously a tooltip only
-            // appeared with bathymetry enabled, so hovering a vent/station/etc.
-            // showed nothing — you couldn't see a feature's name without clicking.
-            // river_name/site_label added so any future name-bearing layer beats
-            // a raw slug id.
-            const name = (p.name ?? p.platform_id ?? p.river_name ?? p.site_label ?? p.station_id ?? p.isa_id ?? p.peak_id ?? p.site_id);
-            if (name || depthLine) {
-              return {
-                html: [name ? `<b>${String(name)}</b>` : null, depthLine]
-                  .filter(Boolean).join("<br/>"),
-                style: tooltipStyle,
-              };
-            }
-
-            return null;
-          }}
+          onClick={onDeckClick}
+          getTooltip={getTooltip}
           useDevicePixels={Math.min(window.devicePixelRatio ?? 1, 1.5)}
           style={{ touchAction: "none" }}
         >
@@ -6314,6 +6246,7 @@ export function Map3D() {
           active={currentsActive && !reduceMotion}
           playing={currentsPlaying}
         />
+        </>)}
 
         {bathymetryClickPin && (
           <BathymetryClickPopup
@@ -6351,7 +6284,8 @@ export function Map3D() {
 
       <DetailPanel />
 
-      <ExportToolbar />
+      {!globeOn && <ExportToolbar />}
+      <GlobeSwitch />
 
       {/* Legend button — top-right (desktop), top-LEFT (mobile, right of the
           ⋯ site-menu button which owns left-4). Mobile top row holds ⋯ +
@@ -6403,22 +6337,12 @@ export function Map3D() {
       {/* Zoom controls — always visible, works on mobile */}
       <div className="absolute bottom-24 right-4 z-panel flex flex-col gap-1.5">
         <button
-          onClick={() => setViewState({
-            ...viewStateRef.current,
-            zoom: Math.min((viewStateRef.current.zoom as number) + 1, 18),
-            transitionDuration: 300,
-            transitionInterpolator: new FlyToInterpolator(),
-          })}
+          onClick={() => zoomBy(1)}
           className="w-11 h-11 bg-surface-overlay border border-white/15 text-white/80 hover:text-white hover:bg-surface-primary rounded-lg text-lg leading-none flex items-center justify-center transition-colors select-none"
           aria-label={t("tooltips.zoomIn")}
         >+</button>
         <button
-          onClick={() => setViewState({
-            ...viewStateRef.current,
-            zoom: Math.max((viewStateRef.current.zoom as number) - 1, 2),
-            transitionDuration: 300,
-            transitionInterpolator: new FlyToInterpolator(),
-          })}
+          onClick={() => zoomBy(-1)}
           className="w-11 h-11 bg-surface-overlay border border-white/15 text-white/80 hover:text-white hover:bg-surface-primary rounded-lg text-lg leading-none flex items-center justify-center transition-colors select-none"
           aria-label={t("tooltips.zoomOut")}
         >−</button>

@@ -4,6 +4,7 @@
 import { useState, useEffect, useRef, useCallback, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
+import { isGlobeReady, useGlobeMode } from "../globe/globeMode";
 import { useMapStore } from "../../store/mapStore";
 import type { LayerId } from "../../types/layers";
 import { LocateIcon } from "../icons";
@@ -351,6 +352,7 @@ function LayerTooltipPopup({
 
 export function LayerRow({ id, label, color, active, onToggle, onLocate, locateDataAttr, filterContent, filterActive, expanded, onExpandToggle }: LayerRowProps) {
   const enabledLayerIds = useMapStore((s) => s.enabledLayerIds);
+  const globeOn = useGlobeMode((s) => s.on);
   const { t } = useTranslation(["panels", "common"]);
   const [showTooltip, setShowTooltip] = useState(false);
   // Two timers: one for the open delay (hover the row 1 s before showing),
@@ -410,6 +412,7 @@ export function LayerRow({ id, label, color, active, onToggle, onLocate, locateD
   // headers) always show. Placed after every hook call above so this early
   // return never skips a hook conditionally (rules-of-hooks).
   if (id && enabledLayerIds && !enabledLayerIds.has(id)) return null;
+  const flatOnly = globeOn && !!id && !isGlobeReady(id);
 
   return (
     <div
@@ -439,6 +442,7 @@ export function LayerRow({ id, label, color, active, onToggle, onLocate, locateD
             type="checkbox"
             checked={active}
             onChange={onToggle}
+            disabled={flatOnly}
             className="sr-only peer"
           />
           <div
@@ -448,7 +452,10 @@ export function LayerRow({ id, label, color, active, onToggle, onLocate, locateD
               borderColor: color,
             }}
           />
-          <span className="text-[14px] text-white/85 truncate">{label}</span>
+          <span className={`min-w-0 text-[14px] ${flatOnly ? "text-white/50" : "text-white/85"}`}>
+            <span className="block truncate">{label}</span>
+            {flatOnly && <span className="block text-[12px] leading-tight text-white/60">{t("common:globe.flatOnly")}</span>}
+          </span>
         </label>
         {tooltip && (
           <button
@@ -462,7 +469,7 @@ export function LayerRow({ id, label, color, active, onToggle, onLocate, locateD
             </svg>
           </button>
         )}
-        {onLocate && (
+        {onLocate && !flatOnly && (
           <button
             onClick={onLocate}
             title={t("common:tooltips.zoomTo", { label })}

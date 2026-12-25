@@ -428,7 +428,7 @@
     },
     "antarcticaBed": {
       "toggle": "Antarctique sous la glace",
-      "notice": "Altitude modélisée du socle sous la calotte glaciaire posée de l’Antarctique, grille de 1 km. Résultat de modèle expérimental : ni une mesure, ni un support de navigation. L’erreur typique sur l’épaisseur de glace est d’environ 280 m loin des lignes radar, et davantage sur la côte de Siple et dans les zones sans mesures. Des cartes publiées plus récentes existent et peuvent être plus précises.",
+      "notice": "Altitude modélisée du socle sous la calotte glaciaire posée de l’Antarctique, grille de 1 km. Résultat de modèle expérimental : ni une mesure, ni un support de navigation. L’erreur typique sur l’épaisseur de glace est d’environ 270 m loin des lignes radar, et davantage sur la côte de Siple et dans les zones sans mesures. Des cartes publiées plus récentes existent et peuvent être plus précises.",
       "scaleHint": "Bleu : socle sous le niveau de la mer. Vert à brun : au-dessus. La carte ne peut pas montrer la zone au sud d’environ 85°S.",
       "noData": "Zones grises et blanches : pas de données. Il s’agit surtout de plateformes de glace, qui flottent sur la mer ; la couche ne montre le socle que sous la glace posée sur le sol.",
       "radarLines": "Les lignes droites sont les traces de vols de mesure radar, pas des formes du relief. Le socle y est mesuré, et estimé par le modèle à côté ; les valeurs peuvent donc différer de plusieurs dizaines de mètres."
@@ -2059,6 +2059,7 @@
     "licence": "Licence : {{licence}}"
   },
   "greenlandBed": {
+    "title": "Socle sous la calotte du Groenland",
     "iceThin": "glace mince, non résolue",
     "howMade": "Comment cette couche a été réalisée",
     "badge": "Modèle, grille de 750 m",
@@ -2071,11 +2072,13 @@
     "sources": "Sources et méthode",
     "loading": "Chargement…",
     "failed": "Les valeurs n'ont pas pu être chargées. Réessayez dans un instant.",
-    "notCovered": "Pas de glace posée ici : le modèle couvre uniquement le socle sous la partie posée de la calotte."
+    "notCovered": "Pas de glace posée ici : le modèle couvre uniquement le socle sous la partie posée de la calotte.",
+    "edition": "Édition du modèle : {{v}}"
   },
   "antarcticaBed": {
+    "title": "Socle sous la calotte de l’Antarctique",
     "badge": "Modèle, grille de 1 km",
     "cell": "Cellule de 1 km à ce point",
-    "accuracy": "Test sur 232 000 cellules mesurées à partir de 2013 : RMSE de l’épaisseur de glace d’environ 278 m. La version testée n’a été entraînée que sur des levés plus anciens ; la carte montrée ici utilise tous les levés."
+    "accuracy": "Test sur 232 000 cellules mesurées à partir de 2013 : RMSE de l’épaisseur de glace de 266 m. La version testée n’a été entraînée que sur des levés plus anciens ; la carte montrée ici utilise tous les levés."
   }
 }

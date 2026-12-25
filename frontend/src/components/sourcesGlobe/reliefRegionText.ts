@@ -142,6 +142,14 @@ export const RELIEF_REGION_TEXT: Record<string, RegionText> = {
     name: { en: "Torres Strait", pl: "Cieśnina Torresa", de: "Torres-Straße", fr: "Détroit de Torres" },
     desc: { en: "Sea-floor relief of the Torres Strait, between Australia and New Guinea (30 m grid).", pl: "Rzeźba dna Cieśniny Torresa, między Australią a Nową Gwineą (siatka 30 m).", de: "Meeresbodenrelief der Torres-Straße zwischen Australien und Neuguinea (30-m-Gitter).", fr: "Relief du fond marin du détroit de Torres, entre l’Australie et la Nouvelle-Guinée (grille de 30 m)." },
   },
+  "nrcan-west-coast-10m": {
+    name: { en: "Pacific coast of Canada", pl: "Pacyficzne wybrzeże Kanady", de: "Pazifikküste Kanadas", fr: "Côte pacifique du Canada" },
+    desc: { en: "Sea-floor relief off the Pacific coast of Canada (10 m grid, averaged to 40 m).", pl: "Rzeźba dna u pacyficznych wybrzeży Kanady (siatka 10 m, uśredniona do 40 m).", de: "Meeresbodenrelief vor der Pazifikküste Kanadas (10-m-Gitter, auf 40 m gemittelt).", fr: "Relief du fond marin au large de la côte pacifique du Canada (grille de 10 m, moyennée à 40 m)." },
+  },
+  "faroe-depth-model-50m": {
+    name: { en: "Faroe Islands, coastal belt", pl: "Wyspy Owcze, pas przybrzeżny", de: "Färöer, Küstengürtel", fr: "Îles Féroé, bande côtière" },
+    desc: { en: "Sea-floor relief of the coastal belt and fjords of the Faroe Islands (50 m grid).", pl: "Rzeźba dna pasa przybrzeżnego i fiordów Wysp Owczych (siatka 50 m).", de: "Meeresbodenrelief des Küstengürtels und der Fjorde der Färöer (50-m-Gitter).", fr: "Relief du fond marin de la bande côtière et des fjords des îles Féroé (grille de 50 m)." },
+  },
   "npi-s100-svalbard": {
     name: { en: "Rivers of Svalbard", pl: "Rzeki Svalbardu", de: "Flüsse Spitzbergens", fr: "Cours d’eau du Svalbard" },
     desc: { en: "Rivers of Svalbard in the Arctic rivers layer. Optional layer, switched off by default.", pl: "Rzeki Svalbardu w warstwie rzek Arktyki. Warstwa opcjonalna, domyślnie wyłączona.", de: "Flüsse Spitzbergens in der Ebene der arktischen Flüsse. Optionale Ebene, standardmäßig ausgeschaltet.", fr: "Cours d’eau du Svalbard dans la couche des fleuves de l’Arctique. Couche facultative, désactivée par défaut." },

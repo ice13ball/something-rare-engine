@@ -110,5 +110,19 @@
     "decline": "Odrzucam",
     "accept": "Akceptuję",
     "privacy": "Prywatność"
+  },
+  "globe": {
+    "view": "Widok",
+    "map": "Mapa",
+    "globe": "Globus",
+    "flatOnly": "tylko na mapie płaskiej",
+    "leftOut": "Włączone warstwy widoczne tylko na mapie płaskiej: {{n}}",
+    "northPole": "Biegun północny",
+    "southPole": "Biegun południowy",
+    "northUp": "Północ u góry",
+    "failed": "Nie udało się wczytać mapy bazowej.",
+    "northPoleShort": "Biegun N",
+    "southPoleShort": "Biegun S",
+    "legendNote": "Na globusie kolumny i kolce 3D są kropkami w tych samych kolorach; ich wielkość nie pokazuje wysokości ani głębokości."
   }
 }

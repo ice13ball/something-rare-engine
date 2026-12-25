@@ -49,4 +49,4 @@ jobs:
           gcloud builds submit frontend --project="$PROJECT_ID" --async \
             --config=frontend/cloudbuild.yaml \
             --gcs-source-staging-dir=gs://something-rare-cloudbuild-src/source \
-            --substitutions="^~^_SERVICE=$SERVICE~_IMAGE=$IMAGE~_SHA=$SHA~_MAX=2~_SECRETS=ABYSSAL_API_KEY=ABYSSAL_API_KEY:latest,INDEXNOW_KEY=INDEXNOW_KEY:latest~_ENVVARS=VPS_API_URL=https://api.example.org"
+            --substitutions="^~^_SERVICE=$SERVICE~_IMAGE=$IMAGE~_SHA=$SHA~_MAX=2~_SECRETS=ABYSSAL_API_KEY=ABYSSAL_API_KEY:latest,INDEXNOW_KEY=INDEXNOW_KEY:latest~_ENVVARS=VPS_API_URL=https://api.example.org,GLOBE_TRIAL=1"

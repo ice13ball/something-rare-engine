@@ -64,6 +64,7 @@ export function IceBedRow({ id, toggle, flyToLayer, expanded, setExpanded }: Pro
             </>
           )}
           <p className="text-[13px] text-orange-300 leading-snug">{text("notice")}</p>
+          <p className="text-[12px] text-white/70">{t("greenlandBed.edition", { v: ICE_BEDS[id].edition })}</p>
         </div>
       }
     />

@@ -12,6 +12,7 @@ import { dirname, join } from 'path';
 import { config } from 'dotenv';
 import { SPA_PATHS, hydrates } from './seo/route-categories.js';
 import { HIDDEN_LAYER_IDS, injectHiddenLayersMeta } from './seo/hidden-layers.js';
+import { GLOBE_ON, injectGlobeFlag } from './seo/globe-flag.js';
 import { canonicalUrl, encodeSegment, normaliseJsonLd, normaliseUrl } from './seo/urls.js';
 import { forceHttpsMiddleware, wwwRedirectMiddleware } from './seo/canonical-hosts.js';
 import { renderSeoPage, fetchSeoData, renderBlogIndex, renderBlogArticle, renderContractor, renderResource, renderVentReport, renderRiverPage, renderCruisePage, wrapHtml, siteCitation, renderHubPage, hubNavHtml, BackendUnavailable, EntityGone } from './seo/render-page.js';
@@ -1169,6 +1170,11 @@ app.get('/map-sources', (req, res) => {
 
 for (const bed of ['greenland-bed', 'antarctica-bed']) app.get(`/${bed}-method`, bedMethodHandler(SITE, bed));
 
+// /globe — address of the first trial of the globe, now a view of the map itself. Only where the globe is on (dev).
+app.get(['/globe', '/globe/index.html'], (req, res) => (GLOBE_ON
+  ? res.redirect(302, '/?view=globe')
+  : sendNotFound(res, 'This page does not exist.', '/', 'Home')));
+
 // /cite is a URL researchers guess — make it a real 301 to the citation section
 // of /about (where the DOI + APA + BibTeX live), not a soft catch-all to the SPA.
 app.get('/cite', (req, res) => res.redirect(301, '/about#citation'));
@@ -1439,12 +1445,12 @@ let homeShellForBots;
 let hiddenShellCache;
 function hiddenShell() {
   if (hiddenShellCache === undefined) {
-    hiddenShellCache = injectHiddenLayersMeta(
-      readFileSync(join(__dirname, 'dist', 'index.html'), 'utf8'));
+    hiddenShellCache = injectGlobeFlag(injectHiddenLayersMeta(
+      readFileSync(join(__dirname, 'dist', 'index.html'), 'utf8')));
   }
   return hiddenShellCache;
 }
-const hasHiddenLayers = HIDDEN_LAYER_IDS.length > 0;
+const hasHiddenLayers = HIDDEN_LAYER_IDS.length > 0 || GLOBE_ON; // either one needs the shell with its meta tag
 
 app.get('/', async (req, res, next) => {
   if (!isBot(req)) {
@@ -1499,6 +1505,8 @@ app.get('/', async (req, res, next) => {
 // Self-hosted fonts (public/fonts/, referenced by src/index.css). Not hashed, but a
 // font file under a given name never changes; without a maxAge every navigation
 // revalidated all of them (Google Fonts used to cache them for a year).
+// Globe images: named without a hash, versioned by ?v= (src/components/globe/bedImages.ts).
+app.use('/globe-assets', express.static(join(__dirname, 'dist', 'globe-assets'), { maxAge: '30d' }));
 app.use('/fonts', express.static(join(__dirname, 'dist', 'fonts'), { maxAge: '30d' }));
 
 // Serve remaining dist files (index.html, robots.txt, etc.) with brotli/gzip if available.

@@ -108,5 +108,19 @@
     "decline": "Ablehnen",
     "accept": "Akzeptieren",
     "privacy": "Datenschutz"
+  },
+  "globe": {
+    "view": "Ansicht",
+    "map": "Karte",
+    "globe": "Globus",
+    "flatOnly": "nur auf der flachen Karte",
+    "leftOut": "Aktive Ebenen, nur auf der flachen Karte sichtbar: {{n}}",
+    "northPole": "Nordpol",
+    "southPole": "Südpol",
+    "northUp": "Norden oben",
+    "failed": "Die Grundkarte konnte nicht geladen werden.",
+    "northPoleShort": "Nordpol",
+    "southPoleShort": "Südpol",
+    "legendNote": "Auf dem Globus sind 3D-Säulen und -Spitzen Punkte in denselben Farben; ihre Größe zeigt weder Höhe noch Tiefe."
   }
 }

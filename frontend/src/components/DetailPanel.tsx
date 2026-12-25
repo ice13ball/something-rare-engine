@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Based on Abyssal Claims — © 2026 Michal Mazurowski — https://something-rare.com
 
+import { ICE_BEDS, type IceBedId } from "../utils/iceBed";
 import { useEffect, useState, useRef, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useMapStore } from "../store/mapStore";
@@ -387,7 +388,7 @@ function DraggablePanel({
         onTouchStart={onTouchStart}
       >
         <span className={`${T.sectionH} truncate pr-2 mb-0`}>
-          {feature.layer === "argo-oxygen-points" && isArgoBgcVariable(useMapStore.getState().argoBgcVariable) ? "BGC-Argo profile" : prettyLayerLabel(feature.layer)}
+          {feature.layer === "argo-oxygen-points" && isArgoBgcVariable(useMapStore.getState().argoBgcVariable) ? "BGC-Argo profile" : feature.layer in ICE_BEDS ? t(`${ICE_BEDS[feature.layer as IceBedId].i18n}.title`, { defaultValue: prettyLayerLabel(feature.layer) }) : prettyLayerLabel(feature.layer)}
         </span>
         <button
           onClick={onClose}

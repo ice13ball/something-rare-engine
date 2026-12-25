@@ -108,5 +108,19 @@
     "decline": "Refuser",
     "accept": "Accepter",
     "privacy": "Confidentialité"
+  },
+  "globe": {
+    "view": "Vue",
+    "map": "Carte",
+    "globe": "Globe",
+    "flatOnly": "carte plane uniquement",
+    "leftOut": "Couches actives visibles uniquement sur la carte plane : {{n}}",
+    "northPole": "Pôle Nord",
+    "southPole": "Pôle Sud",
+    "northUp": "Nord en haut",
+    "failed": "Le fond de carte n’a pas pu être chargé.",
+    "northPoleShort": "Pôle N",
+    "southPoleShort": "Pôle S",
+    "legendNote": "Sur le globe, les colonnes et pointes 3D sont des points de mêmes couleurs ; leur taille n’indique ni hauteur ni profondeur."
   }
 }

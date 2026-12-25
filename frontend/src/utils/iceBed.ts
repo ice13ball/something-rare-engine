@@ -36,7 +36,7 @@ export const ICE_BEDS = {
     title: "Bed beneath the Greenland Ice Sheet", bounds: [-75, 58, -8, 84.5], maxZoom: 7,
   },
   "antarctica-bed": {
-    edition: "18", i18n: "antarcticaBed", methodPage: "/antarctica-bed-method",
+    edition: "20", i18n: "antarcticaBed", methodPage: "/antarctica-bed-method",
     title: "Bed beneath the Antarctic Ice Sheet", bounds: [-180, -90, 180, -62], maxZoom: 6,
   },
 } as const;

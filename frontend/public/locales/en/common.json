@@ -108,5 +108,19 @@
     "decline": "Decline",
     "accept": "Accept",
     "privacy": "Privacy"
+  },
+  "globe": {
+    "view": "View",
+    "map": "Map",
+    "globe": "Globe",
+    "flatOnly": "flat map only",
+    "leftOut": "Active layers shown only on the flat map: {{n}}",
+    "northPole": "North Pole",
+    "southPole": "South Pole",
+    "northUp": "North up",
+    "failed": "The basemap could not be loaded.",
+    "northPoleShort": "N Pole",
+    "southPoleShort": "S Pole",
+    "legendNote": "On the globe, 3D columns and spikes are dots in the same colours; their size does not show height or depth."
   }
 }

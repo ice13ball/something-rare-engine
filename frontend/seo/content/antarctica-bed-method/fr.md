@@ -1,6 +1,6 @@
 # Comment la couche du socle antarctique a été réalisée
 
-*Version du modèle : décembre 2026 (étape 18). Résultat expérimental d’un modèle, ni une mesure ni un support de navigation.*
+*Version du modèle : décembre 2026 (étape 20). Résultat expérimental d’un modèle, ni une mesure ni un support de navigation.*
 
 *Ceci est une traduction. En cas de différence, la version anglaise fait foi.*
 
@@ -19,14 +19,14 @@ L’approche est la même que pour notre couche du Groenland, avec une différen
 
 ## 2. Ce que le modèle examine
 
-Pour chaque cellule, le modèle reçoit 29 nombres : la vitesse de la glace ; les bosses, pentes et courbures de la surface à des échelles de 1,5 à 10 km ; la distance au bord de la glace posée, à la roche affleurante et à l’eau ; la largeur de la vallée ; l’épaisseur déduite de la pente de la surface ; et l’épaisseur déduite des chutes de neige et de la vitesse de la glace.
+Pour chaque cellule, le modèle reçoit 30 nombres : la vitesse de la glace ; les bosses, pentes et courbures de la surface à des échelles de 1,5 à 10 km ; la distance au bord de la glace posée, à la roche affleurante et à l’eau ; la largeur de la vallée ; l’épaisseur déduite de la pente de la surface ; et l’épaisseur déduite des chutes de neige et de la vitesse de la glace. Le dernier nombre décrit les collines et vallées de moins d’environ 30 km de large, tirées de la carte d’Ockenden et al. (2026), qui les ont déduites de la forme et du mouvement de la surface de la glace. Nous utilisons la version sans correction radar et en retirons la profondeur à grande échelle.
 
 BedMachine Antarctica v4.1 fournit la surface de la glace, le masque de glace et la référence au niveau de la mer. **Nous n’utilisons ni son socle ni son épaisseur de glace comme entrées du modèle.**
 
 ## 3. Le modèle
 
-1. **Forêt.** Une forêt aléatoire de régression quantile (quantile regression forest) de 100 arbres de décision estime l’épaisseur. L’intervalle à 90 % vient de la dispersion des valeurs mesurées que les arbres jugent semblables au lieu considéré.
-2. **Correction par le radar.** Là où la forêt s’écarte des mesures, nous étendons cet écart aux alentours ; il s’atténue avec la distance sur des dizaines de kilomètres et reste plus détaillé à quelques kilomètres d’une mesure.
+1. **Forêt.** Une forêt aléatoire de régression quantile (quantile regression forest) de 300 arbres de décision estime l’épaisseur. Chaque cellule n’est estimée que par les 100 arbres qui n’ont vu aucune mesure de ses environs (blocs de 100 km). L’intervalle à 90 % vient de la dispersion des valeurs mesurées que les arbres jugent semblables au lieu considéré.
+2. **Correction par le radar.** Là où cette estimation s’écarte des mesures, nous étendons l’écart aux alentours ; il s’atténue avec la distance sur environ 100 km et reste plus détaillé à quelques kilomètres d’une mesure. Une version antérieure mesurait l’écart avec des arbres qui avaient déjà vu la mesure, ce qui rendait la correction trop faible et laissait des lignes visibles le long des trajets de vol.
 3. **Écoulement de la glace entre les lignes de levé.** Là où la glace avance de plus de 100 m par an, nous exigeons aussi que l’écoulement soit cohérent : la glace qui passe un point doit atteindre le suivant, compte tenu des chutes de neige. L’épaisseur est ajustée d’environ 30 % au plus. Cela suppose que la calotte est à l’équilibre, ce qui n’est pas vrai partout.
 
 ## 4. Comment il a été testé
@@ -35,23 +35,25 @@ Nous avons entraîné le modèle uniquement sur les anciens levés Bedmap2, pres
 
 | Erreur quadratique moyenne (RMSE) de l’épaisseur de glace | Ce modèle | Bedmap2 (2013) |
 |---|---|---|
-| Les 232 000 cellules de test | environ 278 m | 349 m |
-| Glace à plus de 100 m par an | 249 m | 420 m |
+| Les 232 000 cellules de test | 266 m | 349 m |
+| Glace à plus de 100 m par an | 239 m | 420 m |
 
-- L’intervalle à 90 % contenait 94 % des nouvelles mesures dans la glace rapide, et 92 % sur l’ensemble du test avant l’étape d’écoulement. L’intervalle est large, typiquement environ 900 m.
-- À plus de 50 km des données anciennes, la forêt avec correction radar n’était pas meilleure que Bedmap2 de façon fiable sur l’ensemble du test, et l’étape d’écoulement n’apportait rien.
+- L’intervalle à 90 % contenait 94 % des nouvelles mesures. L’intervalle est large, typiquement environ 920 m.
+- À plus de 50 km des données anciennes, le modèle n’était pas meilleur que Bedmap2 de façon fiable, et l’étape d’écoulement n’apportait rien.
+- La carte d’Ockenden et al. a réduit l’erreur de 277 m à 266 m. Elle s’appuie sur un socle BedMachine antérieur qui contient déjà une partie des levés de test ; ce gain peut donc être surestimé.
 - Une partie de l’avantage peut venir de cartes satellitaires plus récentes de la surface et de la vitesse de la glace, qui n’existaient pas en 2013.
 - La carte publiée a été entraînée sur tous les levés, anciens et nouveaux ; il ne reste donc aucune donnée indépendante pour la tester directement.
 - Nous avions déjà vu les résultats sur les levés de test pour des versions antérieures, mais les réglages ont été choisis uniquement sur les anciens levés.
 
 ## 5. Faiblesses connues
 
-- **La côte de Siple est la zone la plus faible.** Des courants glaciaires y ont changé de vitesse, si bien que l’hypothèse d’équilibre est douteuse. L’erreur est d’environ 480 m et la glace est en moyenne trop mince d’environ 160 m.
-- **La glace rapide est légèrement trop mince,** d’environ 43 m en moyenne ; le socle y est donc un peu trop haut.
-- **De vastes zones n’ont aucune mesure.** En Antarctique de l’Est, certaines cellules sont à plus de 100 km de la ligne radar la plus proche. Vers 78°S, 53°E, notre glace est plus mince de 400 à 690 m que dans BedMachine, et personne n’a mesuré laquelle des deux cartes a raison.
+- **La côte de Siple est la zone la plus faible.** Des courants glaciaires y ont changé de vitesse, si bien que l’hypothèse d’équilibre est douteuse. Dans la glace rapide, l’erreur y est d’environ 490 m et la glace est en moyenne trop mince d’environ 200 m.
+- **La glace rapide est légèrement trop mince,** d’environ 44 m en moyenne ; le socle y est donc un peu trop haut.
+- **De vastes zones n’ont aucune mesure.** En Antarctique de l’Est, certaines cellules sont à plus de 100 km de la ligne radar la plus proche. Vers 78°S, 53°E, notre glace est typiquement plus mince de 330 à 770 m que dans BedMachine, et personne n’a mesuré laquelle des deux cartes a raison.
 - **Montagnes.** Dans certaines parties des monts Transantarctiques et de la Terre Victoria, notre glace est beaucoup plus épaisse que dans BedMachine. Le radar voisin appuie nos valeurs, mais il est peu abondant.
 - **Les petites formes manquent.** Les vallées larges de quelques kilomètres seulement peuvent ne pas être résolues.
-- **Épaisseur nulle dans certaines cellules.** Dans environ 2 100 cellules (0,02 %), l’épaisseur indiquée est de 0 m. Il y a pourtant de la glace.
+- **Épaisseur nulle dans certaines cellules.** Dans environ 7 900 cellules (0,07 %), dont plus de la moitié sur la péninsule Antarctique, l’épaisseur indiquée est de 0 m. Il y a pourtant de la glace.
+- **Traces ténues des lignes de vol.** En Antarctique de l’Ouest, le socle le long de certains trajets radar diffère encore légèrement des alentours. Sur les trajets eux-mêmes, la carte s’écarte du radar d’environ 54 m.
 - **Correction de la neige.** Les levés traitent différemment la couche de neige légère en surface, ce qui peut décaler l’épaisseur d’environ 10 m au plus.
 
 Les plateformes de glace flottantes, le fond marin et les terres libres de glace ne sont pas couverts.
@@ -62,5 +64,6 @@ Les plateformes de glace flottantes, le fond marin et les terres libres de glace
 - **Surface de la glace, masque et géoïde :** MEaSUREs BedMachine Antarctica v4, NSIDC-0756, [doi:10.5067/POJQI54A45HX](https://doi.org/10.5067/POJQI54A45HX)
 - **Vitesse de la glace :** MEaSUREs phase-based Antarctica ice velocity map v1, NSIDC-0754, [doi:10.5067/PZ3NJ5RXRH10](https://doi.org/10.5067/PZ3NJ5RXRH10)
 - **Bilan de masse en surface :** RACMO2.3p2 ramené à 2 km, moyenne 1979–2021, Noël et al. (2023), [doi:10.5281/zenodo.10007855](https://doi.org/10.5281/zenodo.10007855), CC BY 4.0, transformé
+- **Forme des collines et vallées :** Ockenden et al. (2026), Science, [doi:10.1126/science.ady2532](https://doi.org/10.1126/science.ady2532) ; données [doi:10.5281/zenodo.17226363](https://doi.org/10.5281/zenodo.17226363), CC BY 4.0, transformées
 - **Comparaison uniquement :** grille Bedmap2, Fretwell et al. (2013), [doi:10.5194/tc-7-375-2013](https://doi.org/10.5194/tc-7-375-2013), CC BY 4.0
 - **Méthode :** d’après Palmer et al. (2025), [doi:10.1017/jog.2025.10071](https://doi.org/10.1017/jog.2025.10071), réalisation propre

@@ -428,7 +428,7 @@
     },
     "antarcticaBed": {
       "toggle": "Antarctica Bed (modelled)",
-      "notice": "Modelled bed elevation beneath the grounded Antarctic Ice Sheet, 1 km grid. Experimental model output, not a measurement and not for navigation. Typical error of ice thickness is about 280 m away from radar lines, and more on the Siple Coast and in areas without measurements. Newer published maps exist and may be more accurate.",
+      "notice": "Modelled bed elevation beneath the grounded Antarctic Ice Sheet, 1 km grid. Experimental model output, not a measurement and not for navigation. Typical error of ice thickness is about 270 m away from radar lines, and more on the Siple Coast and in areas without measurements. Newer published maps exist and may be more accurate.",
       "scaleHint": "Blue: bed below sea level. Green to brown: above. The map cannot show the area south of about 85°S.",
       "noData": "Grey and white areas: no data. This is mostly ice shelf, ice that floats on the sea; the layer shows the bed only beneath ice resting on the ground.",
       "radarLines": "Straight lines are traces of radar survey flights, not landforms. The bed is measured there and estimated by the model beside them, so values can differ by tens of metres."
@@ -2059,6 +2059,7 @@
     "licence": "Licence: {{licence}}"
   },
   "greenlandBed": {
+    "title": "Bed beneath the Greenland Ice Sheet",
     "iceThin": "thin ice, not resolved",
     "howMade": "How this layer was made",
     "badge": "Modelled, 750 m grid",
@@ -2071,11 +2072,13 @@
     "sources": "Sources and method",
     "loading": "Loading…",
     "failed": "The values could not be loaded. Try again in a moment.",
-    "notCovered": "No grounded ice here: the model covers only the bed beneath the grounded ice sheet."
+    "notCovered": "No grounded ice here: the model covers only the bed beneath the grounded ice sheet.",
+    "edition": "Model edition: {{v}}"
   },
   "antarcticaBed": {
+    "title": "Bed beneath the Antarctic Ice Sheet",
     "badge": "Modelled, 1 km grid",
     "cell": "1 km cell at this point",
-    "accuracy": "Test on 232,000 cells surveyed from 2013 on: RMSE of ice thickness about 278 m. The tested version was trained on older surveys only; the map shown here uses all surveys."
+    "accuracy": "Test on 232,000 cells surveyed from 2013 on: RMSE of ice thickness 266 m. The tested version was trained on older surveys only; the map shown here uses all surveys."
   }
 }

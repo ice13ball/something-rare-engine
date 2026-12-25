@@ -428,7 +428,7 @@
     },
     "antarcticaBed": {
       "toggle": "Dno pod lodem Antarktydy",
-      "notice": "Modelowana wysokość podłoża pod lądolodem Antarktydy leżącym na lądzie, siatka 1 km. Eksperymentalny wynik modelu, nie pomiar i nie do nawigacji. Typowy błąd grubości lodu z dala od linii radarowych wynosi około 280 m, a na Wybrzeżu Siple’a i w obszarach bez pomiarów jest większy. Istnieją nowsze opublikowane mapy, które mogą być dokładniejsze.",
+      "notice": "Modelowana wysokość podłoża pod lądolodem Antarktydy leżącym na lądzie, siatka 1 km. Eksperymentalny wynik modelu, nie pomiar i nie do nawigacji. Typowy błąd grubości lodu z dala od linii radarowych wynosi około 270 m, a na Wybrzeżu Siple’a i w obszarach bez pomiarów jest większy. Istnieją nowsze opublikowane mapy, które mogą być dokładniejsze.",
       "scaleHint": "Niebieski: podłoże poniżej poziomu morza. Od zielonego do brązowego: powyżej. Mapa nie może pokazać obszaru na południe od ok. 85°S.",
       "noData": "Szare i białe pola: brak danych. To głównie lód szelfowy, który pływa po morzu; warstwa pokazuje dno tylko pod lodem leżącym na gruncie.",
       "radarLines": "Proste linie to ślady przelotów z radarem, a nie formy terenu. Dno jest tam zmierzone, a obok oszacowane przez model, więc wartości mogą się różnić o kilkadziesiąt metrów."
@@ -2069,6 +2069,7 @@
     "licence": "Licencja: {{licence}}"
   },
   "greenlandBed": {
+    "title": "Dno pod lądolodem Grenlandii",
     "iceThin": "cienki lód, nierozróżniony",
     "howMade": "Jak powstała ta warstwa",
     "badge": "Model, siatka 750 m",
@@ -2081,11 +2082,13 @@
     "sources": "Źródła i metoda",
     "loading": "Wczytywanie…",
     "failed": "Nie udało się wczytać wartości. Spróbuj ponownie za chwilę.",
-    "notCovered": "Tu nie ma lodu leżącego na lądzie: model obejmuje tylko podłoże pod taką częścią lądolodu."
+    "notCovered": "Tu nie ma lodu leżącego na lądzie: model obejmuje tylko podłoże pod taką częścią lądolodu.",
+    "edition": "Wydanie modelu: {{v}}"
   },
   "antarcticaBed": {
+    "title": "Dno pod lądolodem Antarktydy",
     "badge": "Model, siatka 1 km",
     "cell": "Komórka 1 km w tym punkcie",
-    "accuracy": "Test na 232 000 komórek zmierzonych od 2013 roku: błąd RMSE grubości lodu ok. 278 m. Testowana wersja uczyła się tylko na starszych pomiarach; pokazana tu mapa korzysta ze wszystkich."
+    "accuracy": "Test na 232 000 komórek zmierzonych od 2013 roku: błąd RMSE grubości lodu ok. 266 m. Testowana wersja uczyła się tylko na starszych pomiarach; pokazana tu mapa korzysta ze wszystkich."
   }
 }

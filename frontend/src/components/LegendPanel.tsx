@@ -8,6 +8,7 @@ import { WOD_DECADE_HEX } from "../utils/wodDecades";
 import { useMapStore } from "../store/mapStore";
 import type { LayerId } from "../types/layers";
 import type { AssertComplete, LayerIdOf } from "../types/layerRegistry";
+import { GlobeLegendNote } from "./globe/GlobeSwitch";
 import { TemporalFrame } from "./panels/shared/TemporalFrame";
 import { PangaeaVersionNote } from "./panels/shared/PangaeaVersionNote";
 import { useTemporalCoverage } from "../utils/useTemporalCoverage";
@@ -423,6 +424,7 @@ export function LegendPanel({ onClose }: { onClose: () => void }) {
         </div>
 
         {/* Content */}
+        <GlobeLegendNote />
         <div className="overflow-y-auto flex-1 custom-scrollbar">
           {active === "layers" && (
             <div className="divide-y divide-white/[0.04]">
