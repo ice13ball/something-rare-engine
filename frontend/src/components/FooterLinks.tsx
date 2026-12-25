@@ -12,6 +12,7 @@ import { pointObjectsFor } from "./map3d/pointFromLink";
 import { collectShareableFilters } from "../types/filterRegistry";
 import { collectShareableDisplay } from "../types/displayRegistry";
 import { buildShareUrl } from "../utils/shareState";
+import { useGlobeMode } from "./globe/globeMode";
 
 export function FooterLinks({ onReopenConsent, onOpenFeedback }: { onReopenConsent?: () => void; onOpenFeedback?: () => void }) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -41,7 +42,7 @@ export function FooterLinks({ onReopenConsent, onOpenFeedback }: { onReopenConse
       openObjects: openObjectsFor(useMapStore.getState().selectedFeatures),
       points: pointObjectsFor(useMapStore.getState().selectedFeatures),
       display: collectShareableDisplay(useMapStore.getState()),
-    });
+    }) + (useGlobeMode.getState().on ? "&view=globe" : "");
     try {
       await navigator.clipboard.writeText(url);
       setShareNote((t as any)("share.copied"));

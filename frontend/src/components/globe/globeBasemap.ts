@@ -131,9 +131,11 @@ export function useGlobeBasemap(style: StyleSpecification | null, zoom: number, 
   const specs = useMemo(() => rasterSpecs(style), [style]);
   // A tier below its first zoom would fetch every one of its tiles in view; rebuild only when a tier is crossed.
   const tiers = specs.map((s) => (Math.ceil(zoom) + zoomOffset + 1 >= s.minZoom ? "1" : "0")).join("");
+  // Until the relief tiles are drawn the sea floor is smooth, and the sharp cap would stand out in it as a grainy disc.
+  const capSize = tiers[specs.findIndex((s) => s.id === "depth_far")] === "0" ? "far" : "8192";
   return useMemo(() => [
-    poleImage("globe-cap-north", "/globe-assets/arctic-cap-4326-83-90-4096.jpg", [-180, 83, 180, 90], { tintColor: SEA_TINT }),
+    poleImage("globe-cap-north", `/globe-assets/arctic-cap-4326-83-90-${capSize}.jpg`, [-180, 83, 180, 90], { tintColor: SEA_TINT }),
     poleImage("globe-cap-south", ice, [-180, -90, 180, -84.9]),
     ...specs.filter((_, i) => tiers[i] === "1").map((s) => rasterTiles(`globe-${s.id}`, s, zoomOffset, s.dark ? { tintColor: SEA_TINT } : {})),
-  ], [specs, tiers, ice, zoomOffset]);
+  ], [specs, tiers, ice, zoomOffset, capSize]);
 }

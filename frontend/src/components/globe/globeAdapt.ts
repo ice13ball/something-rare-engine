@@ -6,20 +6,18 @@
 
 import type { Layer } from "@deck.gl/core";
 import { MVTLayer } from "@deck.gl/geo-layers";
-import { ColumnLayer, ScatterplotLayer } from "@deck.gl/layers";
+import { ColumnLayer, GeoJsonLayer, ScatterplotLayer, TextLayer } from "@deck.gl/layers";
 import { ICE_BED_IDS } from "../../utils/iceBed";
+import { toggleIdForDeckLayer } from "../../utils/layerConfig";
 import { bedLayers } from "./bedImages";
 import { ON_GLOBE, WORLD } from "./globeBasemap";
-import { withHorizonCull } from "./horizonCull";
+import { isGlobeReady } from "./globeMode";
+import { NAMES_CULL, withHorizonCull } from "./horizonCull";
 
-/** Deck ids drawn on the globe besides the beds; the menu's list (globeMode.ts) and this one describe the same layers. */
-const DECK_IDS = new Set([
-  "mining-contracts-mvt", "seamounts-dots", "seamounts",
-  "hydrothermal-vents-active-glow", "hydrothermal-vents-active", "hydrothermal-vents-inactive",
-  "argo-sensor-fault-ring", "argo-glow", "argo-floats-3d", "argo-drift-trail", "argo-drift-dots", "argo-drift-arrows",
-]);
-/** Plumes traced from an Argo float or a concession panel. */
-const onGlobe = (id: string) => DECK_IDS.has(id) || id.startsWith("plume-");
+/** Drawn when the layer's menu id is on the globe's list (globeMode.ts): one list for the menu and the drawing. Below: deck
+ *  ids that belong to no menu id, i.e. drift trails, a followed vessel and plumes traced from a float or a concession panel. */
+const COMPANIONS = ["argo-drift-", "argo-sensor-fault-ring", "vessel-track-", "plume-"];
+const onGlobe = (id: string) => id === "eez-labels" || isGlobeReady(toggleIdForDeckLayer(id)) || COMPANIONS.some((p) => id.startsWith(p));
 
 /** Columns stand on a flat map; on the sphere they become dots in the same colours. Radius in pixels. */
 const DOT_RADIUS: Record<string, number> = {
@@ -44,7 +42,11 @@ export function toGlobeLayers(layers: readonly Layer[], zoomOffset: number, shar
     const column = props.column ?? layer; // 3D models wrap their column (modelsFlag.ts)
     if (column instanceof ColumnLayer) return [columnAsDots(column)];
     const look = { ...ON_GLOBE, extensions: withHorizonCull(props.extensions) };
-    if (layer instanceof MVTLayer) return [layer.clone({ ...look, zoomOffset, extent: WORLD } as any)];
+    // Letters face away from deck's globe camera, so they need cullMode off (globeLabels.ts).
+    if (layer instanceof TextLayer) return [layer.clone({ ...look, extensions: [NAMES_CULL], parameters: { ...ON_GLOBE.parameters, cullMode: "none" } } as any)];
+    // Dots face the reader; lying on the ground they shrink to slivers towards the edge of the globe.
+    if (layer instanceof MVTLayer) return [layer.clone({ ...look, pointBillboard: true, zoomOffset, extent: WORLD } as any)];
+    if (layer instanceof GeoJsonLayer) return [layer.clone({ ...look, pointBillboard: true } as any)];
     return [layer.clone({ ...look, ...(layer instanceof ScatterplotLayer ? { billboard: true } : {}) } as any)];
   });
 }

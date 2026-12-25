@@ -3,14 +3,14 @@
 
 import { useTranslation } from "react-i18next";
 import { useMapStore } from "../../store/mapStore";
-import { globeAvailable, isGlobeReady, useGlobeMode } from "./globeMode";
+import { isGlobeReady, useGlobeMode } from "./globeMode";
 
 /** "Map / Globe", and under it how many of the reader's layers the globe leaves out: they must not vanish unsaid. */
 export function GlobeSwitch() {
   const { t } = useTranslation("common");
-  const { on, setOn } = useGlobeMode();
+  const { on, setOn, available } = useGlobeMode();
   const left = useMapStore((s) => [...s.activeLayers].filter((id) => !isGlobeReady(id)).length);
-  if (!globeAvailable) return null;
+  if (!available) return null;
   const choose = (globe: boolean) => {
     useMapStore.getState().setSelectionMode(null); // areas are drawn on the flat map only
     setOn(globe);

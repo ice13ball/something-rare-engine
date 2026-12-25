@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { LayerSpecification, SourceSpecification, StyleSpecification } from "maplibre-gl";
+import { useGlobeMode } from "../globe/globeMode";
 import { BASEMAP, DEFAULT_SHADE, TILES_BASE, USE_ABYSSAL_BASEMAP, abyssalBasemapStyle } from "./viewState";
 
 const SHADE_KEY = "abyssal_basemap_shade";
@@ -112,7 +113,7 @@ export function useBasemapStyle(language: string | undefined): string | StyleSpe
   useEffect(() => {
     if (!USE_ABYSSAL_BASEMAP) return;
     let gone = false;
-    fetchJson<{ shade?: unknown; rivers?: unknown }>("/api/v1/map/settings")
+    fetchJson<{ shade?: unknown; rivers?: unknown; globe?: unknown }>("/api/v1/map/settings")
       .then(j => {
         if (gone) return;
         const s = validShade(j?.shade);
@@ -123,6 +124,7 @@ export function useBasemapStyle(language: string | undefined): string | StyleSpe
         } catch { /* private mode */ }
         if (s !== null) setShade(s);
         if (r !== null) setRivers(r);
+        if (typeof j?.globe === "boolean") useGlobeMode.getState().setAvailable(j.globe);
       })
       .catch(() => { /* keep the last known values */ });
     return () => { gone = true; };

@@ -11,6 +11,9 @@ GET /v1/map/settings; at the default it keeps today's style, so the default cost
 `rivers`: the Arctic rivers overlay on or off, default off (Michał 23.12.2026); contract
 `abyssal-basemap/docs/rzeki-arktyki-przelacznik.md`.
 
+`globe`: the "Map / Globe" switch on the map, default on (Michał 25.12.2026). Off = the site shows only
+the flat map. The dev service ignores it (GLOBE_TRIAL=1), so the globe can be worked on while it is off.
+
 One row per key, value as JSONB, so the next switch (the "uncertain shore" sign) is a new key and
 a new validator, not a new table.
 """
@@ -27,7 +30,7 @@ import audit
 import db as _db
 from routers.admin_api import require_super_admin
 
-DEFAULTS: dict[str, float | bool] = {"shade": 0.6, "rivers": False}
+DEFAULTS: dict[str, float | bool] = {"shade": 0.6, "rivers": False, "globe": True}
 
 MAP_SETTINGS_DDL = """
 CREATE TABLE IF NOT EXISTS map_settings (
@@ -64,7 +67,13 @@ def validate_rivers(value: object) -> bool:
     return value
 
 
-VALIDATORS = {"shade": validate_shade, "rivers": validate_rivers}
+def validate_globe(value: object) -> bool:
+    if not isinstance(value, bool):
+        raise ValueError("globe must be true or false")
+    return value
+
+
+VALIDATORS = {"shade": validate_shade, "rivers": validate_rivers, "globe": validate_globe}
 
 
 async def read_settings() -> dict[str, float | bool]:
@@ -106,6 +115,7 @@ class _SettingsBody(BaseModel):
     """Only the keys that are sent are written, so saving one setting never resets another."""
     shade: float | None = None
     rivers: StrictBool | None = None
+    globe: StrictBool | None = None
 
 
 @admin_router.get("/map-settings")
