@@ -113,6 +113,7 @@ import { MAP_VIEW } from "./map3d/viewState"; import { useBasemapStyle } from ".
 import { deckTooltip } from "./map3d/deckTooltip";
 import { GlobeSwitch } from "./globe/GlobeSwitch";
 import { useGlobeMode, visibleLayers } from "./globe/globeMode";
+import { boxInView } from "./globe/globeView";
 import { FieldBitmapLayer } from "./map3d/fieldBitmapLayer";
 import { useLayerFetcher } from "./map3d/useLayerFetcher";
 import { glodapPoints, glodapColor, carbonDrawing, glodapYearBounds, type GlodapCastsDoc, type GlodapPoint } from "../utils/glodapPoints";
@@ -1078,7 +1079,7 @@ export function Map3D() {
         if (!resp.ok) throw new Error(String(resp.status));
         const bmp = await createImageBitmap(await resp.blob());
         const W = bmp.width, H = bmp.height; // 360×180 (1°/px), row 0 = north
-        const MAXLAT = 85.0511;
+        const MAXLAT = globeOn ? 90 : 85.0511; // only the globe has poles
         const yTop = Math.round(((90 - MAXLAT) / 180) * H);
         const yBot = Math.round(((90 + MAXLAT) / 180) * H);
         const COLS = 9, ROWS = 6;
@@ -1106,7 +1107,7 @@ export function Map3D() {
       }
     })();
     return () => { cancelled = true; };
-  }, [woaActive, woaDisplayMode === "points", woaVariable, woaDepth]);
+  }, [woaActive, woaDisplayMode === "points", woaVariable, woaDepth, globeOn]);
 
   // ── Nutrients & productivity (model): meta, then one PNG per variable + month ──
   const bgcActive = activeLayers.has("ocean-nutrients-model");
@@ -1148,7 +1149,7 @@ export function Map3D() {
         const [west, south, east, north] = grid.bounds;
         const lonOf = (px: number) => west + (px / W) * (east - west);
         const latOf = (py: number) => north - (py / H) * (north - south);
-        const MAXLAT = 85.0511;
+        const MAXLAT = globeOn ? 90 : 85.0511; // only the globe has poles
         const yTop = Math.max(0, Math.round(((north - MAXLAT) / (north - south)) * H));
         const COLS = 9, ROWS = 6;
         const xs = Array.from({ length: COLS + 1 }, (_, i) => Math.round((i * W) / COLS));
@@ -1175,7 +1176,7 @@ export function Map3D() {
       }
     })();
     return () => { cancelled = true; };
-  }, [bgcActive, bgcMeta, bgcMonthEff, bgcVarEff]);
+  }, [bgcActive, bgcMeta, bgcMonthEff, bgcVarEff, globeOn]);
 
   // ── Ocean colour (satellite): meta, then one PNG per variable + month ──────────
   const ocActive = activeLayers.has("ocean-colour-satellite");
@@ -1215,7 +1216,7 @@ export function Map3D() {
         const [west, south, east, north] = grid.bounds;
         const lonOf = (px: number) => west + (px / W) * (east - west);
         const latOf = (py: number) => north - (py / H) * (north - south);
-        const MAXLAT = 85.0511;
+        const MAXLAT = globeOn ? 90 : 85.0511; // only the globe has poles
         const yTop = Math.max(0, Math.round(((north - MAXLAT) / (north - south)) * H));
         const COLS = 9, ROWS = 6;
         const xs = Array.from({ length: COLS + 1 }, (_, i) => Math.round((i * W) / COLS));
@@ -1242,7 +1243,7 @@ export function Map3D() {
       }
     })();
     return () => { cancelled = true; };
-  }, [ocActive, ocMeta, ocMonthEff, ocVarEff]);
+  }, [ocActive, ocMeta, ocMonthEff, ocVarEff, globeOn]);
 
   // ── Ocean Carbon (GLODAP): fetch meta when layer activates ─────────────────
   const carbonActive = activeLayers.has("ocean-carbon");
@@ -1274,7 +1275,7 @@ export function Map3D() {
         if (!resp.ok) throw new Error(String(resp.status));
         const bmp = await createImageBitmap(await resp.blob());
         const W = bmp.width, H = bmp.height; // 360×180 (1°/px), row 0 = north
-        const MAXLAT = 85.0511;
+        const MAXLAT = globeOn ? 90 : 85.0511; // only the globe has poles
         const yTop = Math.round(((90 - MAXLAT) / 180) * H);
         const yBot = Math.round(((90 + MAXLAT) / 180) * H);
         const COLS = 9, ROWS = 6;
@@ -1302,7 +1303,7 @@ export function Map3D() {
       }
     })();
     return () => { cancelled = true; };
-  }, [carbonActive, carbonDisplayMode === "points", carbonVariable, carbonDepth]);
+  }, [carbonActive, carbonDisplayMode === "points", carbonVariable, carbonDepth, globeOn]);
 
   // ── GLODAP Measurements (points): the cast column document ────────────────
   // Measurements are the THIRD display mode of the ocean-carbon layer and replace the field and the hexes;
@@ -1376,7 +1377,7 @@ export function Map3D() {
         if (!resp.ok) throw new Error(String(resp.status));
         const bmp = await createImageBitmap(await resp.blob());
         const W = bmp.width, H = bmp.height; // 360×180 (1°/px), row 0 = north
-        const MAXLAT = 85.0511;
+        const MAXLAT = globeOn ? 90 : 85.0511; // only the globe has poles
         const yTop = Math.round(((90 - MAXLAT) / 180) * H);
         const yBot = Math.round(((90 + MAXLAT) / 180) * H);
         const COLS = 9, ROWS = 6;
@@ -1404,7 +1405,7 @@ export function Map3D() {
       }
     })();
     return () => { cancelled = true; };
-  }, [acidActive, acidificationVariable, acidificationDepth]);
+  }, [acidActive, acidificationVariable, acidificationDepth, globeOn]);
 
   // ── Acidification hex grid ───────────────────────────────────────────────
   useEffect(() => {
@@ -1602,7 +1603,7 @@ export function Map3D() {
         if (!resp.ok) throw new Error(String(resp.status));
         const bmp = await createImageBitmap(await resp.blob());
         const W = bmp.width, H = bmp.height; // 360×180 (1°/px), row 0 = north
-        const MAXLAT = 85.0511;
+        const MAXLAT = globeOn ? 90 : 85.0511; // only the globe has poles
         const yTop = Math.round(((90 - MAXLAT) / 180) * H);
         const yBot = Math.round(((90 + MAXLAT) / 180) * H);
         const COLS = 9, ROWS = 6;
@@ -1633,7 +1634,7 @@ export function Map3D() {
       }
     })();
     return () => { cancelled = true; };
-  }, [co2Active, co2DisplayMode === "points", co2Variable, co2Decade]);
+  }, [co2Active, co2DisplayMode === "points", co2Variable, co2Decade, globeOn]);
 
   // ── SOCAT Measurements (points): the data version that keys the vector tiles ─────────────────────────
   // Measurements are the THIRD display mode of Surface Ocean CO₂ and REPLACE the field and the hexes; the colours
@@ -1771,7 +1772,7 @@ export function Map3D() {
         if (!resp.ok) throw new Error(String(resp.status));
         const bmp = await createImageBitmap(await resp.blob());
         const W = bmp.width, H = bmp.height; // row 0 = north
-        const MAXLAT = 85.0511;
+        const MAXLAT = globeOn ? 90 : 85.0511; // only the globe has poles
         const yTop = Math.round(((90 - MAXLAT) / 180) * H);
         const yBot = Math.round(((90 + MAXLAT) / 180) * H);
         const COLS = 9, ROWS = 6;
@@ -1798,7 +1799,7 @@ export function Map3D() {
       }
     })();
     return () => { cancelled = true; };
-  }, [oxygenTilesNeeded, oxygenView, oxygenDepth]);
+  }, [oxygenTilesNeeded, oxygenView, oxygenDepth, globeOn]);
 
   // ── WOA hex grid ─────────────────────────────────────────────────────────
   useEffect(() => {
@@ -3843,10 +3844,10 @@ export function Map3D() {
   // 2. Update render bbox only when the visible viewport leaves it.
   useEffect(() => {
     if (!activeLayers.has("mining-footprints") || !miningFootprintsData) return;
-    const view = approxViewBbox(viewState);
+    const view = globeOn ? boxInView(viewState as { longitude: number; latitude: number; zoom: number }) : approxViewBbox(viewState);
     if (miningRenderBbox && bboxContains(miningRenderBbox, view)) return;
     setMiningRenderBbox(expandBoxBuffer(view, 2));
-  }, [viewState, activeLayers, miningFootprintsData, miningRenderBbox]);
+  }, [viewState, activeLayers, miningFootprintsData, miningRenderBbox, globeOn]);
 
   // 3. Filter features whose bbox intersects the render bbox. ~1-2 ms scan at 44k.
   const filteredMiningFootprints = useMemo(() => {
@@ -6191,7 +6192,7 @@ export function Map3D() {
         {globeOn ? (
           <Suspense fallback={null}>
             <GlobeCanvas layers={layers} viewState={viewState} onViewStateChange={onViewStateChange}
-              basemapStyle={basemapStyle} onClick={onDeckClick} getTooltip={getTooltip} />
+              basemapStyle={basemapStyle} currents={{ field: currentsField, active: currentsActive && !reduceMotion, playing: currentsPlaying }} onClick={onDeckClick} getTooltip={getTooltip} />
           </Suspense>
         ) : (<>
         <DeckGL

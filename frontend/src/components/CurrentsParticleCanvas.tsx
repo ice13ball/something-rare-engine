@@ -2,7 +2,9 @@
 // Based on Abyssal Claims — © 2026 Michal Mazurowski — https://something-rare.com
 
 import { useEffect, useRef } from "react";
-import { WebMercatorViewport } from "@deck.gl/core";
+import { WebMercatorViewport, type Viewport } from "@deck.gl/core";
+import { GLOBE_VIEW } from "./globe/globeView";
+import { horizonMargin, horizonUniforms } from "./globe/horizonCull";
 
 /**
  * Decoded velocity field: raw RGBA texels (u in R, v in G, alpha=0 on land),
@@ -36,6 +38,7 @@ export function CurrentsParticleCanvas({
   viewState,
   active,
   playing,
+  globe = false,
 }: {
   field: VelocityField | null;
   viewState: ViewLike;
@@ -44,6 +47,8 @@ export function CurrentsParticleCanvas({
    *  NOT reseed particles (keeps playback smooth). A manual date/depth scrub
    *  (playing falsy) reseeds so the new field is visibly redrawn. */
   playing?: boolean;
+  /** The view is the globe: other projection, no far side, and trails are wiped when the globe turns. */
+  globe?: boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   // Latest props for the rAF loop to read without re-subscribing each frame.
@@ -118,10 +123,20 @@ export function CurrentsParticleCanvas({
       return [u, v];
     }
 
-    // Spawn a particle at a random point inside the current view extent.
-    function spawn(p: Particle, b: [number, number, number, number]) {
-      p.lon = b[0] + Math.random() * (b[2] - b[0]);
-      p.lat = b[1] + Math.random() * (b[3] - b[1]);
+    let lastView: ViewLike | null = null;
+
+    // Spawn a particle at a random point inside the current view extent; on the globe at a random point of the screen,
+    // because longitudes and latitudes drawn evenly would crowd at the poles.
+    function spawn(p: Particle, b: [number, number, number, number] | null, vp: Viewport) {
+      if (b) {
+        p.lon = b[0] + Math.random() * (b[2] - b[0]);
+        p.lat = b[1] + Math.random() * (b[3] - b[1]);
+      } else {
+        const x = Math.random() * vp.width, y = Math.random() * vp.height;
+        [p.lon, p.lat] = vp.unproject([x, y]);
+        const [px, py] = vp.project([p.lon, p.lat]);
+        if (!(Math.hypot(px - x, py - y) < 2)) p.lat = 99; // beside the globe: drawn nowhere, tried again next frame
+      }
       p.age = Math.floor(Math.random() * MAX_AGE);
     }
 
@@ -143,9 +158,9 @@ export function CurrentsParticleCanvas({
         canvas!.height = h;
       }
 
-      let vp: WebMercatorViewport;
+      let vp: Viewport;
       try {
-        vp = new WebMercatorViewport({
+        vp = globe ? GLOBE_VIEW.makeViewport({ width: w, height: h, viewState: vs })! : new WebMercatorViewport({
           width: w,
           height: h,
           longitude: vs.longitude,
@@ -157,7 +172,12 @@ export function CurrentsParticleCanvas({
       } catch {
         return;
       }
-      const vb = vp.getBounds() as [number, number, number, number]; // [minLng,minLat,maxLng,maxLat]
+      const vb = globe ? null : vp.getBounds() as [number, number, number, number]; // [minLng,minLat,maxLng,maxLat]
+      const horizon = globe ? horizonUniforms(vp.cameraPosition) : null;
+      if (globe && lastView !== vs) {
+        ctx!.clearRect(0, 0, w, h);
+        lastView = vs;
+      }
 
       // A manual date/depth scrub swaps the field reference while NOT playing →
       // reseed so the new field is visibly redrawn. During the time-lapse
@@ -168,7 +188,7 @@ export function CurrentsParticleCanvas({
       }
 
       if (!seeded) {
-        for (const p of particles) spawn(p, vb);
+        for (const p of particles) spawn(p, vb, vp);
         seeded = true;
       }
 
@@ -183,8 +203,8 @@ export function CurrentsParticleCanvas({
       for (const p of particles) {
         p.age++;
         const uv = sampleUV(f, p.lon, p.lat);
-        if (!uv || p.age > MAX_AGE) {
-          spawn(p, vb);
+        if (!uv || p.age > MAX_AGE || (horizon && horizonMargin(p.lon, p.lat, horizon) < 0)) {
+          spawn(p, vb, vp);
           continue;
         }
         const [u, v] = uv;
@@ -196,7 +216,7 @@ export function CurrentsParticleCanvas({
         // Don't draw a segment that crosses onto land — respawn instead. Stops
         // the trailing streak a coastal particle would otherwise paint inland.
         if (!sampleUV(f, nlon, nlat)) {
-          spawn(p, vb);
+          spawn(p, vb, vp);
           continue;
         }
 
@@ -220,7 +240,7 @@ export function CurrentsParticleCanvas({
     }
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [globe]);
 
   return (
     <canvas

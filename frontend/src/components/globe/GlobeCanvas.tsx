@@ -6,13 +6,14 @@ import DeckGL from "@deck.gl/react";
 import type { Layer } from "@deck.gl/core";
 import { useTranslation } from "react-i18next";
 import type { StyleSpecification } from "maplibre-gl";
+import { CurrentsParticleCanvas } from "../CurrentsParticleCanvas";
 import { MapAttribution } from "../map3d/MapAttribution";
 import PoleCrossingController from "./PoleCrossingController";
-import { toGlobeLayers } from "./globeAdapt";
+import { needsBox, toGlobeLayers } from "./globeAdapt";
 import { useGlobeBasemap, useGlobeStyle } from "./globeBasemap";
 import { useGlobeLabels } from "./globeLabels";
 import { useGlobeMode } from "./globeMode";
-import { GLOBE_VIEW, SHARP_BEDS_FROM, fitZoom, flatView, flightAt, limitViewState, scaleZoom, tileZoomOffset, withControllerLimits, type GlobeViewState } from "./globeView";
+import { GLOBE_VIEW, SHARP_BEDS_FROM, boxInView, fitZoom, flatView, flightAt, limitViewState, scaleZoom, tileZoomOffset, withControllerLimits, type GlobeViewState } from "./globeView";
 
 type DeckProps = ComponentProps<typeof DeckGL>;
 interface Props {
@@ -23,6 +24,7 @@ interface Props {
   /** Called with the flat map's equivalent of the view once the globe has come to rest. */
   onViewStateChange: (change: { viewState: Record<string, unknown> }) => void;
   basemapStyle: string | StyleSpecification | undefined;
+  currents: Omit<ComponentProps<typeof CurrentsParticleCanvas>, "viewState" | "globe">;
   onClick: DeckProps["onClick"];
   getTooltip: DeckProps["getTooltip"];
 }
@@ -34,7 +36,7 @@ const read = (vs: Record<string, unknown>): GlobeViewState =>
 const button = "max-w-[104px] rounded border border-white/15 bg-surface-overlay px-2.5 py-2 text-[13px] text-white/85 hover:bg-surface-primary hover:text-white";
 
 /** The globe in place of the flat map: only the view is different; data, menu, panels and legend stay the map's. */
-export default function GlobeCanvas({ layers, viewState, onViewStateChange, basemapStyle, onClick, getTooltip }: Props) {
+export default function GlobeCanvas({ layers, viewState, onViewStateChange, basemapStyle, currents, onClick, getTooltip }: Props) {
   const { t, i18n } = useTranslation("common");
   const lang = (i18n.resolvedLanguage ?? "en").slice(0, 2);
   const [view, setView] = useState(() => read(viewState));
@@ -83,11 +85,13 @@ export default function GlobeCanvas({ layers, viewState, onViewStateChange, base
   }, [flyTo]);
 
   const zoomOffset = tileZoomOffset(rest.latitude);
+  const scale = Math.round(scaleZoom(rest) * 4) / 4;
   const sharpBeds = scaleZoom(rest) > SHARP_BEDS_FROM;
   const { style, failed } = useGlobeStyle(lang, basemapStyle);
   const ground = useGlobeBasemap(style, rest.zoom, zoomOffset);
   const names = useGlobeLabels(style, lang, rest, zoomOffset);
-  const data = useMemo(() => toGlobeLayers(layers, zoomOffset, sharpBeds), [layers, zoomOffset, sharpBeds]);
+  const box = useMemo(() => (needsBox(layers) ? boxInView(rest) : null), [layers, rest]);
+  const data = useMemo(() => toGlobeLayers(layers, zoomOffset, sharpBeds, scale, box), [layers, zoomOffset, sharpBeds, scale, box]);
   const all = useMemo(() => [...ground, ...names, ...data], [ground, names, data]);
 
   // MapAttribution reads the credits from a MapLibre map; here the same style is read without one.
@@ -115,6 +119,7 @@ export default function GlobeCanvas({ layers, viewState, onViewStateChange, base
           style={{ touchAction: "none" }}
         />
       </div>
+      <CurrentsParticleCanvas {...currents} viewState={view} globe />
       <MapAttribution getMap={credits} folded={moved} />
       {failed && <p role="alert" className="absolute left-1/2 top-20 z-panel -translate-x-1/2 rounded bg-surface-overlay px-3 py-2 text-[14px] text-orange-300">{t("globe.failed")}</p>}
       <div className="absolute right-4 top-[108px] z-panel flex flex-col items-end gap-1.5">

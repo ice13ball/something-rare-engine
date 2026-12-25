@@ -47,6 +47,17 @@ export function limitViewState(vs: GlobeViewState): GlobeViewState {
   };
 }
 
+/** Longitudes and latitudes that may be in view, for layers that leave out what is not. Generous: near a pole or far out, everything. */
+export function boxInView(vs: { longitude: number; latitude: number; zoom: number }, width = window.innerWidth, height = window.innerHeight) {
+  const cos = (deg: number) => Math.cos((deg * Math.PI) / 180);
+  const degPerPx = (360 / (512 * 2 ** vs.zoom)) * cos(vs.latitude);
+  const dLat = (height / 2) * degPerPx * 1.3, edge = Math.abs(vs.latitude) + dLat;
+  if (edge > 80) return { minLon: -180, maxLon: 180, minLat: -90, maxLat: 90 };
+  const dLon = ((width / 2) * degPerPx * 1.3) / cos(edge);
+  const wide = Math.abs(vs.longitude) + dLon > 180; // across the date line
+  return { minLon: wide ? -180 : vs.longitude - dLon, maxLon: wide ? 180 : vs.longitude + dLon, minLat: vs.latitude - dLat, maxLat: vs.latitude + dLat };
+}
+
 /** Longitude, latitude and zoom mean the same on both views (deck.gl gives the globe the map's scale on the ground at the
  *  same latitude), except that the flat map ends before the poles and has a lower limit of zoom 2. */
 export const flatView = (vs: GlobeViewState) => ({

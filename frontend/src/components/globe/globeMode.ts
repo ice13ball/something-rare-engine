@@ -24,6 +24,11 @@ const GLOBE_READY: ReadonlySet<string> = new Set([
   "ports", "vessel-events", "ais-live", "wod-oxygen", "plankton-occurrences", "imos-zooplankton", "memento", "geotraces",
   "mosaic-sediment", "methane-seeps", "coastdom", "sios-svalbard", "greenland-primary-production", "greenland-sea-poc-aoc2025",
   "svalbard-fjords-primary-production", "arctic-rivers", "permafrost-thaw", "tailings", "fires", "air-quality", "landslides", "dams",
+  "marhys", "glodap-points", "argo-oxygen-points", "socat-points", "wod-casts",
+  // pictures and fields
+  "bathymetry", "ocean-currents", "woa-climatology", "ocean-nutrients-model", "ocean-colour-satellite", "oxygen-deox", "ocean-carbon",
+  "ocean-co2-surface", "ocean-acidification", "cumulative-human-impact", "seabed-substrate", "arctic-sediment-carbon",
+  "arctic-catchments", "offshore-pipelines", "surface-water", "forest-loss", "carbon-flux", "soil-carbon", "mining-footprints",
 ]);
 export const isGlobeReady = (layerId: string) => GLOBE_READY.has(layerId);
 
