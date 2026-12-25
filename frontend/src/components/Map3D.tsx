@@ -6335,8 +6335,8 @@ export function Map3D() {
         );
       })()}
 
-      {/* Zoom controls — always visible, works on mobile */}
-      <div className="absolute bottom-24 right-4 z-panel flex flex-col gap-1.5">
+      {/* Zoom controls. On a phone top-left: the layer sheet rises from the bottom and its close button lay under them. */}
+      <div className="absolute top-[72px] left-4 sm:top-auto sm:left-auto sm:bottom-24 sm:right-4 z-panel flex flex-col gap-1.5">
         <button
           onClick={() => zoomBy(1)}
           className="w-11 h-11 bg-surface-overlay border border-white/15 text-white/80 hover:text-white hover:bg-surface-primary rounded-lg text-lg leading-none flex items-center justify-center transition-colors select-none"
