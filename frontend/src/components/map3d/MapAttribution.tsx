@@ -4,6 +4,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { OVERLAY_LEGENDS } from "./useBasemapStyle";
+import { isPhoneWidth } from "../../utils/phoneWidth";
 
 /**
  * The basemap's source credits as a compact "(i)" in the map's bottom-right corner (Michał 13.11:
@@ -15,6 +16,10 @@ import { OVERLAY_LEGENDS } from "./useBasemapStyle";
  * `z-index: -1` inside deck's view div, so its "(i)" and links render but cannot be clicked.
  * The text is read from the live style's sources, so credits edited on the basemap server
  * (`basemap.something-rare.com/styles/…`) arrive without a release.
+ *
+ * On a phone (< 640 px) the full text covered most of the map (Michał 26.12), so it starts folded there and
+ * one short line of credits stands in for it for BRIEF_MS; the full list is one tap away. ⛔ Do not drop the
+ * line: the OSMF guideline allows folding only after five seconds or on interaction, not from the start.
  *
  * The link to /map-sources stands above the credits as its own row (Michał 13.12: inside the text
  * nobody found it), so the copy the styles carry between the credits is left out.
@@ -67,21 +72,27 @@ function withoutStyleCreator(html: string): string {
 }
 
 const FOLD_AFTER_MS = 8000;
+const BRIEF_MS = 5000;
+
+/** The short line: these names, each only when the live style really credits it. */
+const BRIEF_CREDITS = ["© OpenStreetMap contributors", "Copernicus", "GEBCO"];
 
 export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | null | undefined; folded: boolean }) {
   const { t, i18n } = useTranslation("common");
-  const [open, setOpen] = useState(true);
+  const [phone] = useState(isPhoneWidth);
+  const [open, setOpen] = useState(!phone);
+  const [brief, setBrief] = useState(phone);
   const [credits, setCredits] = useState<string[]>([]);
   const [legends, setLegends] = useState<Record<string, Partial<Record<Lang, string>>>>({});
 
-  useEffect(() => { if (folded) setOpen(false); }, [folded]);
+  useEffect(() => { if (folded) { setOpen(false); setBrief(false); } }, [folded]);
   // Counted from when the credits first show (the style has loaded), not from mount.
   const shown = credits.length > 0;
   useEffect(() => {
     if (!shown) return;
-    const t = setTimeout(() => setOpen(false), FOLD_AFTER_MS);
+    const t = setTimeout(() => (phone ? setBrief(false) : setOpen(false)), phone ? BRIEF_MS : FOLD_AFTER_MS);
     return () => clearTimeout(t);
-  }, [shown]);
+  }, [shown, phone]);
 
   useEffect(() => {
     let map: MapLike | null | undefined;
@@ -115,14 +126,27 @@ export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | nul
   // that button, the zoom buttons above it, or the centred footer bar (Michał 13.11, `map` review):
   // from 640 px it opens LEFT of that button column and ABOVE the footer bar, whose height grows to
   // ~80 px as it wraps on narrow screens (measured 640–1920 px); below 640 px there is no footer bar
-  // and "Discover" moves to the top, so it opens left of the zoom buttons, beside the "i".
+  // and "Discover" and the zoom buttons are at the top, so it opens between them and the bottom buttons, and scrolls.
+  // ⛔ `fixed` below 640 px, not `absolute`: the map is 100vh high and an in-app browser (Reddit on iOS) covers its
+  // bottom with its own toolbar, so an "i" pinned to the map was out of sight (Michał 26.12).
   const sourcesLabel = t("site.footer.mapSources");
   const lang = (["pl", "de", "fr"].find(l => i18n.resolvedLanguage?.startsWith(l)) ?? "en") as Lang;
+  const plain = credits.join(" ").replace(/<[^>]*>/g, "");
+  const briefText = BRIEF_CREDITS.filter(c => plain.includes(c.replace(/^© | contributors$/g, ""))).join(" · ");
   return (
     <>
+      {brief && !open && briefText && (
+        <button
+          type="button"
+          onClick={() => { setBrief(false); setOpen(true); }}
+          className="absolute z-[21] top-[196px] right-4 max-w-[calc(100vw-32px)] rounded bg-black/60 px-2 py-1 text-right text-[12px] leading-snug text-white/85 pointer-events-auto"
+        >
+          {briefText}
+        </button>
+      )}
       {open && (
         <div
-          className="absolute z-[21] bottom-2 right-16 sm:bottom-24 sm:right-[132px] pointer-events-auto rounded bg-black/60 px-2 py-1 text-[12px] leading-snug text-white/75 [&_a]:text-white/90 [&_a]:underline-offset-2 [&_a:hover]:underline"
+          className="fixed z-[21] bottom-[68px] right-4 sm:absolute max-h-[calc(100dvh-270px)] overflow-y-auto sm:max-h-none sm:overflow-visible sm:bottom-24 sm:right-[132px] pointer-events-auto rounded bg-black/60 px-2 py-1 text-[12px] leading-snug text-white/75 [&_a]:text-white/90 [&_a]:underline-offset-2 [&_a:hover]:underline"
           style={{ maxWidth: "min(330px, calc(100vw - 72px))" }}
         >
           <a
@@ -150,7 +174,7 @@ export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | nul
         aria-label={sourcesLabel}
         aria-expanded={open}
         title={sourcesLabel}
-        className="absolute z-[21] bottom-2 right-2 h-6 w-6 rounded-full bg-black/60 text-white/80 hover:text-white text-sm font-serif italic leading-6 text-center pointer-events-auto"
+        className="fixed z-[19] bottom-4 right-4 h-11 w-11 leading-[44px] rounded-full bg-black/70 text-white/80 hover:text-white text-base sm:text-sm font-serif italic text-center pointer-events-auto sm:absolute sm:z-[21] sm:bottom-2 sm:right-2 sm:h-6 sm:w-6 sm:leading-6 sm:bg-black/60"
       >
         i
       </button>

@@ -3,6 +3,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useTranslation } from "react-i18next";
+import { isPhoneWidth } from "../utils/phoneWidth";
 import { useMapStore } from "../store/mapStore";
 
 const STORAGE_KEY = "abyssal_tutorial";
@@ -45,6 +46,7 @@ const STEP_TARGETS: (string | null)[] = [
 export function TutorialCoach() {
   const { t } = useTranslation("tutorial");
   const tutorialReady = useMapStore(s => s.tutorialReady);
+  const [phone] = useState(isPhoneWidth);
   const [state, setState] = useState(loadState);
   const [step, setStep] = useState(state.currentStep);
   const [spotRect, setSpotRect] = useState<DOMRect | null>(null);
@@ -128,8 +130,9 @@ export function TutorialCoach() {
     };
   }, [step]);
 
-  // Don't render if completed, not ready, or no steps
-  if (state.completed || !tutorialReady) return null;
+  // Never on a phone (Michał 26.12): the bar covered the map and nobody uses a tour there.
+  // Otherwise: don't render if completed or not ready.
+  if (phone || state.completed || !tutorialReady) return null;
 
   const isLast = step === STEP_KEYS.length - 1;
   const currentKey = STEP_KEYS[step];

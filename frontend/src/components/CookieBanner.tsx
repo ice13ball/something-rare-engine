@@ -30,8 +30,9 @@ export function CookieBanner({ forceOpen, onClose }: { forceOpen?: boolean; onCl
     onClose?.();
   };
 
+  // On a phone it stands above the "Layers" and search buttons (bottom-4, 44 px high), not over them.
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-[46] p-3 flex justify-center pointer-events-none">
+    <div className="fixed bottom-[60px] sm:bottom-0 left-0 right-0 z-[46] p-3 flex justify-center pointer-events-none">
       <div role="dialog" aria-label={t("cookie.label")} className="pointer-events-auto bg-surface-primary border border-white/15 rounded-xl px-4 py-3 max-w-2xl w-full shadow-2xl flex flex-col sm:flex-row items-start sm:items-center gap-3">
         <p className="text-white/80 text-sm leading-relaxed flex-1">
           {t("cookie.text")}{" "}
