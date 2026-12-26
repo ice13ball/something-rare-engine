@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { getStoredConsent, updateConsent, analytics } from "../utils/analytics";
+import { isPhoneWidth } from "../utils/phoneWidth";
 
 export function CookieBanner({ forceOpen, onClose }: { forceOpen?: boolean; onClose?: () => void }) {
   const [visible, setVisible] = useState(false);
@@ -40,26 +41,27 @@ export function CookieBanner({ forceOpen, onClose }: { forceOpen?: boolean; onCl
     onClose?.();
   };
 
-  // On a phone it stands on the bottom bar (64 px), not over it.
+  // On a phone it stands on the bottom bar (64 px), not over it, asks in one short sentence and has two equal buttons;
+  // what is never sent is said on the privacy page it links to.
   return (
-    <div ref={boxRef} className="fixed bottom-16 sm:bottom-0 left-0 right-0 z-[46] p-3 flex justify-center pointer-events-none">
-      <div role="dialog" aria-label={t("cookie.label")} className="pointer-events-auto bg-surface-primary border border-white/15 rounded-xl px-4 py-3 max-w-2xl w-full shadow-2xl flex flex-col sm:flex-row items-start sm:items-center gap-3">
-        <p className="text-white/80 text-sm leading-relaxed flex-1">
-          {t("cookie.text")}{" "}
+    <div ref={boxRef} className="fixed bottom-16 sm:bottom-0 left-0 right-0 z-[46] p-2 sm:p-3 flex justify-center pointer-events-none">
+      <div role="dialog" aria-label={t("cookie.label")} className="pointer-events-auto bg-surface-primary border border-white/15 rounded-xl px-4 py-2 sm:py-3 max-w-2xl w-full shadow-2xl flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
+        <p className="text-white/80 text-sm leading-snug sm:leading-relaxed flex-1">
+          {t(isPhoneWidth() ? "cookie.textPhone" : "cookie.text")}{" "}
           <Link to="/privacy" className="text-white/85 hover:text-white underline">
             {t("cookie.privacy")}
           </Link>
         </p>
-        <div className="flex gap-2 flex-shrink-0">
+        <div className="flex w-full sm:w-auto gap-2 flex-shrink-0">
           <button
             onClick={() => handle(false)}
-            className="px-4 min-h-[44px] sm:min-h-0 sm:px-3 py-1.5 text-sm text-white/70 hover:text-white border border-white/15 hover:border-white/30 rounded-lg transition-colors"
+            className="flex-1 sm:flex-none px-4 min-h-[44px] sm:min-h-0 sm:px-3 py-1.5 text-sm text-white/70 hover:text-white border border-white/15 hover:border-white/30 rounded-lg transition-colors"
           >
             {t("cookie.decline")}
           </button>
           <button
             onClick={() => handle(true)}
-            className="px-4 min-h-[44px] sm:min-h-0 sm:px-3 py-1.5 text-sm bg-white/90 hover:bg-white text-black font-medium rounded-lg transition-colors"
+            className="flex-1 sm:flex-none px-4 min-h-[44px] sm:min-h-0 sm:px-3 py-1.5 text-sm bg-white/90 hover:bg-white text-black font-medium rounded-lg transition-colors"
           >
             {t("cookie.accept")}
           </button>

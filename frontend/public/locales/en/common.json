@@ -105,6 +105,7 @@
   "cookie": {
     "label": "Cookie consent",
     "text": "With your consent we use Google Analytics to count visits to and use of the Abyssal Claims Atlas and Tools. One choice applies to both. We never send the contents of your files or the links you paste.",
+    "textPhone": "May we count visits to and use of the Atlas and Tools with Google Analytics?",
     "decline": "Decline",
     "accept": "Accept",
     "privacy": "Privacy"

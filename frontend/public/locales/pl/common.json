@@ -107,6 +107,7 @@
   "cookie": {
     "label": "Zgoda na pliki cookie",
     "text": "Za Twoją zgodą używamy Google Analytics, żeby liczyć odwiedziny i użycie Atlasu i Narzędzi Abyssal Claims. Jedna decyzja obowiązuje w obu. Nigdy nie wysyłamy treści Twoich plików ani wklejonych linków.",
+    "textPhone": "Czy możemy liczyć odwiedziny i użycie Atlasu i Narzędzi w Google Analytics?",
     "decline": "Odrzucam",
     "accept": "Akceptuję",
     "privacy": "Prywatność"

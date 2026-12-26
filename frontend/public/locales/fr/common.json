@@ -105,6 +105,7 @@
   "cookie": {
     "label": "Consentement aux cookies",
     "text": "Avec votre accord, nous utilisons Google Analytics pour compter les visites et l'utilisation de l'Atlas et des Outils d'Abyssal Claims. Un seul choix vaut pour les deux. Nous n'envoyons jamais le contenu de vos fichiers ni les liens que vous collez.",
+    "textPhone": "Pouvons-nous compter les visites et l'utilisation de l'Atlas et des Outils avec Google Analytics ?",
     "decline": "Refuser",
     "accept": "Accepter",
     "privacy": "Confidentialité"

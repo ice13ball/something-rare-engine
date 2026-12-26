@@ -105,6 +105,7 @@
   "cookie": {
     "label": "Cookie-Einwilligung",
     "text": "Mit Ihrer Einwilligung nutzen wir Google Analytics, um die Besuche und die Nutzung des Atlas und der Werkzeuge von Abyssal Claims zu zählen. Eine Entscheidung gilt für beide. Wir senden niemals den Inhalt Ihrer Dateien oder die von Ihnen eingefügten Links.",
+    "textPhone": "Dürfen wir Besuche und Nutzung von Atlas und Werkzeugen mit Google Analytics zählen?",
     "decline": "Ablehnen",
     "accept": "Akzeptieren",
     "privacy": "Datenschutz"
