@@ -6,9 +6,11 @@
     "subtitle": "Wybierz swój obszar zainteresowań",
     "hint": {
       "layers": "Włączaj warstwy po lewej — koncesje, gatunki, kominy, ślady kopalni, pożary i więcej",
+      "layersPhone": "Włączaj warstwy przyciskiem Warstwy na dole — koncesje, gatunki, kominy, ślady kopalni, pożary i więcej",
       "pin": "Kliknij dowolny obiekt, aby uzyskać analizę, ocenę ryzyka i raport o oddziaływaniu"
     },
     "footer": "Każdy tryb wczytuje wyselekcjonowany zestaw warstw. Dodatkowe warstwy można włączać i wyłączać z panelu po lewej stronie. Włączenie wielu warstw jednocześnie może spowolnić przeglądarkę.",
+    "footerPhone": "Każdy tryb wczytuje wyselekcjonowany zestaw warstw. Dodatkowe warstwy można włączać i wyłączać przyciskiem Warstwy na dole. Włączenie wielu warstw jednocześnie może spowolnić przeglądarkę.",
     "ocean": {
       "title": "Warstwy oceaniczne",
       "summary": "Koncesje ISA, boje Argo, kominy, gatunki, kable, kotwiczenia",

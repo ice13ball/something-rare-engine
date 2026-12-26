@@ -6,9 +6,11 @@
     "subtitle": "Choose your focus",
     "hint": {
       "layers": "Toggle layers on the left — concessions, species, vents, mine footprints, fires, and more",
+      "layersPhone": "Toggle layers with the Layers button at the bottom — concessions, species, vents, mine footprints, fires, and more",
       "pin": "Click any feature for analysis, risk scores, and impact reports"
     },
     "footer": "Each mode loads a curated set of layers. You can toggle additional layers on or off from the panel on the left. Enabling many layers at once may slow down your browser.",
+    "footerPhone": "Each mode loads a curated set of layers. You can toggle additional layers on or off with the Layers button at the bottom. Enabling many layers at once may slow down your browser.",
     "ocean": {
       "title": "Ocean Layers",
       "summary": "ISA concessions, Argo floats, vents, species, cables, moorings",

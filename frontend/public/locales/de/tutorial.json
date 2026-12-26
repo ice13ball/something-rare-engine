@@ -6,9 +6,11 @@
     "subtitle": "Wählen Sie Ihren Schwerpunkt",
     "hint": {
       "layers": "Ebenen links aktivieren — Konzessionen, Arten, Quellen, Bergbau-Fußabdrücke, Feuer und mehr",
+      "layersPhone": "Ebenen über die Taste „Ebenen“ unten aktivieren — Konzessionen, Arten, Quellen, Bergbau-Fußabdrücke, Feuer und mehr",
       "pin": "Klicken Sie auf ein beliebiges Objekt für Analysen, Risikobewertungen und Folgenberichte"
     },
     "footer": "Jeder Modus lädt eine kuratierte Auswahl an Ebenen. Weitere Ebenen können über das linke Panel ein- oder ausgeblendet werden. Das gleichzeitige Aktivieren vieler Ebenen kann Ihren Browser verlangsamen.",
+    "footerPhone": "Jeder Modus lädt eine kuratierte Auswahl an Ebenen. Weitere Ebenen können mit der Taste „Ebenen“ unten ein- oder ausgeblendet werden. Das gleichzeitige Aktivieren vieler Ebenen kann Ihren Browser verlangsamen.",
     "ocean": {
       "title": "Ozean-Ebenen",
       "summary": "ISA-Konzessionen, Argo-Floats, Quellen, Arten, Kabel, Verankerungen",

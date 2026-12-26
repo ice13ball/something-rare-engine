@@ -6,9 +6,11 @@
     "subtitle": "Choisissez votre thématique",
     "hint": {
       "layers": "Activez les couches à gauche — concessions, espèces, cheminées, empreintes minières, incendies et plus encore",
+      "layersPhone": "Activez les couches avec le bouton Couches en bas — concessions, espèces, cheminées, empreintes minières, incendies et plus encore",
       "pin": "Cliquez sur n'importe quelle entité pour obtenir une analyse, des scores de risque et des rapports d'impact"
     },
     "footer": "Chaque mode charge un ensemble de couches sélectionné. Vous pouvez activer ou désactiver des couches supplémentaires depuis le panneau gauche. L'activation de nombreuses couches simultanément peut ralentir votre navigateur.",
+    "footerPhone": "Chaque mode charge un ensemble de couches sélectionné. Vous pouvez activer ou désactiver des couches supplémentaires avec le bouton Couches en bas. L'activation de nombreuses couches simultanément peut ralentir votre navigateur.",
     "ocean": {
       "title": "Couches océaniques",
       "summary": "Concessions ISA, flotteurs Argo, cheminées, espèces, câbles, mouillages",

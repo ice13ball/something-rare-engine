@@ -8,6 +8,7 @@ import { useMapStore } from "../store/mapStore";
 import type { LayerId } from "../types/layers";
 import { parseLayersParam } from "../utils/layersParam";
 import { useLayerConfig } from "../utils/layerConfig";
+import { isPhoneWidth } from "../utils/phoneWidth";
 import { loadMapState } from "../utils/mapState";
 import { decodeShareState } from "../utils/shareState";
 import { linkCarriesView } from "./map3d/shareBootstrap";
@@ -180,7 +181,7 @@ export function WelcomeOverlay() {
           />
         </p>
         <div className="grid grid-cols-1 gap-2 sm:gap-3 mb-4 sm:mb-6 text-left">
-          <Hint icon="layers" text={t("welcome.hint.layers")} />
+          <Hint icon="layers" text={t(isPhoneWidth() ? "welcome.hint.layersPhone" : "welcome.hint.layers")} />
           <Hint icon="pin" text={t("welcome.hint.pin")} />
         </div>
 
@@ -196,7 +197,7 @@ export function WelcomeOverlay() {
           onContinue={saved ? onContinue : undefined}
         />
         <p className="text-white/70 text-sm mt-3 leading-relaxed">
-          {t("welcome.footer")}
+          {t(isPhoneWidth() ? "welcome.footerPhone" : "welcome.footer")}
         </p>
       </div>
     </div>
