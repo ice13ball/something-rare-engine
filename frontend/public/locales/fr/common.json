@@ -109,6 +109,13 @@
     "accept": "Accepter",
     "privacy": "Confidentialité"
   },
+  "phoneBar": {
+    "label": "Boutons de la carte",
+    "layers": "Couches",
+    "search": "Chercher",
+    "discover": "Découvrir",
+    "more": "Plus"
+  },
   "globe": {
     "view": "Vue",
     "map": "Carte",

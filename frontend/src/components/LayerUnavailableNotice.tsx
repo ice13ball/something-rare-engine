@@ -14,7 +14,7 @@ export function LayerUnavailableNotice({ layers, onDismiss, onRetry }: Props) {
   if (layers.length === 0) return null;
 
   return (
-    <div role="alert" className="absolute bottom-6 left-1/2 -translate-x-1/2 z-overlay w-80 max-w-[calc(100vw-2rem)] bg-surface-primary border border-yellow-500/30 rounded-xl shadow-2xl px-4 py-3">
+    <div role="alert" className="fixed bottom-20 sm:absolute sm:bottom-6 left-1/2 -translate-x-1/2 z-overlay w-80 max-w-[calc(100vw-2rem)] bg-surface-primary border border-yellow-500/30 rounded-xl shadow-2xl px-4 py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
           <p className="text-yellow-400 text-[14px] font-semibold uppercase tracking-wider mb-1">

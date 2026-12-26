@@ -126,7 +126,7 @@ export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | nul
   // that button, the zoom buttons above it, or the centred footer bar (Michał 13.11, `map` review):
   // from 640 px it opens LEFT of that button column and ABOVE the footer bar, whose height grows to
   // ~80 px as it wraps on narrow screens (measured 640–1920 px); below 640 px there is no footer bar
-  // and "Discover" and the zoom buttons are at the top, so it opens between them and the bottom buttons, and scrolls.
+  // and the buttons are in the bottom bar (PhoneBar), so it opens above the "i", and scrolls.
   // ⛔ `fixed` below 640 px, not `absolute`: the map is 100vh high and an in-app browser (Reddit on iOS) covers its
   // bottom with its own toolbar, so an "i" pinned to the map was out of sight (Michał 26.12).
   const sourcesLabel = t("site.footer.mapSources");
@@ -139,14 +139,14 @@ export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | nul
         <button
           type="button"
           onClick={() => { setBrief(false); setOpen(true); }}
-          className="absolute z-[21] top-[222px] right-4 max-w-[calc(100vw-32px)] rounded bg-black/60 px-2 py-1 text-right text-[12px] leading-snug text-white/85 pointer-events-auto"
+          className="absolute z-[21] top-[118px] right-4 max-w-[calc(100vw-32px)] rounded bg-black/60 px-2 py-1 text-right text-[12px] leading-snug text-white/85 pointer-events-auto"
         >
           {briefText}
         </button>
       )}
       {open && (
         <div
-          className="fixed z-[21] bottom-[68px] right-4 sm:absolute max-h-[calc(100dvh-296px)] overflow-y-auto sm:max-h-none sm:overflow-visible sm:bottom-24 sm:right-[132px] pointer-events-auto rounded bg-black/60 px-2 py-1 text-[12px] leading-snug text-white/75 [&_a]:text-white/90 [&_a]:underline-offset-2 [&_a:hover]:underline"
+          className="fixed z-[21] bottom-[calc(128px+var(--consent-h,0px))] right-4 sm:absolute max-h-[calc(100dvh-250px-var(--consent-h,0px))] overflow-y-auto sm:max-h-none sm:overflow-visible sm:bottom-24 sm:right-[132px] pointer-events-auto rounded bg-black/60 px-2 py-1 text-[12px] leading-snug text-white/75 [&_a]:text-white/90 [&_a]:underline-offset-2 [&_a:hover]:underline"
           style={{ maxWidth: "min(330px, calc(100vw - 72px))" }}
         >
           <a
@@ -174,7 +174,7 @@ export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | nul
         aria-label={sourcesLabel}
         aria-expanded={open}
         title={sourcesLabel}
-        className="fixed z-[19] bottom-4 right-4 h-11 w-11 leading-[44px] rounded-full bg-black/70 text-white/80 hover:text-white text-base sm:text-sm font-serif italic text-center pointer-events-auto sm:absolute sm:z-[21] sm:bottom-2 sm:right-2 sm:h-6 sm:w-6 sm:leading-6 sm:bg-black/60"
+        className="fixed z-[19] bottom-[calc(76px+var(--consent-h,0px))] right-3 h-11 w-11 leading-[44px] rounded-full bg-black/70 text-white/80 hover:text-white text-base sm:text-sm font-serif italic text-center pointer-events-auto sm:absolute sm:z-[21] sm:bottom-2 sm:right-2 sm:h-6 sm:w-6 sm:leading-6 sm:bg-black/60"
       >
         i
       </button>

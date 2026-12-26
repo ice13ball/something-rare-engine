@@ -196,4 +196,7 @@ body,
 /* Firefox equivalent of the webkit rules above */
 .custom-scrollbar { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.12) transparent; }
 
-
+/* The detail panel's × on a phone: 44 px to touch, in the same header height. */
+@media (max-width: 639px) {
+  .cursor-grab > button { width: 44px; height: 44px; margin: -12px -12px -12px 0; }
+}

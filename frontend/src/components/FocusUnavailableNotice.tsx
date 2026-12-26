@@ -50,7 +50,7 @@ export function FocusUnavailableNotice({ failures, onDismiss }: Props) {
       // interrupting.
       role="status"
       aria-live="polite"
-      className="absolute bottom-6 left-6 z-overlay w-80 max-w-[calc(100vw-2rem)] bg-surface-primary border border-sky-500/30 rounded-xl shadow-2xl px-4 py-3"
+      className="fixed bottom-20 left-4 sm:absolute sm:bottom-6 sm:left-6 z-overlay w-80 max-w-[calc(100vw-2rem)] bg-surface-primary border border-sky-500/30 rounded-xl shadow-2xl px-4 py-3"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">

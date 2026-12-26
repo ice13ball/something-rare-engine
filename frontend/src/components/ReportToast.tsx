@@ -65,7 +65,7 @@ export function ReportToast() {
   if (jobs.length === 0) return null;
 
   return (
-    <div aria-live="assertive" className="fixed bottom-4 left-4 z-toast flex flex-col gap-2 pointer-events-auto max-w-[320px]">
+    <div aria-live="assertive" className="fixed bottom-20 sm:bottom-4 left-4 z-toast flex flex-col gap-2 pointer-events-auto max-w-[320px]">
       {jobs.map((job) => (
         <div
           key={job.platformId}

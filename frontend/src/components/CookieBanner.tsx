@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Based on Abyssal Claims — © 2026 Michal Mazurowski — https://something-rare.com
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { getStoredConsent, updateConsent, analytics } from "../utils/analytics";
@@ -19,6 +19,16 @@ export function CookieBanner({ forceOpen, onClose }: { forceOpen?: boolean; onCl
     setVisible(true);
   }, [forceOpen]);
 
+  // Its height, for the "i" with the map's credits, which on a phone moves up above it (MapAttribution).
+  const boxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = boxRef.current, root = document.documentElement.style;
+    if (!visible || !box || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => root.setProperty("--consent-h", `${box.offsetHeight}px`));
+    ro.observe(box);
+    return () => { ro.disconnect(); root.removeProperty("--consent-h"); };
+  }, [visible]);
+
   if (!visible) return null;
 
   const handle = (granted: boolean) => {
@@ -30,9 +40,9 @@ export function CookieBanner({ forceOpen, onClose }: { forceOpen?: boolean; onCl
     onClose?.();
   };
 
-  // On a phone it stands above the "Layers" and search buttons (bottom-4, 44 px high), not over them.
+  // On a phone it stands on the bottom bar (64 px), not over it.
   return (
-    <div className="fixed bottom-[60px] sm:bottom-0 left-0 right-0 z-[46] p-3 flex justify-center pointer-events-none">
+    <div ref={boxRef} className="fixed bottom-16 sm:bottom-0 left-0 right-0 z-[46] p-3 flex justify-center pointer-events-none">
       <div role="dialog" aria-label={t("cookie.label")} className="pointer-events-auto bg-surface-primary border border-white/15 rounded-xl px-4 py-3 max-w-2xl w-full shadow-2xl flex flex-col sm:flex-row items-start sm:items-center gap-3">
         <p className="text-white/80 text-sm leading-relaxed flex-1">
           {t("cookie.text")}{" "}

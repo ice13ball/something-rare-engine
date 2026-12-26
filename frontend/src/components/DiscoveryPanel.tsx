@@ -202,7 +202,7 @@ export function DiscoveryPanel({ onFlyTo }: DiscoveryPanelProps) {
 
       {/* ── Preset List (expandable) — finding-led story cards ──────── */}
       {open && (
-        <div className="fixed top-16 right-4 sm:absolute sm:top-auto sm:bottom-24 sm:right-4 z-overlay w-[calc(100vw-2rem)] sm:w-[21rem] bg-surface-primary border border-white/15 rounded-xl shadow-2xl backdrop-blur-sm overflow-hidden pointer-events-auto animate-fade-in">
+        <div className="fixed bottom-[76px] right-4 sm:absolute sm:top-auto sm:bottom-24 sm:right-4 z-overlay w-[calc(100vw-2rem)] sm:w-[21rem] bg-surface-primary border border-white/15 rounded-xl shadow-2xl backdrop-blur-sm overflow-hidden pointer-events-auto animate-fade-in">
           <div className="px-3.5 py-2 border-b border-white/10 flex items-center justify-between">
             <span className="text-white/80 text-[14px] font-mono uppercase tracking-widest">{t("discovery.headerLabel")}</span>
             <button
@@ -213,7 +213,7 @@ export function DiscoveryPanel({ onFlyTo }: DiscoveryPanelProps) {
               ×
             </button>
           </div>
-          <div className="py-1 max-h-[26rem] overflow-y-auto custom-scrollbar">
+          <div className="py-1 max-h-[min(26rem,55dvh)] sm:max-h-[26rem] overflow-y-auto custom-scrollbar">
             {visible.map((meta, idx) => (
               <button
                 key={meta.id}
@@ -248,7 +248,7 @@ export function DiscoveryPanel({ onFlyTo }: DiscoveryPanelProps) {
       {/* ── Toggle Button ───────────────────────────────────────────── */}
       <button
         onClick={() => { setOpen(!open); if (activeMeta) setActiveMeta(null); }}
-        className={`fixed top-4 right-4 sm:absolute sm:top-auto sm:bottom-10 sm:right-4 z-panel flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 rounded-lg text-sm font-medium transition-colors ${
+        className={`hidden sm:flex absolute bottom-10 right-4 z-panel items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
           open
             ? "bg-amber-500/20 border border-amber-500/40 text-amber-300"
             : "bg-surface-dim border border-amber-500/25 text-amber-300/70 hover:text-amber-200 hover:border-amber-500/40"

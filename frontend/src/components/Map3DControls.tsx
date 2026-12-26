@@ -5,6 +5,8 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import type { FeatureCollection } from "geojson";
 import { useMapStore } from "../store/mapStore";
+import { usePhoneBar } from "./phoneSheet";
+import { isPhoneWidth } from "../utils/phoneWidth";
 import type { LayerId } from "../types/layers";
 import { VENT_STATUS_VALUES } from "../types/layers";
 import { analytics } from "../utils/analytics";
@@ -140,6 +142,11 @@ export function Map3DControls({
   const [expandedFilter, setExpandedFilter] = useState<LayerId | null>(() => loadPanelState().expandedFilter ?? null);
   const [viewsOpen, setViewsOpen] = useState(false);
 
+  // Below 640 px the bottom bar opens and closes this panel; it never starts open over the map.
+  const phoneSheet = usePhoneBar(s => s.sheet);
+  useEffect(() => { if (isPhoneWidth()) setOpen(phoneSheet === "layers"); }, [phoneSheet]);
+  useEffect(() => { if (!open) usePhoneBar.getState().closed("layers"); }, [open]);
+
   // Persist any state change
   useEffect(() => { savePanelState({ open }); }, [open]);
   useEffect(() => { savePanelState({ seaOpen }); }, [seaOpen]);
@@ -260,7 +267,7 @@ export function Map3DControls({
         onClick={() => setOpen(true)}
         className={`z-panel bg-[rgba(10,14,20,0.92)] border border-white/[0.08] text-white/70 hover:text-white text-sm font-mono uppercase tracking-wider px-3 py-2 min-h-[44px] rounded transition-colors ${
           mobile
-            ? "fixed bottom-4 right-1/2 mr-1.5"
+            ? "hidden sm:block fixed bottom-4 right-1/2 mr-1.5"
             : "absolute top-4 left-4"
         }`}
       >
@@ -274,7 +281,7 @@ export function Map3DControls({
       data-panel="layers"
       className={`z-panel bg-[rgba(10,14,20,0.95)] border border-white/[0.08] rounded flex flex-col overflow-hidden ${
         mobile
-          ? "fixed bottom-0 left-0 right-0 max-h-[60dvh] rounded-t-lg border-b-0 animate-slide-up"
+          ? "fixed bottom-16 sm:bottom-0 left-0 right-0 max-h-[60dvh] rounded-t-lg border-b-0 animate-slide-up"
           : "absolute top-4 left-4 w-[22rem] max-h-[calc(100vh-7rem)]"
       }`}
       style={mobile ? { paddingBottom: "env(safe-area-inset-bottom)" } : undefined}

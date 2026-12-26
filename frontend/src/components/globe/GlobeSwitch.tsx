@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useMapStore } from "../../store/mapStore";
 import { isGlobeReady, useGlobeMode } from "./globeMode";
 
-/** "Map / Globe", and under it how many of the reader's layers the globe leaves out: they must not vanish unsaid. */
+/** "Map / Globe" (on a phone the button is in PhoneBar), and beside it how many of the reader's layers the globe leaves out: they must not vanish unsaid. */
 export function GlobeSwitch() {
   const { t } = useTranslation("common");
   const { on, setOn, available } = useGlobeMode();
@@ -17,17 +17,17 @@ export function GlobeSwitch() {
   };
   const side = (globe: boolean, label: string) => (
     <button type="button" aria-pressed={on === globe} onClick={() => choose(globe)}
-      className={`px-3 py-2 min-h-[44px] sm:min-h-0 text-[14px] ${on === globe ? "bg-white/20 text-white" : "text-white/75 hover:text-white"}`}>
+      className={`px-3 py-2 text-[14px] ${on === globe ? "bg-white/20 text-white" : "text-white/75 hover:text-white"}`}>
       {label}
     </button>
   );
   return (
-    <div className="absolute right-4 top-[68px] sm:top-[62px] z-panel flex flex-col items-end gap-1.5">
-      <div role="group" aria-label={t("globe.view")} className="flex overflow-hidden rounded border border-white/15 bg-surface-overlay">
+    <div className="absolute left-4 top-4 sm:left-auto sm:right-4 sm:top-[62px] z-panel flex flex-col items-end gap-1.5">
+      <div role="group" aria-label={t("globe.view")} className="hidden sm:flex overflow-hidden rounded border border-white/15 bg-surface-overlay">
         {side(false, t("globe.map"))}
         {side(true, t("globe.globe"))}
       </div>
-      {on && left > 0 && <p className="absolute right-full top-0 mr-2 w-44 rounded bg-surface-overlay px-2 py-1 text-[12px] leading-snug text-white/75">{t("globe.leftOut", { n: left })}</p>}
+      {on && left > 0 && <p className="w-44 sm:absolute sm:right-full sm:top-0 sm:mr-2 rounded bg-surface-overlay px-2 py-1 text-[12px] leading-snug text-white/75">{t("globe.leftOut", { n: left })}</p>}
     </div>
   );
 }

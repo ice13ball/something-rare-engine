@@ -122,7 +122,7 @@ export default function GlobeCanvas({ layers, viewState, onViewStateChange, base
       <CurrentsParticleCanvas {...currents} viewState={view} globe />
       <MapAttribution getMap={credits} folded={moved} />
       {failed && <p role="alert" className="absolute left-1/2 top-20 z-panel -translate-x-1/2 rounded bg-surface-overlay px-3 py-2 text-[14px] text-orange-300">{t("globe.failed")}</p>}
-      <div className="absolute right-4 top-[120px] sm:top-[108px] z-panel flex flex-col items-end gap-1.5">
+      <div className="absolute right-4 top-4 sm:top-[108px] z-panel flex flex-col items-end gap-1.5">
         <button type="button" className={button} aria-label={t("globe.northPole")} title={t("globe.northPole")} onClick={() => pole(90)}>{t("globe.northPoleShort")}</button>
         <button type="button" className={button} aria-label={t("globe.southPole")} title={t("globe.southPole")} onClick={() => pole(-90)}>{t("globe.southPoleShort")}</button>
         {Math.abs(view.bearing ?? 0) > 1 && (

@@ -111,6 +111,13 @@
     "accept": "Akceptuję",
     "privacy": "Prywatność"
   },
+  "phoneBar": {
+    "label": "Przyciski mapy",
+    "layers": "Warstwy",
+    "search": "Szukaj",
+    "discover": "Odkrywaj",
+    "more": "Więcej"
+  },
   "globe": {
     "view": "Widok",
     "map": "Mapa",

@@ -36,7 +36,7 @@ export function LayerLoadingProgress() {
   const entries = Array.from(layerProgress.entries());
 
   return (
-    <div className="fixed bottom-[68px] sm:bottom-8 left-4 z-panel flex flex-col gap-1.5 pointer-events-none w-56">
+    <div className="fixed bottom-[76px] sm:bottom-8 left-4 z-panel flex flex-col gap-1.5 pointer-events-none w-56">
       {entries.map(([name, { received, total, done }]) => {
         const pct = total > 0 ? Math.min(Math.round((received / total) * 100), 100) : 0;
         const indeterminate = total === 0 && !done;

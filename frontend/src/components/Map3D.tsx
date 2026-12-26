@@ -14,6 +14,8 @@ import { FlyToInterpolator } from "@deck.gl/core";
 import { Map as ReactMap } from "react-map-gl/maplibre";
 import "./map3d/maplibreWorker";
 import { MapAttribution } from "./map3d/MapAttribution";
+import { PhoneBar } from "./PhoneBar";
+import { usePhoneBar } from "./phoneSheet";
 import { useFlyWhenLoaded, useStartupData, wantLayerData } from "./map3d/useStartupData";
 import { NorthButton } from "./map3d/NorthButton";
 import { iceBedLayers, pickIceBed } from "./map3d/iceBedLayer";
@@ -643,7 +645,7 @@ export function Map3D() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [isTracing,          setIsTracing]           = useState(false);
-  const [legendOpen,         setLegendOpen]          = useState(false);
+  const { legendOpen, setLegendOpen } = usePhoneBar();
   const legendFocusLayer = useMapStore(s => s.legendFocusLayer);
   useEffect(() => { if (legendFocusLayer) setLegendOpen(true); }, [legendFocusLayer]);
   // Ephemeral popup for empty-water clicks while bathymetry is on.
@@ -6148,7 +6150,7 @@ export function Map3D() {
       )}
 
       {isTracing && (
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-panel bg-surface-overlay border border-white/20 text-white/85 text-sm px-4 py-2 rounded-lg pointer-events-none">
+        <div className="absolute bottom-24 sm:bottom-8 left-1/2 -translate-x-1/2 z-panel bg-surface-overlay border border-white/20 text-white/85 text-sm px-4 py-2 rounded-lg pointer-events-none">
           {t("map.tracingPlume")}
         </div>
       )}
@@ -6276,14 +6278,11 @@ export function Map3D() {
       {!globeOn && <ExportToolbar />}
       <GlobeSwitch />
 
-      {/* Legend button — top-right (desktop), top-LEFT (mobile, right of the
-          ⋯ site-menu button which owns left-4). Mobile top row holds ⋯ +
-          Reference (left) and Discover (right); the bottom row is reserved for
-          the two primary actions (Layers + Search). */}
+      {/* Legend button. On a phone it is under "More" in PhoneBar, with the other buttons. */}
       <button
         data-tutorial="legend-btn"
-        onClick={() => setLegendOpen(v => !v)}
-        className="fixed sm:absolute top-4 left-16 sm:left-auto sm:right-4 z-panel bg-[rgba(10,14,20,0.92)] border border-white/[0.12] text-white/80 hover:text-white text-sm font-mono uppercase tracking-wider px-3 py-2 min-h-[44px] rounded transition-colors"
+        onClick={() => setLegendOpen(!legendOpen)}
+        className="hidden sm:block absolute top-4 right-4 z-panel bg-[rgba(10,14,20,0.92)] border border-white/[0.12] text-white/80 hover:text-white text-sm font-mono uppercase tracking-wider px-3 py-2 min-h-[44px] rounded transition-colors"
         title={t("tooltips.dataReference")}
       >
         {t("map.referenceButton")}
@@ -6323,16 +6322,16 @@ export function Map3D() {
         );
       })()}
 
-      {/* Zoom controls. On a phone top-left: the layer sheet rises from the bottom and its close button lay under them. */}
-      <div className="absolute top-[72px] left-4 sm:top-auto sm:left-auto sm:bottom-24 sm:right-4 z-panel flex flex-col gap-1.5">
+      {/* Zoom controls: on a phone fingers do it, and only the north button is left, top right. */}
+      <div className="absolute top-4 right-4 sm:top-auto sm:bottom-24 z-panel flex flex-col gap-1.5">
         <button
           onClick={() => zoomBy(1)}
-          className="w-11 h-11 bg-surface-overlay border border-white/15 text-white/80 hover:text-white hover:bg-surface-primary rounded-lg text-lg leading-none flex items-center justify-center transition-colors select-none"
+          className="w-11 h-11 bg-surface-overlay border border-white/15 text-white/80 hover:text-white hover:bg-surface-primary rounded-lg text-lg leading-none hidden sm:flex items-center justify-center transition-colors select-none"
           aria-label={t("tooltips.zoomIn")}
         >+</button>
         <button
           onClick={() => zoomBy(-1)}
-          className="w-11 h-11 bg-surface-overlay border border-white/15 text-white/80 hover:text-white hover:bg-surface-primary rounded-lg text-lg leading-none flex items-center justify-center transition-colors select-none"
+          className="w-11 h-11 bg-surface-overlay border border-white/15 text-white/80 hover:text-white hover:bg-surface-primary rounded-lg text-lg leading-none hidden sm:flex items-center justify-center transition-colors select-none"
           aria-label={t("tooltips.zoomOut")}
         >−</button>
         {!globeOn && <NorthButton bearing={(viewState.bearing as number) ?? 0} onNorth={() =>
@@ -6343,6 +6342,7 @@ export function Map3D() {
       <DiscoveryPanel onFlyTo={discoveryFlyTo} />
 
       {/* Mission-control status strip (UTC clock, sync age, layer count, zoom) */}
+      <PhoneBar />
       <StatusStrip zoom={viewState.zoom as number} degraded={failedLayers.length > 0} />
     </>
   );

@@ -109,6 +109,13 @@
     "accept": "Accept",
     "privacy": "Privacy"
   },
+  "phoneBar": {
+    "label": "Map buttons",
+    "layers": "Layers",
+    "search": "Search",
+    "discover": "Discover",
+    "more": "More"
+  },
   "globe": {
     "view": "View",
     "map": "Map",

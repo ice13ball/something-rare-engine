@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Based on Abyssal Claims — © 2026 Michal Mazurowski — https://something-rare.com
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toolsUrl } from "../utils/toolsLink";
+import { usePhoneBar } from "./phoneSheet";
 
 /**
- * Mobile-only "more" menu — visible at top-left below the `sm` breakpoint.
+ * Mobile-only "more" menu, opened by "More" in the bottom bar (PhoneBar).
  * Replaces the bottom FooterLinks bar (which doesn't fit on narrow viewports
- * and overlaps the Layers button). Tapping opens a bottom-sheet listing the
- * same eight links the desktop bar shows. Hidden on ≥ 640 px so desktop UX
+ * and overlaps the bottom bar). A bottom-sheet with the data reference and the
+ * same links the desktop bar shows. Hidden on ≥ 640 px so desktop UX
  * is untouched.
  */
 export function MobileMenuButton({
@@ -20,28 +21,19 @@ export function MobileMenuButton({
   onReopenConsent?: () => void;
   onOpenFeedback?: () => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const open = usePhoneBar(s => s.sheet === "more");
   const { t, i18n } = useTranslation("common");
+  const close = () => usePhoneBar.getState().closed("more");
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const close = () => setOpen(false);
-
   return (
     <div className="sm:hidden">
-      <button
-        onClick={() => setOpen(true)}
-        aria-label={t("site.menu.open")}
-        className="fixed top-4 left-4 z-panel min-h-[44px] min-w-[44px] flex items-center justify-center bg-[rgba(10,14,20,0.92)] border border-white/[0.08] text-white/80 hover:text-white text-lg rounded transition-colors"
-      >
-        <span aria-hidden="true">⋯</span>
-      </button>
-
       {open && (
         <div className="fixed inset-0 z-overlay">
           <div className="absolute inset-0 bg-black/40" onClick={close} />
@@ -60,6 +52,12 @@ export function MobileMenuButton({
               </button>
             </div>
             <nav className="overflow-y-auto divide-y divide-white/[0.06]">
+              <button
+                onClick={() => { close(); usePhoneBar.getState().setLegendOpen(true); }}
+                className="block w-full text-left px-4 py-3 text-white/85 hover:text-white text-sm"
+              >
+                {t("tooltips.dataReference")}
+              </button>
               <Link to="/blog"          onClick={close} className="block px-4 py-3 text-white/85 hover:text-white text-sm">{t("site.footer.blog")}</Link>
               <Link to="/about"         onClick={close} className="block px-4 py-3 text-white/85 hover:text-white text-sm">{t("site.footer.about")}</Link>
               <a href={toolsUrl(i18n.resolvedLanguage)} onClick={close} className="block px-4 py-3 text-white/85 hover:text-white text-sm">

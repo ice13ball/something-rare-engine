@@ -7,6 +7,7 @@ import type { TFunction } from "i18next";
 import { centroid } from "@turf/turf";
 import type { FeatureCollection, Feature } from "geojson";
 import type { LayerId } from "../types/layers";
+import { usePhoneBar } from "./phoneSheet";
 import { wantLayerData } from "./map3d/useStartupData";
 import { useMapStore } from "../store/mapStore";
 import type { AssertComplete, AssertDisjoint } from "../types/layerRegistry";
@@ -716,6 +717,7 @@ export function SearchBar({ dataRef, dataVersion }: SearchBarProps) {
   const selectResult = useCallback(
     (r: SearchResult) => {
       setOpen(false);
+      usePhoneBar.getState().closed("search");
       setQuery("");
       if (!r.coords) return;
       // Coordinate jump: just fly there — no layer to toggle, no popup to open.
@@ -786,23 +788,23 @@ export function SearchBar({ dataRef, dataVersion }: SearchBarProps) {
 
   const showResults = open && debouncedQuery.length >= 2;
   const [mobileExpanded, setMobileExpanded] = useState(false);
-  const [layersPanelOpen, setLayersPanelOpen] = useState(false);
 
-  // Detect layers panel open/close to hide the mobile search icon behind it
+  // The phone's bottom bar opens and closes it.
+  const phoneSheet = usePhoneBar(s => s.sheet);
   useEffect(() => {
-    const check = () => setLayersPanelOpen(!!document.querySelector('[data-panel="layers"]'));
-    const obs = new MutationObserver(check);
-    obs.observe(document.body, { childList: true, subtree: true });
-    check();
-    return () => obs.disconnect();
-  }, []);
+    setMobileExpanded(phoneSheet === "search");
+    if (phoneSheet !== "search") return;
+    const t = setTimeout(() => inputRef.current?.focus(), 100);
+    return () => clearTimeout(t);
+  }, [phoneSheet]);
 
   // Close mobile search when clicking outside
   useEffect(() => {
     if (!mobileExpanded) return;
     const handler = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setMobileExpanded(false);
+        // The bar's own button closes it by itself.
+        if (!(e.target as Element).closest?.("nav")) usePhoneBar.getState().closed("search");
       }
     };
     document.addEventListener("mousedown", handler);
@@ -811,19 +813,6 @@ export function SearchBar({ dataRef, dataVersion }: SearchBarProps) {
 
   return (
     <>
-      {/* Mobile search icon — visible only below sm, hidden when expanded or layers panel open */}
-      {!mobileExpanded && !layersPanelOpen && (
-        <button
-          onClick={() => { setMobileExpanded(true); setTimeout(() => inputRef.current?.focus(), 100); }}
-          className="fixed bottom-4 left-1/2 ml-1.5 z-10 sm:hidden bg-[rgba(10,14,20,0.92)] border border-white/[0.08] text-white/70 hover:text-white rounded px-3 py-2 min-h-[44px] transition-colors pointer-events-auto"
-          title={t("actions.search")}
-        >
-          <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-          </svg>
-        </button>
-      )}
-
       <div
         ref={containerRef}
         className={`absolute top-3 pointer-events-auto sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-80 sm:z-overlay max-w-sm ${
