@@ -139,14 +139,14 @@ export function MapAttribution({ getMap, folded }: { getMap: () => MapLike | nul
         <button
           type="button"
           onClick={() => { setBrief(false); setOpen(true); }}
-          className="absolute z-[21] top-[196px] right-4 max-w-[calc(100vw-32px)] rounded bg-black/60 px-2 py-1 text-right text-[12px] leading-snug text-white/85 pointer-events-auto"
+          className="absolute z-[21] top-[222px] right-4 max-w-[calc(100vw-32px)] rounded bg-black/60 px-2 py-1 text-right text-[12px] leading-snug text-white/85 pointer-events-auto"
         >
           {briefText}
         </button>
       )}
       {open && (
         <div
-          className="fixed z-[21] bottom-[68px] right-4 sm:absolute max-h-[calc(100dvh-270px)] overflow-y-auto sm:max-h-none sm:overflow-visible sm:bottom-24 sm:right-[132px] pointer-events-auto rounded bg-black/60 px-2 py-1 text-[12px] leading-snug text-white/75 [&_a]:text-white/90 [&_a]:underline-offset-2 [&_a:hover]:underline"
+          className="fixed z-[21] bottom-[68px] right-4 sm:absolute max-h-[calc(100dvh-296px)] overflow-y-auto sm:max-h-none sm:overflow-visible sm:bottom-24 sm:right-[132px] pointer-events-auto rounded bg-black/60 px-2 py-1 text-[12px] leading-snug text-white/75 [&_a]:text-white/90 [&_a]:underline-offset-2 [&_a:hover]:underline"
           style={{ maxWidth: "min(330px, calc(100vw - 72px))" }}
         >
           <a

@@ -17,12 +17,12 @@ export function GlobeSwitch() {
   };
   const side = (globe: boolean, label: string) => (
     <button type="button" aria-pressed={on === globe} onClick={() => choose(globe)}
-      className={`px-3 py-2 text-[14px] ${on === globe ? "bg-white/20 text-white" : "text-white/75 hover:text-white"}`}>
+      className={`px-3 py-2 min-h-[44px] sm:min-h-0 text-[14px] ${on === globe ? "bg-white/20 text-white" : "text-white/75 hover:text-white"}`}>
       {label}
     </button>
   );
   return (
-    <div className="absolute right-4 top-[62px] z-panel flex flex-col items-end gap-1.5">
+    <div className="absolute right-4 top-[68px] sm:top-[62px] z-panel flex flex-col items-end gap-1.5">
       <div role="group" aria-label={t("globe.view")} className="flex overflow-hidden rounded border border-white/15 bg-surface-overlay">
         {side(false, t("globe.map"))}
         {side(true, t("globe.globe"))}

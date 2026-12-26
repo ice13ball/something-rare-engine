@@ -4,6 +4,7 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import type { FeatureCollection } from "geojson";
+import { wantLayerData } from "../../map3d/useStartupData";
 import { useMapStore } from "../../../store/mapStore";
 import type { LayerId } from "../../../types/layers";
 import { RISK_FILTERS } from "../filterDefs";
@@ -41,6 +42,8 @@ export function ClaimsZonesSection({ claimsData, expandedFilter, toggleExpand, t
       .then((rows: { sovereign: string; count: number }[]) => setOffshoreCountries(rows ?? []))
       .catch(() => setOffshoreCountries([]));
   }, [expandedFilter, offshoreCountries]);
+
+  useEffect(() => { if (expandedFilter === "contracts") wantLayerData("contracts"); }, [expandedFilter]);
 
   const contractorKeys = (() => {
     if (!claimsData) return [] as string[];

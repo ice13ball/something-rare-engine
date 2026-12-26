@@ -7,6 +7,7 @@ import type { TFunction } from "i18next";
 import { centroid } from "@turf/turf";
 import type { FeatureCollection, Feature } from "geojson";
 import type { LayerId } from "../types/layers";
+import { wantLayerData } from "./map3d/useStartupData";
 import { useMapStore } from "../store/mapStore";
 import type { AssertComplete, AssertDisjoint } from "../types/layerRegistry";
 import { isActiveVentStatus } from "../utils/ventStatus";
@@ -681,6 +682,9 @@ export function SearchBar({ dataRef, dataVersion }: SearchBarProps) {
     return [...coordResults, ...base, ...species];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedQuery, dataVersion, speciesResults, t, enabledLayerIds]);
+
+  // Search looks through layers that are off too; their data comes when the box is first opened.
+  useEffect(() => { if (open) wantLayerData("all"); }, [open]);
 
   // Reset highlight when results change
   useEffect(() => setHighlight(0), [results]);

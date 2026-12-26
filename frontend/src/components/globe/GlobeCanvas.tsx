@@ -33,7 +33,7 @@ const REST_MS = 150;
 const read = (vs: Record<string, unknown>): GlobeViewState =>
   limitViewState({ longitude: vs.longitude as number, latitude: vs.latitude as number, zoom: vs.zoom as number, bearing: 0, pitch: 0 });
 // Narrow enough to stand beside the open credits.
-const button = "max-w-[104px] rounded border border-white/15 bg-surface-overlay px-2.5 py-2 text-[13px] text-white/85 hover:bg-surface-primary hover:text-white";
+const button = "max-w-[104px] min-h-[44px] sm:min-h-0 rounded border border-white/15 bg-surface-overlay px-2.5 py-2 text-[13px] text-white/85 hover:bg-surface-primary hover:text-white";
 
 /** The globe in place of the flat map: only the view is different; data, menu, panels and legend stay the map's. */
 export default function GlobeCanvas({ layers, viewState, onViewStateChange, basemapStyle, currents, onClick, getTooltip }: Props) {
@@ -122,7 +122,7 @@ export default function GlobeCanvas({ layers, viewState, onViewStateChange, base
       <CurrentsParticleCanvas {...currents} viewState={view} globe />
       <MapAttribution getMap={credits} folded={moved} />
       {failed && <p role="alert" className="absolute left-1/2 top-20 z-panel -translate-x-1/2 rounded bg-surface-overlay px-3 py-2 text-[14px] text-orange-300">{t("globe.failed")}</p>}
-      <div className="absolute right-4 top-[108px] z-panel flex flex-col items-end gap-1.5">
+      <div className="absolute right-4 top-[120px] sm:top-[108px] z-panel flex flex-col items-end gap-1.5">
         <button type="button" className={button} aria-label={t("globe.northPole")} title={t("globe.northPole")} onClick={() => pole(90)}>{t("globe.northPoleShort")}</button>
         <button type="button" className={button} aria-label={t("globe.southPole")} title={t("globe.southPole")} onClick={() => pole(-90)}>{t("globe.southPoleShort")}</button>
         {Math.abs(view.bearing ?? 0) > 1 && (

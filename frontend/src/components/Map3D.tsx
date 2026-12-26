@@ -14,6 +14,8 @@ import { FlyToInterpolator } from "@deck.gl/core";
 import { Map as ReactMap } from "react-map-gl/maplibre";
 import "./map3d/maplibreWorker";
 import { MapAttribution } from "./map3d/MapAttribution";
+import { useFlyWhenLoaded, useStartupData, wantLayerData } from "./map3d/useStartupData";
+import { NorthButton } from "./map3d/NorthButton";
 import { iceBedLayers, pickIceBed } from "./map3d/iceBedLayer";
 import type { FeatureCollection } from "geojson";
 import { effectiveBgcMonth, effectiveBgcVariable, wrapLongitude, type BgcModelMeta } from "../types/bgcModel";
@@ -52,7 +54,6 @@ import { applyMenuExpansion } from "../utils/startupProfiles";
 import { isActiveVentStatus, isConfirmedVentStatus } from "../utils/ventStatus";
 import { SearchBar } from "./SearchBar";
 import { analytics } from "../utils/analytics";
-import type { ClaimFeatureCollection } from "../types/claims";
 import { LAYER_CONFIGS } from "../types/layers";
 import type { LayerId, ClaimRiskValue } from "../types/layers";
 import { TAILINGS_HAZARD_VALUES } from "../types/landLayers";
@@ -512,13 +513,7 @@ export function Map3D() {
     bumpMapTap,
   } = useMapStore();
 
-  const [claimsData,         setClaimsData]         = useState<ClaimFeatureCollection | null>(null);
-  const [reservedData,       setReservedData]        = useState<FeatureCollection | null>(null);
-  const [apeisData,          setApeisData]           = useState<FeatureCollection | null>(null);
-  const [relinquishedData,   setRelinquishedData]    = useState<FeatureCollection | null>(null);
-  const [argoData,           setArgoData]            = useState<FeatureCollection | null>(null);
   const [argoTrailsData,     setArgoTrailsData]      = useState<FeatureCollection | null>(null);
-  const [ventsData,          setVentsData]           = useState<FeatureCollection | null>(null);
   const [hotspotsData,       setHotspotsData]        = useState<FeatureCollection | null>(null);
 
   const [noiseRiskData,    setNoiseRiskData]    = useState<FeatureCollection | null>(null);
@@ -536,7 +531,6 @@ export function Map3D() {
   // than the visible viewport so small pans don't trigger refilter; widens
   // again only when the camera moves outside it. See effect below.
   const [miningRenderBbox, setMiningRenderBbox] = useState<Box | null>(null);
-  const [loading,            setLoading]             = useState(true);
   const [currentsMeta,    setCurrentsMeta]    = useState<Record<string, CurrentsMeta> | null>(null);
   const [woaMeta,         setWoaMeta]         = useState<{ variables: Array<{ key: string; label: string; units: string; vmin: number; vmax: number; cmap: string; baseline: string; depths: number[]; ramp?: Array<{ pos: number; hex: string }> }>; depths: number[] } | null>(null);
   const [woaTiles,        setWoaTiles]        = useState<{ bounds: [number, number, number, number]; image: HTMLCanvasElement }[] | null>(null);
@@ -669,7 +663,7 @@ export function Map3D() {
   const [layerOrder, , enabledLayerIds] = useLayerConfig();
   useEffect(() => { setEnabledLayerIds(enabledLayerIds); }, [enabledLayerIds, setEnabledLayerIds]);
 
-  const { fetchLayer, fetchGuarded, fetchJsonGuarded, failedLayers, setFailedLayers, retryGuardedLayers } = useLayerFetcher();
+  const { fetchGuarded, fetchJsonGuarded, failedLayers, setFailedLayers, retryGuardedLayers } = useLayerFetcher();
   const {
     eezData, protectedSitesData, seamountsData, oceansitesData, glodapCruisesData, argoOxygenFloatsData, oncData, chessData,
     cablesData, oncCablesData, ooiCablesData, noaaCablesData, nzCablesData, auCablesData,
@@ -678,6 +672,8 @@ export function Map3D() {
     damsData, vesselEventsData, aisLiveData, arcticRiversData, siosData,
     methaneSeepsData, permafrostThawData, cascadeStationsData, monitoringDensityData,
   } = useLayerData(activeLayers, fetchGuarded);
+  const { claimsData, reservedData, apeisData, relinquishedData, argoData, ventsData, loading } =
+    useStartupData(activeLayers, fetchGuarded, failedLayers, restored);
 
   const greenlandPpMax = useMemo(() => {
     let m = 0;
@@ -838,22 +834,6 @@ export function Map3D() {
     // From here the view is the one the page opens with; anything after this
     // is the reader's own doing and may go in the address bar.
     setRestored(true);
-
-    fetchLayer("/api/v1/map/claims", fc => { setClaimsData(fc as ClaimFeatureCollection); setLoading(false); }, "Mining Concessions")
-      .then(failed => {
-        if (failed) { setLoading(false); setFailedLayers(prev => [...prev, failed]); }
-      });
-
-    Promise.all([
-      fetchLayer("/api/v1/map/reserved-areas",     setReservedData,     "Reserved Areas"),
-      fetchLayer("/api/v1/map/apeis",              setApeisData,        "Protected Areas (APEIs)"),
-      fetchLayer("/api/v1/map/relinquished-areas", setRelinquishedData, "Relinquished Areas"),
-      fetchLayer("/api/v1/map/argo",               setArgoData,         "Argo Floats"),
-      fetchLayer("/api/v1/map/vents",              d => { setVentsData(d); storeSetVentsData(d); }, "Hydrothermal Vents"),
-    ]).then(results => {
-      const failed = results.filter((r): r is string => typeof r === "string");
-      if (failed.length) setFailedLayers(prev => [...prev, ...failed]);
-    });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -3097,7 +3077,11 @@ export function Map3D() {
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [claimsData, reservedData, apeisData, hotspotsData, seamountsData, relinquishedData, argoData, ventsData, eezData, protectedSitesData, noiseRiskData, oceansitesData, oncData, chessData, cablesData, oncCablesData, ooiCablesData, noaaCablesData, nzCablesData, auCablesData, oncInstrumentsData, portsData, hydrophoneData, tectonicData, tailingsData, firesData, airQualityData, landslidesData, damsData, arcticRiversData, siosData, miningFootprintsData, methaneSeepsData, cascadeStationsData, permafrostThawData, cableSourceFilters, offshoreActivityFilters, offshoreActivityCountryFilters, flyConfigs, imosZooplanktonData, coastdomData, greenlandPpData, aocPocData, svalbardFjordsPpData]);
-  useEffect(() => { setFlyToLayer(flyToLayer); }, [flyToLayer, setFlyToLayer]);
+  const flyToLayerOrWait = useFlyWhenLoaded(flyToLayer, {
+    contracts: claimsData, "reserved-areas": reservedData, apeis: apeisData,
+    "relinquished-areas": relinquishedData, argo: argoData, "hydrothermal-vents": ventsData,
+  });
+  useEffect(() => { setFlyToLayer(flyToLayerOrWait); }, [flyToLayerOrWait, setFlyToLayer]);
 
   // ── Search-by-ID callback ────────────────────────────────────────────────
   const searchById = useCallback((query: string): boolean => {
@@ -3171,6 +3155,7 @@ export function Map3D() {
     const params = new URLSearchParams(locationSearch);
     const focus = params.get("focus");
     if (!focus) return;
+    wantLayerData("all");
 
     const stripParam = () => {
       focusDoneRef.current = true;
@@ -3253,6 +3238,8 @@ export function Map3D() {
     interactionTimerRef.current = setTimeout(() => setIsInteracting(false), 150);
   }, []);
 
+  // Counts rebuilds of the base below: the enrichments run again after each, whichever data came first.
+  const [riskBase, setRiskBase] = useState(0);
   // ── Risk areas: base computation from claims + argo ──────────────────────
   useEffect(() => {
     if (!claimsData) return;
@@ -3296,6 +3283,7 @@ export function Map3D() {
         }
       }
       setRiskAreas([...isaMap.values()]);
+      setRiskBase(n => n + 1);
     }, 500);
     return () => clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -3318,7 +3306,7 @@ export function Map3D() {
       return { ...risk, hotspots };
     }));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hotspotsData]);
+  }, [hotspotsData, riskBase]);
 
   // ── Risk areas: enrich with ONC stations within 200 km ───────────────────
   useEffect(() => {
@@ -3332,7 +3320,7 @@ export function Map3D() {
       return { ...risk, oncStations };
     }));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [oncData]);
+  }, [oncData, riskBase]);
 
   // ── Risk areas: enrich with OceanSITES moorings within 500 km ───────────
   useEffect(() => {
@@ -3346,7 +3334,7 @@ export function Map3D() {
       return { ...risk, oceansitesMoorings };
     }));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [oceansitesData]);
+  }, [oceansitesData, riskBase]);
 
   // ── Risk areas: enrich with noise risk cells within 200 km ──────────────────
   useEffect(() => {
@@ -3360,7 +3348,7 @@ export function Map3D() {
       return { ...risk, noiseCells };
     }));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [noiseRiskData]);
+  }, [noiseRiskData, riskBase]);
 
   // ── Risk areas: enrich with ChEssBase sites within 10 km ─────────────────
   useEffect(() => {
@@ -3376,7 +3364,7 @@ export function Map3D() {
       return { ...risk, chessSites };
     }));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chessData]);
+  }, [chessData, riskBase]);
 
   // Keep riskAreasRef in sync so the fallback fetch closure reads fresh data
   useEffect(() => { riskAreasRef.current = riskAreas; }, [riskAreas]);
@@ -6347,6 +6335,8 @@ export function Map3D() {
           className="w-11 h-11 bg-surface-overlay border border-white/15 text-white/80 hover:text-white hover:bg-surface-primary rounded-lg text-lg leading-none flex items-center justify-center transition-colors select-none"
           aria-label={t("tooltips.zoomOut")}
         >−</button>
+        {!globeOn && <NorthButton bearing={(viewState.bearing as number) ?? 0} onNorth={() =>
+          setViewState({ ...viewStateRef.current, bearing: 0, transitionDuration: 400, transitionInterpolator: new FlyToInterpolator() })} />}
       </div>
 
       {/* Discovery presets — bottom right, above zoom indicator */}

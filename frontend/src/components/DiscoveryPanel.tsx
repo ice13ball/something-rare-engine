@@ -248,7 +248,7 @@ export function DiscoveryPanel({ onFlyTo }: DiscoveryPanelProps) {
       {/* ── Toggle Button ───────────────────────────────────────────── */}
       <button
         onClick={() => { setOpen(!open); if (activeMeta) setActiveMeta(null); }}
-        className={`fixed top-4 right-4 sm:absolute sm:top-auto sm:bottom-10 sm:right-4 z-panel flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+        className={`fixed top-4 right-4 sm:absolute sm:top-auto sm:bottom-10 sm:right-4 z-panel flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 rounded-lg text-sm font-medium transition-colors ${
           open
             ? "bg-amber-500/20 border border-amber-500/40 text-amber-300"
             : "bg-surface-dim border border-amber-500/25 text-amber-300/70 hover:text-amber-200 hover:border-amber-500/40"

@@ -43,13 +43,13 @@ export function CookieBanner({ forceOpen, onClose }: { forceOpen?: boolean; onCl
         <div className="flex gap-2 flex-shrink-0">
           <button
             onClick={() => handle(false)}
-            className="px-3 py-1.5 text-sm text-white/70 hover:text-white border border-white/15 hover:border-white/30 rounded-lg transition-colors"
+            className="px-4 min-h-[44px] sm:min-h-0 sm:px-3 py-1.5 text-sm text-white/70 hover:text-white border border-white/15 hover:border-white/30 rounded-lg transition-colors"
           >
             {t("cookie.decline")}
           </button>
           <button
             onClick={() => handle(true)}
-            className="px-3 py-1.5 text-sm bg-white/90 hover:bg-white text-black font-medium rounded-lg transition-colors"
+            className="px-4 min-h-[44px] sm:min-h-0 sm:px-3 py-1.5 text-sm bg-white/90 hover:bg-white text-black font-medium rounded-lg transition-colors"
           >
             {t("cookie.accept")}
           </button>
