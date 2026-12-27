@@ -278,6 +278,14 @@ export const RELIEF_REGION_TEXT: Record<string, RegionText> = {
     name: { en: "Saint-Paul and Amsterdam, Indian Ocean", pl: "Saint-Paul i Amsterdam, Ocean Indyjski", de: "Saint-Paul und Amsterdam, Indischer Ozean", fr: "Saint-Paul et Amsterdam, océan Indien" },
     desc: { en: "Sea-floor relief: Saint-Paul and Amsterdam, Indian Ocean (about 1/16 arc-minute, 115 m grid).", pl: "Rzeźba dna: Saint-Paul i Amsterdam, Ocean Indyjski (siatka ok. 1/16 arc-minute, 115 m).", de: "Meeresbodenrelief: Saint-Paul und Amsterdam, Indischer Ozean (ca. 1/16 arc-minute, 115-m-Gitter).", fr: "Relief du fond marin : Saint-Paul et Amsterdam, océan Indien (grille d’environ 1/16 arc-minute, 115 m)." },
   },
+  "ih-seamap2030-portugal": {
+    name: { en: "Portugal, Azores and Madeira", pl: "Portugalia, Azory i Madera", de: "Portugal, Azoren und Madeira", fr: "Portugal, Açores et Madère" },
+    desc: { en: "Sea-floor relief: Portugal, the Azores and Madeira (32–128 m grid, by depth; depths of 50–2000 m). Non-commercial use only.", pl: "Rzeźba dna: Portugalia, Azory i Madera (siatka 32–128 m, zależnie od głębokości; głębokości 50–2000 m). Tylko do użytku niekomercyjnego.", de: "Meeresbodenrelief: Portugal, Azoren und Madeira (32–128-m-Gitter, je nach Tiefe; Tiefen von 50–2000 m). Nur für nicht-kommerzielle Nutzung.", fr: "Relief du fond marin : Portugal, Açores et Madère (grille de 32–128 m selon la profondeur ; profondeurs de 50–2000 m). Utilisation non commerciale uniquement." },
+  },
+  "ih-gridmar-cape-verde": {
+    name: { en: "Cape Verde", pl: "Zielony Przylądek", de: "Kap Verde", fr: "Cap-Vert" },
+    desc: { en: "Sea-floor relief: Cape Verde (32–128 m grid, by depth; depths of 50–2000 m). Non-commercial use only.", pl: "Rzeźba dna: Zielony Przylądek (siatka 32–128 m, zależnie od głębokości; głębokości 50–2000 m). Tylko do użytku niekomercyjnego.", de: "Meeresbodenrelief: Kap Verde (32–128-m-Gitter, je nach Tiefe; Tiefen von 50–2000 m). Nur für nicht-kommerzielle Nutzung.", fr: "Relief du fond marin : Cap-Vert (grille de 32–128 m selon la profondeur ; profondeurs de 50–2000 m). Utilisation non commerciale uniquement." },
+  },
   "npi-s100-svalbard": {
     name: { en: "Rivers of Svalbard", pl: "Rzeki Svalbardu", de: "Flüsse Spitzbergens", fr: "Cours d’eau du Svalbard" },
     desc: { en: "Rivers of Svalbard in the Arctic rivers layer. Optional layer, switched off by default.", pl: "Rzeki Svalbardu w warstwie rzek Arktyki. Warstwa opcjonalna, domyślnie wyłączona.", de: "Flüsse Spitzbergens in der Ebene der arktischen Flüsse. Optionale Ebene, standardmäßig ausgeschaltet.", fr: "Cours d’eau du Svalbard dans la couche des fleuves de l’Arctique. Couche facultative, désactivée par défaut." },
