@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Based on Abyssal Claims — © 2026 Michal Mazurowski — https://something-rare.com
 
-"""Pure parser for the SIOS Station Data REST catalogue.
-Source: https://sios-svalbard.org/rest/stations/data.json (paginated, 15/page).
+"""Pure parser for one SIOS dataset row.
+Rows carry the keys of the old Station Data REST feed, which the provider removed
+about 2026-11-24. `sios_csw.to_row` now builds them from the CSW catalogue.
 Only IN-SITU, Open-access, Svalbard-region point records are mappable.
-NOTE: the upstream east-bbox key is the typo 'geographic_extent_ectangle_east'.
+NOTE: the old feed's east-bbox key was the typo 'geographic_extent_ectangle_east'.
 """
 from __future__ import annotations
 import html

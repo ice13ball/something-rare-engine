@@ -325,7 +325,7 @@ export const LAYER_TOOLTIPS_META = {
     pairsWith: ["arctic-rivers", "arctic-catchments", "marine-carbon"],
   },
   "sios-svalbard": {
-    source: "sios-svalbard.org/rest/stations/data.json",
+    source: "SIOS dataset catalogue, sios.csw.met.no (SIOS Core Data)",
     sourceUrl: "https://sios-svalbard.org/metsis/search",
     pairsWith: ["arctic-rivers", "argo", "woa-climatology"],
   },

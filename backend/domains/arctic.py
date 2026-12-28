@@ -142,16 +142,10 @@ and `test_domain_cache_clear.py`.
   frontend; clicks resolve via `arctic_catchments_by_point` (`/by-point`). A
   pickable raster picks its *entire* tile quad including transparent pixels
   and silently shadows every layer beneath it.
-- **SIOS ingest is a throttled term-sweep, not full enumeration** — the
-  `data.json` endpoint paginates the entire ~68k METSIS catalogue, but full
-  page-enumeration gets HTTP 403 after ~150 rapid requests. `sync_sios`
-  instead queries a curated list of Svalbard place/station terms
-  (`_SIOS_TERMS`, local to the function) with a 1.5 s delay between every
-  request. Do not "optimise" this back to page enumeration.
-- **`geographic_extent_ectangle_east` is an upstream SIOS typo** (`ectangle`,
-  no leading `r`) for the east bound of a dataset's bbox — read verbatim
-  (with a `rectangle_east` fallback) in `ingestion/sios_ingest.py`, or
-  longitude silently comes back `None`.
+- **SIOS reads core data from the CSW catalogue** (`ingestion/sios_csw.py`,
+  about 5 requests a run). The old REST feed is gone since 2026-11-24. An
+  incomplete walk changes nothing, and values the catalogue no longer publishes
+  (platform, chart) are kept from the row already served.
 """
 
 from __future__ import annotations
@@ -395,18 +389,11 @@ async def sync_cascade(force: bool = False) -> int:
 
 
 async def sync_sios(force: bool = False) -> int:
-    """Harvest mappable (in-situ, Open, Svalbard-region point) datasets from the
-    SIOS Station REST catalogue via a THROTTLED term-sweep.  Admin-only / weekly
-    chain — no startup task.
-
-    NOTE: full page-enumeration (4577 pages) gets HTTP 403 rate-limited after
-    ~150 rapid requests, so we instead query a curated set of Svalbard place /
-    station / programme terms (each a few pages) with a polite per-request delay
-    and dedupe by metadata_identifier.  ~50-80 requests total at <1 req/s — well
-    under the rate cap, so we are never banned.  Broad terms that also match
-    satellite products are harmless: the parser keeps only in-situ Svalbard
-    points."""
+    """Refresh SIOS Core Data (in-situ, openly licensed, Svalbard points) from the
+    SIOS dataset catalogue. Admin-only / weekly chain, no startup task.
+    Source, scope and known gaps: see `ingestion/sios_csw.py`."""
     import httpx
+    from ingestion import sios_csw as sc
     from ingestion import sios_ingest as si
     from ingestion import sios_opendap as so
     from datetime import datetime
@@ -421,53 +408,50 @@ async def sync_sios(force: bool = False) -> int:
 
     global _sios_cache
     assert db.pool is not None
-    base = "https://sios-svalbard.org/rest/stations/data.json"
-    # Svalbard place / station / programme terms that surface in-situ datasets.
-    _SIOS_TERMS = [
-        "Spitsbergen", "Svalbard", "Hornsund", "Ny-Alesund", "Ny-Ålesund",
-        "Kongsfjorden", "Isfjorden", "Adventdalen", "Adventfjorden",
-        "Longyearbyen", "Barentsburg", "Zeppelin", "Janssonhaugen",
-        "Storfjorden", "Rijpfjorden", "Billefjorden", "Bjørnøya",
-        "Bear Island", "Barents", "permafrost Svalbard", "glacier Svalbard",
-        "SCD", "SIOS Core Data", "Polish Polar Station",
-    ]
-    _SIOS_DELAY = 1.5    # seconds between EVERY request (<1 req/s; rate cap is ~20 req/s)
-    _SIOS_PAGE_CAP = 12  # max pages per term (15 rows/page → ≤180 rows/term)
+    _SIOS_DELAY = 1.5    # seconds between requests
     kept: dict[str, dict] = {}
-    failures = 0
     async with httpx.AsyncClient(
         timeout=60,
         headers={"User-Agent": "abyssal-claims/1.0 (research; https://something-rare.com)"},
     ) as client:
-        for term in _SIOS_TERMS:
-            page, total_pages = 0, 1
-            while page < total_pages and page < _SIOS_PAGE_CAP:
-                try:
-                    resp = await client.get(base, params={"fulltext": term, "page": page})
+        for name, cql in sc.QUERIES.items():
+            seen: set[str] = set()
+            usable = 0
+            total, start = 1, 1
+            try:
+                while start <= total:
+                    resp = await client.get(sc.CSW_URL, params=sc.request_params(cql, start))
                     resp.raise_for_status()
-                    body = resp.json()
-                    if page == 0:
-                        total_pages = int(body.get("pager", {}).get("total_pages", 1)) or 1
-                    for row in body.get("rows", []):
-                        rec = si.parse_record(row)
-                        if rec and rec["metadata_id"]:
+                    total, records = sc.parse_page(resp.content)
+                    if not records:
+                        break
+                    for el in records:
+                        seen.add(sc.record_id(el))
+                        row = sc.to_row(el)
+                        rec = si.parse_record(row) if row else None
+                        if rec:
                             kept[rec["metadata_id"]] = rec
-                except Exception as exc:
-                    failures += 1
-                    log.warning("sios: term %r page %d failed: %s", term, page, exc)
-                    if "403" in str(exc):
-                        await asyncio.sleep(10)  # backed off — wait before continuing
-                page += 1
-                await asyncio.sleep(_SIOS_DELAY)
-    log.info("sios: term-sweep done — %d unique mappable datasets (%d request failures)",
-             len(kept), failures)
+                            usable += 1
+                    start += len(records)
+                    await asyncio.sleep(_SIOS_DELAY)
+                problem = (None if usable and len(seen) == total
+                           else f"{len(seen)} of {total} records read, {usable} usable")
+            except Exception as exc:
+                problem = f"{type(exc).__name__}: {exc}"
+            if problem:
+                # Never replace the table from half a catalogue.
+                log.warning("sios: query %s incomplete: %s", name, problem)
+                await _log_sync_skipped(
+                    "sios", f"sios: catalogue query {name} incomplete ({problem[:200]})"
+                    " — kept existing data")
+                return 0
+    log.info("sios: %d usable core datasets in the catalogue", len(kept))
 
-    if not kept:
-        log.warning("sios: 0 mappable datasets — preserving existing data")
-        await _log_sync_skipped(
-            "sios", f"sios: 0 mappable datasets from the SIOS catalogue ({failures} request failures)"
-            " — kept existing data")
-        return 0
+    async with db.pool.acquire() as conn:
+        served = {r["metadata_id"]: dict(r) for r in await conn.fetch(
+            """SELECT metadata_id, collections, platform_short, platform_long, platform_url,
+                      series::text AS series, series_var, series_units, series_long_name
+               FROM sios_datasets""")}
 
     # Enrich with downsampled OPeNDAP time series (per-dataset, throttled, tolerant)
     TARGET_PTS = 700
@@ -478,7 +462,9 @@ async def sync_sios(force: bool = False) -> int:
         for rec in kept.values():
             url = rec.get("url_opendap")
             rec["series"] = rec["series_var"] = rec["series_units"] = rec["series_long_name"] = None
-            if not url:
+            # The series parser reads the Hyrax layout of IG PAS only. MET Norway's
+            # THREDDS files use another time unit, so those records carry no chart.
+            if not url or "/hyrax/" not in url:
                 continue
             try:
                 dds = (await oc.get(url + ".dds")).text
@@ -503,6 +489,9 @@ async def sync_sios(force: bool = False) -> int:
                 log.warning("sios: opendap series failed for %s: %s", rec.get("metadata_id"), exc)
             await asyncio.sleep(1.2)
     log.info("sios: opendap enrichment done for %d candidates", len(kept))
+
+    for mid, rec in kept.items():
+        sc.keep_known_values(rec, served.get(mid))
 
     rows = list(kept.values())
     async with db.pool.acquire() as conn:

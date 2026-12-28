@@ -132,7 +132,7 @@ These are carried verbatim in the platform and must be preserved in any derivati
 | ARCADE v1 | `arctic-catchments` | DataVerse doi:10.34894/U9HSPV |
 | Permafrost thaw — Alaska (Webb et al. 2026) | `permafrost-thaw` | **CC-BY 4.0** (Zenodo) |
 | Permafrost thaw — ARTS v6 (WHRC) | `permafrost-thaw` | **CC0** (Zenodo) |
-| SIOS Svalbard (`sios-svalbard.org/rest/stations/data.json`) | `sios-svalbard` observing datasets | SIOS catalogue terms |
+| SIOS Core Data (`sios.csw.met.no`, since 2026-12-28; the old REST feed was removed) | `sios-svalbard` observing datasets | Per dataset, shown in the panel: IG PAS Hornsund **CC-BY-SA 4.0**, MET Norway weather stations **CC-BY 4.0**. NC-licensed and unlicensed records are not loaded. |
 | Natural Earth 1:110m land (v5.1.2), `backend/services/ne_110m_land.json` | coastline in the `/cruise/{EXPOCODE}` track sketch | **Public domain**. "Made with Natural Earth." No attribution required; credited in the sketch footer. Outer rings only, coordinates rounded to 0.01°. |
 | **Basemap** (not a data layer): NASA GIBS (`gibs.earthdata.nasa.gov`: Blue Marble shaded relief with bathymetry) and OpenFreeMap (`tiles.openfreemap.org`, OpenMapTiles schema) | the map background, coastlines, place names and borders | GIBS: NASA open imagery, no key; the acknowledgement NASA asks for is on the privacy page. OpenFreeMap: free public instance, no key; data © OpenStreetMap contributors (ODbL), credited on the map. Replaced Esri World Imagery on 2026-11-06, which had no licence for this use |
 

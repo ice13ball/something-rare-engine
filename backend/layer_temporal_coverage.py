@@ -165,14 +165,16 @@ COVERAGE: tuple[Coverage, ...] = (
     ),
     Coverage(
         layer_id="sios-svalbard",
-        start_year=2004, end_year=2021,
+        start_year=2004, end_year=None,
         kind="compilation",
-        # A catalogue, not one collection: each of the ~25 datasets carries its own
-        # temporal extent, and those are already stored per row in sios_datasets.
-        wording="catalogue of ~25 datasets, each with its own temporal_extent; sampled "
-                "extents run 2004-05-07 to 2021-09-27, most of them 2017-2021",
-        source_url="https://sios-svalbard.org/rest/stations/data.json",
-        verified_on="2026-09-08",
+        # A catalogue, not one collection: each dataset carries its own temporal
+        # extent, stored per row in sios_datasets. Open end: the MET Norway
+        # stations are still reporting.
+        wording="catalogue of SIOS core datasets, each with its own temporal extent; "
+                "the Hornsund (IG PAS) series run 2004-05-07 to 2021-10-28, the MET Norway "
+                "weather stations start between 2004 and 2012 and are ongoing",
+        source_url="https://sios.csw.met.no/",
+        verified_on="2026-12-28",
     ),
     Coverage(
         layer_id="arctic-rivers",
