@@ -1,5 +1,5 @@
 /**
- * Lightweight wrapper on /map-sources: fetches the small footprints file, tells the page
+ * Lightweight wrapper on /map-sources: fetches the footprints, tells the page
  * which sources have a region, and loads the map (maplibre) only when the section scrolls into view.
  */
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
@@ -8,7 +8,17 @@ import { sourceIdsOf, type RegionCollection } from "./globeGeo";
 
 const SourcesGlobe = lazy(() => import("./SourcesGlobe"));
 
-export const FOOTPRINTS_URL = "/map-sources/source-footprints.geojson";
+/** Two files, each under 300 KB: a new survey goes into the second one. Both or none, so no source is left without its region. */
+export const FOOTPRINTS_URLS = ["/map-sources/source-footprints.geojson", "/map-sources/source-footprints-surveys.geojson"];
+
+async function loadFootprints(): Promise<RegionCollection> {
+  const parts = await Promise.all(FOOTPRINTS_URLS.map(async (url) => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`${url}: ${r.status}`);
+    return (await r.json()) as RegionCollection;
+  }));
+  return { ...parts[0], features: parts.flatMap((p) => p.features) };
+}
 
 function hasWebgl(): boolean {
   try {
@@ -37,9 +47,8 @@ export function GlobeSection({ lang, sourceNames, focus, onReady, onShowCard }: 
   useEffect(() => {
     if (!hasWebgl()) { setFailed(true); return; }
     let live = true;
-    fetch(FOOTPRINTS_URL)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((j: RegionCollection) => { if (live) { setFc(j); onReady(sourceIdsOf(j)); } })
+    loadFootprints()
+      .then((j) => { if (live) { setFc(j); onReady(sourceIdsOf(j)); } })
       .catch(() => live && setFailed(true));
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
