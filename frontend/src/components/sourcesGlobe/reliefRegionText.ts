@@ -286,6 +286,10 @@ export const RELIEF_REGION_TEXT: Record<string, RegionText> = {
     name: { en: "Cape Verde", pl: "Zielony Przylądek", de: "Kap Verde", fr: "Cap-Vert" },
     desc: { en: "Sea-floor relief: Cape Verde (32–128 m grid, by depth; depths of 50–2000 m). Non-commercial use only.", pl: "Rzeźba dna: Zielony Przylądek (siatka 32–128 m, zależnie od głębokości; głębokości 50–2000 m). Tylko do użytku niekomercyjnego.", de: "Meeresbodenrelief: Kap Verde (32–128-m-Gitter, je nach Tiefe; Tiefen von 50–2000 m). Nur für nicht-kommerzielle Nutzung.", fr: "Relief du fond marin : Cap-Vert (grille de 32–128 m selon la profondeur ; profondeurs de 50–2000 m). Utilisation non commerciale uniquement." },
   },
+  "cstb-japan-nw-pacific": {
+    name: { en: "Japan and the Northwest Pacific", pl: "Japonia i północno-zachodni Pacyfik", de: "Japan und der Nordwestpazifik", fr: "Japon et Pacifique nord-ouest" },
+    desc: { en: "Sea-floor relief: Japan and the Northwest Pacific, from ship tracks (about 93 m grid). Non-commercial use only. Not for navigation.", pl: "Rzeźba dna: Japonia i północno-zachodni Pacyfik, z pomiarów wzdłuż tras statków (siatka ok. 93 m). Tylko do użytku niekomercyjnego. Nie do nawigacji.", de: "Meeresbodenrelief: Japan und der Nordwestpazifik, aus Schiffsvermessungen (ca. 93-m-Gitter). Nur für nicht-kommerzielle Nutzung. Nicht für die Navigation.", fr: "Relief du fond marin : Japon et Pacifique nord-ouest, d’après des levés de navires (grille d’environ 93 m). Utilisation non commerciale uniquement. Ne pas utiliser pour la navigation." },
+  },
   "npi-s100-svalbard": {
     name: { en: "Rivers of Svalbard", pl: "Rzeki Svalbardu", de: "Flüsse Spitzbergens", fr: "Cours d’eau du Svalbard" },
     desc: { en: "Rivers of Svalbard in the Arctic rivers layer. Optional layer, switched off by default.", pl: "Rzeki Svalbardu w warstwie rzek Arktyki. Warstwa opcjonalna, domyślnie wyłączona.", de: "Flüsse Spitzbergens in der Ebene der arktischen Flüsse. Optionale Ebene, standardmäßig ausgeschaltet.", fr: "Cours d’eau du Svalbard dans la couche des fleuves de l’Arctique. Couche facultative, désactivée par défaut." },
