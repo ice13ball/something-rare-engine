@@ -22,6 +22,7 @@ import db
 from auth import get_api_key
 from domains.land.common import (
     _log_land_sync,
+    _log_land_sync_failure,
     _datacite_extract_coords,
     _datacite_paginate,
 )
@@ -1053,68 +1054,83 @@ _SEAMAP_TAXON_IDS = ["2688"]  # Cetartiodactyla (whales, dolphins in OBIS)
 
 async def _sync_obis_seamap() -> int:
     """Fetch cetacean occurrence coordinates from OBIS as a SEAMAP-proxy source.
-    Limits to 10k records to avoid excessive API calls."""
-    async with db.pool.acquire() as conn:
-        existing = await conn.fetchval("SELECT COUNT(*) FROM obis_seamap_records")
-        if existing and existing > 10000:
-            log.info("obis_seamap_records: already have %d records, skipping", existing)
-            return 0
+    A sample: the first 10k records by OBIS id, not the whole taxon (2.6M).
 
+    ⛔ OBIS v3 pages with `after=<last id>` and silently ignores `offset`: until
+    2026-12-29 both pages were the same 5,000 records. The old "already have
+    >10,000 rows, skip" guard also made every later run a no-op that never
+    reached sync_log, so the source looked stale however often it was forced."""
+    page_size, sample_size = 5000, 10000
     inserted = 0
+    error: str | None = None
     async with httpx.AsyncClient(timeout=60, follow_redirects=True) as client:
         for taxon_id in _SEAMAP_TAXON_IDS:
-            offset = 0
-            page_size = 5000
-            while offset < 10000:
+            fetched = 0
+            after: str | None = None
+            while fetched < sample_size:
+                params = {
+                    "taxonid": taxon_id,
+                    "fields": "id,decimalLongitude,decimalLatitude,date_year",
+                    "size": page_size,
+                }
+                if after:
+                    params["after"] = after
                 try:
-                    r = await client.get(
-                        "https://api.obis.org/v3/occurrence",
-                        params={
-                            "taxonid": taxon_id,
-                            "fields": "decimalLongitude,decimalLatitude,date_year",
-                            "size": page_size,
-                            "offset": offset,
-                        },
-                    )
+                    r = await client.get("https://api.obis.org/v3/occurrence", params=params)
                     r.raise_for_status()
-                    data = r.json()
+                    results = r.json().get("results") or []
                 except Exception as e:
-                    log.warning("obis_seamap fetch error (taxon=%s offset=%d): %s", taxon_id, offset, e)
+                    error = f"taxon={taxon_id} after={after}: {type(e).__name__} {e}"
                     break
-                results = data.get("results") or []
                 if not results:
+                    if not fetched:
+                        error = f"taxon={taxon_id}: OBIS returned no records"
                     break
-                rows: list[tuple] = []
-                for rec in results:
-                    lon = rec.get("decimalLongitude")
-                    lat = rec.get("decimalLatitude")
-                    if lon is None or lat is None:
-                        continue
-                    try:
-                        lon, lat = float(lon), float(lat)
-                    except (TypeError, ValueError):
-                        continue
-                    if not (-180 <= lon <= 180 and -90 <= lat <= 90):
-                        continue
-                    year = rec.get("date_year")
-                    rows.append((round(lon, 4), round(lat, 4), year))
-                if rows:
-                    async with db.pool.acquire() as conn:
-                        await conn.executemany("""
-                            INSERT INTO obis_seamap_records (lon, lat, year)
-                            VALUES ($1, $2, $3)
-                            ON CONFLICT (lon, lat, year) DO NOTHING
-                        """, rows)
-                    inserted += len(rows)
-                offset += page_size
-                if len(results) < page_size:
+                inserted += await _insert_seamap_rows(results)
+                fetched += len(results)
+                after = results[-1].get("id")
+                if len(results) < page_size or not after:
                     break
 
     async with db.pool.acquire() as conn:
         total = await conn.fetchval("SELECT COUNT(*) FROM obis_seamap_records")
+    if error:
+        await _log_land_sync_failure("obis_seamap_records", total or 0, error)
+        return inserted
     await _log_land_sync("obis_seamap_records", inserted, total or 0)
     log.info("obis_seamap_records: sync complete — %d inserted, %d total", inserted, total or 0)
     return inserted
+
+
+async def _insert_seamap_rows(results: list[dict]) -> int:
+    """Insert the positions not stored yet; returns how many were new.
+
+    IS NOT DISTINCT FROM, because the table's UNIQUE (lon, lat, year) treats NULL
+    years as different: ON CONFLICT alone re-inserts every undated record each run."""
+    rows: set[tuple] = set()
+    for rec in results:
+        try:
+            lon, lat = float(rec["decimalLongitude"]), float(rec["decimalLatitude"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if -180 <= lon <= 180 and -90 <= lat <= 90:
+            rows.add((round(lon, 4), round(lat, 4), rec.get("date_year")))
+    if not rows:
+        return 0
+    lons, lats, years = zip(*rows)
+    async with db.pool.acquire() as conn:
+        new = await conn.fetch("""
+            INSERT INTO obis_seamap_records (lon, lat, year)
+            SELECT n.lon, n.lat, n.year
+            FROM unnest($1::float8[], $2::float8[], $3::int[]) AS n(lon, lat, year)
+            WHERE NOT EXISTS (
+                SELECT 1 FROM obis_seamap_records o
+                WHERE o.lon = n.lon AND o.lat = n.lat
+                  AND o.year IS NOT DISTINCT FROM n.year)
+            ON CONFLICT (lon, lat, year) DO NOTHING
+            RETURNING id
+        """, list(lons), list(lats), list(years))
+    return len(new)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
