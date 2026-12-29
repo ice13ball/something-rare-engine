@@ -1,4 +1,4 @@
-/** Names and descriptions of the sea-floor relief regions (and the Svalbard rivers) on the /map-sources globe. Region id = source id. */
+/** Names and descriptions of the sea-floor relief regions (and the Arctic rivers by map source) on the /map-sources globe. Region id = source id. */
 import type { RegionText } from "./sourcesGlobeText";
 
 export const RELIEF_REGION_TEXT: Record<string, RegionText> = {
@@ -296,6 +296,14 @@ export const RELIEF_REGION_TEXT: Record<string, RegionText> = {
   },
   "npi-s100-svalbard": {
     name: { en: "Rivers of Svalbard", pl: "Rzeki Svalbardu", de: "Flüsse Spitzbergens", fr: "Cours d’eau du Svalbard" },
-    desc: { en: "Rivers of Svalbard in the Arctic rivers layer. Optional layer, switched off by default.", pl: "Rzeki Svalbardu w warstwie rzek Arktyki. Warstwa opcjonalna, domyślnie wyłączona.", de: "Flüsse Spitzbergens in der Ebene der arktischen Flüsse. Optionale Ebene, standardmäßig ausgeschaltet.", fr: "Cours d’eau du Svalbard dans la couche des fleuves de l’Arctique. Couche facultative, désactivée par défaut." },
+    desc: { en: "Rivers of Svalbard in the Arctic rivers layer. Optional layer; it can be switched off in the map menu.", pl: "Rzeki Svalbardu w warstwie rzek Arktyki. Warstwa opcjonalna; można ją wyłączyć w menu mapy.", de: "Flüsse Spitzbergens in der Ebene der arktischen Flüsse. Optionale Ebene; sie lässt sich im Kartenmenü ausschalten.", fr: "Cours d’eau du Svalbard dans la couche des fleuves de l’Arctique. Couche facultative ; elle peut être désactivée dans le menu de la carte." },
+  },
+  "geus-g250-rivers": {
+    name: { en: "Rivers of Greenland", pl: "Rzeki Grenlandii", de: "Flüsse Grönlands", fr: "Cours d’eau du Groenland" },
+    desc: { en: "Rivers of Greenland in the Arctic rivers layer. Optional layer; it can be switched off in the map menu.", pl: "Rzeki Grenlandii w warstwie rzek Arktyki. Warstwa opcjonalna; można ją wyłączyć w menu mapy.", de: "Flüsse Grönlands in der Ebene der arktischen Flüsse. Optionale Ebene; sie lässt sich im Kartenmenü ausschalten.", fr: "Cours d’eau du Groenland dans la couche des fleuves de l’Arctique. Couche facultative ; elle peut être désactivée dans le menu de la carte." },
+  },
+  "canvec-hydro-50k": {
+    name: { en: "Rivers of the Canadian Arctic islands", pl: "Rzeki wysp arktycznej Kanady", de: "Flüsse der arktischen Inseln Kanadas", fr: "Cours d’eau des îles arctiques du Canada" },
+    desc: { en: "Rivers of the Canadian Arctic islands in the Arctic rivers layer. Optional layer; it can be switched off in the map menu.", pl: "Rzeki wysp arktycznej Kanady w warstwie rzek Arktyki. Warstwa opcjonalna; można ją wyłączyć w menu mapy.", de: "Flüsse der arktischen Inseln Kanadas in der Ebene der arktischen Flüsse. Optionale Ebene; sie lässt sich im Kartenmenü ausschalten.", fr: "Cours d’eau des îles arctiques du Canada dans la couche des fleuves de l’Arctique. Couche facultative ; elle peut être désactivée dans le menu de la carte." },
   },
 };
