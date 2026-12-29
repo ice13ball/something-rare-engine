@@ -29,6 +29,32 @@
     },
     "seaData": "Dane morskie",
     "landData": "Dane lądowe",
+    "basemap": {
+      "heading": "Mapa bazowa",
+      "more": "więcej",
+      "less": "mniej",
+      "fromLink": "Mapa wygląda tak jak w otwartym linku. Twoje ustawienia się nie zmieniły.",
+      "useMine": "Użyj moich ustawień",
+      "info": "Mapa bazowa to tło pod wszystkimi warstwami danych: dno morskie, zdjęcia satelitarne lądu, nazwy miejsc i granice. Tutaj ustawiasz, jak ma wyglądać u Ciebie. Warstwy danych się nie zmieniają.",
+      "relief": "Rzeźba dna",
+      "reliefInfo": "Ustawia, jak mocno rysowane są światło i cień na podwodnych górach, rowach i stokach. Przy 0% widać same kolory głębokości, przy 100% rzeźba jest najwyraźniejsza. Same głębokości się nie zmieniają. Wartości inne niż 0% i 60% wczytują więcej danych.",
+      "steps": {
+        "flat": "Płaska",
+        "default": "domyślna",
+        "strong": "Mocna"
+      },
+      "globeNote": "Na globusie rzeźba dna ma zawsze 60%.",
+      "overlays": {
+        "rivers": {
+          "label": "Rzeki Arktyki na niebiesko",
+          "info": "Koloruje na niebiesko duże rzeki Arktyki i jeziora, przez które płyną, żeby odróżniały się od zdjęcia satelitarnego. To część obrazu mapy; pomiary z ujść rzek są osobną warstwą danych.",
+          "hint": "Widać je po przybliżeniu Arktyki."
+        }
+      },
+      "unavailable": "Nie udało się tego teraz wczytać. Mapa jest pokazana bez tego elementu.",
+      "reset": "Przywróć domyślne",
+      "stored": "Ustawienia są zapisane tylko w tej przeglądarce."
+    },
     "subgroups": {
       "claimsZones": "Koncesje i strefy",
       "lifeGeology": "Życie i geologia",

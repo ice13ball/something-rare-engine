@@ -49,6 +49,9 @@ export interface ShareState {
   points: SharePoint[] | null;
   /** Per-layer display selectors the sender had changed from their defaults. */
   display: Record<string, string | number | boolean> | null;
+  /** The sender's basemap settings; absent in links made before 29.12.2026. Checked by name and range in
+   *  `openLink` (map3d/basemapSettings.ts); here only the shape. */
+  basemap?: Record<string, number | boolean>;
 }
 
 // `o` is additive and optional, so it does NOT need a SHARE_STATE_VERSION
@@ -65,6 +68,7 @@ interface ShareEnvelope {
   o?: Array<[string, string]>; // [public layer id, feature id]
   p?: Array<[string, number, number] | [string, number, number, number]>;
   d?: Record<string, string | number | boolean>;
+  b?: Record<string, number | boolean>;
 }
 
 /**
@@ -221,6 +225,12 @@ function validateDisplay(d: ShareEnvelope["d"]): Record<string, string | number 
   return Object.keys(out).length > 0 ? out : null;
 }
 
+function validateBasemap(b: ShareEnvelope["b"]): Record<string, number | boolean> | undefined {
+  if (!b || typeof b !== "object" || Array.isArray(b)) return undefined;
+  const ok = Object.entries(b).filter(([, v]) => typeof v === "boolean" || isFiniteNumber(v));
+  return ok.length > 0 ? Object.fromEntries(ok) : undefined;
+}
+
 export function encodeShareState(state: {
   camera: ShareCamera | PersistedViewState;
   layers: LayerId[];
@@ -236,6 +246,8 @@ export function encodeShareState(state: {
   points: ReadonlyArray<readonly [string, number, number, number?]>;
   /** ⛔ Required for the same reason. Empty object is a real answer. */
   display: Record<string, string | number | boolean>;
+  /** `shareableBasemap()`; undefined on `?basemap=legacy`, which has no such settings. ⛔ Both callers must pass it. */
+  basemap?: Record<string, number | boolean>;
 }): string {
   const envelope: ShareEnvelope = { v: SHARE_STATE_VERSION };
   const { longitude, latitude, zoom, pitch, bearing } = state.camera;
@@ -254,6 +266,7 @@ export function encodeShareState(state: {
     );
   }
   if (state.display && Object.keys(state.display).length > 0) envelope.d = state.display;
+  if (state.basemap) envelope.b = state.basemap;
   return toBase64Url(JSON.stringify(envelope));
 }
 
@@ -276,6 +289,7 @@ export function decodeShareState(raw: string | null): ShareState | null {
   if (!envelope || envelope.v !== SHARE_STATE_VERSION) return null;
 
   const openObjects = validateOpenObjects(envelope.o);
+  const basemap = validateBasemap(envelope.b);
   return {
     camera: validateCamera(envelope.c),
     layers: validateLayers(envelope.l),
@@ -283,6 +297,7 @@ export function decodeShareState(raw: string | null): ShareState | null {
     openObjects,
     points: validatePoints(envelope.p, MAX_OPEN_OBJECTS - (openObjects?.length ?? 0)),
     display: validateDisplay(envelope.d),
+    ...(basemap ? { basemap } : {}),
   };
 }
 
@@ -296,6 +311,7 @@ export function buildShareUrl(
     openObjects: Array<[string, string]>;
     points: ReadonlyArray<readonly [string, number, number, number?]>;
     display: Record<string, string | number | boolean>;
+    basemap?: Record<string, number | boolean>;
   },
 ): string {
   const s = encodeShareState(state);

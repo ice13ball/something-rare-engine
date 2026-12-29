@@ -27,6 +27,7 @@ import { UnderwaterNoiseSection } from "./controls/sections/UnderwaterNoiseSecti
 import { LandCoreSection } from "./controls/sections/LandCoreSection";
 import { HazardsMonitoringSection } from "./controls/sections/HazardsMonitoringSection";
 import { WaterCarbonSection } from "./controls/sections/WaterCarbonSection";
+import { BasemapSection } from "./controls/sections/BasemapSection";
 
 interface Props {
   claimsData: FeatureCollection | null;
@@ -343,6 +344,8 @@ export function Map3DControls({
       </div>
 
       <div className="overflow-y-auto custom-scrollbar flex-1 px-2 py-1 space-y-px" style={{ maskImage: "linear-gradient(to bottom, black calc(100% - 32px), transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black calc(100% - 32px), transparent 100%)" }}>
+
+        <BasemapSection />
 
         {/* ── Active drift plumes ──────────────────────────────────────────
             One traced float fans out to many profile traces, so group back to

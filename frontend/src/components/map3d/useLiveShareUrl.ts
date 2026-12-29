@@ -32,6 +32,7 @@ import { collectShareableFilters } from "../../types/filterRegistry";
 import { collectShareableDisplay } from "../../types/displayRegistry";
 import type { LayerId } from "../../types/layers";
 import { liveShareParam } from "../../utils/liveShareUrl";
+import { shareableBasemap, useBasemapSettings } from "./basemapSettings";
 import { openObjectsFor } from "./openFromLink";
 import { pointObjectsFor } from "./pointFromLink";
 
@@ -58,6 +59,7 @@ function currentParam(
     openObjects: openObjectsFor(store.selectedFeatures),
     points: pointObjectsFor(store.selectedFeatures),
     display: collectShareableDisplay(store),
+    basemap: shareableBasemap(),
   }).param;
 }
 
@@ -114,7 +116,9 @@ export function useLiveShareUrl(
     const param = currentParam(viewState, activeLayers);
     if (!restored) { baseline.current = param; return; }
     if (baseline.current === undefined) baseline.current = param;
-    if (param === null || param === baseline.current || param === lastWritten.current) return;
+    // The opening view needs no address only until one has been written: after that, going back to it must be written
+    // too, or the bar keeps the look the reader has just undone.
+    if (param === null || param === lastWritten.current || (lastWritten.current === null && param === baseline.current)) return;
     writeParam(param);
     lastWritten.current = param;
     lastWriteAt.current = Date.now();
@@ -147,5 +151,14 @@ export function useLiveShareUrl(
   // feature or opening a panel costs nothing.
   useEffect(() => useMapStore.subscribe(() => schedule.current()), []);
 
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  // The basemap settings too. ⛔ The admin's values arrive after the page has opened; they are not a change the reader
+  // made, so until something has been written they only move the baseline and the address stays clean.
+  useEffect(() => useBasemapSettings.subscribe((now, before) => {
+    if (now.admin !== before.admin && lastWritten.current === null) baseline.current = undefined;
+    schedule.current();
+  }), []);
+
+  // ⛔ Forget the handle as well: left behind, it reads as "a write is pending" and stops every later one after a remount
+  // (React StrictMode remounts at once, so in development the address was never written).
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); timer.current = null; }, []);
 }

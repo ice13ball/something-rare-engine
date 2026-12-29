@@ -87,7 +87,7 @@ const PL: LegalDoc = {
       heading: "Cookies i pamięć lokalna",
       id: "cookies-and-local-storage",
       paragraphs: [
-        "Jedyne ciasteczko, które sami zapisujemy, to opisane wyżej ac_consent, które zapamiętuje Twój wybór dotyczący cookies, aby baner nie pojawiał się przy każdej wizycie. Język interfejsu jest zapamiętywany w localStorage przeglądarki. W żadnym z tych miejsc nie przechowuje się danych osobowych. Po udzieleniu zgody cookies może zapisywać Google Analytics.",
+        "Jedyne ciasteczko, które sami zapisujemy, to opisane wyżej ac_consent, które zapamiętuje Twój wybór dotyczący cookies, aby baner nie pojawiał się przy każdej wizycie. Język interfejsu i ustawienia mapy są zapamiętywane w localStorage przeglądarki. W żadnym z tych miejsc nie przechowuje się danych osobowych. Po udzieleniu zgody cookies może zapisywać Google Analytics.",
         "Wcześniejsze wersje Atlasu przechowywały ten wybór w localStorage; taki wpis jest przenoszony do ciasteczka ac_consent, a następnie usuwany.",
       ],
     },
@@ -217,7 +217,7 @@ const DE: LegalDoc = {
       heading: "Cookies und lokaler Speicher",
       id: "cookies-and-local-storage",
       paragraphs: [
-        "Das einzige Cookie, das wir selbst setzen, ist das oben beschriebene ac_consent, das Ihre Cookie-Entscheidung speichert, damit das Banner nicht bei jedem Besuch erscheint. Ihre Oberflächensprache wird im localStorage Ihres Browsers gespeichert. In keinem von beiden werden personenbezogene Daten abgelegt. Nach Ihrer Einwilligung kann Google Analytics Cookies setzen.",
+        "Das einzige Cookie, das wir selbst setzen, ist das oben beschriebene ac_consent, das Ihre Cookie-Entscheidung speichert, damit das Banner nicht bei jedem Besuch erscheint. Ihre Oberflächensprache und Ihre Karteneinstellungen werden im localStorage Ihres Browsers gespeichert. In keinem von beiden werden personenbezogene Daten abgelegt. Nach Ihrer Einwilligung kann Google Analytics Cookies setzen.",
         "Frühere Versionen des Atlas speicherten die Cookie-Entscheidung im localStorage; dieser Eintrag wird in das Cookie ac_consent übernommen und anschließend entfernt.",
       ],
     },
@@ -347,7 +347,7 @@ const FR: LegalDoc = {
       heading: "Cookies et stockage local",
       id: "cookies-and-local-storage",
       paragraphs: [
-        "Le seul cookie que nous déposons nous-mêmes est ac_consent, décrit plus haut, qui mémorise votre choix concernant les cookies afin que la bannière n'apparaisse pas à chaque visite. Votre langue d'interface est mémorisée dans le localStorage de votre navigateur. Aucune donnée personnelle n'est stockée dans l'un ou l'autre. Des cookies peuvent être déposés par Google Analytics après votre consentement.",
+        "Le seul cookie que nous déposons nous-mêmes est ac_consent, décrit plus haut, qui mémorise votre choix concernant les cookies afin que la bannière n'apparaisse pas à chaque visite. Votre langue d'interface et vos réglages de carte sont mémorisés dans le localStorage de votre navigateur. Aucune donnée personnelle n'est stockée dans l'un ou l'autre. Des cookies peuvent être déposés par Google Analytics après votre consentement.",
         "Les versions antérieures de l'Atlas conservaient ce choix dans le localStorage ; cette entrée est reprise dans le cookie ac_consent, puis supprimée.",
       ],
     },

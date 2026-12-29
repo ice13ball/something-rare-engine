@@ -79,16 +79,21 @@ export const BASEMAP: StyleSpecification = {
 export const TILES_BASE = "https://basemap.something-rare.com";
 const ABM_LANGS = ["pl", "en", "de", "fr"] as const;
 
-/** Seafloor relief shading the admin panel sets (Michał 18.12.2026; contract:
+/** Seafloor relief shading: the admin panel sets the default (Michał 18.12.2026), each visitor may change it (29.12; contract:
  *  abyssal-basemap/docs/cieniowanie-regulowane.md). At the default the site keeps `labels-v2`, which is
  *  byte-for-byte the look of `floor-shade` at 0.6 but loads ONE set of floor tiles: `floor-shade` loads two
  *  (`_col` + `_str`) for any value above 0, about twice the floor bytes (Michał chose this 18.12). */
 export const DEFAULT_SHADE = 0.6;
 
-/** URL of the published basemap style for the app's language (falls back to English). */
-export function abyssalBasemapStyle(language: string | undefined, shade: number = DEFAULT_SHADE): string {
+/** The basemap's language for the app's language (falls back to English). */
+export function abyssalBasemapLang(language: string | undefined): string {
   const base = (language ?? "en").slice(0, 2).toLowerCase();
-  const lang = (ABM_LANGS as readonly string[]).includes(base) ? base : "en";
+  return (ABM_LANGS as readonly string[]).includes(base) ? base : "en";
+}
+
+/** URL of the published basemap style for the app's language. */
+export function abyssalBasemapStyle(language: string | undefined, shade: number = DEFAULT_SHADE): string {
+  const lang = abyssalBasemapLang(language);
   return `${TILES_BASE}/styles/${shade === DEFAULT_SHADE ? "labels-v2" : "floor-shade"}-${lang}.json`;
 }
 

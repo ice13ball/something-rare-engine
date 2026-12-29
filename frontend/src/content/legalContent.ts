@@ -132,7 +132,7 @@ export const PRIVACY_POLICY: LegalDoc = {
       heading: "Cookies and Local Storage",
       id: "cookies-and-local-storage",
       paragraphs: [
-        "The only cookie we set ourselves is ac_consent, described above, which remembers your cookie choice so the banner does not appear on every visit. Your interface language is remembered in your browser's localStorage. No personal data is stored in either. Cookies may be set by Google Analytics after you grant consent.",
+        "The only cookie we set ourselves is ac_consent, described above, which remembers your cookie choice so the banner does not appear on every visit. Your interface language and map settings are remembered in your browser's localStorage. No personal data is stored in either. Cookies may be set by Google Analytics after you grant consent.",
         "Earlier versions of the Atlas kept the cookie choice in localStorage; that entry is moved into the ac_consent cookie and then removed.",
       ],
     },

@@ -112,7 +112,7 @@ import {
   markDepthLookupFailed,
 } from "./map3d/depthCache";
 import { fetchPipelineAtPoint } from "./map3d/pipelineLookup";
-import { MAP_VIEW } from "./map3d/viewState"; import { useBasemapStyle } from "./map3d/useBasemapStyle";
+import { MAP_VIEW } from "./map3d/viewState"; import { useBasemapStyle } from "./map3d/useBasemapStyle"; import { useBasemapSettings } from "./map3d/basemapSettings";
 import { deckTooltip } from "./map3d/deckTooltip";
 import { GlobeSwitch } from "./globe/GlobeSwitch";
 import { useGlobeMode, visibleLayers } from "./globe/globeMode";
@@ -224,6 +224,7 @@ const _urlShare = (() => {
   // tile URLs — arriving late means the recipient fetches their own default
   // first and sees the sender's data replace it, which reads as a glitch.
   if (decoded.display) applyShareableDisplay(decoded.display);
+  useBasemapSettings.getState().openLink(decoded.basemap);
   return decoded;
 })();
 
@@ -724,7 +725,7 @@ export function Map3D() {
   const mapRef = useRef<any>(null);
   const [attribFolded, setAttribFolded] = useState(false);
   const getBaseMap = useCallback(() => mapRef.current?.getMap?.(), []);
-  const basemapStyle = useBasemapStyle(i18n.language);  // admin shading and Arctic rivers (Michał 18.12, 23.12)
+  const basemapStyle = useBasemapStyle(i18n.language);  // the visitor's basemap settings over the admin's (Michał 18.12, 29.12)
 
   const argoTrailsFetchedRef     = useRef(false);
   const hotspotsFetchStartedRef  = useRef(false);

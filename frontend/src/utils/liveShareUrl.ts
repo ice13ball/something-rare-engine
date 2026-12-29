@@ -56,13 +56,15 @@ export function liveShareParam(state: {
    * only the changed ones emitted), so they cannot be the cause of an overflow.
    */
   display: Record<string, string | number | boolean>;
+  /** The basemap's look; a few short keys, never dropped. */
+  basemap?: Record<string, number | boolean>;
 }): LiveShareParam {
   const layers = [...state.layers] as LayerId[];
   const openObjects = state.openObjects.map(([l, i]) => [l, i] as [string, string]);
   const points = state.points;
-  const display = state.display;
+  const { display, basemap } = state;
 
-  const full = encodeShareState({ camera: state.camera, layers, filters: state.filters, openObjects, points, display });
+  const full = encodeShareState({ camera: state.camera, layers, filters: state.filters, openObjects, points, display, basemap });
   if (full.length <= MAX_PARAM_LENGTH) {
     return { param: full, dropped: "nothing" };
   }
@@ -71,14 +73,14 @@ export function liveShareParam(state: {
   // docstring. Objects survive this step because they are what the sender
   // pointed at — a filter can be re-applied by hand, the object they meant
   // cannot be guessed.
-  const noFilters = encodeShareState({ camera: state.camera, layers, filters: {}, openObjects, points, display });
+  const noFilters = encodeShareState({ camera: state.camera, layers, filters: {}, openObjects, points, display, basemap });
   if (noFilters.length <= MAX_PARAM_LENGTH) {
     return { param: noFilters, dropped: "filters" };
   }
 
   // Objects next, also as a whole. A partial set would open some of what the
   // sender had and look deliberate.
-  const bare = encodeShareState({ camera: state.camera, layers, filters: {}, openObjects: [], points: [], display });
+  const bare = encodeShareState({ camera: state.camera, layers, filters: {}, openObjects: [], points: [], display, basemap });
   if (bare.length <= MAX_PARAM_LENGTH) {
     return { param: bare, dropped: "filters+objects" };
   }

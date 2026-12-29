@@ -29,6 +29,32 @@
     },
     "seaData": "Données marines",
     "landData": "Données terrestres",
+    "basemap": {
+      "heading": "Fond de carte",
+      "more": "plus",
+      "less": "moins",
+      "fromLink": "La carte s'affiche comme dans le lien ouvert. Vos propres réglages n'ont pas changé.",
+      "useMine": "Utiliser mes réglages",
+      "info": "Le fond de carte se trouve sous toutes les couches de données : fond marin, images satellite des terres, noms de lieux et frontières. Vous réglez ici son apparence chez vous. Les couches de données ne changent pas.",
+      "relief": "Relief du fond marin",
+      "reliefInfo": "Règle l'intensité de la lumière et des ombres sur les montagnes, fosses et pentes sous-marines. À 0 %, seules les couleurs de profondeur sont visibles ; à 100 %, le relief ressort le plus. Les profondeurs elles-mêmes ne changent pas. Les valeurs autres que 0 % et 60 % chargent plus de données.",
+      "steps": {
+        "flat": "Plat",
+        "default": "par défaut",
+        "strong": "Fort"
+      },
+      "globeNote": "Sur le globe, le relief du fond marin est toujours de 60 %.",
+      "overlays": {
+        "rivers": {
+          "label": "Fleuves de l'Arctique en bleu",
+          "info": "Colore en bleu les grands fleuves de l'Arctique et les lacs qu'ils traversent, pour les distinguer de l'image satellite. Cela fait partie de l'image de la carte ; les mesures aux embouchures sont une couche de données distincte.",
+          "hint": "Visibles en zoomant sur l'Arctique."
+        }
+      },
+      "unavailable": "Chargement impossible pour le moment. La carte est affichée sans cet élément.",
+      "reset": "Rétablir les valeurs par défaut",
+      "stored": "Vos réglages sont conservés uniquement dans ce navigateur."
+    },
     "subgroups": {
       "claimsZones": "Concessions et zones",
       "lifeGeology": "Vie et géologie",

@@ -29,6 +29,32 @@
     },
     "seaData": "Meeresdaten",
     "landData": "Landdaten",
+    "basemap": {
+      "heading": "Basiskarte",
+      "more": "mehr",
+      "less": "weniger",
+      "fromLink": "Die Karte sieht so aus wie im geöffneten Link. Ihre eigenen Einstellungen sind unverändert.",
+      "useMine": "Meine Einstellungen verwenden",
+      "info": "Die Basiskarte ist der Hintergrund unter allen Datenebenen: Meeresboden, Satellitenbilder der Landflächen, Ortsnamen und Grenzen. Hier stellen Sie ein, wie sie bei Ihnen aussieht. Die Datenebenen ändern sich nicht.",
+      "relief": "Relief des Meeresbodens",
+      "reliefInfo": "Legt fest, wie stark Licht und Schatten an untermeerischen Bergen, Gräben und Hängen gezeichnet werden. Bei 0 % sehen Sie nur die Farben der Tiefe, bei 100 % tritt das Relief am deutlichsten hervor. Die Tiefen selbst ändern sich nicht. Andere Werte als 0 % und 60 % laden mehr Daten.",
+      "steps": {
+        "flat": "Flach",
+        "default": "Standard",
+        "strong": "Stark"
+      },
+      "globeNote": "Auf dem Globus beträgt das Relief des Meeresbodens immer 60 %.",
+      "overlays": {
+        "rivers": {
+          "label": "Arktische Flüsse in Blau",
+          "info": "Färbt große arktische Flüsse und die Seen, durch die sie fließen, blau, damit sie sich vom Satellitenbild abheben. Das gehört zum Kartenbild; Messungen aus Flussmündungen sind eine eigene Datenebene.",
+          "hint": "Sichtbar, wenn Sie in die Arktis hineinzoomen."
+        }
+      },
+      "unavailable": "Das konnte gerade nicht geladen werden. Die Karte wird ohne dieses Element angezeigt.",
+      "reset": "Standard wiederherstellen",
+      "stored": "Ihre Einstellungen werden nur in diesem Browser gespeichert."
+    },
     "subgroups": {
       "claimsZones": "Konzessionen & Zonen",
       "lifeGeology": "Leben & Geologie",
