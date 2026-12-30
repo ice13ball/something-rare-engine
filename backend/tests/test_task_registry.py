@@ -58,7 +58,7 @@ _WORKER_PY = _BACKEND_DIR / "worker.py"
 # worker. See sync_queue.py.
 _EXPECTED_ALL_TASK_NAMES = {
     "sync-request-listener",
-    "contractor-auto-discovery", "request-log-batch-writer", "usage-rollup",
+    "contractor-auto-discovery", "cache-refresh-poller", "request-log-batch-writer", "usage-rollup",
     "leak-detection", "log-retention", "startup-data-check",
     "weekly-sync-chain", "argo-12h-sync", "argo-history-floor",
     "argo-history-backfill", "worms-taxonomy-sync", "sio-bic-catalogue-sync",
@@ -82,7 +82,7 @@ _EXPECTED_ALL_TASK_NAMES = {
     "memory-peak-sampler", "running-syncs-reaper", "offshore-pipelines-sync",
 }
 
-_EXPECTED_WEB_ONLY = {"request-log-batch-writer"}
+_EXPECTED_WEB_ONLY = {"request-log-batch-writer", "cache-refresh-poller"}
 _EXPECTED_BOTH = {"startup-data-check"}
 
 

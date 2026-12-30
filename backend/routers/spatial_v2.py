@@ -106,11 +106,15 @@ def _cache_put(key: str, tile: bytes | None) -> None:
         log.warning("tile disk cache write failed: %s", exc)
 
 
-def clear_tile_cache() -> int:
-    n = len(_MEM_CACHE)
+def clear_tile_mem_cache() -> int:
+    n = len(_MEM_CACHE) + len(_RASTER_MEM)
     _MEM_CACHE.clear()
-    n += len(_RASTER_MEM)
     _RASTER_MEM.clear()
+    return n
+
+
+def clear_tile_cache() -> int:
+    n = clear_tile_mem_cache()
     for cache_dir in (_TILE_CACHE_DIR, _RASTER_CACHE_DIR):
         try:
             if cache_dir.exists():

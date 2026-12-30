@@ -8,7 +8,11 @@ only from `db` + stdlib, so any domain module or router can depend on this
 without creating an import cycle back into main.py.
 """
 
+import logging
+
 import db
+
+log = logging.getLogger(__name__)
 
 
 async def log_sync(source: str, added: int, total: int):
@@ -89,11 +93,19 @@ async def _load_paused_syncs() -> set[str]:
 
 
 async def is_sync_paused(action: str) -> bool:
-    """Check if a sync action is paused. Uses in-memory cache, falls back to DB."""
-    global _paused_syncs_cache
-    if _paused_syncs_cache is None:
-        await _load_paused_syncs()
-    return action in _paused_syncs_cache
+    """Check if a sync action is paused.
+
+    ⛔ Reads the DB every time. The pause button is served by the web process and
+    the sync runs in the worker, so a cached answer here would ignore the pause
+    until the worker restarts. The cache is only the fallback when the read fails."""
+    try:
+        paused = await _load_paused_syncs()
+    except Exception:
+        if _paused_syncs_cache is None:
+            raise
+        log.warning("paused_syncs unreadable, using the last known list", exc_info=True)
+        paused = _paused_syncs_cache
+    return action in paused
 
 
 def invalidate_paused_cache() -> None:

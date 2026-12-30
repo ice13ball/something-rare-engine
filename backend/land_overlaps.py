@@ -14,6 +14,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response
 
 import db
+import process_caches
 from auth import get_api_key
 
 log = logging.getLogger("land_overlaps")
@@ -177,11 +178,15 @@ async def ensure_overlap_views():
     log.info("Overlap materialized views created (IF NOT EXISTS)")
 
 
+def clear_caches() -> None:
+    global _tailings_landslides_cache, _mining_fires_cache, _summary_cache
+    _tailings_landslides_cache = None
+    _mining_fires_cache = None
+    _summary_cache = None
+
+
 async def refresh_overlap_views():
     """Refresh all materialized views. Call after sync cycles complete."""
-    global _tailings_landslides_cache
-    global _mining_fires_cache, _summary_cache
-
     async with db.pool.acquire() as conn:
         # Cap each refresh at 15 min — prevents runaway queries that hold
         # locks on mining_contracts and block startup DDL
@@ -202,9 +207,8 @@ async def refresh_overlap_views():
                 log.warning("Could not refresh %s: %s", view, e)
 
     # Clear caches so next API call fetches fresh data
-    _tailings_landslides_cache = None
-    _mining_fires_cache = None
-    _summary_cache = None
+    clear_caches()
+    await process_caches.record_rebuild("land-overlaps", refreshed)
 
     log.info("Overlap views refreshed: %d/%d", refreshed, 4)
 

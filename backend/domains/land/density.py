@@ -19,6 +19,7 @@ from fastapi import APIRouter, Depends
 from fastapi.responses import Response
 
 import db
+import process_caches
 from auth import get_api_key
 from domains.land.common import (
     _log_land_sync,
@@ -297,7 +298,9 @@ async def refresh_monitoring_density():
     async with db.pool.acquire() as conn:
         await conn.execute("SET statement_timeout = '10min'")
         await conn.execute("REFRESH MATERIALIZED VIEW CONCURRENTLY monitoring_density_grid")
+        cells = await conn.fetchval("SELECT count(*) FROM monitoring_density_grid")
     _monitoring_density_cache = None
+    await process_caches.record_rebuild("monitoring-density-grid", cells)
     log.info("monitoring_density_grid refreshed")
 
 # ── DeepData sampling stations (TIER 2 analytics layer) ────────────────────

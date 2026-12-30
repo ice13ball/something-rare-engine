@@ -39,22 +39,9 @@ overlaps a new one during a deploy. The three states relate like this:
   another process must see → `worker`.
 - Cheap, read-only, and harmless to run twice → `both`, called out why.
 
-⚠️ **Known gap this split introduces, NOT fixed here** (out of scope: fixing
-either needs a cross-process invalidation signal or removing a cache layer,
-both changes to files this task must not touch): several `worker` tasks
-below call a sync/bake function that also does
-`global _xxx_cache; _xxx_cache = None` to invalidate an in-process cache read
-by a **web-only** GET endpoint (`/v1/woa/meta`, `/v1/carbon/meta`,
-`/v1/co2/meta`, `/v1/seabed/meta`, `/v1/vme/meta`, the coral-acid-exposure
-response cache, the bathymetry-grid sampler's `_cache["grid"]`, and
-`vessel_events._vessel_events_cache`). Today, invalidator and reader share a
-process, so this works. Once the worker runs these bakes alone, the
-invalidation clears the WORKER's copy of that module global — which nothing
-ever reads — while the WEB process's copy (the one `GET` actually serves)
-keeps the pre-bake payload until the web process itself restarts. This is
-staleness, not corruption (the underlying DB/disk state is correct), but it
-is a real behaviour change from single-process life. Every task below that
-carries this caveat says so in its own comment.
+Several `worker` tasks reset an in-process cache that a web-only GET reads. The
+reset itself reaches only the worker's memory; the `cache-refresh-poller` task
+(`process_caches.py`) repeats it in the web process within about a minute.
 """
 
 from __future__ import annotations
@@ -71,8 +58,10 @@ from typing import Any, Awaitable, Callable
 from zoneinfo import ZoneInfo
 
 import db
+import process_caches
 import sync_queue
 from ingestion.cadence import should_sync
+from sync_lock import cross_process_lock
 from sync_log import is_sync_paused, log_sync as _log_sync
 
 from domains import acoustic, arctic, biodiversity, cables, fields
@@ -180,19 +169,8 @@ _BAKE_STARTUP_DELAY = {
 }
 
 # ── Sync serialization ────────────────────────────────────────────────────────
-# ⚠️ This is an in-process asyncio.Lock — it can only serialize sync work
-# WITHIN one process. Before the web/worker split, every sync (scheduled AND
-# admin-triggered "Force Sync") ran in the same process and shared this lock,
-# so nothing could ever race against a scheduled sync. After the split,
-# `main.py`'s admin force-sync endpoint (`/admin/sync/{source}`, `_run_tracked`)
-# runs in the WEB process, while every task below that calls
-# `_run_unless_paused` runs in the WORKER process — each process gets its own
-# `asyncio.Lock` object. An operator hitting "Force Sync" in the admin panel
-# can now run concurrently with a worker-scheduled sync against the same
-# tables, which the pre-split code made structurally impossible. No task in
-# this file doubles itself (each has its own DB-level or sync_log guard,
-# documented per task below), but this specific web-vs-worker race is a new
-# gap this split opens and does not close — flagged, not fixed, here.
+# One sync at a time. This lock covers one process; `_held_sync_lock` also takes the
+# Postgres lock in `sync_lock.py`, which covers every process on the database.
 _sync_lock = asyncio.Lock()
 
 # ── Lock-holder attribution (for the memory-peak sampler below) ─────────────
@@ -230,7 +208,7 @@ async def _held_sync_lock(name: str):
     worse.
     """
     global _lock_holder
-    async with _sync_lock:
+    async with _sync_lock, cross_process_lock(name):
         _lock_holder = name
         row_id = await sync_queue.register_running(name)
         beat: asyncio.Task | None = None
@@ -1445,6 +1423,12 @@ TASK_REGISTRY: list[TaskSpec] = [
         "claim_next() is a single atomic UPDATE with FOR UPDATE SKIP LOCKED — "
         "but 'cannot corrupt' is not 'should run here'.",
         _f(_sync_request_listener_task),
+    ),
+    TaskSpec(
+        "cache-refresh-poller", ROLE_WEB,
+        "Clears the caches of the process that serves HTTP when a sync in the "
+        "worker changed their data. In the worker it would clear caches nobody reads.",
+        _f(process_caches.poll_task),
     ),
     TaskSpec(
         "contractor-auto-discovery", ROLE_WORKER,

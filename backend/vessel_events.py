@@ -34,6 +34,11 @@ router = APIRouter(
 _vessel_events_cache: str | None = None
 
 
+def clear_caches() -> None:
+    global _vessel_events_cache
+    _vessel_events_cache = None
+
+
 # ── Schema ────────────────────────────────────────────────────────────────────
 
 async def ensure_vessel_events_schema() -> None:

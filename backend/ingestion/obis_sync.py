@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 
 import asyncpg
 
+import process_caches
 from api_access.notify import notify_telegram
 from ingestion.duckdb_scratch import (
     OBIS_BATCH_RESERVE, OBIS_DUCKDB_TEMP_MAX, SCRATCH_MARGIN, ScratchLimitExceeded, env_bytes,
@@ -701,5 +702,6 @@ async def rebuild_hotspot_grid(pool: asyncpg.Pool) -> int:
                     _log.info("hotspot_grid: %s — %d cells", res, cnt)
                     total += cnt
 
+        await process_caches.record_rebuild("hotspot-grid", total, pool)
         _log.info("hotspot_grid: rebuild complete — %d total cells", total)
         return total
