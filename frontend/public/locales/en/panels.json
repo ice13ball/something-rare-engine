@@ -31,11 +31,13 @@
     "landData": "Land Data",
     "basemap": {
       "heading": "Basemap",
+      "light": "Light",
+      "dark": "Dark",
       "more": "more",
       "less": "less",
       "fromLink": "The map looks as in the link you opened. Your own settings have not changed.",
       "useMine": "Use my settings",
-      "info": "The basemap is the ground under all data layers: the sea floor, satellite images of land, place names and borders. Here you set how it looks for you. The data layers do not change.",
+      "info": "The basemap is the ground under all data layers: the sea floor, satellite images of land, place names and borders. Here you set how it looks for you. The data layers do not change. The dark variant uses the same images in darker, less vivid colours, so that data layers stand out more.",
       "relief": "Sea-floor relief",
       "reliefInfo": "Sets how strongly the light and shadow of underwater mountains, trenches and slopes are drawn. At 0% you see only the colours of depth, at 100% the relief stands out most. The depths themselves do not change. Values other than 0% and 60% load more data.",
       "steps": {
@@ -49,6 +51,16 @@
           "label": "Arctic rivers in blue",
           "info": "Colours large Arctic rivers and the lakes they flow through blue, so that they stand out from the satellite image. This is part of the basemap picture; measurements from river mouths are a separate data layer.",
           "hint": "Visible after zooming in on the Arctic."
+        },
+        "seafloorNames": {
+          "label": "Undersea feature names",
+          "info": "Writes the names of undersea features on the sea floor: ridges, trenches, basins, seamounts. They come from the international gazetteer (IHO-IOC GEBCO).",
+          "hint": "Trenches, ridges, basins and seamounts; more names as you zoom in."
+        },
+        "isobaths": {
+          "label": "Isobaths",
+          "info": "Draws lines that join points of equal depth, with the depth in metres. The closer you zoom in, the more lines there are. They are computed from the same depths the map is coloured with.",
+          "hint": "Depth in metres. Not for navigation."
         }
       },
       "unavailable": "Could not load this right now. The map is shown without it.",

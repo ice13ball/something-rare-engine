@@ -92,9 +92,9 @@ export function abyssalBasemapLang(language: string | undefined): string {
 }
 
 /** URL of the published basemap style for the app's language. */
-export function abyssalBasemapStyle(language: string | undefined, shade: number = DEFAULT_SHADE): string {
+export function abyssalBasemapStyle(language: string | undefined, shade: number = DEFAULT_SHADE, dark = false): string {
   const lang = abyssalBasemapLang(language);
-  return `${TILES_BASE}/styles/${shade === DEFAULT_SHADE ? "labels-v2" : "floor-shade"}-${lang}.json`;
+  return `${TILES_BASE}/styles/${dark ? "dark-" : ""}${shade === DEFAULT_SHADE ? "labels-v2" : "floor-shade"}-${lang}.json`;
 }
 
 function abyssalBasemapEnabled(): boolean {

@@ -31,11 +31,13 @@
     "landData": "Dane lądowe",
     "basemap": {
       "heading": "Mapa bazowa",
+      "light": "Jasna",
+      "dark": "Ciemna",
       "more": "więcej",
       "less": "mniej",
       "fromLink": "Mapa wygląda tak jak w otwartym linku. Twoje ustawienia się nie zmieniły.",
       "useMine": "Użyj moich ustawień",
-      "info": "Mapa bazowa to tło pod wszystkimi warstwami danych: dno morskie, zdjęcia satelitarne lądu, nazwy miejsc i granice. Tutaj ustawiasz, jak ma wyglądać u Ciebie. Warstwy danych się nie zmieniają.",
+      "info": "Mapa bazowa to tło pod wszystkimi warstwami danych: dno morskie, zdjęcia satelitarne lądu, nazwy miejsc i granice. Tutaj ustawiasz, jak ma wyglądać u Ciebie. Warstwy danych się nie zmieniają. Wersja ciemna to te same zdjęcia w ciemniejszych, mniej nasyconych kolorach, żeby warstwy danych były lepiej widoczne.",
       "relief": "Rzeźba dna",
       "reliefInfo": "Ustawia, jak mocno rysowane są światło i cień na podwodnych górach, rowach i stokach. Przy 0% widać same kolory głębokości, przy 100% rzeźba jest najwyraźniejsza. Same głębokości się nie zmieniają. Wartości inne niż 0% i 60% wczytują więcej danych.",
       "steps": {
@@ -49,6 +51,16 @@
           "label": "Rzeki Arktyki na niebiesko",
           "info": "Koloruje na niebiesko duże rzeki Arktyki i jeziora, przez które płyną, żeby odróżniały się od zdjęcia satelitarnego. To część obrazu mapy; pomiary z ujść rzek są osobną warstwą danych.",
           "hint": "Widać je po przybliżeniu Arktyki."
+        },
+        "seafloorNames": {
+          "label": "Nazwy form dna",
+          "info": "Podpisuje na dnie formy podwodne: grzbiety, rowy, baseny, góry. Nazwy pochodzą z międzynarodowego spisu (IHO-IOC GEBCO) i z urzędowego wykazu polskich nazw.",
+          "hint": "Rowy, grzbiety, baseny i góry podwodne; po przybliżeniu jest ich więcej."
+        },
+        "isobaths": {
+          "label": "Izobaty",
+          "info": "Rysuje linie łączące punkty o tej samej głębokości i podaje ją w metrach. Im większe przybliżenie, tym więcej linii. Policzono je z tych samych głębokości, którymi pokolorowana jest mapa.",
+          "hint": "Głębokość w metrach. Nie do nawigacji."
         }
       },
       "unavailable": "Nie udało się tego teraz wczytać. Mapa jest pokazana bez tego elementu.",

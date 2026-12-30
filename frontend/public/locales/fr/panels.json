@@ -31,11 +31,13 @@
     "landData": "Données terrestres",
     "basemap": {
       "heading": "Fond de carte",
+      "light": "Clair",
+      "dark": "Sombre",
       "more": "plus",
       "less": "moins",
       "fromLink": "La carte s'affiche comme dans le lien ouvert. Vos propres réglages n'ont pas changé.",
       "useMine": "Utiliser mes réglages",
-      "info": "Le fond de carte se trouve sous toutes les couches de données : fond marin, images satellite des terres, noms de lieux et frontières. Vous réglez ici son apparence chez vous. Les couches de données ne changent pas.",
+      "info": "Le fond de carte se trouve sous toutes les couches de données : fond marin, images satellite des terres, noms de lieux et frontières. Vous réglez ici son apparence chez vous. Les couches de données ne changent pas. La version sombre reprend les mêmes images dans des couleurs plus foncées et moins vives, pour mieux faire ressortir les couches de données.",
       "relief": "Relief du fond marin",
       "reliefInfo": "Règle l'intensité de la lumière et des ombres sur les montagnes, fosses et pentes sous-marines. À 0 %, seules les couleurs de profondeur sont visibles ; à 100 %, le relief ressort le plus. Les profondeurs elles-mêmes ne changent pas. Les valeurs autres que 0 % et 60 % chargent plus de données.",
       "steps": {
@@ -49,6 +51,16 @@
           "label": "Fleuves de l'Arctique en bleu",
           "info": "Colore en bleu les grands fleuves de l'Arctique et les lacs qu'ils traversent, pour les distinguer de l'image satellite. Cela fait partie de l'image de la carte ; les mesures aux embouchures sont une couche de données distincte.",
           "hint": "Visibles en zoomant sur l'Arctique."
+        },
+        "seafloorNames": {
+          "label": "Noms du relief sous-marin",
+          "info": "Affiche les noms des formes du fond marin : dorsales, fosses, bassins, monts sous-marins. Ils proviennent du répertoire international (IHO-IOC GEBCO).",
+          "hint": "Fosses, dorsales, bassins et monts sous-marins ; plus nombreux en zoomant."
+        },
+        "isobaths": {
+          "label": "Isobathes",
+          "info": "Trace les lignes d'égale profondeur, avec la valeur en mètres. Plus vous zoomez, plus il y a de lignes. Elles sont calculées à partir des profondeurs qui colorent la carte.",
+          "hint": "Profondeur en mètres. Ne pas utiliser pour la navigation."
         }
       },
       "unavailable": "Chargement impossible pour le moment. La carte est affichée sans cet élément.",

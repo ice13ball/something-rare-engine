@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { LayerSpecification, SourceSpecification, StyleSpecification } from "maplibre-gl";
 import { useGlobeMode } from "../globe/globeMode";
-import { BASEMAP_OVERLAYS, effectiveShade, overlayOn, useBasemapSettings, type OverlayDef, type OverlayLegend } from "./basemapSettings";
+import { BASEMAP_OVERLAYS, DARK, effectiveShade, switchOn, useBasemapSettings, type OverlayDef, type OverlayLegend } from "./basemapSettings";
 import { BASEMAP, DEFAULT_SHADE, TILES_BASE, USE_ABYSSAL_BASEMAP, abyssalBasemapLang, abyssalBasemapStyle } from "./viewState";
 
 /** An overlay that has not arrived by then is left out: a map without it, never a blank map. */
@@ -76,13 +76,14 @@ async function fetchOverlay(file: string): Promise<Overlay | null> {
 
 interface Built { style: string | StyleSpecification; loaded: Record<string, OverlayLegend | null> }
 
-/** The style with the settings applied; the plain URL when the style itself cannot be fetched
- *  (the style's own default shading: heavier at 0, never a blank map). */
-async function buildStyle(url: string, shade: number, overlays: OverlayDef[], lang: string): Promise<Built> {
+/** The style with the settings applied. A dark style that cannot be fetched gives way to the `light` one, settings
+ *  included; when that fails too, its plain URL (its own default shading: heavier at 0, never a blank map). */
+async function buildStyle(url: string, light: string, shade: number, overlays: OverlayDef[], lang: string): Promise<Built> {
   const files = overlays.map(o => fetchOverlay(o.file(lang)));
   const loaded: Built["loaded"] = Object.fromEntries(overlays.map(o => [o.id, null]));
   try {
-    const plain = await fetchJson<StyleSpecification>(url);
+    const plain = await fetchJson<StyleSpecification>(url)
+      .catch(e => (url === light ? Promise.reject(e) : fetchJson<StyleSpecification>(light)));
     let style = shade === DEFAULT_SHADE ? plain : withShade(plain, shade);
     for (const [i, o] of overlays.entries()) {
       const ov = await files[i];
@@ -93,7 +94,7 @@ async function buildStyle(url: string, shade: number, overlays: OverlayDef[], la
     }
     return { style, loaded };
   } catch {
-    return { style: url, loaded };
+    return { style: light, loaded };
   }
 }
 
@@ -106,7 +107,7 @@ async function buildStyle(url: string, shade: number, overlays: OverlayDef[], la
  *  ⛔ Never touches the sources' attribution (the contracts forbid trimming it, also at shade 0). */
 export function useBasemapStyle(language: string | undefined): string | StyleSpecification | undefined {
   const shade = useBasemapSettings(effectiveShade);
-  const on = useBasemapSettings(s => BASEMAP_OVERLAYS.filter(o => overlayOn(s, o.id)).map(o => o.id).join(","));
+  const on = useBasemapSettings(s => BASEMAP_OVERLAYS.filter(o => switchOn(s, o.id)).map(o => o.id).join(","));
   useEffect(() => {
     if (!USE_ABYSSAL_BASEMAP) return;
     let gone = false;
@@ -120,21 +121,23 @@ export function useBasemapStyle(language: string | undefined): string | StyleSpe
     return () => { gone = true; };
   }, []);
 
-  const url = abyssalBasemapStyle(language, shade);
-  const plain = shade === DEFAULT_SHADE && !on;
+  const dark = useBasemapSettings(s => switchOn(s, DARK));
+  const light = abyssalBasemapStyle(language, shade);
+  const url = abyssalBasemapStyle(language, shade, dark);
+  const plain = shade === DEFAULT_SHADE && !on && !dark;
   const key = `${url}|${shade}|${on}`;
   const [built, setBuilt] = useState<{ key: string; style: string | StyleSpecification } | null>(null);
   useEffect(() => {
     if (!USE_ABYSSAL_BASEMAP || plain) return;
     let gone = false;
     const wanted = BASEMAP_OVERLAYS.filter(o => on.split(",").includes(o.id));
-    void buildStyle(url, shade, wanted, abyssalBasemapLang(language)).then(({ style, loaded }) => {
+    void buildStyle(url, light, shade, wanted, abyssalBasemapLang(language)).then(({ style, loaded }) => {
       if (gone) return;
       setBuilt({ key, style });
       useBasemapSettings.getState().setLoaded(loaded);
     });
     return () => { gone = true; };
-  }, [key, plain, url, shade, on, language]);
+  }, [key, plain, url, light, shade, on, language]);
 
   const ready = !USE_ABYSSAL_BASEMAP ? BASEMAP : plain ? url : built?.key === key ? built.style : undefined;
   const last = useRef<string | StyleSpecification | undefined>(undefined);
