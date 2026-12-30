@@ -45,6 +45,7 @@ import asyncio
 import logging
 import os
 import signal
+import sys
 
 import asyncpg
 import db
@@ -86,6 +87,9 @@ async def main() -> None:
 
     ctx = TaskContext(log_pipe=None, geoip=None)  # no web-serving state here
     wanted = tasks_for_role("worker")
+    if "--housekeeping" in sys.argv[1:]:    # syncs run in containers of their own; keep the rest
+        from jobs import HOUSEKEEPING
+        wanted = [t for t in wanted if t.name in HOUSEKEEPING]
     tasks: list[asyncio.Task] = []
     for spec in wanted:
         t = asyncio.create_task(spec.factory(ctx), name=spec.name)

@@ -19,6 +19,7 @@ import asyncio
 import logging
 import os
 import signal
+import sys
 
 import asyncpg
 from dotenv import load_dotenv
@@ -36,7 +37,7 @@ PM_RETRY_S = int(os.getenv("OBIS_PM_RETRY_S", "1800"))
 log = logging.getLogger("obis_sync_worker")
 
 
-async def main() -> None:
+async def main() -> int:
     load_dotenv()
     dsn = os.environ["DATABASE_URL"]
     db.pool = await asyncpg.create_pool(dsn, min_size=1, max_size=4)
@@ -48,6 +49,7 @@ async def main() -> None:
 
     log.info("obis_sync_worker: started, running first iteration immediately")
 
+    code = 0
     while not stop.is_set():
         wait = INTERVAL
         try:
@@ -61,7 +63,7 @@ async def main() -> None:
                         # what matters is what runs when the heavy phase starts.
                         busy = plankton_model_units()
                         if busy:
-                            wait = PM_RETRY_S
+                            wait, code = PM_RETRY_S, 75      # 75: "try again later", read by manager.py
                             log.info("obis: put off %ds, plankton-model units running: %s",
                                      wait, ", ".join(busy))
                         else:
@@ -74,6 +76,10 @@ async def main() -> None:
                         await lock_conn.execute("SELECT pg_advisory_unlock($1)", 4242001)
         except Exception:
             log.exception("OBIS sync iteration failed")
+            code = 1
+
+        if "--once" in sys.argv[1:]:     # container run: the manager owns the schedule
+            break
 
         # Sleep, but wake immediately on SIGTERM/SIGINT
         try:
@@ -83,6 +89,7 @@ async def main() -> None:
 
     await db.pool.close()
     log.info("obis_sync_worker: stopped")
+    return code
 
 
 if __name__ == "__main__":
@@ -93,4 +100,5 @@ if __name__ == "__main__":
     # Own process, own logging setup — so it needs its own install() call. See
     # backend/log_redaction.py.
     log_redaction.install()
-    asyncio.run(main())
+    result = asyncio.run(main())
+    sys.exit(result if "--once" in sys.argv[1:] else 0)

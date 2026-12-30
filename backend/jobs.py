@@ -25,7 +25,6 @@ from zoneinfo import ZoneInfo
 
 import db
 import scheduling as s
-import sync_queue
 from ingestion.cadence import should_sync
 
 log = logging.getLogger(__name__)
@@ -41,7 +40,7 @@ RETRY_AFTER_CUT = HOUR
 class Job:
     name: str
     every: timedelta
-    run: Callable[[], Awaitable[Any]]
+    run: Callable[[], Awaitable[Any]] | None    # None: the work lives in a container of its own
     # True: takes the one-sync-at-a-time lock itself (asyncio.Lock is not re-entrant, so
     # run_job must not take it again). False: run_job holds the lock around the whole run.
     locks_itself: bool = False
@@ -198,6 +197,7 @@ async def enqueue_due(conn) -> list[str]:
         if r is not None and r["finished_at"] is None:
             continue
         if is_due(job, r["requested_at"] if r else None, bool(r) and r["error"] == "cancelled", now):
-            await sync_queue.enqueue(PREFIX + job.name, "schedule")
+            await conn.execute("INSERT INTO sync_requests (source, requested_by) VALUES ($1, 'schedule')",
+                               PREFIX + job.name)
             queued.append(job.name)
     return queued

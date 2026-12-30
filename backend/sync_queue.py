@@ -126,7 +126,7 @@ async def claim_next(conn, claimed_by: str) -> asyncpg.Record | None:
          WHERE id = (
                 SELECT id FROM sync_requests
                  WHERE claimed_at IS NULL
-                 ORDER BY requested_at, id
+                 ORDER BY source LIKE 'job:%', requested_at, id   -- an operator before the schedule
                  LIMIT 1
                  FOR UPDATE SKIP LOCKED
                )
