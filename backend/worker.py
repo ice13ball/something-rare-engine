@@ -48,6 +48,7 @@ import signal
 
 import asyncpg
 import db
+import log_redaction
 from dotenv import load_dotenv
 
 from scheduling import TaskContext, tasks_for_role, _watch
@@ -56,6 +57,7 @@ from sync_log import _load_paused_syncs
 load_dotenv()
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+log_redaction.install()     # after load_dotenv(): it reads the secret values from the environment
 log = logging.getLogger("worker")
 
 

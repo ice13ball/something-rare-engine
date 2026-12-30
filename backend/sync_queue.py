@@ -51,6 +51,7 @@ from typing import Any, Awaitable, Callable
 import asyncpg
 
 import db
+from log_redaction import redact
 
 log = logging.getLogger(__name__)
 
@@ -335,7 +336,7 @@ async def _drain(conn, resolve: Resolver, runner: Runner, claimed_by: str) -> in
             await mark_finished(conn, row["id"], "cancelled")
             raise
         except Exception as exc:
-            error = f"{type(exc).__name__}: {exc}"
+            error = redact(f"{type(exc).__name__}: {exc}")
             log.error("sync_queue: forced sync %s failed", source, exc_info=True)
         await mark_finished(conn, row["id"], error)
         ran += 1

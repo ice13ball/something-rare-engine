@@ -62,6 +62,7 @@ _SECRET_PARAM = re.compile(
 )
 
 _secret_values: tuple[str, ...] = ()
+_FORMATTER = logging.Formatter()
 
 
 def _collect_secrets() -> tuple[str, ...]:
@@ -138,6 +139,11 @@ class SecretRedactingFilter(logging.Filter):
             new_map = {k: _redact_arg(v) for k, v in args.items()}
             if new_map != args:
                 record.args = new_map
+
+        # A traceback is rendered by the formatter, after this filter, and an httpx error
+        # carries the full URL. Formatter reuses exc_text when it is already set.
+        if record.exc_info and not record.exc_text:
+            record.exc_text = redact(_FORMATTER.formatException(record.exc_info))
         return True
 
 
