@@ -70,8 +70,9 @@ How the containers work together, why, and how to start them on a new host: **[`
 
 ## Running it
 
-**On a Linux host with Docker:** follow [`docker/README.md`](docker/README.md). It brings its own database, creates the
-schema and starts the API; the data syncs are a separate step. **For development, without Docker:** below.
+**On a Linux host with Docker:** follow [`docker/README.md`](docker/README.md). It goes
+from `git clone` to the map in a browser, with its own database; every container is in
+[`docker/compose.yaml`](docker/compose.yaml). **For development, without Docker:** below.
 
 Requires Node 20+, Python 3.12+, and a PostgreSQL 16+ with PostGIS 3.4+ database. The layers
 populate themselves from upstream sources on first sync — expect a large database once

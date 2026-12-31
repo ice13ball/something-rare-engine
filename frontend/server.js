@@ -1618,7 +1618,8 @@ process.on('unhandledRejection', (reason) => {
   process.exit(1);
 });
 
-app.listen(PORT, '0.0.0.0', () => {
+// BIND_HOST=127.0.0.1 behind a reverse proxy on the same machine (docker/compose.yaml); Cloud Run needs the default.
+app.listen(PORT, process.env.BIND_HOST || '0.0.0.0', () => {
   console.log(`BFF Proxy running on port ${PORT}`);
   console.log(`Forwarding /api to ${VPS_API_URL}`);
 });

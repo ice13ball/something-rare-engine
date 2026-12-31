@@ -204,6 +204,28 @@ services:
     mem_limit: 2g
     restart: "no"
 
+  # ── website for a new host (profile web); production runs the same image on Cloud Run ──
+  web:
+    image: something-rare-web:${WEB_TAG:-latest}
+    profiles: [web]
+    container_name: sr-web
+    network_mode: host      # the API listens on loopback only
+    user: node
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      BIND_HOST: 127.0.0.1
+      PORT: ${WEB_PORT:-3000}
+      VPS_API_URL: ${API_URL:-http://127.0.0.1:8765}
+      ABYSSAL_API_KEY: ${ABYSSAL_API_KEY:-}
+      CANONICAL_HOSTS: ${CANONICAL_HOSTS:-}
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    mem_limit: 512m
+    pids_limit: 128
+    restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}
+
   # ── database for a new host (profile db); production keeps PostgreSQL outside Docker ──
   db:
     image: postgis/postgis:${POSTGIS_TAG:-17-3.7}
