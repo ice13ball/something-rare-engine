@@ -1,0 +1,14 @@
+# Allowlist: only the backend enters the build context.
+*
+!backend
+**/.env
+**/.env.*
+**/*.mmdb
+**/.venv*
+**/__pycache__
+**/.pytest_cache
+**/*.log
+backend/data
+backend/blog-images
+backend/ops
+backend/tests

@@ -14,7 +14,7 @@ Live: **[something-rare.com](https://something-rare.com/?utm_source=github&utm_m
 **https://doi.org/10.5281/zenodo.22728476** · Methods & data documentation (Zenodo, CC-BY-4.0):
 **https://doi.org/10.5281/zenodo.19745884**
 
-![Abyssal Claims — system architecture](docs/architecture.png)
+![Abyssal Claims — system architecture](docs/architecture.svg)
 
 > This is a **scientific-infrastructure application, not a reusable framework.** The code
 > is deliberately woven into the marine/mining domain — datasets, ingest quirks, editorial
@@ -33,7 +33,7 @@ being named on that list, so nothing arrives by being forgotten.
 | Absent | Why |
 |---|---|
 | `admin-panel/`, `org-portal/` | operator interfaces — separate applications, useless without the operator's credentials and infrastructure, and a needless attack surface to publish |
-| `ops/`, `deploy/` | systemd units and deploy scripts that describe one specific live server |
+| `ops/`, `deploy/` | proxy settings and deploy scripts that describe one specific live server; the container set-up itself is in [`docker/`](docker/README.md) |
 | working notes, audits, design docs | internal engineering diaries; they document decisions, not the software. **Per-layer methods notes are the exception and do ship** — see `docs/methods/` |
 | the development history | the commit history stays in the private repository; see *Contributing* below for what that means in practice |
 
@@ -59,21 +59,28 @@ something you can run unchanged.
 Frontend  React 18 + TypeScript + Vite + deck.gl 9 + MapLibre + Zustand
           → Google Cloud Run; Express BFF proxies /api/* and serves SSR for bots (SEO)
 
-Backend   FastAPI (Python 3.12) + asyncpg + PostgreSQL 17 / PostGIS 3.6
+Backend   FastAPI (Python 3.12) + asyncpg + PostgreSQL 17 / PostGIS 3.7, in Docker containers
           → ~110 sync sources, MVT tile server with disk+LRU cache, baked raster fields,
             Area Export, a public read API, and a DB-backed API-key subsystem
+          → one image, one container per role; each sync runs in a container that works only
+            while it has something to do, with its own memory limit
 ```
 
-## Running locally
+How the containers work together, why, and how to start them on a new host: **[`docker/README.md`](docker/README.md)**.
+
+## Running it
+
+**On a Linux host with Docker:** follow [`docker/README.md`](docker/README.md). It brings its own database, creates the
+schema and starts the API; the data syncs are a separate step. **For development, without Docker:** below.
 
 Requires Node 20+, Python 3.12+, and a PostgreSQL 16+ with PostGIS 3.4+ database. The layers
 populate themselves from upstream sources on first sync — expect a large database once
-populated (the production instance is ~19 GB; you do not need every layer to run locally).
+populated (the production instance is about 50 GB; you do not need every layer to run locally).
 
 Comments and docstrings in the backend describe a **reference deployment** — a single VPS
-running systemd units (`abyssal-api`, `obis-sync.service`, `vme-bake.service`) behind
-`apiv2.something-rare.com`. They are there because they explain *why* a background task
-waits fifteen minutes before its first run, or why a sync writes where it does. None of it
+behind `apiv2.something-rare.com`. Older ones name its former systemd units (`abyssal-api`, `obis-sync.service`,
+`vme-bake.service`); since December 2026 these are the containers `sr-api`, `sr-obis` and `sr-vme`. They are there
+because they explain *why* a background task waits fifteen minutes before its first run, or why a sync writes where it does. None of it
 is required: your deployment does not have to reproduce that shape, and nothing in the code
 checks for it.
 

@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from ingestion.cadence import should_sync
 
 import httpx
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response
 
 import db
@@ -38,7 +38,7 @@ router = APIRouter(tags=["land-layers"], dependencies=[Depends(get_api_key)])
 _fires_cache: str | None = None
 _air_quality_cache: str | None = None
 _landslides_cache: str | None = None
-_water_risk_cache: str | None = None
+_water_risk_cache: str | None = None    # unused since the listing was withdrawn (2026-12-31)
 
 
 def clear_caches() -> None:
@@ -1035,8 +1035,6 @@ async def _sync_water_risk(force: bool = False) -> int:
             except Exception as e:
                 log.warning("water_risk: row %s failed: %s", p.get("string_id"), e)
 
-    global _water_risk_cache
-    _water_risk_cache = None
     await _log_land_sync("water_risk", inserted, inserted)
     log.info("water_risk: %d inserted", inserted)
     return inserted
@@ -1044,36 +1042,13 @@ async def _sync_water_risk(force: bool = False) -> int:
 
 @router.get("/water-risk")
 async def get_water_risk():
-    global _water_risk_cache
-    if _water_risk_cache:
-        return Response(content=_water_risk_cache, media_type="application/json")
+    """410 Gone — the whole layer in one response was 118 MB and held the event loop for about 40 s.
 
-    async with db.pool.acquire() as conn:
-        row = await conn.fetchval("""
-            SELECT json_build_object(
-                'type', 'FeatureCollection',
-                'features', COALESCE(json_agg(
-                    json_build_object(
-                        'type', 'Feature',
-                        'geometry', ST_AsGeoJSON(geom)::json,
-                        'properties', json_build_object(
-                            'string_id', string_id,
-                            'name_0', name_0,
-                            'name_1', name_1,
-                            'area_km2', area_km2,
-                            'bws_score', bws_score,
-                            'bws_label', bws_label,
-                            'bwd_score', bwd_score,
-                            'drr_score', drr_score,
-                            'rfr_score', rfr_score,
-                            'w_awr_min_tot_score', w_awr_min_tot_score,
-                            'w_awr_min_tot_cat', w_awr_min_tot_cat,
-                            'w_awr_min_tot_label', w_awr_min_tot_label
-                        )
-                    )
-                ), '[]'::json)
-            )::text
-            FROM water_risk
-        """)
-    _water_risk_cache = row
-    return Response(content=row, media_type="application/json")
+    Withdrawn 2026-12-31 (Michal). The map never used it: it draws the vector tiles. Data for an area
+    comes from the area export.
+    """
+    raise HTTPException(
+        status_code=410,
+        detail="The full water-risk listing is withdrawn. Use the vector tiles "
+               "/v2/spatial/tiles/water_risk/{z}/{x}/{y} or the area export.",
+    )

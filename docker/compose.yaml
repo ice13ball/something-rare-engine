@@ -1,0 +1,356 @@
+# Backend containers: one image, one container per role. Resident: manager, gate, housekeeping.
+# The rest are created once and started by the manager only while they have work.
+# Everything host-specific comes from docker/.env (see .env.example).
+#   docker compose -f docker/compose.yaml up -d gate manager housekeeping && docker compose -f docker/compose.yaml --profile jobs create
+#   docker compose -f docker/compose.yaml run --rm sync python run_job.py --job NAME
+# Description and set-up on a new host: docker/README.md
+name: something-rare
+
+x-backend: &backend
+  image: something-rare-backend:${IMAGE_TAG:-latest}
+  # Host network: PostgreSQL listens on localhost only and serves other products too.
+  network_mode: host
+  user: "${RUN_UID:-10001}:${RUN_GID:-10001}"
+  env_file: ["${BACKEND_ENV_FILE:?path to backend/.env}"]
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 512
+  logging: {driver: json-file, options: {max-size: 20m, max-file: "5"}}
+
+x-env: &env
+  HOME: /var/lib/abyssal
+  NOTIFY_SCRIPT: /opt/notify/notify.sh
+  ABYSSAL_ROLE: job
+
+x-notify: &notify ${NOTIFY_DIR:-./notify}:/opt/notify:ro
+x-notify-conf: &notify-conf ${NOTIFY_CONF_DIR:-./notify}:/etc/abyssal-notify:ro
+
+x-data: &data
+  - *notify
+  - *notify-conf
+  - ${CACHE_ROOT:-/var/cache}/abyssal-acidification:/var/cache/abyssal-acidification
+  - ${CACHE_ROOT:-/var/cache}/abyssal-arctic-raster:/var/cache/abyssal-arctic-raster
+  - ${CACHE_ROOT:-/var/cache}/abyssal-argo-tiles:/var/cache/abyssal-argo-tiles
+  - ${CACHE_ROOT:-/var/cache}/abyssal-bathymetry:/var/cache/abyssal-bathymetry
+  - ${CACHE_ROOT:-/var/cache}/abyssal-bathymetry-grid:/var/cache/abyssal-bathymetry-grid
+  - ${CACHE_ROOT:-/var/cache}/abyssal-bgc:/var/cache/abyssal-bgc
+  - ${CACHE_ROOT:-/var/cache}/abyssal-carbon:/var/cache/abyssal-carbon
+  - ${CACHE_ROOT:-/var/cache}/abyssal-cascade:/var/cache/abyssal-cascade
+  - ${CACHE_ROOT:-/var/cache}/abyssal-cascade-raster:/var/cache/abyssal-cascade-raster
+  - ${CACHE_ROOT:-/var/cache}/abyssal-chi:/var/cache/abyssal-chi
+  - ${CACHE_ROOT:-/var/cache}/abyssal-chi-raster:/var/cache/abyssal-chi-raster
+  - ${CACHE_ROOT:-/var/cache}/abyssal-currents:/var/cache/abyssal-currents
+  - ${CACHE_ROOT:-/var/cache}/abyssal-obis-tmp:/var/cache/abyssal-obis-tmp
+  - ${CACHE_ROOT:-/var/cache}/abyssal-ocean-colour:/var/cache/abyssal-ocean-colour
+  - ${CACHE_ROOT:-/var/cache}/abyssal-oxygen:/var/cache/abyssal-oxygen
+  - ${CACHE_ROOT:-/var/cache}/abyssal-plankton-tiles:/var/cache/abyssal-plankton-tiles
+  - ${CACHE_ROOT:-/var/cache}/abyssal-seabed:/var/cache/abyssal-seabed
+  - ${CACHE_ROOT:-/var/cache}/abyssal-seabed-raster:/var/cache/abyssal-seabed-raster
+  - ${CACHE_ROOT:-/var/cache}/abyssal-socat:/var/cache/abyssal-socat
+  - ${CACHE_ROOT:-/var/cache}/abyssal-socat-tiles:/var/cache/abyssal-socat-tiles
+  - ${CACHE_ROOT:-/var/cache}/abyssal-tiles:/var/cache/abyssal-tiles
+  - ${CACHE_ROOT:-/var/cache}/abyssal-tiles-raster:/var/cache/abyssal-tiles-raster
+  - ${CACHE_ROOT:-/var/cache}/abyssal-vme:/var/cache/abyssal-vme
+  - ${CACHE_ROOT:-/var/cache}/abyssal-woa:/var/cache/abyssal-woa
+  - ${CACHE_ROOT:-/var/cache}/sio-bic:/var/cache/sio-bic
+  - ${CACHE_ROOT:-/var/cache}/wod-oxygen:/var/cache/wod-oxygen
+  - ${STATE_DIR:-/var/lib/abyssal}:/var/lib/abyssal
+  - ${DATA_DIR:?path to backend/data}:/app/backend/data
+
+x-job: &job
+  <<: *backend
+  profiles: [jobs]
+  restart: "no"
+  environment: *env
+  tmpfs: ["/tmp:size=1g,mode=1777"]
+  volumes: *data
+  stop_grace_period: 60s
+  oom_score_adj: 500      # an import dies before the API does
+
+# Both API containers: same command but the port, same mounts.
+x-api: &api
+  <<: *backend
+  profiles: [api]
+  # The databases of visitors' countries are mounted, never built in (MaxMind licence).
+  volumes:
+    - *notify
+    - *notify-conf
+    - ${GEOIP_DIR:-/var/lib/GeoIP}:/var/lib/GeoIP:ro
+    - ${BLOG_IMAGES_DIR:?path to backend/blog-images}:/app/backend/blog-images
+    - ${WOD_ROOT:?directory with wod-download and wod-tiles}/wod-tiles:/mnt/abyssal-data/wod-tiles
+    - ${CACHE_ROOT:-/var/cache}/abyssal-acidification:/var/cache/abyssal-acidification
+    - ${CACHE_ROOT:-/var/cache}/abyssal-arctic-raster:/var/cache/abyssal-arctic-raster
+    - ${CACHE_ROOT:-/var/cache}/abyssal-argo-tiles:/var/cache/abyssal-argo-tiles
+    - ${CACHE_ROOT:-/var/cache}/abyssal-bathymetry:/var/cache/abyssal-bathymetry
+    - ${CACHE_ROOT:-/var/cache}/abyssal-bathymetry-grid:/var/cache/abyssal-bathymetry-grid
+    - ${CACHE_ROOT:-/var/cache}/abyssal-bgc:/var/cache/abyssal-bgc
+    - ${CACHE_ROOT:-/var/cache}/abyssal-carbon:/var/cache/abyssal-carbon
+    - ${CACHE_ROOT:-/var/cache}/abyssal-cascade:/var/cache/abyssal-cascade
+    - ${CACHE_ROOT:-/var/cache}/abyssal-cascade-raster:/var/cache/abyssal-cascade-raster
+    - ${CACHE_ROOT:-/var/cache}/abyssal-chi:/var/cache/abyssal-chi
+    - ${CACHE_ROOT:-/var/cache}/abyssal-chi-raster:/var/cache/abyssal-chi-raster
+    - ${CACHE_ROOT:-/var/cache}/abyssal-currents:/var/cache/abyssal-currents
+    - ${CACHE_ROOT:-/var/cache}/abyssal-obis-tmp:/var/cache/abyssal-obis-tmp
+    - ${CACHE_ROOT:-/var/cache}/abyssal-ocean-colour:/var/cache/abyssal-ocean-colour
+    - ${CACHE_ROOT:-/var/cache}/abyssal-oxygen:/var/cache/abyssal-oxygen
+    - ${CACHE_ROOT:-/var/cache}/abyssal-plankton-tiles:/var/cache/abyssal-plankton-tiles
+    - ${CACHE_ROOT:-/var/cache}/abyssal-seabed:/var/cache/abyssal-seabed
+    - ${CACHE_ROOT:-/var/cache}/abyssal-seabed-raster:/var/cache/abyssal-seabed-raster
+    - ${CACHE_ROOT:-/var/cache}/abyssal-socat:/var/cache/abyssal-socat
+    - ${CACHE_ROOT:-/var/cache}/abyssal-socat-tiles:/var/cache/abyssal-socat-tiles
+    - ${CACHE_ROOT:-/var/cache}/abyssal-tiles:/var/cache/abyssal-tiles
+    - ${CACHE_ROOT:-/var/cache}/abyssal-tiles-raster:/var/cache/abyssal-tiles-raster
+    - ${CACHE_ROOT:-/var/cache}/abyssal-vme:/var/cache/abyssal-vme
+    - ${CACHE_ROOT:-/var/cache}/abyssal-woa:/var/cache/abyssal-woa
+    - ${CACHE_ROOT:-/var/cache}/sio-bic:/var/cache/sio-bic
+    - ${CACHE_ROOT:-/var/cache}/wod-oxygen:/var/cache/wod-oxygen
+    - ${STATE_DIR:-/var/lib/abyssal}:/var/lib/abyssal
+    - ${DATA_DIR:?path to backend/data}:/app/backend/data
+  tmpfs: ["/tmp:size=1g,mode=1777"]
+  # uvicorn finishes open requests first; nginx already sends new ones to the other container.
+  stop_grace_period: 40s
+
+# The heavy imports own their scratch directories under a second account.
+x-heavy: &heavy
+  <<: *job
+  user: "${HEAVY_UID:-10001}:${HEAVY_GID:-10001}"
+  group_add: ["${RUN_GID:-10001}"]      # to read the notify settings
+  cpus: 1
+  cpu_shares: 205
+
+services:
+  # ── resident ──
+  gate:
+    image: something-rare-backend:${IMAGE_TAG:-latest}
+    container_name: sr-gate
+    command: ["python", "docker_gate.py"]
+    network_mode: none
+    user: "10001:10001"
+    group_add: ["${DOCKER_GID:?group of /var/run/docker.sock}"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      GATE_CONTAINERS: sr-sync,sr-obis,sr-glodap,sr-socat,sr-argo-doxy,sr-wod,sr-plankton,sr-vme
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock", "gate:/run/gate"]
+    mem_limit: 96m
+    pids_limit: 64
+    cpus: 0.2
+    restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 5m, max-file: "2"}}
+
+  manager:
+    <<: *backend
+    container_name: sr-manager
+    command: ["python", "manager.py"]
+    environment: *env
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    volumes: [*notify, *notify-conf, "gate:/run/gate"]
+    depends_on: [gate]
+    healthcheck:
+      # A pass takes seconds; the file is touched only after a complete one.
+      test: ["CMD-SHELL", "test $$(( $$(date +%s) - $$(stat -c %Y /tmp/alive) )) -lt 180"]
+      interval: 60s
+      retries: 3
+      start_period: 120s
+    mem_limit: 512m
+    cpus: 0.5
+    restart: unless-stopped
+
+  housekeeping:
+    <<: *backend
+    container_name: sr-housekeeping
+    command: ["python", "-m", "worker", "--housekeeping"]
+    environment: {<<: *env, ABYSSAL_ROLE: housekeeping}
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    volumes: [*notify, *notify-conf]
+    mem_limit: 768m
+    cpus: 0.5
+    restart: unless-stopped
+
+  # ── API (profile api). To replace it without a gap: migrate, api-standby, api, stop api-standby ──
+  api:
+    <<: *api
+    container_name: sr-api
+    # Loopback only: nginx is the public side.
+    command: ["uvicorn", "main:app", "--host", "127.0.0.1", "--port", "8765", "--timeout-graceful-shutdown", "30"]
+    environment: &api-env
+      <<: *env
+      ABYSSAL_ROLE: web
+      ADMIN_DASHBOARD_TOKEN_FILE: /var/lib/abyssal/admin-token
+    healthcheck: {test: ["CMD", "curl", "-fsS", "-m", "5", "http://127.0.0.1:8765/health"], interval: 30s, retries: 3, start_period: 120s}
+    mem_limit: 4g
+    memswap_limit: 5g
+    cpus: 4
+    oom_score_adj: -500
+    restart: unless-stopped
+
+  api-standby:      # serves reads while sr-api is being replaced
+    <<: *api
+    container_name: sr-api-standby
+    command: ["uvicorn", "main:app", "--host", "127.0.0.1", "--port", "${STANDBY_PORT:-8769}", "--timeout-graceful-shutdown", "30"]
+    environment: {<<: *api-env, ABYSSAL_STANDBY: "1"}
+    mem_limit: 4g
+    cpus: 2
+    restart: "no"
+
+  migrate:
+    <<: *backend
+    profiles: [api]
+    command: ["python", "scripts/migrate.py"]
+    environment: *env
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    mem_limit: 2g
+    restart: "no"
+
+  # ── database for a new host (profile db); production keeps PostgreSQL outside Docker ──
+  db:
+    image: postgis/postgis:${POSTGIS_TAG:-17-3.7}
+    profiles: [db]
+    container_name: sr-db
+    environment:
+      POSTGRES_USER: ${DB_USER:-abyssal}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-}
+      POSTGRES_DB: ${DB_NAME:-abyssal}
+    ports: ["127.0.0.1:${DB_PORT:-5432}:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    shm_size: 512m
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"], interval: 5s, retries: 20}
+    restart: unless-stopped
+
+  db-init:          # role, PostGIS and the whole schema in an empty database; run once
+    <<: *backend
+    profiles: [db]
+    command: ["python", "scripts/ci_bootstrap_db.py"]
+    environment: *env
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    depends_on: {db: {condition: service_healthy}}
+    mem_limit: 1g
+    restart: "no"
+
+  # ── started by the manager ──
+  sync:
+    <<: *job
+    container_name: sr-sync
+    command: ["nice", "-n", "5", "python", "run_job.py"]
+    mem_limit: 5g
+    memswap_limit: 7g
+    cpus: 3
+    oom_score_adj: 300
+
+  obis:
+    <<: *job
+    container_name: sr-obis
+    command: ["python", "-m", "obis_sync_worker", "--once"]
+    # Read-only view of the host's units: OBIS waits while a plankton-model unit runs.
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+      - *notify
+      - *notify-conf
+      - ${CACHE_ROOT:-/var/cache}/abyssal-obis-tmp:/var/cache/abyssal-obis-tmp
+      - ${STATE_DIR:-/var/lib/abyssal}:/var/lib/abyssal
+      - ${DATA_DIR:?path to backend/data}:/app/backend/data
+    mem_limit: 5g
+    memswap_limit: 8g
+
+  vme:
+    <<: *job
+    container_name: sr-vme
+    command: ["nice", "-n", "15", "python", "-m", "vme_bake_worker"]
+    environment: {<<: *env, TMPDIR: /var/cache/abyssal-vme/tmp, OMP_NUM_THREADS: "4", OPENBLAS_NUM_THREADS: "4", MKL_NUM_THREADS: "4", NUMEXPR_NUM_THREADS: "4"}
+    mem_limit: 3g
+    memswap_limit: 4g
+    cpus: 4
+    cpu_shares: 205
+
+  glodap:
+    <<: *heavy
+    container_name: sr-glodap
+    command: ["timeout", "-k", "60", "6h", "nice", "-n", "19", "ionice", "-c", "3", "python", "-m", "glodap_bottles_worker"]
+    environment:
+      <<: *env
+      HOME: /tmp
+      GLODAP_SCRATCH_DIR: /var/cache/abyssal-glodap
+      TMPDIR: /var/cache/abyssal-glodap/tmp
+    volumes:
+      - *notify
+      - *notify-conf
+      - ${CACHE_ROOT:-/var/cache}/abyssal-glodap:/var/cache/abyssal-glodap
+    mem_limit: 1536m
+    memswap_limit: 2g
+
+  socat:
+    <<: *heavy
+    container_name: sr-socat
+    command: ["timeout", "-k", "60", "6h", "nice", "-n", "19", "ionice", "-c", "3", "python", "-m", "socat_points_worker"]
+    environment:
+      <<: *env
+      HOME: /tmp
+      SOCAT_SCRATCH_DIR: /var/cache/abyssal-socat-points
+      SOCAT_TILE_CACHE_DIR: /var/cache/abyssal-socat-tiles
+      TMPDIR: /var/cache/abyssal-socat-points/tmp
+    volumes:
+      - *notify
+      - *notify-conf
+      - ${CACHE_ROOT:-/var/cache}/abyssal-socat-points:/var/cache/abyssal-socat-points
+      - ${CACHE_ROOT:-/var/cache}/abyssal-socat-tiles:/var/cache/abyssal-socat-tiles
+    mem_limit: 1200m
+    memswap_limit: 1456m
+
+  argo-doxy:
+    <<: *heavy
+    container_name: sr-argo-doxy
+    command: ["timeout", "-k", "60", "390m", "nice", "-n", "19", "ionice", "-c", "3", "python", "-m", "argo_doxy_worker"]
+    environment:
+      <<: *env
+      HOME: /tmp
+      ARGO_DOXY_SCRATCH_DIR: /var/cache/abyssal-argo-doxy
+      TMPDIR: /var/cache/abyssal-argo-doxy/tmp
+    volumes:
+      - *notify
+      - *notify-conf
+      - ${CACHE_ROOT:-/var/cache}/abyssal-argo-doxy:/var/cache/abyssal-argo-doxy
+      - ${CACHE_ROOT:-/var/cache}/abyssal-argo-tiles:/var/cache/abyssal-argo-tiles
+    mem_limit: 1536m
+    memswap_limit: 2g
+
+  plankton:
+    <<: *heavy
+    container_name: sr-plankton
+    command: ["timeout", "-k", "60", "12h", "nice", "-n", "19", "ionice", "-c", "3", "python", "-m", "plankton_obis_worker"]
+    environment:
+      <<: *env
+      HOME: /tmp
+      PLANKTON_SCRATCH_DIR: /var/cache/abyssal-plankton
+      PLANKTON_TILE_CACHE_DIR: /var/cache/abyssal-plankton-tiles
+      TMPDIR: /var/cache/abyssal-plankton/tmp
+    volumes:
+      - *notify
+      - *notify-conf
+      - ${CACHE_ROOT:-/var/cache}/abyssal-plankton:/var/cache/abyssal-plankton
+      - ${CACHE_ROOT:-/var/cache}/abyssal-plankton-tiles:/var/cache/abyssal-plankton-tiles
+    mem_limit: 2g
+    memswap_limit: 2560m
+    cpus: 2
+
+  wod:
+    <<: *heavy
+    container_name: sr-wod
+    command: ["timeout", "-k", "60", "8h", "nice", "-n", "19", "ionice", "-c", "3", "python", "-m", "wod_casts_worker"]
+    environment:
+      <<: *env
+      HOME: /tmp
+      WOD_DOWNLOAD_DIR: /mnt/wod/wod-download
+      WOD_TILE_CACHE_DIR: /mnt/wod/wod-tiles
+    volumes:
+      - *notify
+      - *notify-conf
+      - ${WOD_ROOT:?directory with wod-download and wod-tiles}/wod-download:/mnt/wod/wod-download
+      - ${WOD_ROOT}/wod-tiles:/mnt/wod/wod-tiles
+    mem_limit: 1200m
+    memswap_limit: 1456m
+
+volumes:
+  gate:
+  db:

@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1130" width="1600" height="1130" role="img" aria-label="Abyssal Claims system architecture">
+<rect width="1600" height="1130" fill="#ffffff"/>
+<text x="800.0" y="46" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#0f172a" font-weight="bold" text-anchor="middle">Abyssal Claims: system architecture</text>
+<text x="800.0" y="74" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#64748b" font-weight="normal" text-anchor="middle">One backend image, one container per role; a sync container works only while it has something to do</text>
+<rect x="40" y="100" width="1520" height="170" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+<text x="60" y="130" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#065f46" font-weight="bold" text-anchor="start">Frontend: Google Cloud Run</text>
+<rect x="60" y="146" width="470" height="106" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2" />
+<text x="76" y="174" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="start">Map and panels</text>
+<text x="76" y="200" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">React 18, TypeScript, deck.gl, MapLibre</text>
+<text x="76" y="222" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">about 70 layers, search, reports, legends</text>
+<rect x="565" y="146" width="470" height="106" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2" />
+<text x="581" y="174" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="start">Express server</text>
+<text x="581" y="200" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">pages rendered on the server</text>
+<text x="581" y="222" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">/api/* passed on to the backend</text>
+<rect x="1070" y="146" width="470" height="106" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2" />
+<text x="1086" y="174" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="start">Who uses it</text>
+<text x="1086" y="200" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">researchers and institutions on the map</text>
+<text x="1086" y="222" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">programs through the public read API</text>
+<rect x="40" y="330" width="1520" height="520" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+<text x="60" y="362" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#92400e" font-weight="bold" text-anchor="start">Backend host: Docker and PostgreSQL</text>
+<rect x="60" y="385" width="470" height="150" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2" />
+<text x="76" y="413" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="start">sr-api</text>
+<text x="76" y="439" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">FastAPI, Python 3.12</text>
+<text x="76" y="461" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">GeoJSON, vector and raster tiles, area export</text>
+<text x="76" y="483" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">API keys and quotas</text>
+<text x="76" y="505" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">refreshes its caches from sync_log</text>
+<rect x="60" y="565" width="470" height="84" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="76" y="593" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="start">sr-api-standby</text>
+<text x="76" y="619" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">answers only while sr-api is being replaced</text>
+<rect x="60" y="680" width="470" height="150" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2" />
+<text x="76" y="708" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="start">sr-housekeeping</text>
+<text x="76" y="734" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">usage totals, log retention</text>
+<text x="76" y="756" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">checks for leaked API keys</text>
+<rect x="620" y="385" width="340" height="445" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+<text x="636" y="413" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="start">PostgreSQL + PostGIS</text>
+<text x="636" y="439" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">data of all layers</text>
+<text x="636" y="461" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">spatial indexes, overlap views</text>
+<text x="636" y="483" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start"></text>
+<text x="636" y="505" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">sync_requests</text>
+<text x="636" y="527" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">  the queue, the schedule and</text>
+<text x="636" y="549" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">  the history of every sync</text>
+<text x="636" y="571" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start"></text>
+<text x="636" y="593" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">sync_log</text>
+<text x="636" y="615" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">  when each source last changed</text>
+<text x="636" y="637" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start"></text>
+<text x="636" y="659" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">schema_migrations</text>
+<text x="636" y="681" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">  the version of the schema</text>
+<rect x="1050" y="385" width="220" height="150" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2" />
+<text x="1066" y="413" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="start">sr-manager</text>
+<text x="1066" y="439" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">compares last runs</text>
+<text x="1066" y="461" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">with the intervals,</text>
+<text x="1066" y="483" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">decides what is due</text>
+<rect x="1330" y="385" width="210" height="150" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2" />
+<text x="1346" y="413" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="start">sr-gate</text>
+<text x="1346" y="439" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">the only one with</text>
+<text x="1346" y="461" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">the Docker socket;</text>
+<text x="1346" y="483" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">starts 8 named</text>
+<text x="1346" y="505" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">containers</text>
+<rect x="1050" y="600" width="220" height="230" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1066" y="628" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="start">sr-sync</text>
+<text x="1066" y="654" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">44 light jobs,</text>
+<text x="1066" y="676" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">one at a time</text>
+<text x="1066" y="698" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start"></text>
+<text x="1066" y="720" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">4 h to 30 days</text>
+<text x="1066" y="742" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">apart</text>
+<text x="1066" y="764" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start"></text>
+<text x="1066" y="786" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">memory limit 5 GB</text>
+<rect x="1330" y="600" width="210" height="230" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1346" y="628" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0f172a" font-weight="bold" text-anchor="start">7 heavy imports</text>
+<text x="1346" y="654" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">OBIS, GLODAP,</text>
+<text x="1346" y="676" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">SOCAT, Argo O2,</text>
+<text x="1346" y="698" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">WOD, plankton,</text>
+<text x="1346" y="720" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">VME model</text>
+<text x="1346" y="742" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start"></text>
+<text x="1346" y="764" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">each with its own</text>
+<text x="1346" y="786" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#475569" font-weight="normal" text-anchor="start">memory limit</text>
+<rect x="40" y="910" width="1520" height="170" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+<text x="60" y="940" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1e40af" font-weight="bold" text-anchor="start">Data providers (40+ institutions), each under its own licence</text>
+<rect x="60" y="956" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="148" y="983" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">ISA DeepData</text>
+<rect x="246" y="956" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="334" y="983" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">OBIS</text>
+<rect x="432" y="956" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="520" y="983" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">Argo</text>
+<rect x="618" y="956" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="706" y="983" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">GLODAP, SOCAT</text>
+<rect x="804" y="956" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="892" y="983" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">World Ocean Database</text>
+<rect x="990" y="956" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="1078" y="983" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">GEBCO</text>
+<rect x="1176" y="956" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="1264" y="983" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">Copernicus Marine</text>
+<rect x="1362" y="956" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="1450" y="983" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">Ocean Networks Canada</text>
+<rect x="60" y="1012" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="148" y="1039" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">OceanSITES</text>
+<rect x="246" y="1012" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="334" y="1039" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">EMODnet</text>
+<rect x="432" y="1012" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="520" y="1039" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">PANGAEA</text>
+<rect x="618" y="1012" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="706" y="1039" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">NASA FIRMS</text>
+<rect x="804" y="1012" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="892" y="1039" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">OpenAQ</text>
+<rect x="990" y="1012" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="1078" y="1039" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">WRI Aqueduct</text>
+<rect x="1176" y="1012" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="1264" y="1039" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="middle">USGS</text>
+<rect x="1362" y="1012" width="176" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+<text x="1450" y="1039" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#0f172a" font-weight="normal" text-anchor="middle">national offshore registers</text>
+<polyline points="800,252 800,300 480,300 480,385" fill="none" stroke="#334155" stroke-width="2.5" />
+<polygon points="480.0,385.0 472.8,371.5 487.2,371.5" fill="#334155"/>
+<text x="496" y="292" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#475569" font-weight="normal" text-anchor="start">HTTPS through a reverse proxy</text>
+<polyline points="530,460 620,460" fill="none" stroke="#334155" stroke-width="2.5" />
+<polygon points="620.0,460.0 606.5,452.8 606.5,467.2" fill="#334155"/>
+<polyline points="620,430 530,430" fill="none" stroke="#334155" stroke-width="2.5" />
+<polygon points="530.0,430.0 543.5,437.2 543.5,422.8" fill="#334155"/>
+<polyline points="530,755 620,755" fill="none" stroke="#334155" stroke-width="2.5" />
+<polygon points="620.0,755.0 606.5,747.8 606.5,762.2" fill="#334155"/>
+<polyline points="1050,440 960,440" fill="none" stroke="#334155" stroke-width="2.5" />
+<polygon points="960.0,440.0 973.5,447.2 973.5,432.8" fill="#334155"/>
+<polyline points="960,475 1050,475" fill="none" stroke="#334155" stroke-width="2.5" />
+<polygon points="1050.0,475.0 1036.5,467.8 1036.5,482.2" fill="#334155"/>
+<polyline points="1270,460 1330,460" fill="none" stroke="#334155" stroke-width="2.5" />
+<polygon points="1330.0,460.0 1316.5,452.8 1316.5,467.2" fill="#334155"/>
+<text x="1300" y="450" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#475569" font-weight="normal" text-anchor="middle">asks</text>
+<polyline points="1435,535 1435,600" fill="none" stroke="#334155" stroke-width="2.5" />
+<polygon points="1435.0,600.0 1427.8,586.5 1442.2,586.5" fill="#334155"/>
+<text x="1446" y="572" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#475569" font-weight="normal" text-anchor="start">starts</text>
+<polyline points="1380,535 1380,568 1160,568 1160,600" fill="none" stroke="#334155" stroke-width="2.5" />
+<polygon points="1160.0,600.0 1152.8,586.5 1167.2,586.5" fill="#334155"/>
+<text x="1172" y="560" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#475569" font-weight="normal" text-anchor="start">starts</text>
+<polyline points="1050,715 960,715" fill="none" stroke="#334155" stroke-width="2.5" />
+<polygon points="960.0,715.0 973.5,722.2 973.5,707.8" fill="#334155"/>
+<text x="1005" y="705" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#475569" font-weight="normal" text-anchor="middle">data</text>
+<polyline points="1435,830 1435,866 790,866 790,830" fill="none" stroke="#334155" stroke-width="2.5" />
+<polygon points="790.0,830.0 797.2,843.5 782.8,843.5" fill="#334155"/>
+<text x="806" y="858" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#475569" font-weight="normal" text-anchor="start">data</text>
+<polyline points="1160,910 1160,830" fill="none" stroke="#334155" stroke-width="2.5" />
+<polygon points="1160.0,830.0 1167.2,843.5 1152.8,843.5" fill="#334155"/>
+<text x="1172" y="893" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#475569" font-weight="normal" text-anchor="start">HTTPS downloads</text>
+<polyline points="1500,910 1500,830" fill="none" stroke="#334155" stroke-width="2.5" />
+<polygon points="1500.0,830.0 1507.2,843.5 1492.8,843.5" fill="#334155"/>
+<text x="800.0" y="1112" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#64748b" font-weight="normal" text-anchor="middle">Dashed: runs only when needed. Details: docker/README.md</text>
+</svg>
