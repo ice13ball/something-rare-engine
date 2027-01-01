@@ -1,0 +1,59 @@
+# Rendered by start.sh. ${NAMES} are filled in there; nginx's own variables stay.
+limit_req_zone $binary_remote_addr zone=site:10m rate=100r/s;
+limit_req_zone $binary_remote_addr zone=api:10m rate=20r/s;
+limit_req_zone $binary_remote_addr zone=tiles:10m rate=100r/s;
+limit_req_zone $binary_remote_addr zone=login:10m rate=5r/m;
+limit_req_status 429;
+server_tokens off;
+client_max_body_size 1m;
+client_body_timeout 10s;
+client_header_timeout 10s;
+ssl_protocols TLSv1.2 TLSv1.3;
+ssl_prefer_server_ciphers off;
+ssl_session_cache shared:tls:10m;
+ssl_session_timeout 1d;
+ssl_session_tickets off;
+
+# The standby API answers only while the main one is being replaced.
+upstream abyssal {
+    server 127.0.0.1:${API_PORT} max_fails=0;
+    server 127.0.0.1:${STANDBY_PORT} backup;
+}
+
+proxy_http_version 1.1;
+proxy_set_header Connection "";
+proxy_set_header Host $host;
+proxy_set_header X-Real-IP $remote_addr;
+proxy_set_header X-Forwarded-For $remote_addr;
+proxy_set_header X-Forwarded-Proto $scheme;
+proxy_next_upstream error timeout http_502 http_503;
+proxy_next_upstream_tries 2;
+proxy_next_upstream_timeout 5s;
+proxy_read_timeout 120s;
+
+# For the website container, on this machine only: the same API, with the standby behind it.
+server {
+    listen 127.0.0.1:${INTERNAL_PORT};
+    access_log off;
+    location = /proxy-health { return 200 "ok\n"; }
+    location / {
+        proxy_pass http://abyssal;
+        proxy_set_header X-Real-IP $http_x_real_ip;
+        proxy_set_header X-Forwarded-For $http_x_forwarded_for;
+    }
+}
+
+# Names that are not ours get no answer.
+server {
+    listen ${HTTP_PORT} default_server;
+    ${LISTEN6_HTTP_DEFAULT}
+    server_name _;
+    return 444;
+}
+server {
+    listen ${HTTP_PORT};
+    ${LISTEN6_HTTP}
+    server_name ${SITE_DOMAIN} ${API_DOMAIN};
+    location /.well-known/acme-challenge/ { root /var/www/acme; }
+    location / { ${HTTP_ACTION} }
+}

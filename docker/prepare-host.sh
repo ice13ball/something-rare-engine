@@ -21,7 +21,7 @@ done
 for d in $heavy; do as "$HEAVY_UID" mkdir -p "$CACHE/$d/tmp"; done
 as "$RUN_UID" mkdir -p "$CACHE/abyssal-vme/tmp"
 install -d -m 2775 -o "$RUN_UID" -g "$RUN_GID" "$DATA_DIR" "$BLOG_IMAGES_DIR"
-install -d -m 0750 -o "$RUN_UID" -g "$RUN_GID" "$STATE_DIR"
+install -d -m 0750 -o "$RUN_UID" -g "$RUN_GID" "$STATE_DIR" "${BACKUP_DIR:-/srv/something-rare/backups}"
 # The API does not start without a token for its /admin endpoints.
 # shellcheck disable=SC2016
 as "$RUN_UID" sh -c 'umask 077; set -C; [ -e "$1" ] || [ -L "$1" ] || od -An -N24 -tx1 /dev/urandom | tr -d " \n" > "$1"' \

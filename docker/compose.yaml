@@ -179,7 +179,7 @@ services:
       <<: *env
       ABYSSAL_ROLE: web
       ADMIN_DASHBOARD_TOKEN_FILE: /var/lib/abyssal/admin-token
-    healthcheck: {test: ["CMD", "curl", "-fsS", "-m", "5", "http://127.0.0.1:8765/health"], interval: 30s, retries: 3, start_period: 120s}
+    healthcheck: {test: ["CMD", "curl", "-fsS", "-m", "5", "http://127.0.0.1:8765/health"], interval: 30s, retries: 3, start_period: 120s, start_interval: 2s}
     mem_limit: 4g
     memswap_limit: 5g
     cpus: 4
@@ -191,6 +191,7 @@ services:
     container_name: sr-api-standby
     command: ["uvicorn", "main:app", "--host", "127.0.0.1", "--port", "${STANDBY_PORT:-8769}", "--timeout-graceful-shutdown", "30"]
     environment: {<<: *api-env, ABYSSAL_STANDBY: "1"}
+    healthcheck: {test: ["CMD", "curl", "-fsS", "-m", "5", "http://127.0.0.1:${STANDBY_PORT:-8769}/health"], interval: 30s, retries: 3, start_period: 120s, start_interval: 2s}
     mem_limit: 4g
     cpus: 2
     restart: "no"
@@ -219,29 +220,142 @@ services:
       PORT: ${WEB_PORT:-3000}
       VPS_API_URL: ${API_URL:-http://127.0.0.1:8765}
       ABYSSAL_API_KEY: ${ABYSSAL_API_KEY:-}
-      CANONICAL_HOSTS: ${CANONICAL_HOSTS:-}
+      CANONICAL_HOSTS: ${CANONICAL_HOSTS:-${SITE_DOMAIN:-}}
     tmpfs: ["/tmp:size=64m,mode=1777"]
     mem_limit: 512m
     pids_limit: 128
     restart: unless-stopped
     logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}
 
-  # ── database for a new host (profile db); production keeps PostgreSQL outside Docker ──
+  # ── HTTPS for a new host (profile proxy); production's nginx also serves other products and stays on the host ──
+  proxy:
+    image: nginx:${NGINX_TAG:-1.30-alpine}
+    profiles: [proxy]
+    container_name: sr-proxy
+    network_mode: host
+    command: ["sh", "/templates/start.sh"]
+    environment: &proxy-env
+      SITE_DOMAIN: ${SITE_DOMAIN:-}
+      API_DOMAIN: ${API_DOMAIN:-}
+      HTTP_PORT: ${HTTP_PORT:-80}
+      HTTPS_PORT: ${HTTPS_PORT:-443}
+      INTERNAL_PORT: ${INTERNAL_PORT:-8764}
+      WEB_PORT: ${WEB_PORT:-3000}
+      API_PORT: "8765"
+      STANDBY_PORT: ${STANDBY_PORT:-8769}
+    volumes:
+      - ./proxy:/templates:ro
+      - certs:/etc/letsencrypt:ro
+      - acme:/var/www/acme:ro
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE, SETUID, SETGID, CHOWN]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/etc/nginx/conf.d", "/var/cache/nginx", "/run", "/tmp:size=64m,mode=1777"]
+    healthcheck: {test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:$$INTERNAL_PORT/proxy-health"], interval: 30s, timeout: 5s, retries: 3}
+    mem_limit: 256m
+    pids_limit: 128
+    restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 20m, max-file: "5"}}
+
+  certbot:
+    image: certbot/certbot:${CERTBOT_TAG:-v5.12.1}
+    profiles: [proxy]
+    container_name: sr-certbot
+    network_mode: host
+    entrypoint: ["sh", "/templates/certbot.sh"]
+    environment:
+      <<: *proxy-env
+      LE_EMAIL: ${LE_EMAIL:-}
+      ACME_SERVER: ${ACME_SERVER:-https://acme-v02.api.letsencrypt.org/directory}
+    volumes:
+      - ./proxy:/templates:ro
+      - certs:/etc/letsencrypt
+      - acme:/var/www/acme
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=64m,mode=1777", "/var/lib/letsencrypt", "/var/log/letsencrypt"]
+    depends_on: {proxy: {condition: service_healthy}}
+    mem_limit: 256m
+    restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 5m, max-file: "3"}}
+
+  # ── database for a new host (profile db); production's PostgreSQL also serves other products and stays on the host ──
   db:
-    image: postgis/postgis:${POSTGIS_TAG:-17-3.7}
+    image: &db-image postgis/postgis:${POSTGIS_TAG:-17-3.7}
     profiles: [db]
     container_name: sr-db
     environment:
-      POSTGRES_USER: ${DB_USER:-abyssal}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-}
-      POSTGRES_DB: ${DB_NAME:-abyssal}
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-}     # superuser postgres: restores only
+      DB_PASSWORD: ${DB_PASSWORD:-}                 # abyssal_user: the application
+      DB_NAME: ${DB_NAME:-abyssal}
+    command:
+      - postgres
+      - -cshared_buffers=${DB_SHARED_BUFFERS:-1GB}
+      - -ceffective_cache_size=${DB_EFFECTIVE_CACHE:-3GB}
+      - -cmaintenance_work_mem=${DB_MAINTENANCE_MEM:-256MB}
+      - -crandom_page_cost=1.1
+      - -cmax_wal_size=4GB
     ports: ["127.0.0.1:${DB_PORT:-5432}:5432"]
-    volumes: ["db:/var/lib/postgresql/data"]
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./db/app-role.sh:/docker-entrypoint-initdb.d/20-app-role.sh:ro
     shm_size: 512m
-    healthcheck: {test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"], interval: 5s, retries: 20}
+    mem_limit: ${DB_MEM_LIMIT:-4g}
+    stop_grace_period: 2m
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U abyssal_user -d $$DB_NAME"], interval: 5s, retries: 20, start_period: 60s}
     restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 20m, max-file: "5"}}
 
-  db-init:          # role, PostGIS and the whole schema in an empty database; run once
+  db-backup:
+    image: *db-image
+    profiles: [db]
+    container_name: sr-db-backup
+    network_mode: host
+    user: "${RUN_UID:-10001}:${RUN_GID:-10001}"
+    entrypoint: ["/opt/db/backup.sh"]
+    environment: &db-client
+      PGHOST: 127.0.0.1
+      PGPORT: ${DB_PORT:-5432}
+      PGUSER: abyssal_user
+      PGPASSWORD: ${DB_PASSWORD:-}
+      DB_NAME: ${DB_NAME:-abyssal}
+      BACKUP_HOUR: ${BACKUP_HOUR:-2}
+      BACKUP_KEEP: ${BACKUP_KEEP:-7}
+    volumes: &db-files
+      - ./db:/opt/db:ro
+      - ${BACKUP_DIR:-/srv/something-rare/backups}:/backups
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    depends_on: {db: {condition: service_healthy}}
+    healthcheck: {test: ["CMD", "/opt/db/backup.sh", "check"], interval: 10m, timeout: 10s, retries: 3, start_period: 6h}
+    mem_limit: 1g
+    restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 5m, max-file: "3"}}
+
+  db-restore:       # by hand only; the one container besides the database that knows the superuser's password
+    image: *db-image
+    profiles: [restore]
+    network_mode: host
+    user: "${RUN_UID:-10001}:${RUN_GID:-10001}"
+    entrypoint: ["/opt/db/restore.sh"]
+    environment: {<<: *db-client, PGUSER: postgres, PGPASSWORD: "${DB_ADMIN_PASSWORD:-}", DB_PASSWORD: "${DB_PASSWORD:-}", PGOPTIONS: "-c search_path=pg_catalog,public"}
+    volumes: *db-files
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    mem_limit: 2g
+    restart: "no"
+
+  db-init:          # the whole schema in an empty database; run once
     <<: *backend
     profiles: [db]
     command: ["python", "scripts/ci_bootstrap_db.py"]
@@ -376,3 +490,5 @@ services:
 volumes:
   gate:
   db:
+  certs:
+  acme:

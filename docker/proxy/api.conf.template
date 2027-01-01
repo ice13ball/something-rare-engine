@@ -1,0 +1,26 @@
+# Only with API_DOMAIN set: the API under its own name, for people who have a key.
+server {
+    listen ${HTTPS_PORT} ssl;
+    ${LISTEN6_HTTPS}
+    http2 on;
+    server_name ${API_DOMAIN};
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Content-Security-Policy "frame-ancestors 'none'" always;
+
+    # Administration is never public: use http://127.0.0.1:${API_PORT} on the host, or through an ssh tunnel.
+    location ~ ^/(admin|v1/admin|v1/reports/refresh-species-cache)(/|$) { return 404; }
+    location = /org-admin/api/login {
+        limit_req zone=login burst=5 nodelay;
+        proxy_pass http://abyssal;
+    }
+    location ~ ^/v2/(spatial|map)/tiles/ {
+        limit_req zone=tiles burst=400 nodelay;
+        proxy_pass http://abyssal;
+    }
+    location / {
+        limit_req zone=api burst=120 nodelay;
+        proxy_pass http://abyssal;
+    }
+}
